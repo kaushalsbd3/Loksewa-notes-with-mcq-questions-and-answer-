@@ -28,3 +28,13 @@ Upload into **this folder** (`pdfs/civil/`).
 | Estimating & Costing | `estimating-costing.pdf` |
 | Contracts & Procurement | `contracts-procurement.pdf` |
 | Construction Project Management | `construction-project-management.pdf` |
+
+## More than one file for a subject?
+
+Number the extra ones, up to 10 in total, without skipping a number:
+
+- `surveying.pdf` (first, required)
+- `surveying-2.pdf`
+- `surveying-3.pdf`
+
+The website adds a button for each.

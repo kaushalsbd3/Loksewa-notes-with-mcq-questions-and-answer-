@@ -116,6 +116,9 @@
     .pdf-button:hover { background: var(--green-dark); }
     .note-link { display: inline-block; margin-top: 14px; }
     .pdf-button.unavailable, .pdf-button.unavailable:hover { background: var(--mint); color: var(--muted); cursor: default; }
+    .parts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note-card .parts { margin-top: 14px; }
+    .note-card .parts .note-link { margin-top: 0; }
     .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
 
     .practice { margin-top: 58px; }
@@ -610,15 +613,34 @@
       });
     });
 
-    // Show "Coming soon" for any PDF that has not been uploaded yet.
+    // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
+    // name-3.pdf and so on get their own buttons automatically.
+    const isMissing = async (url) => (await fetch(url, { method: "HEAD" })).status === 404;
+
     document.querySelectorAll("a.pdf-button").forEach(async (link) => {
       try {
-        const response = await fetch(link.getAttribute("href"), { method: "HEAD" });
-        if (response.status !== 404) return;
-        link.removeAttribute("href");
-        link.classList.add("unavailable");
-        link.setAttribute("aria-disabled", "true");
-        link.textContent = "Coming soon";
+        const url = link.getAttribute("href");
+        if (await isMissing(url)) {
+          link.removeAttribute("href");
+          link.classList.add("unavailable");
+          link.setAttribute("aria-disabled", "true");
+          link.textContent = "Coming soon";
+          return;
+        }
+        const group = document.createElement("div");
+        group.className = "parts";
+        link.before(group);
+        group.append(link);
+        for (let part = 2; part <= 10; part += 1) {
+          const partUrl = url.replace(".pdf", `-${part}.pdf`);
+          const response = await fetch(partUrl, { method: "HEAD" });
+          if (!response.ok) break;
+          const extra = link.cloneNode();
+          extra.href = partUrl;
+          extra.textContent = `Part ${part}`;
+          link.textContent = "Part 1";
+          group.append(extra);
+        }
       } catch (error) {
         // Offline or blocked: leave the link as it is.
       }

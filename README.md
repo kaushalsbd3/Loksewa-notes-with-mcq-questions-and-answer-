@@ -23,6 +23,16 @@ Wait a minute or two, then refresh the website. Each file must be 25 MB or small
 Everything uploaded here is public on the website.
 To replace a file, upload a new one with the same name.
 
+## More than one file for a subject?
+
+Number the extra ones, up to 10 in total, without skipping a number:
+
+- `surveying.pdf` (first, required)
+- `surveying-2.pdf`
+- `surveying-3.pdf`
+
+The website adds a button for each.
+
 ## Other files
 
 - `index.html`: the website page, including the MCQs

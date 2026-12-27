@@ -114,6 +114,8 @@
     .book-card code { color: var(--green); }
     .pdf-button { flex: 0 0 auto; padding: 8px 12px; border-radius: 8px; background: var(--green); color: white; font-size: 13px; font-weight: 750; text-decoration: none; }
     .pdf-button:hover { background: var(--green-dark); }
+    .note-link { display: inline-block; margin-top: 14px; }
+    .pdf-button.unavailable, .pdf-button.unavailable:hover { background: var(--mint); color: var(--muted); cursor: default; }
     .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
 
     .practice { margin-top: 58px; }
@@ -226,21 +228,25 @@
           <span class="tag">General knowledge</span>
           <h3>Nepal at a glance</h3>
           <p>Revise national symbols, geography, major rivers and mountains, important dates, and current affairs. Verify changing facts against recent official sources.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/general-knowledge.pdf" target="_blank" rel="noopener">Open notes</a>
         </article>
         <article class="note-card">
           <span class="tag">Constitution</span>
           <h3>Governance &amp; rights</h3>
           <p>Outline the three levels of government, fundamental rights, directive principles, the legislature, executive, judiciary, and constitutional bodies.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/constitution.pdf" target="_blank" rel="noopener">Open notes</a>
         </article>
         <article class="note-card">
           <span class="tag">Geography</span>
           <h3>Land &amp; resources</h3>
           <p>Review Nepal's physical regions, climate, watersheds, biodiversity, natural resources, and the opportunities and risks of development.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/geography.pdf" target="_blank" rel="noopener">Open notes</a>
         </article>
         <article class="note-card">
           <span class="tag">Public administration</span>
           <h3>Public service basics</h3>
           <p>Study good governance, accountability, service delivery, inclusion, transparency, public ethics, and the role of civil servants.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/public-administration.pdf" target="_blank" rel="noopener">Open notes</a>
         </article>
         <article class="note-card">
           <span class="tag">Study method</span>
@@ -260,10 +266,9 @@
         <div>
           <p class="eyebrow dark">Loksewa · Engineering</p>
           <h2 id="civil-library-title">7th-level Civil Engineering library</h2>
-          <p>Choose a subject tab to find its PDF links and upload locations.</p>
+          <p>Choose a subject tab to open its PDF.</p>
         </div>
       </div>
-      <p class="library-help">PDFs are not included. Upload your own PDFs to the exact <code>pdfs/civil/</code> paths shown below. The links will work after those files are committed to the repository and deployed.</p>
 
       <div class="library-tabs" role="tablist" aria-label="Civil Engineering book subjects">
         <button class="library-tab" id="tab-paper-one" type="button" role="tab" aria-selected="true" aria-controls="panel-paper-one" tabindex="0">Paper I</button>
@@ -285,11 +290,11 @@
         <h3>Paper I · General and public service</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>General Awareness &amp; Current Affairs</h4><p>General knowledge and current affairs preparation.</p><code>pdfs/civil/general-awareness.pdf</code></div>
+            <div><h4>General Awareness &amp; Current Affairs</h4><p>General knowledge and current affairs preparation.</p></div>
             <a class="pdf-button" href="pdfs/civil/general-awareness.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Public Management &amp; Governance</h4><p>Public administration, governance, and service delivery.</p><code>pdfs/civil/public-management.pdf</code></div>
+            <div><h4>Public Management &amp; Governance</h4><p>Public administration, governance, and service delivery.</p></div>
             <a class="pdf-button" href="pdfs/civil/public-management.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -299,15 +304,15 @@
         <h3>Engineering basics</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Engineering Mechanics</h4><p>Statics, forces, equilibrium, and basic mechanics.</p><code>pdfs/civil/engineering-mechanics.pdf</code></div>
+            <div><h4>Engineering Mechanics</h4><p>Statics, forces, equilibrium, and basic mechanics.</p></div>
             <a class="pdf-button" href="pdfs/civil/engineering-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Strength of Materials</h4><p>Stress, strain, bending, torsion, and material behavior.</p><code>pdfs/civil/strength-of-materials.pdf</code></div>
+            <div><h4>Strength of Materials</h4><p>Stress, strain, bending, torsion, and material behavior.</p></div>
             <a class="pdf-button" href="pdfs/civil/strength-of-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Engineering Drawing</h4><p>Technical drawing, plans, sections, and details.</p><code>pdfs/civil/engineering-drawing.pdf</code></div>
+            <div><h4>Engineering Drawing</h4><p>Technical drawing, plans, sections, and details.</p></div>
             <a class="pdf-button" href="pdfs/civil/engineering-drawing.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -317,7 +322,7 @@
         <h3>Surveying &amp; geomatics</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Surveying</h4><p>Levelling, traversing, setting out, and survey methods.</p><code>pdfs/civil/surveying.pdf</code></div>
+            <div><h4>Surveying</h4><p>Levelling, traversing, setting out, and survey methods.</p></div>
             <a class="pdf-button" href="pdfs/civil/surveying.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -327,11 +332,11 @@
         <h3>Materials &amp; construction</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Building Materials</h4><p>Properties, testing, and uses of common construction materials.</p><code>pdfs/civil/building-materials.pdf</code></div>
+            <div><h4>Building Materials</h4><p>Properties, testing, and uses of common construction materials.</p></div>
             <a class="pdf-button" href="pdfs/civil/building-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Construction Technology</h4><p>Building construction methods, components, and practice.</p><code>pdfs/civil/construction-technology.pdf</code></div>
+            <div><h4>Construction Technology</h4><p>Building construction methods, components, and practice.</p></div>
             <a class="pdf-button" href="pdfs/civil/construction-technology.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -341,15 +346,15 @@
         <h3>Structural engineering</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Structural Analysis</h4><p>Analysis of beams, frames, and structural systems.</p><code>pdfs/civil/structural-analysis.pdf</code></div>
+            <div><h4>Structural Analysis</h4><p>Analysis of beams, frames, and structural systems.</p></div>
             <a class="pdf-button" href="pdfs/civil/structural-analysis.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Reinforced Concrete Design</h4><p>Design concepts and detailing for reinforced concrete structures.</p><code>pdfs/civil/reinforced-concrete-design.pdf</code></div>
+            <div><h4>Reinforced Concrete Design</h4><p>Design concepts and detailing for reinforced concrete structures.</p></div>
             <a class="pdf-button" href="pdfs/civil/reinforced-concrete-design.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Steel Structure Design</h4><p>Steel members, connections, and structural design basics.</p><code>pdfs/civil/steel-structure-design.pdf</code></div>
+            <div><h4>Steel Structure Design</h4><p>Steel members, connections, and structural design basics.</p></div>
             <a class="pdf-button" href="pdfs/civil/steel-structure-design.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -359,11 +364,11 @@
         <h3>Geotechnical engineering</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Soil Mechanics</h4><p>Soil classification, compaction, seepage, and shear strength.</p><code>pdfs/civil/soil-mechanics.pdf</code></div>
+            <div><h4>Soil Mechanics</h4><p>Soil classification, compaction, seepage, and shear strength.</p></div>
             <a class="pdf-button" href="pdfs/civil/soil-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Foundation Engineering</h4><p>Foundation types, bearing capacity, and settlement.</p><code>pdfs/civil/foundation-engineering.pdf</code></div>
+            <div><h4>Foundation Engineering</h4><p>Foundation types, bearing capacity, and settlement.</p></div>
             <a class="pdf-button" href="pdfs/civil/foundation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -373,11 +378,11 @@
         <h3>Hydraulics &amp; hydrology</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Fluid Mechanics &amp; Hydraulics</h4><p>Fluid properties, flow, pipes, and open channels.</p><code>pdfs/civil/fluid-mechanics-hydraulics.pdf</code></div>
+            <div><h4>Fluid Mechanics &amp; Hydraulics</h4><p>Fluid properties, flow, pipes, and open channels.</p></div>
             <a class="pdf-button" href="pdfs/civil/fluid-mechanics-hydraulics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Engineering Hydrology</h4><p>Rainfall, runoff, floods, and water-resource estimation.</p><code>pdfs/civil/engineering-hydrology.pdf</code></div>
+            <div><h4>Engineering Hydrology</h4><p>Rainfall, runoff, floods, and water-resource estimation.</p></div>
             <a class="pdf-button" href="pdfs/civil/engineering-hydrology.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -387,7 +392,7 @@
         <h3>Irrigation engineering</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Irrigation Engineering</h4><p>Irrigation methods, canals, and water distribution.</p><code>pdfs/civil/irrigation-engineering.pdf</code></div>
+            <div><h4>Irrigation Engineering</h4><p>Irrigation methods, canals, and water distribution.</p></div>
             <a class="pdf-button" href="pdfs/civil/irrigation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -397,11 +402,11 @@
         <h3>Water supply &amp; sanitation</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Water Supply Engineering</h4><p>Water sources, treatment, storage, and distribution.</p><code>pdfs/civil/water-supply-engineering.pdf</code></div>
+            <div><h4>Water Supply Engineering</h4><p>Water sources, treatment, storage, and distribution.</p></div>
             <a class="pdf-button" href="pdfs/civil/water-supply-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Wastewater &amp; Sanitation</h4><p>Wastewater collection, treatment, and sanitation systems.</p><code>pdfs/civil/wastewater-sanitation.pdf</code></div>
+            <div><h4>Wastewater &amp; Sanitation</h4><p>Wastewater collection, treatment, and sanitation systems.</p></div>
             <a class="pdf-button" href="pdfs/civil/wastewater-sanitation.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -411,7 +416,7 @@
         <h3>Environmental engineering</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Environmental Engineering</h4><p>Pollution control, solid waste, and environmental management.</p><code>pdfs/civil/environmental-engineering.pdf</code></div>
+            <div><h4>Environmental Engineering</h4><p>Pollution control, solid waste, and environmental management.</p></div>
             <a class="pdf-button" href="pdfs/civil/environmental-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -421,11 +426,11 @@
         <h3>Transportation engineering</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Highway Engineering</h4><p>Highway alignment, geometric design, and pavement basics.</p><code>pdfs/civil/highway-engineering.pdf</code></div>
+            <div><h4>Highway Engineering</h4><p>Highway alignment, geometric design, and pavement basics.</p></div>
             <a class="pdf-button" href="pdfs/civil/highway-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Transportation Engineering</h4><p>Transport planning, traffic, and transportation systems.</p><code>pdfs/civil/transportation-engineering.pdf</code></div>
+            <div><h4>Transportation Engineering</h4><p>Transport planning, traffic, and transportation systems.</p></div>
             <a class="pdf-button" href="pdfs/civil/transportation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -435,11 +440,11 @@
         <h3>Estimating, costing &amp; contracts</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Estimating &amp; Costing</h4><p>Quantity estimation, rate analysis, and cost planning.</p><code>pdfs/civil/estimating-costing.pdf</code></div>
+            <div><h4>Estimating &amp; Costing</h4><p>Quantity estimation, rate analysis, and cost planning.</p></div>
             <a class="pdf-button" href="pdfs/civil/estimating-costing.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Contracts &amp; Procurement</h4><p>Construction contracts, procurement, and tendering concepts.</p><code>pdfs/civil/contracts-procurement.pdf</code></div>
+            <div><h4>Contracts &amp; Procurement</h4><p>Construction contracts, procurement, and tendering concepts.</p></div>
             <a class="pdf-button" href="pdfs/civil/contracts-procurement.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -449,7 +454,7 @@
         <h3>Project &amp; construction management</h3>
         <div class="book-list">
           <article class="book-card">
-            <div><h4>Construction Project Management</h4><p>Planning, scheduling, monitoring, and site management.</p><code>pdfs/civil/construction-project-management.pdf</code></div>
+            <div><h4>Construction Project Management</h4><p>Planning, scheduling, monitoring, and site management.</p></div>
             <a class="pdf-button" href="pdfs/civil/construction-project-management.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -603,6 +608,20 @@
           answer.classList.remove("correct", "incorrect");
         });
       });
+    });
+
+    // Show "Coming soon" for any PDF that has not been uploaded yet.
+    document.querySelectorAll("a.pdf-button").forEach(async (link) => {
+      try {
+        const response = await fetch(link.getAttribute("href"), { method: "HEAD" });
+        if (response.status !== 404) return;
+        link.removeAttribute("href");
+        link.classList.add("unavailable");
+        link.setAttribute("aria-disabled", "true");
+        link.textContent = "Coming soon";
+      } catch (error) {
+        // Offline or blocked: leave the link as it is.
+      }
     });
   </script>
 </body>

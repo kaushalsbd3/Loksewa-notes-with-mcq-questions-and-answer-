@@ -1,0 +1,29 @@
+# Loksewa Study Hub
+
+Study notes and MCQ practice for Loksewa candidates.
+
+**Website:** https://kaushalsubedi.com.np
+
+## Where to upload
+
+| What | Folder |
+|---|---|
+| Study notes | [pdfs/notes](https://github.com/kaushalsbd3/loksewa-notes-with-mcq-questions-and-answer-/tree/main/pdfs/notes) |
+| 7th level Civil books | [pdfs/civil](https://github.com/kaushalsbd3/loksewa-notes-with-mcq-questions-and-answer-/tree/main/pdfs/civil) |
+
+Each folder lists the file names to use.
+
+## How to upload
+
+1. Rename your PDF to the exact name in the table (small letters, with hyphens).
+2. Tap a folder link above, then **Add file → Upload files**.
+3. Choose your PDF and tap **Commit changes**.
+
+Wait a minute or two, then refresh the website. Each file must be 25 MB or smaller.
+Everything uploaded here is public on the website.
+To replace a file, upload a new one with the same name.
+
+## Other files
+
+- `index.html`: the website page, including the MCQs
+- `wrangler.toml`: Cloudflare settings (leave as is)

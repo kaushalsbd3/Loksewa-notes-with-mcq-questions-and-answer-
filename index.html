@@ -98,6 +98,24 @@
     .note-card h3 { margin-bottom: 8px; font-size: 18px; }
     .note-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
 
+    .library-section { margin-top: 58px; }
+    .library-help { margin: 0 0 18px; padding: 13px 16px; border-left: 3px solid var(--green); border-radius: 0 9px 9px 0; background: var(--mint); color: var(--green-dark); font-size: 14px; }
+    .library-help code, .book-card code { overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .library-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 14px; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+    .library-tab { flex: 0 0 auto; padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 750; scroll-snap-align: start; }
+    .library-tab:hover { border-color: #a7c7b4; color: var(--green); }
+    .library-tab[aria-selected="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .library-panel { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 4px 12px rgb(18 60 53 / 3%); }
+    .library-panel h3 { margin-bottom: 17px; font-size: 20px; }
+    .book-list { display: grid; gap: 11px; }
+    .book-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: white; }
+    .book-card h4 { margin: 0 0 3px; font-size: 16px; }
+    .book-card p { margin: 0 0 5px; color: var(--muted); font-size: 13px; }
+    .book-card code { color: var(--green); }
+    .pdf-button { flex: 0 0 auto; padding: 8px 12px; border-radius: 8px; background: var(--green); color: white; font-size: 13px; font-weight: 750; text-decoration: none; }
+    .pdf-button:hover { background: var(--green-dark); }
+    .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
+
     .practice { margin-top: 58px; }
     .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
     .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
@@ -142,6 +160,7 @@
       main { padding-top: 40px; }
       .stats { margin-bottom: 42px; }
       .notes-grid { grid-template-columns: 1fr 1fr; }
+      .book-card { align-items: flex-start; flex-direction: column; gap: 11px; }
     }
     @media (max-width: 480px) {
       .notes-grid, .stats, .answers { grid-template-columns: 1fr; }
@@ -164,6 +183,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#notes">Study notes</a>
+        <a href="#civil-library">7th level Civil</a>
         <a class="nav-cta" href="#practice">Practice MCQs</a>
       </nav>
     </div>
@@ -233,6 +253,208 @@
           <p>Check the latest official syllabus and exam notices for your post. Set realistic milestones and reserve time for mock tests.</p>
         </article>
       </div>
+    </section>
+
+    <section class="library-section" id="civil-library" aria-labelledby="civil-library-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Loksewa · Engineering</p>
+          <h2 id="civil-library-title">7th-level Civil Engineering library</h2>
+          <p>Choose a subject tab to find its PDF links and upload locations.</p>
+        </div>
+      </div>
+      <p class="library-help">PDFs are not included. Upload your own PDFs to the exact <code>pdfs/civil/</code> paths shown below. The links will work after those files are committed to the repository and deployed.</p>
+
+      <div class="library-tabs" role="tablist" aria-label="Civil Engineering book subjects">
+        <button class="library-tab" id="tab-paper-one" type="button" role="tab" aria-selected="true" aria-controls="panel-paper-one" tabindex="0">Paper I</button>
+        <button class="library-tab" id="tab-basics" type="button" role="tab" aria-selected="false" aria-controls="panel-basics" tabindex="-1">Engineering Basics</button>
+        <button class="library-tab" id="tab-surveying" type="button" role="tab" aria-selected="false" aria-controls="panel-surveying" tabindex="-1">Surveying</button>
+        <button class="library-tab" id="tab-construction" type="button" role="tab" aria-selected="false" aria-controls="panel-construction" tabindex="-1">Materials &amp; Construction</button>
+        <button class="library-tab" id="tab-structures" type="button" role="tab" aria-selected="false" aria-controls="panel-structures" tabindex="-1">Structural</button>
+        <button class="library-tab" id="tab-geotech" type="button" role="tab" aria-selected="false" aria-controls="panel-geotech" tabindex="-1">Geotechnical</button>
+        <button class="library-tab" id="tab-hydraulics" type="button" role="tab" aria-selected="false" aria-controls="panel-hydraulics" tabindex="-1">Hydraulics &amp; Hydrology</button>
+        <button class="library-tab" id="tab-irrigation" type="button" role="tab" aria-selected="false" aria-controls="panel-irrigation" tabindex="-1">Irrigation</button>
+        <button class="library-tab" id="tab-water" type="button" role="tab" aria-selected="false" aria-controls="panel-water" tabindex="-1">Water &amp; Sanitation</button>
+        <button class="library-tab" id="tab-environment" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1">Environmental</button>
+        <button class="library-tab" id="tab-transport" type="button" role="tab" aria-selected="false" aria-controls="panel-transport" tabindex="-1">Transportation</button>
+        <button class="library-tab" id="tab-estimating" type="button" role="tab" aria-selected="false" aria-controls="panel-estimating" tabindex="-1">Estimating &amp; Contracts</button>
+        <button class="library-tab" id="tab-management" type="button" role="tab" aria-selected="false" aria-controls="panel-management" tabindex="-1">Project Management</button>
+      </div>
+
+      <div class="library-panel" id="panel-paper-one" role="tabpanel" aria-labelledby="tab-paper-one" tabindex="0">
+        <h3>Paper I · General and public service</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>General Awareness &amp; Current Affairs</h4><p>General knowledge and current affairs preparation.</p><code>pdfs/civil/general-awareness.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/general-awareness.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Public Management &amp; Governance</h4><p>Public administration, governance, and service delivery.</p><code>pdfs/civil/public-management.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/public-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-basics" role="tabpanel" aria-labelledby="tab-basics" tabindex="0" hidden>
+        <h3>Engineering basics</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Engineering Mechanics</h4><p>Statics, forces, equilibrium, and basic mechanics.</p><code>pdfs/civil/engineering-mechanics.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Strength of Materials</h4><p>Stress, strain, bending, torsion, and material behavior.</p><code>pdfs/civil/strength-of-materials.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/strength-of-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Engineering Drawing</h4><p>Technical drawing, plans, sections, and details.</p><code>pdfs/civil/engineering-drawing.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-drawing.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-surveying" role="tabpanel" aria-labelledby="tab-surveying" tabindex="0" hidden>
+        <h3>Surveying &amp; geomatics</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Surveying</h4><p>Levelling, traversing, setting out, and survey methods.</p><code>pdfs/civil/surveying.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/surveying.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-construction" role="tabpanel" aria-labelledby="tab-construction" tabindex="0" hidden>
+        <h3>Materials &amp; construction</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Building Materials</h4><p>Properties, testing, and uses of common construction materials.</p><code>pdfs/civil/building-materials.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/building-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Construction Technology</h4><p>Building construction methods, components, and practice.</p><code>pdfs/civil/construction-technology.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/construction-technology.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-structures" role="tabpanel" aria-labelledby="tab-structures" tabindex="0" hidden>
+        <h3>Structural engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Structural Analysis</h4><p>Analysis of beams, frames, and structural systems.</p><code>pdfs/civil/structural-analysis.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/structural-analysis.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Reinforced Concrete Design</h4><p>Design concepts and detailing for reinforced concrete structures.</p><code>pdfs/civil/reinforced-concrete-design.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/reinforced-concrete-design.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Steel Structure Design</h4><p>Steel members, connections, and structural design basics.</p><code>pdfs/civil/steel-structure-design.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/steel-structure-design.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-geotech" role="tabpanel" aria-labelledby="tab-geotech" tabindex="0" hidden>
+        <h3>Geotechnical engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Soil Mechanics</h4><p>Soil classification, compaction, seepage, and shear strength.</p><code>pdfs/civil/soil-mechanics.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/soil-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Foundation Engineering</h4><p>Foundation types, bearing capacity, and settlement.</p><code>pdfs/civil/foundation-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/foundation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-hydraulics" role="tabpanel" aria-labelledby="tab-hydraulics" tabindex="0" hidden>
+        <h3>Hydraulics &amp; hydrology</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Fluid Mechanics &amp; Hydraulics</h4><p>Fluid properties, flow, pipes, and open channels.</p><code>pdfs/civil/fluid-mechanics-hydraulics.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/fluid-mechanics-hydraulics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Engineering Hydrology</h4><p>Rainfall, runoff, floods, and water-resource estimation.</p><code>pdfs/civil/engineering-hydrology.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-hydrology.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-irrigation" role="tabpanel" aria-labelledby="tab-irrigation" tabindex="0" hidden>
+        <h3>Irrigation engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Irrigation Engineering</h4><p>Irrigation methods, canals, and water distribution.</p><code>pdfs/civil/irrigation-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/irrigation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" tabindex="0" hidden>
+        <h3>Water supply &amp; sanitation</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Water Supply Engineering</h4><p>Water sources, treatment, storage, and distribution.</p><code>pdfs/civil/water-supply-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/water-supply-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Wastewater &amp; Sanitation</h4><p>Wastewater collection, treatment, and sanitation systems.</p><code>pdfs/civil/wastewater-sanitation.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/wastewater-sanitation.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-environment" role="tabpanel" aria-labelledby="tab-environment" tabindex="0" hidden>
+        <h3>Environmental engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Environmental Engineering</h4><p>Pollution control, solid waste, and environmental management.</p><code>pdfs/civil/environmental-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/environmental-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-transport" role="tabpanel" aria-labelledby="tab-transport" tabindex="0" hidden>
+        <h3>Transportation engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Highway Engineering</h4><p>Highway alignment, geometric design, and pavement basics.</p><code>pdfs/civil/highway-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/highway-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Transportation Engineering</h4><p>Transport planning, traffic, and transportation systems.</p><code>pdfs/civil/transportation-engineering.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/transportation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-estimating" role="tabpanel" aria-labelledby="tab-estimating" tabindex="0" hidden>
+        <h3>Estimating, costing &amp; contracts</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Estimating &amp; Costing</h4><p>Quantity estimation, rate analysis, and cost planning.</p><code>pdfs/civil/estimating-costing.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/estimating-costing.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Contracts &amp; Procurement</h4><p>Construction contracts, procurement, and tendering concepts.</p><code>pdfs/civil/contracts-procurement.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/contracts-procurement.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-management" role="tabpanel" aria-labelledby="tab-management" tabindex="0" hidden>
+        <h3>Project &amp; construction management</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Construction Project Management</h4><p>Planning, scheduling, monitoring, and site management.</p><code>pdfs/civil/construction-project-management.pdf</code></div>
+            <a class="pdf-button" href="pdfs/civil/construction-project-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <p class="syllabus-note">These are starter subject categories, not an official syllabus. Check the latest Public Service Commission notice for your post.</p>
     </section>
 
     <section class="practice" id="practice" aria-labelledby="practice-title">
@@ -316,6 +538,33 @@
     const questions = [...document.querySelectorAll(".question")];
     const scoreDisplay = document.getElementById("score");
     let score = 0;
+
+    const libraryTabs = [...document.querySelectorAll('[role="tab"]')];
+
+    function activateLibraryTab(activeTab, moveFocus = false) {
+      libraryTabs.forEach((tab) => {
+        const isActive = tab === activeTab;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !isActive;
+      });
+      if (moveFocus) activeTab.focus();
+    }
+
+    libraryTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateLibraryTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % libraryTabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + libraryTabs.length) % libraryTabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = libraryTabs.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          activateLibraryTab(libraryTabs[nextIndex], true);
+        }
+      });
+    });
 
     questions.forEach((question) => {
       const correctAnswer = Number(question.dataset.answer);

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Free Loksewa exam preparation notes and multiple-choice practice questions for Nepal.">
+  <title>Loksewa Study Hub | Notes &amp; MCQ Practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332e;
+      --muted: #63746f;
+      --green: #176b52;
+      --green-dark: #123c35;
+      --mint: #e8f3ed;
+      --paper: #fffefa;
+      --line: #dce6df;
+      --gold: #edc777;
+      --shadow: 0 16px 42px rgb(18 60 53 / 9%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: #f6f8f4;
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgb(220 230 223 / 80%);
+      background: rgb(255 254 250 / 94%);
+      backdrop-filter: blur(12px);
+    }
+    .nav-row { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: white;
+      font-size: 20px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .nav-links .nav-cta { padding: 9px 15px; border-radius: 9px; background: var(--green); color: white; }
+
+    .hero { position: relative; overflow: hidden; padding: 78px 0 72px; background: var(--green-dark); color: white; }
+    .hero::after {
+      position: absolute;
+      top: -190px;
+      right: -100px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgb(255 255 255 / 3%), 0 0 0 96px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 50px; }
+    .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 670px; margin-bottom: 18px; font-size: clamp(38px, 5.5vw, 62px); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy { max-width: 570px; margin-bottom: 26px; color: #d7e5dc; font-size: 17px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--gold); color: #243b31; cursor: pointer; font-weight: 750; text-decoration: none; }
+    .button:hover { background: #f4d797; }
+    .hero-note { padding: 24px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 17px; background: rgb(255 255 255 / 7%); }
+    .hero-note .big-number { display: block; margin-bottom: 2px; color: var(--gold); font-size: 38px; font-weight: 800; line-height: 1.1; }
+    .hero-note p { margin: 0; color: #d7e5dc; }
+    .hero-note .note-divider { height: 1px; margin: 20px 0; background: rgb(255 255 255 / 16%); }
+
+    main { padding: 56px 0 76px; }
+    section { scroll-margin-top: 92px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .section-heading h2 { margin-bottom: 4px; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .eyebrow.dark { margin-bottom: 7px; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: -1px 0 55px; }
+    .stat { padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .stat strong { display: block; font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note-card { padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 4px 12px rgb(18 60 53 / 3%); }
+    .note-card .tag { display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 99px; background: var(--mint); color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .note-card h3 { margin-bottom: 8px; font-size: 18px; }
+    .note-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+    .practice { margin-top: 58px; }
+    .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+    .quiz-top p { margin: 0; color: var(--muted); font-size: 14px; }
+    .score { padding: 6px 12px; border-radius: 99px; background: var(--mint); color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .question { padding: 21px 0; border-top: 1px solid var(--line); }
+    .question:first-of-type { border-top: 0; }
+    .question h3 { margin-bottom: 14px; font-size: 17px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .answer {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .15s, background .15s;
+    }
+    .answer:hover:not(:disabled), .answer:focus-visible { border-color: var(--green); background: #f1f8f3; }
+    .answer:disabled { cursor: default; opacity: 1; }
+    .answer.correct { border-color: #74b692; background: #e7f5eb; color: #205a37; }
+    .answer.incorrect { border-color: #d89187; background: #fff0ed; color: #8b332a; }
+    .feedback { min-height: 24px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .quiz-actions { display: flex; align-items: center; gap: 15px; margin-top: 10px; }
+    .text-button { padding: 8px 0; border: 0; background: none; color: var(--green); cursor: pointer; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    .site-footer p { margin: 0; }
+    :focus-visible { outline: 3px solid #e5b953; outline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      .nav-row { min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 10px; }
+      .nav-links a { font-size: 13px; }
+      .nav-links .nav-cta { padding: 6px 10px; }
+      .hero { padding: 54px 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+      .hero-note { max-width: 420px; }
+      main { padding-top: 40px; }
+      .stats { margin-bottom: 42px; }
+      .notes-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .notes-grid, .stats, .answers { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="Loksewa Study Hub home">
+        <span class="brand-mark" aria-hidden="true">प</span>
+        <span>Loksewa Study Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#notes">Study notes</a>
+        <a class="nav-cta" href="#practice">Practice MCQs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Your public service exam companion</p>
+        <h1>Prepare with purpose. Serve with confidence.</h1>
+        <p class="hero-copy">Clear study outlines and quick practice for Loksewa candidates. Start with the essentials, build a steady routine, and keep learning one topic at a time.</p>
+        <a class="button" href="#notes">Explore study notes <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+      <aside class="hero-note" aria-label="Study guide">
+        <span class="big-number">01</span>
+        <p>Review a topic, test what you remember, then revisit anything you missed.</p>
+        <div class="note-divider"></div>
+        <p><strong>Starter guide:</strong> General knowledge, constitution, geography, and public administration.</p>
+      </aside>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="stats" aria-label="Study hub contents">
+      <div class="stat"><strong>4 core areas</strong><span>Starter note outlines</span></div>
+      <div class="stat"><strong>5 questions</strong><span>Quick practice quiz</span></div>
+      <div class="stat"><strong>Free to use</strong><span>Study at your own pace</span></div>
+    </div>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Build your foundation</p>
+          <h2 id="notes-title">Study notes</h2>
+          <p>Use these outlines as a guide for your revision and add detail from your syllabus.</p>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <span class="tag">General knowledge</span>
+          <h3>Nepal at a glance</h3>
+          <p>Revise national symbols, geography, major rivers and mountains, important dates, and current affairs. Verify changing facts against recent official sources.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Constitution</span>
+          <h3>Governance &amp; rights</h3>
+          <p>Outline the three levels of government, fundamental rights, directive principles, the legislature, executive, judiciary, and constitutional bodies.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Geography</span>
+          <h3>Land &amp; resources</h3>
+          <p>Review Nepal's physical regions, climate, watersheds, biodiversity, natural resources, and the opportunities and risks of development.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Public administration</span>
+          <h3>Public service basics</h3>
+          <p>Study good governance, accountability, service delivery, inclusion, transparency, public ethics, and the role of civil servants.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Study method</span>
+          <h3>Make revision stick</h3>
+          <p>Break the syllabus into weekly topics. Use short recall sessions, practice questions, and a list of concepts to revisit.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Exam readiness</span>
+          <h3>Plan your preparation</h3>
+          <p>Check the latest official syllabus and exam notices for your post. Set realistic milestones and reserve time for mock tests.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Learn by doing</p>
+          <h2 id="practice-title">Quick MCQ practice</h2>
+          <p>Choose one answer for each question. Your score updates as you go.</p>
+        </div>
+      </div>
+      <div class="quiz-panel">
+        <div class="quiz-top">
+          <p>Loksewa starter set · 5 questions</p>
+          <span class="score" id="score" aria-live="polite">Score: 0 / 5</span>
+        </div>
+        <div class="question" data-answer="2">
+          <h3>1. How many levels of government are provided for by Nepal's Constitution?</h3>
+          <div class="answers">
+            <button class="answer" type="button">A. Two</button>
+            <button class="answer" type="button">B. Three</button>
+            <button class="answer" type="button">C. Four</button>
+            <button class="answer" type="button">D. Five</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="3">
+          <h3>2. What is the capital city of Nepal?</h3>
+          <div class="answers">
+            <button class="answer" type="button">A. Pokhara</button>
+            <button class="answer" type="button">B. Biratnagar</button>
+            <button class="answer" type="button">C. Lalitpur</button>
+            <button class="answer" type="button">D. Kathmandu</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="1">
+          <h3>3. Which body is the federal legislature of Nepal?</h3>
+          <div class="answers">
+            <button class="answer" type="button">A. Federal Parliament</button>
+            <button class="answer" type="button">B. Council of Ministers</button>
+            <button class="answer" type="button">C. Supreme Court</button>
+            <button class="answer" type="button">D. Public Service Commission</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="4">
+          <h3>4. How many provinces are there in Nepal?</h3>
+          <div class="answers">
+            <button class="answer" type="button">A. Five</button>
+            <button class="answer" type="button">B. Six</button>
+            <button class="answer" type="button">C. Eight</button>
+            <button class="answer" type="button">D. Seven</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="question" data-answer="2">
+          <h3>5. Which is the highest mountain in the world?</h3>
+          <div class="answers">
+            <button class="answer" type="button">A. K2</button>
+            <button class="answer" type="button">B. Kanchenjunga</button>
+            <button class="answer" type="button">C. Mount Everest (Sagarmatha)</button>
+            <button class="answer" type="button">D. Lhotse</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-actions">
+          <button class="text-button" id="reset-quiz" type="button">Reset quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Loksewa Study Hub · A simple place to learn and practise.</p>
+      <p>Always check the latest official syllabus and notices.</p>
+    </div>
+  </footer>
+
+  <script>
+    const questions = [...document.querySelectorAll(".question")];
+    const scoreDisplay = document.getElementById("score");
+    let score = 0;
+
+    questions.forEach((question) => {
+      const correctAnswer = Number(question.dataset.answer);
+      const answers = [...question.querySelectorAll(".answer")];
+      const feedback = question.querySelector(".feedback");
+
+      answers.forEach((answer, index) => {
+        answer.addEventListener("click", () => {
+          if (answers.some((option) => option.disabled)) return;
+
+          answers.forEach((option) => {
+            option.disabled = true;
+          });
+
+          if (index + 1 === correctAnswer) {
+            answer.classList.add("correct");
+            feedback.textContent = "Correct. Nice work!";
+            score += 1;
+          } else {
+            answer.classList.add("incorrect");
+            answers[correctAnswer - 1].classList.add("correct");
+            feedback.textContent = "Not quite. The correct answer is highlighted.";
+          }
+          scoreDisplay.textContent = `Score: ${score} / ${questions.length}`;
+        });
+      });
+    });
+
+    document.getElementById("reset-quiz").addEventListener("click", () => {
+      score = 0;
+      scoreDisplay.textContent = `Score: 0 / ${questions.length}`;
+      questions.forEach((question) => {
+        question.querySelector(".feedback").textContent = "";
+        question.querySelectorAll(".answer").forEach((answer) => {
+          answer.disabled = false;
+          answer.classList.remove("correct", "incorrect");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

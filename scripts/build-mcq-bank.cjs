@@ -98,6 +98,7 @@ function parseQuestionBank(rawText) {
   }
   fs.writeFileSync(path.join(outDir, "mcq-build-report.json"), JSON.stringify(report, null, 2) + "\n");
 
+  fs.rmSync(path.join(outDir, "mcq-extract-debug.txt"), { force: true });
   console.log(JSON.stringify(report, null, 2));
 
   console.log("Published Sets 1 and 2: " + publishedQuestions.length + " questions. Source parse counts: " + sourceCounts.join(" / "));

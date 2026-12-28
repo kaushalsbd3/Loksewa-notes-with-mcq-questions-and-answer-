@@ -809,32 +809,18 @@
 <div class="page-view" id="page-practice" data-page="practice" aria-hidden="true"><main class="wrap"><section class="account-section" id="student-account" aria-labelledby="student-account-title">
       <div class="section-heading"><div><p class="eyebrow dark">Student portal</p><h2 id="student-account-title">Sign in to save your MCQ results</h2><p>Create an account to attempt tests and view your own result history.</p></div></div>
       <div class="account-card">
-        <div class="auth-grid" id="auth-forms">
-          <form class="auth-form" id="register-form">
-            <h3>Create student account</h3>
-            <label>Full name<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
-            <button class="button" type="submit">Create account</button>
-          </form>
-          <form class="auth-form" id="login-form">
-            <h3>Already registered?</h3>
-            <label>Email address<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
-            <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-            <button class="button" type="submit">Sign in</button>
-          </form>
-        </div>
+        <div class="auth-grid" id="auth-forms" hidden></div>
         <div class="google-signin-wrap">
-          <div class="google-signin-divider"><span>OR CONTINUE WITH</span></div>
+          <div class="google-signin-divider"><span>SECURE GOOGLE SIGN-IN</span></div>
           <div id="google-signin-button" aria-label="Sign in with Google"></div>
-          <p class="auth-help" id="google-signin-help">Use your Google account to create an account or sign in.</p>
+          <p class="auth-help" id="google-signin-help">Continue securely with your Google account.</p>
         </div>
         <div id="student-session" hidden>
           <div class="session-head"><p>Signed in as <strong id="student-name"></strong><span id="student-email"></span></p><button class="text-button" id="logout-button" type="button">Sign out</button></div>
           <h3 style="margin:17px 0 0">Your saved test results</h3>
           <div class="my-results" id="my-results"><p class="auth-help">Your submitted tests will appear here.</p></div>
         </div>
-        <p class="auth-message" id="auth-message" role="status" aria-live="polite">Your password is securely hashed. Your results are private to your account.</p>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite">Your Google account securely identifies you. Your test results are private to your account.</p>
       </div>
     </section>
 <section class="practice" id="practice" aria-labelledby="practice-title">
@@ -1335,7 +1321,7 @@
       const help = document.getElementById("google-signin-help");
       try {
         const config = await apiRequest("/api/auth/google/config");
-        if (!config.clientId) { help.textContent = "Google sign-in is being configured. You can still use email and password."; return; }
+        if (!config.clientId) { help.textContent = "Google sign-in is not configured yet. Please contact the EducationHub administrator."; return; }
         const loadGoogle = () => {
           if (!window.google?.accounts?.id) { setTimeout(loadGoogle, 150); return; }
           window.google.accounts.id.initialize({
@@ -1345,6 +1331,7 @@
               button.setAttribute("aria-busy", "true");
               try {
                 const data = await apiRequest("/api/auth/google", {method:"POST",body:JSON.stringify({credential:response.credential})});
+                if (data.role === "admin") { window.location.assign("/admin"); return; }
                 setStudentSession(data.student); await initializeQuestionBank();
               } catch (error) { showAuthMessage(error.message,"error"); }
               finally { button.removeAttribute("aria-busy"); }
@@ -1356,23 +1343,9 @@
           help.textContent = "Your Google email will be used for your student account.";
         };
         loadGoogle();
-      } catch (error) { help.textContent = "Google sign-in is temporarily unavailable. Use email and password instead."; }
+      } catch (error) { help.textContent = "Google sign-in is temporarily unavailable. Please try again later."; }
     }
     initializeGoogleSignIn();
-    document.getElementById("register-form").addEventListener("submit", async event => {
-      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button[type=submit]"); button.disabled = true;
-      try {
-        const data = await apiRequest("/api/register", { method:"POST", body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,password:form.elements.password.value}) });
-        form.reset(); setStudentSession(data.student); await initializeQuestionBank();
-      } catch (error) { showAuthMessage(error.message,"error"); } finally { button.disabled = false; }
-    });
-    document.getElementById("login-form").addEventListener("submit", async event => {
-      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button[type=submit]"); button.disabled = true;
-      try {
-        const data = await apiRequest("/api/login", { method:"POST", body:JSON.stringify({email:form.elements.email.value,password:form.elements.password.value}) });
-        form.reset(); setStudentSession(data.student); await initializeQuestionBank();
-      } catch (error) { showAuthMessage(error.message,"error"); } finally { button.disabled = false; }
-    });
     document.getElementById("logout-button").addEventListener("click", async () => {
       try { await apiRequest("/api/logout", {method:"POST",body:"{}"}); } catch (error) {}
       setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();

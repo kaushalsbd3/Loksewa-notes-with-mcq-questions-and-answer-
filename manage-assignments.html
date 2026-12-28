@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>EducationHub · Manage assignments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f5f7fb;color:#172b4d}main{max-width:720px;margin:auto;padding:20px 16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:14px 0}select,input,textarea,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #cbd5e1;max-width:100%}
+.full{display:block;width:100%;margin:8px 0}button{background:#3157d5;color:#fff;border:0;font-weight:700}a{color:#3157d5}.muted{color:#64748b;font-size:14px}.row{border-top:1px solid #e2e8f0;padding:10px 0}
+</style></head><body><main>
+<a href="/admin">← Admin (sign in there first)</a><h1>Assignments</h1>
+<form id="new" class="card"><h2>New assignment</h2>
+<label>Class <select name="class"><option value="11">11</option><option value="12">12</option></select></label>
+<input class="full" name="title" placeholder="Title" maxlength="120" required>
+<textarea class="full" name="instructions" placeholder="Instructions" rows="4"></textarea>
+<label>Due date and time <input class="full" name="due" type="datetime-local" required></label>
+<label>Question file (PDF, optional) <input class="full" name="file" type="file" accept="application/pdf"></label>
+<button>Publish assignment</button></form>
+<p id="status" role="status"></p><div id="list"></div>
+<script>
+const $=id=>document.getElementById(id);
+function add(parent,tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;}
+async function load(){
+  const r=await fetch("/api/admin/assignments",{cache:"no-store"}),d=await r.json();
+  if(!r.ok){$("status").textContent=d.error;return;}
+  $("list").replaceChildren();
+  for(const a of d.assignments){
+    const c=add($("list"),"details",null,"card");
+    const latest=new Map(d.submissions.filter(s=>s.assignmentId===a.id).map(s=>[s.roll,s]));
+    add(c,"summary","Class "+a.class+" · "+a.title+" ("+latest.size+"/"+d.classSizes[a.class]+" submitted)");
+    add(c,"p","Due "+new Date(a.dueAt).toLocaleString(),"muted");
+    for(let roll=1;roll<=d.classSizes[a.class];roll++){
+      const row=add(c,"div",null,"row"),s=latest.get(roll);
+      add(row,"strong","Roll "+roll+(s?"":" · not submitted"));
+      if(!s)continue;
+      add(row,"div",new Date(s.submittedAt).toLocaleString(),"muted");
+      const link=add(row,"a","Download PDF");link.href="/api/admin/assignments/file?id="+s.id;
+      const marks=add(row,"input",null,"full");marks.placeholder="Marks";marks.value=s.marks||"";marks.maxLength=20;
+      const note=add(row,"textarea",null,"full");note.placeholder="Feedback";note.value=s.feedback||"";
+      const b=add(row,"button","Save marks");
+      b.onclick=async()=>{const res=await fetch("/api/admin/assignments/mark",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:s.id,marks:marks.value,feedback:note.value})});b.textContent=res.ok?"Saved":"Could not save";};
+    }
+  }
+}
+$("new").onsubmit=async e=>{
+  e.preventDefault();const form=e.target,b=form.querySelector("button");b.disabled=true;
+  const f=new FormData(form);f.append("dueAt",new Date(f.get("due")).toISOString());
+  const r=await fetch("/api/admin/assignments",{method:"POST",body:f}),d=await r.json();
+  $("status").textContent=r.ok?"Assignment published.":d.error;b.disabled=false;
+  if(r.ok){form.reset();load();}
+};
+load();
+</script></main></body></html>

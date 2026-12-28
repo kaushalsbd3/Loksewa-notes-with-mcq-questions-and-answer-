@@ -11,3 +11,5 @@ scripts/
 worker.js
 .github/
 .git/
+assignments.js
+assignments.sql

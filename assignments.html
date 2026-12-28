@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EducationHub · Assignments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f5f7fb;color:#172b4d}main{max-width:640px;margin:auto;padding:20px 16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:14px 0}select,input,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #cbd5e1;max-width:100%}
+button{background:#3157d5;color:#fff;border:0;font-weight:700}a{color:#3157d5}.muted{color:#64748b;font-size:14px}.pre{white-space:pre-wrap}
+</style></head><body><main>
+<a href="/">← EducationHub</a><h1>Assignments</h1>
+<div class="card"><label>Class <select id="cls"><option value="11">11</option><option value="12">12</option></select></label>
+<label>Roll <select id="roll"></select></label> <button id="show">Show</button></div>
+<p id="status" role="status"></p><div id="list"></div>
+<script>
+const sizes={"11":10,"12":5}, $=id=>document.getElementById(id);
+function rolls(){$("roll").replaceChildren(...Array.from({length:sizes[$("cls").value]},(_,i)=>new Option(i+1,i+1)));$("list").replaceChildren();}
+$("cls").onchange=rolls; $("roll").onchange=()=>$("list").replaceChildren(); rolls();
+function add(parent,tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;}
+const when=v=>new Date(v).toLocaleString();
+async function load(){
+  const cls=$("cls").value, roll=$("roll").value;
+  const r=await fetch("/api/assignments?class="+cls+"&roll="+roll,{cache:"no-store"}), d=await r.json();
+  $("list").replaceChildren();
+  if(!r.ok){$("status").textContent=d.error;return;}
+  if(!d.assignments.length)add($("list"),"p","No assignments yet.");
+  for(const a of d.assignments){
+    const c=add($("list"),"div",null,"card");
+    add(c,"h2",a.title);add(c,"p",(a.closed?"Closed · was due ":"Due ")+when(a.dueAt),"muted");
+    if(a.instructions)add(c,"p",a.instructions,"pre");
+    if(a.questionName){const l=add(c,"a","Download question file");l.href="/api/assignments/question?id="+a.id;}
+    const s=a.submission;
+    add(c,"p",s?"Submitted: "+s.fileName+" · "+when(s.submittedAt):"Not submitted yet.");
+    if(s&&(s.marks||s.feedback))add(c,"p","Marks: "+(s.marks||"-")+(s.feedback?"\nFeedback: "+s.feedback:""),"pre");
+    if(a.closed)continue;
+    const input=add(c,"input");input.type="file";input.accept="application/pdf";
+    const b=add(c,"button",s?"Upload again":"Upload PDF");
+    b.onclick=async()=>{
+      if(!input.files[0]){$("status").textContent="Choose a PDF file first.";alert($("status").textContent);return;}
+      if(!confirm("Upload as Class "+cls+", Roll "+roll+"?"))return;
+      b.disabled=true;
+      const f=new FormData();f.append("id",a.id);f.append("roll",roll);f.append("file",input.files[0]);
+      try{const res=await fetch("/api/assignments/submit",{method:"POST",body:f}),out=await res.json();
+        if(!res.ok)throw new Error(out.error);alert("Uploaded.");await load();}
+      catch(e){alert(e.message||"Upload failed.");b.disabled=false;}
+    };
+  }
+  $("status").textContent="Class "+cls+", Roll "+roll;
+}
+$("show").onclick=load;
+</script></main></body></html>

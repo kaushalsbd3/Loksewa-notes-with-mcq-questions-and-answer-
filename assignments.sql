@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS assignments (id TEXT PRIMARY KEY, class TEXT NOT NULL, title TEXT NOT NULL, instructions TEXT NOT NULL DEFAULT '', due_at TEXT NOT NULL, question_key TEXT, question_name TEXT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE, roll INTEGER NOT NULL, file_key TEXT NOT NULL, file_name TEXT NOT NULL, submitted_at TEXT NOT NULL, marks TEXT, feedback TEXT);
+CREATE INDEX IF NOT EXISTS idx_submissions_assignment ON submissions(assignment_id, roll);

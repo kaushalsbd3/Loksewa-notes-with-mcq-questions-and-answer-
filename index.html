@@ -496,6 +496,52 @@
       .site-header .nav-links { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; gap: 7px; white-space: nowrap; scrollbar-width: none; }
       .site-header .nav-links::-webkit-scrollbar { display: none; }
     }
+
+    /* Federal Level 7 official syllabus interface */
+    .official-syllabus { margin: 4px 0 30px; padding: clamp(19px,3vw,30px); border: 1px solid #dfe6f2; border-radius: 20px; background: linear-gradient(145deg,#fff 0%,#f8faff 100%); box-shadow: 0 10px 30px rgb(20 38 77 / 5%); }
+    .syllabus-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+    .syllabus-heading h3 { margin:0 0 8px; color:#172b4d; font-size:clamp(23px,3vw,32px); letter-spacing:-.04em; }
+    .syllabus-heading p:last-child { max-width:760px; margin:0; color:#64748b; font-size:14px; line-height:1.7; }
+    .syllabus-stamp { flex:0 0 auto; display:grid; place-content:center; width:64px; height:64px; border-radius:17px; background:#edf2ff; color:#3157d5; text-align:center; font-size:11px; font-weight:900; line-height:1.35; }
+    .syllabus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:21px 0; }
+    .syllabus-secondary { background:#eaf0ff; color:#2446b8; }
+    .syllabus-secondary:hover { background:#dce6ff; }
+    .syllabus-text-link { color:#3157d5; font-size:13px; font-weight:800; text-decoration:none; }
+    .syllabus-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .syllabus-metrics article { display:grid; gap:3px; padding:15px; border:1px solid #e5eaf2; border-radius:13px; background:#fff; }
+    .syllabus-metrics span,.syllabus-metrics small { color:#64748b; font-size:11px; }
+    .syllabus-metrics strong { color:#1d356e; font-size:20px; letter-spacing:-.03em; }
+    .syllabus-callout { margin:14px 0 22px; padding:13px 15px; border-left:3px solid #3157d5; border-radius:0 10px 10px 0; background:#edf2ff; color:#31446b; font-size:13px; line-height:1.7; }
+    .syllabus-columns { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .syllabus-block,.syllabus-paper-two { padding:19px; border:1px solid #e5eaf2; border-radius:15px; background:#fff; }
+    .syllabus-block-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .syllabus-block-head h4 { margin:3px 0 0; color:#1d356e; font-size:18px; }
+    .syllabus-block-head > strong { flex:0 0 auto; color:#3157d5; font-size:17px; }
+    .syllabus-kicker { color:#64748b; font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    .syllabus-subject { display:flex; justify-content:space-between; gap:12px; margin:13px 0 6px; padding-top:11px; border-top:1px solid #edf0f5; color:#1d356e; font-size:13px; font-weight:800; }
+    .syllabus-subject b,.syllabus-weight-list b { color:#3157d5; }
+    .syllabus-block p,.syllabus-block li,.syllabus-section-list p { color:#64748b; font-size:12px; line-height:1.75; }
+    .syllabus-block p { margin:0; }
+    .syllabus-block ul { display:grid; gap:8px; margin:8px 0 0; padding-left:18px; }
+    .syllabus-block li strong { color:#334155; }
+    .syllabus-weight-list { display:grid; }
+    .syllabus-weight-list div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid #edf0f5; color:#475569; font-size:12px; }
+    .syllabus-details { margin-top:14px; padding:16px 19px; border:1px solid #e5eaf2; border-radius:14px; background:#fff; }
+    .syllabus-details summary { color:#2446b8; cursor:pointer; font-size:14px; font-weight:850; }
+    .syllabus-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; padding-top:17px; }
+    .syllabus-detail-grid strong { color:#1d356e; font-size:12px; }
+    .syllabus-detail-grid p { margin:5px 0 0; color:#64748b; font-size:12px; line-height:1.7; }
+    .syllabus-paper-two { margin-top:14px; }
+    .syllabus-paper-intro { margin:-4px 0 14px; color:#64748b; font-size:12px; }
+    .syllabus-section-list { display:grid; gap:10px; }
+    .syllabus-section-list article { display:grid; grid-template-columns:36px 1fr; gap:12px; padding:13px; border:1px solid #edf0f5; border-radius:12px; }
+    .syllabus-section-mark { display:grid; width:34px; height:34px; place-items:center; border-radius:10px; background:#edf2ff; color:#3157d5; font-weight:900; }
+    .syllabus-section-list article strong { color:#1d356e; font-size:14px; }
+    .syllabus-section-list article b { float:right; margin-left:10px; color:#3157d5; font-size:12px; }
+    .syllabus-section-list p { margin:5px 0 0; }
+    .syllabus-footnote { margin:15px 2px 0; color:#64748b; font-size:11px; line-height:1.7; }
+    @media(max-width:760px) { .syllabus-columns,.syllabus-detail-grid { grid-template-columns:1fr; } .syllabus-metrics { grid-template-columns:1fr 1fr; } }
+    @media(max-width:480px) { .syllabus-heading { gap:10px; } .syllabus-stamp { width:52px; height:52px; border-radius:13px; } .syllabus-metrics strong { font-size:18px; } .syllabus-actions { align-items:stretch; flex-direction:column; } .syllabus-actions .pdf-button { text-align:center; } .syllabus-section-list article b { float:none; display:block; margin:3px 0 0; } }
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -661,6 +707,86 @@
           <p>Choose a subject tab to open its PDF.</p>
         </div>
       </div>
+
+      <section class="official-syllabus" aria-labelledby="federal-syllabus-title">
+        <div class="syllabus-heading">
+          <div>
+            <p class="eyebrow dark">Federal Public Service Commission · Official curriculum</p>
+            <h3 id="federal-syllabus-title">Civil Engineer · Gazetted Third Class · Level 7</h3>
+            <p>General Civil group — General, Highway, Hydropower, Irrigation, Sanitary and Airport subgroups. Effective date stated in the PSC syllabus: 2080/07/20 BS.</p>
+          </div>
+          <div class="syllabus-stamp">PSC<br>LEVEL 7</div>
+        </div>
+        <div class="syllabus-actions">
+          <a class="pdf-button" href="https://psc.gov.np/site_uploads/course/20231110075916654de2d47126f.pdf" target="_blank" rel="noopener">Official PSC · Paper I PDF ↗</a>
+          <a class="pdf-button syllabus-secondary" href="https://exametix.com/syllabus/civil-engineer-general-highway-sanitary-irrigation-etc-federal-syllabus-2nd-paper/stream" target="_blank" rel="noopener">Paper II · 11-page PDF copy ↗</a>
+          <a class="syllabus-text-link" href="https://psc.gov.np/" target="_blank" rel="noopener">PSC website ↗</a>
+        </div>
+        <div class="syllabus-metrics" aria-label="Examination structure">
+          <article><span>Paper I · General</span><strong>100 marks</strong><small>100 MCQs · 90 minutes</small></article>
+          <article><span>Paper II · Technical</span><strong>100 marks</strong><small>Descriptive · 3 hours</small></article>
+          <article><span>Group test</span><strong>10 marks</strong><small>30-minute discussion</small></article>
+          <article><span>Interview</span><strong>30 marks</strong><small>Board interview</small></article>
+        </div>
+        <div class="syllabus-callout"><strong>Written exam pass mark:</strong> 40/100 in each paper. Paper I has 20% negative marking for each wrong MCQ; unanswered questions receive no deduction. Calculators are not allowed in the objective paper.</div>
+
+        <div class="syllabus-columns">
+          <article class="syllabus-block">
+            <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper I · Part I</span><h4>General Awareness &amp; General Ability</h4></div><strong>50 marks</strong></div>
+            <div class="syllabus-subject"><span>General Awareness &amp; Contemporary Issues</span><b>25</b></div>
+            <p>Nepal's physical, socio-cultural and economic geography and demography; natural resources; geographical and climatic diversity; modern history; current periodic plan; sustainable development, environment, pollution, climate change, biodiversity, science and technology; international affairs, UNO, SAARC and BIMSTEC; Constitution of Nepal (Parts 1–5 and schedules); federal, provincial and local governance; civil service laws, organisation, posts, recruitment and conduct; public services and service charter; public policy; management; government planning, budgeting and accounting; national and international current affairs.</p>
+            <div class="syllabus-subject"><span>General Reasoning</span><b>25</b></div>
+            <ul>
+              <li><strong>Logical reasoning · 9:</strong> Verbal ability, alphanumeric series, analogy, classification, coding-decoding, order and ranking, distance and directions, analytical/logical reasoning, assertion and reason, statement and conclusion, input-output, Venn diagrams.</li>
+              <li><strong>Numerical reasoning · 8:</strong> Arithmetic series, analogy, classification, arithmetic reasoning, fractions, percentage, ratio, average, profit and loss, time and work, dates and calendar, data sufficiency, interpretation and verification.</li>
+              <li><strong>Spatial reasoning · 8:</strong> Figure series, analogy, classification, matrix, pattern completion, embedded images, image formation and analysis, mirror and water images, cubes and dice, paper folding and cutting.</li>
+            </ul>
+          </article>
+          <article class="syllabus-block">
+            <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper I · Part II</span><h4>General Technical Subject</h4></div><strong>50 marks</strong></div>
+            <div class="syllabus-weight-list">
+              <div><span>Engineering Survey</span><b>7</b></div>
+              <div><span>Construction Materials</span><b>6</b></div>
+              <div><span>Geotechnical Engineering</span><b>6</b></div>
+              <div><span>Construction Management</span><b>6</b></div>
+              <div><span>Structural Engineering</span><b>5</b></div>
+              <div><span>Concrete Technology</span><b>5</b></div>
+              <div><span>Estimating, Costing, Specification &amp; Valuation</span><b>5</b></div>
+              <div><span>Engineering Drawing</span><b>4</b></div>
+              <div><span>Engineering Economics</span><b>3</b></div>
+              <div><span>Professional Practices</span><b>3</b></div>
+            </div>
+          </article>
+        </div>
+
+        <details class="syllabus-details">
+          <summary>Paper I · Technical topics covered under each subject</summary>
+          <div class="syllabus-detail-grid">
+            <div><strong>1. Structural Engineering · 5</strong><p>Centre of gravity, moment of inertia, radius of gyration; stress and strain; torsion and flexure; bending moment, shear force and deflection of beams and frames; determinate structures and energy methods; three-hinged systems and suspension cables; indeterminate structures, slope-deflection, moment distribution, influence lines, unit-load method, two-hinged arches; plastic analysis.</p></div>
+            <div><strong>2. Engineering Survey · 7</strong><p>Survey principles and classification; chain and tape measurement, ranging, scales and corrections; compass and errors; plane-table surveying; levelling, adjustments, benchmarks, booking, longitudinal/cross sections, reciprocal and trigonometric levelling; contouring and contour maps; theodolite traversing, coordinates and closing errors; tacheometry; total station and EDM; simple, vertical and transition curves; area, cut/fill volumes and mass-haul diagrams.</p></div>
+            <div><strong>3. Construction Materials · 6</strong><p>Physical, chemical and thermal properties; stones; ceramic tiles and bricks and their tests; lime, cement and mortar tests; steel and alloys; timber and Nepal's timber trees; asphalt, bitumen, tar, paints, varnishes and polymers; soil parameters; local and modern construction materials in Nepal.</p></div>
+            <div><strong>4. Concrete Technology · 5</strong><p>Concrete constituents and physical/chemical properties; water-cement ratio; grades and strength; mix design and testing; mixing, transportation, placing and curing; admixtures; high-strength and prestressed concrete.</p></div>
+            <div><strong>5. Geotechnical Engineering · 6</strong><p>Soil formation and transport/deposit-based classification; three-phase relationships, specific gravity and density tests; soil water, moisture and organic content; grain-size distribution, consistency limits, relative density and index tests; rock types and geological structures; Nepal's geographical divisions, earthquakes, waves and seismic faults; tunnel types, alignment survey, drainage, lighting, ventilation and tunnelling methods.</p></div>
+            <div><strong>6. Construction Management · 6</strong><p>Construction planning and scheduling, CPM, PERT and bar charts; contract types, bids, notices, bidding documents, prequalification, tender evaluation, contractor selection, contract conditions, quotations, direct purchase, dispute resolution and muster rolls; material procurement and handling; cost, quality and time control; project management; occupational health and safety; monitoring and evaluation; quality assurance; variations, alterations and omissions.</p></div>
+            <div><strong>7. Estimating, Costing, Specification &amp; Valuation · 5</strong><p>Types and uses of estimates; quantity calculation methods; estimating norms and rate analysis; bill of quantities; purpose, types and importance of specifications; valuation principles and methods.</p></div>
+            <div><strong>8. Engineering Drawing · 4</strong><p>Drawing sheets and components; scales, site plans and working drawings; perspective, orthographic and axonometric projections; first- and third-angle projection; drafting tools, conventions and symbols; topographic, electrical, plumbing and structural drawings; freehand drawing; school and hospital building design considerations.</p></div>
+            <div><strong>9. Engineering Economics · 3</strong><p>Benefit-cost analysis, cost classification, sensitivity analysis, internal rate of return, time value of money, economic equilibrium, demand, supply and production, net present value, financial and economic evaluation.</p></div>
+            <div><strong>10. Professional Practices · 3</strong><p>Ethics, integrity, professionalism and code of conduct; Nepal Engineering Council Act 2055 and Regulations 2056; relations with clients, contractors and fellow professionals; public procurement of works, goods and services; National Building Code hierarchy and implementation in Nepal; building bylaws.</p></div>
+          </div>
+        </details>
+
+        <div class="syllabus-paper-two">
+          <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper II</span><h4>Technical Subject · Descriptive</h4></div><strong>100 marks</strong></div>
+          <p class="syllabus-paper-intro">Four short-answer questions × 5 marks and eight long-answer questions × 10 marks. Each section has a separate answer booklet.</p>
+          <div class="syllabus-section-list">
+            <article><span class="syllabus-section-mark">A</span><div><strong>Structural &amp; Geotechnical Engineering</strong><b>30 marks</b><p>RCC design and analysis; steel and timber structures; earthquake-resistant buildings and mandatory design rules; bridge types, selection, loading and design including T-beam bridges and box culverts. Soil identification/classification, permeability, effective stress, seepage, compaction, shear strength, consolidation and settlement, slope stability and bioengineering; foundations, earth pressure, retaining structures, bearing capacity, foundation design/stabilisation, underpinning, dewatering, site investigation and in-situ tests.</p></div></article>
+            <article><span class="syllabus-section-mark">B</span><div><strong>Water Resources Engineering</strong><b>25 marks</b><p>Hydrology and sediment; rainfall and flow measurement, flow records, hydrographs and design floods; groundwater and sedimentation; fluid mechanics and hydraulics, pipes and open channels; irrigation requirements and methods, canals, diversion structures and drainage; river training; hydropower planning, dams, spillways, desanding basins, tunnels, penstocks, powerhouses and turbines.</p></div></article>
+            <article><span class="syllabus-section-mark">C</span><div><strong>Transportation Engineering</strong><b>25 marks</b><p>Highway planning and geometric design; subgrade, hill roads, drainage, materials, traffic engineering, pavement design, construction and maintenance; airport planning, runway and taxiway design, airport pavement, visual aids, heliports, STOLports and aerodrome certification.</p></div></article>
+            <article><span class="syllabus-section-mark">D</span><div><strong>Public Health Engineering</strong><b>20 marks</b><p>Water sources, quality, demand, intakes, treatment and distribution; wastewater quantity, sewer design, treatment and sludge disposal; community participation; solid waste management, air pollution, IEE and EIA.</p></div></article>
+          </div>
+        </div>
+        <p class="syllabus-footnote">This is the Federal PSC syllabus, not a Pradesh PSC syllabus and not the Grade 11–12 CDC curriculum. Laws, rules and policies are considered as amended up to three months before the examination date. Always read the vacancy-specific PSC notice for any later change.</p>
+      </section>
 
       <div class="library-tabs" role="tablist" aria-label="Civil Engineering book subjects">
         <button class="library-tab" id="tab-paper-one" type="button" role="tab" aria-selected="true" aria-controls="panel-paper-one" tabindex="0">Paper I</button>
@@ -851,7 +977,7 @@
           </article>
         </div>
       </div>
-      <p class="syllabus-note">These are starter subject categories, not an official syllabus. Check the latest Public Service Commission notice for your post.</p>
+      <p class="syllabus-note">The official Federal Level 7 syllabus is summarised above. The tabs below are supplementary study-resource categories; they do not replace the prescribed syllabus.</p>
     </section></main></div>
 <div class="page-view" id="page-school-library" data-page="school-library" aria-hidden="true"><main class="wrap"><section class="library-section" id="school-library" aria-labelledby="school-library-title">
       <div class="section-heading">

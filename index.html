@@ -147,6 +147,23 @@
     .answer.incorrect { border-color: #d89187; background: #fff0ed; color: #8b332a; }
     .feedback { min-height: 24px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
     .quiz-actions { display: flex; align-items: center; gap: 15px; margin-top: 10px; }
+    .quiz-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .quiz-toolbar label { font-size: 14px; font-weight: 750; }
+    .quiz-toolbar select { min-height: 42px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+    .quiz-toolbar .button, .quiz-actions .button { min-height: 42px; padding: 8px 15px; font-size: 14px; }
+    .question .q-meta { margin-bottom: 6px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .answer.selected { border-color: var(--green); background: #e8f3ed; box-shadow: inset 0 0 0 1px var(--green); }
+    .answer.correct { border-color: #74b692; background: #e7f5eb; color: #205a37; }
+    .answer.incorrect { border-color: #d89187; background: #fff0ed; color: #8b332a; }
+    .quiz-results { margin-top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #f7faf6; }
+    .result-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .result-item { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+    .result-item strong { display: block; font-size: 21px; }
+    .result-item span { color: var(--muted); font-size: 12px; }
+    .quiz-source { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
+    .quiz-source a { color: var(--green); font-weight: 700; }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2, 1fr); } }
+
     .text-button { padding: 8px 0; border: 0; background: none; color: var(--green); cursor: pointer; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
     .site-footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .footer-row { display: flex; justify-content: space-between; gap: 16px; }
@@ -214,7 +231,7 @@
   <main class="wrap">
     <div class="stats" aria-label="Study hub contents">
       <div class="stat"><strong>4 core areas</strong><span>Starter note outlines</span></div>
-      <div class="stat"><strong>5 questions</strong><span>Quick practice quiz</span></div>
+      <div class="stat"><strong>359 MCQs</strong><span>Civil Engineering · 4 sets</span></div>
       <div class="stat"><strong>Free to use</strong><span>Study at your own pace</span></div>
     </div>
 
@@ -468,69 +485,34 @@
     <section class="practice" id="practice" aria-labelledby="practice-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow dark">Learn by doing</p>
-          <h2 id="practice-title">Quick MCQ practice</h2>
-          <p>Choose one answer for each question. Your score updates as you go.</p>
+          <p class="eyebrow dark">Civil Engineering · Loksewa</p>
+          <h2 id="practice-title">MCQ Practice</h2>
+          <p>Practice the complete collection of 359 questions from Sets 1–4. No timer. Your answers are checked only after submission.</p>
         </div>
       </div>
       <div class="quiz-panel">
+        <div class="quiz-toolbar">
+          <label for="quiz-set">Question set</label>
+          <select id="quiz-set">
+            <option value="all">All sets · 359 questions</option>
+            <option value="1">Set 1 · 73 questions</option>
+            <option value="2">Set 2 · 100 questions</option>
+            <option value="3">Set 3 · 100 questions</option>
+            <option value="4">Set 4 · 86 questions</option>
+          </select>
+          <button class="button" id="load-quiz" type="button">Load questions</button>
+        </div>
         <div class="quiz-top">
-          <p>Loksewa starter set · 5 questions</p>
-          <span class="score" id="score" aria-live="polite">Score: 0 / 5</span>
+          <p id="quiz-status" aria-live="polite">Loading the question bank…</p>
+          <span class="score" id="progress">0 attempted</span>
         </div>
-        <div class="question" data-answer="2">
-          <h3>1. How many levels of government are provided for by Nepal's Constitution?</h3>
-          <div class="answers">
-            <button class="answer" type="button">A. Two</button>
-            <button class="answer" type="button">B. Three</button>
-            <button class="answer" type="button">C. Four</button>
-            <button class="answer" type="button">D. Five</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </div>
-        <div class="question" data-answer="3">
-          <h3>2. What is the capital city of Nepal?</h3>
-          <div class="answers">
-            <button class="answer" type="button">A. Pokhara</button>
-            <button class="answer" type="button">B. Biratnagar</button>
-            <button class="answer" type="button">C. Lalitpur</button>
-            <button class="answer" type="button">D. Kathmandu</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </div>
-        <div class="question" data-answer="1">
-          <h3>3. Which body is the federal legislature of Nepal?</h3>
-          <div class="answers">
-            <button class="answer" type="button">A. Federal Parliament</button>
-            <button class="answer" type="button">B. Council of Ministers</button>
-            <button class="answer" type="button">C. Supreme Court</button>
-            <button class="answer" type="button">D. Public Service Commission</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </div>
-        <div class="question" data-answer="4">
-          <h3>4. How many provinces are there in Nepal?</h3>
-          <div class="answers">
-            <button class="answer" type="button">A. Five</button>
-            <button class="answer" type="button">B. Six</button>
-            <button class="answer" type="button">C. Eight</button>
-            <button class="answer" type="button">D. Seven</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </div>
-        <div class="question" data-answer="2">
-          <h3>5. Which is the highest mountain in the world?</h3>
-          <div class="answers">
-            <button class="answer" type="button">A. K2</button>
-            <button class="answer" type="button">B. Kanchenjunga</button>
-            <button class="answer" type="button">C. Mount Everest (Sagarmatha)</button>
-            <button class="answer" type="button">D. Lhotse</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </div>
+        <div id="quiz-questions" aria-live="polite"></div>
         <div class="quiz-actions">
-          <button class="text-button" id="reset-quiz" type="button">Reset quiz</button>
+          <button class="button" id="submit-quiz" type="button" disabled>Submit answers</button>
+          <button class="text-button" id="retake-quiz" type="button" hidden>Retake quiz</button>
         </div>
+        <div id="quiz-results" class="quiz-results" aria-live="polite" hidden></div>
+        <p class="quiz-source">Question text and printed answer keys are loaded from the <a href="pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx" target="_blank" rel="noopener">original MCQ collection</a>. Questions that cannot be parsed cleanly are not silently rewritten.</p>
       </div>
     </section>
   </main>
@@ -543,10 +525,6 @@
   </footer>
 
   <script>
-    const questions = [...document.querySelectorAll(".question")];
-    const scoreDisplay = document.getElementById("score");
-    let score = 0;
-
     const libraryTabs = [...document.querySelectorAll('[role="tab"]')];
 
     function activateLibraryTab(activeTab, moveFocus = false) {
@@ -574,44 +552,198 @@
       });
     });
 
-    questions.forEach((question) => {
-      const correctAnswer = Number(question.dataset.answer);
-      const answers = [...question.querySelectorAll(".answer")];
-      const feedback = question.querySelector(".feedback");
+    const sourceDocx = "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx";
+    const quizHost = document.getElementById("quiz-questions");
+    const quizStatus = document.getElementById("quiz-status");
+    const progressDisplay = document.getElementById("progress");
+    const resultsPanel = document.getElementById("quiz-results");
+    const submitButton = document.getElementById("submit-quiz");
+    const retakeButton = document.getElementById("retake-quiz");
+    const setPicker = document.getElementById("quiz-set");
+    let questionBank = [];
+    let activeQuestions = [];
+    let submitted = false;
 
-      answers.forEach((answer, index) => {
-        answer.addEventListener("click", () => {
-          if (answers.some((option) => option.disabled)) return;
+    function loadMammoth() {
+      return new Promise((resolve, reject) => {
+        if (window.mammoth) return resolve();
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js";
+        script.onload = () => window.mammoth ? resolve() : reject(new Error("Document reader did not load."));
+        script.onerror = () => reject(new Error("Could not load the document reader."));
+        document.head.appendChild(script);
+      });
+    }
 
-          answers.forEach((option) => {
-            option.disabled = true;
-          });
-
-          if (index + 1 === correctAnswer) {
-            answer.classList.add("correct");
-            feedback.textContent = "Correct. Nice work!";
-            score += 1;
-          } else {
-            answer.classList.add("incorrect");
-            answers[correctAnswer - 1].classList.add("correct");
-            feedback.textContent = "Not quite. The correct answer is highlighted.";
+    function parseQuestionBank(rawText) {
+      const lines = rawText.replace(/\u00a0/g, " ").replace(/\r/g, "").split("\n");
+      const parsed = [];
+      let setNo = 1;
+      let current = null;
+      const finish = () => {
+        if (current && current.options.every(Boolean) && current.answer) parsed.push(current);
+        current = null;
+      };
+      for (const original of lines) {
+        const line = original.trim();
+        if (!line) continue;
+        const setMatch = line.match(/\bset\s*([1-4])\b/i);
+        if (setMatch && !/^\d+\s*[.)]/.test(line)) {
+          finish();
+          setNo = Number(setMatch[1]);
+          continue;
+        }
+        const answerMatch = line.match(/^ans(?:wer)?\.?\s*[:\-]?\s*\(?([a-d])\)?/i);
+        if (answerMatch && current) {
+          current.answer = answerMatch[1].toLowerCase();
+          finish();
+          continue;
+        }
+        const optionMatch = line.match(/^\(?([a-d])\)?[.)]\s*(.*)$/i);
+        if (optionMatch && current) {
+          current.options[optionMatch[1].toLowerCase().charCodeAt(0) - 97] = optionMatch[2].trim();
+          current.lastField = optionMatch[1].toLowerCase();
+          continue;
+        }
+        const questionMatch = line.match(/^(?:Q(?:uestion)?\s*)?(\d{1,3})\s*[.)]\s*(.+)$/i);
+        if (questionMatch) {
+          finish();
+          current = { set: setNo, number: Number(questionMatch[1]), text: questionMatch[2].trim(), options: ["","","",""], answer: "", lastField: "q" };
+          continue;
+        }
+        if (current) {
+          if (current.lastField === "q") current.text += " " + line;
+          else if (current.lastField && current.lastField !== "q") {
+            const idx = current.lastField.charCodeAt(0) - 97;
+            current.options[idx] += " " + line;
           }
-          scoreDisplay.textContent = `Score: ${score} / ${questions.length}`;
-        });
-      });
-    });
+        }
+      }
+      finish();
+      return parsed;
+    }
 
-    document.getElementById("reset-quiz").addEventListener("click", () => {
-      score = 0;
-      scoreDisplay.textContent = `Score: 0 / ${questions.length}`;
-      questions.forEach((question) => {
-        question.querySelector(".feedback").textContent = "";
-        question.querySelectorAll(".answer").forEach((answer) => {
-          answer.disabled = false;
-          answer.classList.remove("correct", "incorrect");
+    function renderQuiz() {
+      quizHost.innerHTML = "";
+      resultsPanel.hidden = true;
+      submitted = false;
+      retakeButton.hidden = true;
+      submitButton.disabled = activeQuestions.length === 0;
+      activeQuestions.forEach((q, index) => {
+        const card = document.createElement("article");
+        card.className = "question";
+        card.dataset.index = String(index);
+        const meta = document.createElement("p");
+        meta.className = "q-meta";
+        meta.textContent = "Set " + q.set + " · Question " + q.number;
+        const heading = document.createElement("h3");
+        heading.textContent = (index + 1) + ". " + q.text;
+        const answers = document.createElement("div");
+        answers.className = "answers";
+        q.options.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer";
+          button.dataset.choice = "abcd"[optionIndex];
+          button.textContent = String.fromCharCode(65 + optionIndex) + ". " + option;
+          button.addEventListener("click", () => {
+            if (submitted) return;
+            answers.querySelectorAll(".answer").forEach((item) => item.classList.remove("selected"));
+            button.classList.add("selected");
+            q.selected = button.dataset.choice;
+            updateProgress();
+          });
+          answers.appendChild(button);
         });
+        card.append(meta, heading, answers);
+        quizHost.appendChild(card);
       });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const attempted = activeQuestions.filter(q => q.selected).length;
+      progressDisplay.textContent = attempted + " / " + activeQuestions.length + " attempted";
+      quizStatus.textContent = activeQuestions.length + " questions loaded · No time limit";
+    }
+
+    function submitQuiz() {
+      if (submitted || !activeQuestions.length) return;
+      submitted = true;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      activeQuestions.forEach((q, index) => {
+        const card = quizHost.children[index];
+        const buttons = [...card.querySelectorAll(".answer")];
+        buttons.forEach((button) => {
+          button.disabled = true;
+          if (button.dataset.choice === q.answer) button.classList.add("correct");
+          if (button.dataset.choice === q.selected && q.selected !== q.answer) button.classList.add("incorrect");
+        });
+        if (!q.selected) unanswered++;
+        else if (q.selected === q.answer) correct++;
+        else wrong++;
+      });
+      const total = activeQuestions.length;
+      const percent = total ? (correct / total * 100).toFixed(1) : "0.0";
+      resultsPanel.innerHTML = '<h3>Quiz results</h3><div class="result-grid">' +
+        '<div class="result-item"><strong>' + total + '</strong><span>Total questions</span></div>' +
+        '<div class="result-item"><strong>' + (total - unanswered) + '</strong><span>Attempted</span></div>' +
+        '<div class="result-item"><strong>' + correct + '</strong><span>Correct</span></div>' +
+        '<div class="result-item"><strong>' + wrong + '</strong><span>Wrong</span></div>' +
+        '<div class="result-item"><strong>' + percent + '%</strong><span>Percentage</span></div></div>' +
+        '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + unanswered + '</p>';
+      resultsPanel.hidden = false;
+      submitButton.disabled = true;
+      retakeButton.hidden = false;
+      quizStatus.textContent = "Submission complete · Review the highlighted answers below.";
+      progressDisplay.textContent = correct + " correct / " + total;
+    }
+
+    function retakeQuiz() {
+      activeQuestions.forEach(q => { delete q.selected; });
+      renderQuiz();
+      submitButton.disabled = activeQuestions.length === 0;
+    }
+
+    function loadSelectedSet() {
+      const selected = setPicker.value;
+      activeQuestions = questionBank.filter(q => selected === "all" || String(q.set) === selected).map(q => ({...q}));
+      renderQuiz();
+    }
+
+    async function initializeQuestionBank() {
+      try {
+        quizStatus.textContent = "Reading the original 359-question document…";
+        await loadMammoth();
+        const response = await fetch(sourceDocx);
+        if (!response.ok) throw new Error("The MCQ source document could not be downloaded (" + response.status + ").");
+        const buffer = await response.arrayBuffer();
+        const result = await window.mammoth.extractRawText({arrayBuffer: buffer});
+        questionBank = parseQuestionBank(result.value);
+        const expected = [73, 100, 100, 86];
+        const counts = [1,2,3,4].map(n => questionBank.filter(q => q.set === n).length);
+        const parsedTotal = counts.reduce((a,b) => a+b,0);
+        if (parsedTotal < 300) throw new Error("Only " + parsedTotal + " questions could be read automatically. The source document is linked below; the parser stopped rather than silently changing or inventing questions.");
+        quizStatus.textContent = parsedTotal + " questions ready · Set counts: " + counts.join(" / ");
+        setPicker.options[0].textContent = "All sets · " + parsedTotal + " questions";
+        [1,2,3,4].forEach((n,i) => { setPicker.options[n].textContent = "Set " + n + " · " + counts[i] + " questions"; });
+        loadSelectedSet();
+      } catch (error) {
+        quizStatus.textContent = "Could not load the question bank: " + error.message;
+        quizHost.innerHTML = '<p class="feedback">The original question document remains available using the link below. No questions have been fabricated.</p>';
+        submitButton.disabled = true;
+      }
+    }
+
+    document.getElementById("load-quiz").addEventListener("click", loadSelectedSet);
+    submitButton.addEventListener("click", submitQuiz);
+    retakeButton.addEventListener("click", retakeQuiz);
+    setPicker.addEventListener("change", () => {
+      if (questionBank.length) loadSelectedSet();
     });
+    initializeQuestionBank();
 
     // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
     // name-3.pdf and so on get their own buttons automatically.

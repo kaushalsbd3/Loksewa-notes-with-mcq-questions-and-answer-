@@ -1,5 +1,6 @@
 import { handleFeatures } from "./features.js";
 import { handleAssignments } from "./assignments.js";
+// Keep the deployed Worker and its static EducationHub assets in sync.
 const COOKIE = "__Host-eh_session";
 const ADMIN_COOKIE = "__Host-eh_admin";
 const ADMIN_SESSION_SECONDS = 8 * 60 * 60;

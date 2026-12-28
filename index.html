@@ -209,6 +209,13 @@
     .quiz-panel:not(.quiz-started) #quiz-results,
     .quiz-panel:not(.quiz-started) .quiz-source { display: none !important; }
     .quiz-panel:not(.quiz-started) #start-test { display: flex; min-width: 190px; margin: 12px auto; }
+    .quiz-set-choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; width: 100%; }
+    .quiz-set-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 70px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+    .quiz-set-choice strong { font-size: 14px; }
+    .quiz-set-choice span { color: var(--muted); font-size: 12px; }
+    .quiz-set-choice.is-selected { border: 2px solid var(--blue, #3157d5); background: #f0f4ff; box-shadow: 0 0 0 2px #3157d51a; }
+    .quiz-set-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    @media (max-width: 720px) { .quiz-set-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } .quiz-set-choice:last-child { grid-column: 1 / -1; } }
     .quiz-panel:not(.quiz-started) .quiz-toolbar label[for="quiz-set"],
     .quiz-panel:not(.quiz-started) #quiz-set { display: inline-flex; }
     .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
@@ -842,8 +849,14 @@
       </div>
       <div class="quiz-panel">
         <div class="quiz-toolbar">
-          <label for="quiz-set">Question set</label>
-          <select id="quiz-set">
+          <div class="quiz-set-choices" role="group" aria-label="Choose a question set">
+            <button class="quiz-set-choice is-selected" type="button" data-quiz-set="1" aria-pressed="true"><strong>Set 1</strong><span>73 questions</span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><strong>Set 2</strong><span>99 questions</span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><strong>Set 3</strong><span>99 questions</span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><strong>Set 4</strong><span>84 unique questions</span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="all" aria-pressed="false"><strong>All Sets</strong><span>355 questions</span></button>
+          </div>
+          <select id="quiz-set" class="quiz-set-native" aria-hidden="true" tabindex="-1">
             <option value="1">Set 1 · 73 questions</option>
             <option value="2">Set 2 · 99 questions (Q59 omitted)</option>
             <option value="3">Set 3 · 99 questions (Q35 omitted)</option>
@@ -1389,9 +1402,25 @@
     document.getElementById("confirm-submit").addEventListener("click", () => { submitDialog.close(); submitQuiz(); });
     retakeButton.addEventListener("click", retakeQuiz);
     retryButton.addEventListener("click", retryWrong);
+    function syncSetChoiceButtons() {
+      document.querySelectorAll("[data-quiz-set]").forEach(button => {
+        const selected = button.dataset.quizSet === setPicker.value;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+    document.querySelectorAll("[data-quiz-set]").forEach(button => {
+      button.addEventListener("click", () => {
+        setPicker.value = button.dataset.quizSet;
+        syncSetChoiceButtons();
+        if (questionBank.length) loadSelectedSet();
+      });
+    });
     setPicker.addEventListener("change", () => {
+      syncSetChoiceButtons();
       if (questionBank.length) loadSelectedSet();
     });
+    syncSetChoiceButtons();
     setPicker.disabled = false;
     document.getElementById("load-quiz").disabled = true;
     initializeQuestionBank();

@@ -365,7 +365,7 @@ export default {
       return new Response(page.body, { status: page.status, headers });
     }
     if (path === "/admin" || path === "/admin/") { return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow"}}); }
-    const assetAliases = { "/assignments": "/assignments.html", "/assignments/": "/assignments.html", "/manage-assignments": "/manage-assignments.html", "/manage-assignments/": "/manage-assignments.html" };
+    const assetAliases = { "/assignments": "/assignments", "/assignments/": "/assignments", "/manage-assignments": "/manage-assignments", "/manage-assignments/": "/manage-assignments" };
     if (assetAliases[path]) {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
       const assetUrl = new URL(assetAliases[path], url);

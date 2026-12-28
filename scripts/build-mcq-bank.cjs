@@ -60,6 +60,7 @@ function parseQuestionBank(rawText) {
 (async () => {
   if (!fs.existsSync(source)) throw new Error("Source DOCX not found: " + source);
   const result = await mammoth.extractRawText({ path: source });
+  fs.writeFileSync(path.join(outDir, "mcq-extract-debug.txt"), result.value);
   const parsedResult = parseQuestionBank(result.value);
   const questions = parsedResult.questions;
   const sourceCounts = [1, 2, 3, 4].map(set => questions.filter(q => q.set === set).length);
@@ -92,7 +93,7 @@ function parseQuestionBank(rawText) {
   fs.writeFileSync(path.join(outDir, "mcq-build-report.json"), JSON.stringify(report, null, 2) + "\n");
 
   console.log(JSON.stringify(report, null, 2));
-  fs.rmSync(path.join(outDir, "mcq-extract-debug.txt"), { force: true });
+
   console.log("Published Set 1: " + publishedQuestions.length + " questions. Source parse counts: " + sourceCounts.join(" / "));
   console.log("Incomplete records outside the initial Set 1 release: " + parsedResult.incomplete.length);
 })();

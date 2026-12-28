@@ -722,7 +722,7 @@
             <option value="all">All available questions · 355</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
-          <button class="button" id="start-test" type="button" disabled>Take test</button>
+          <button class="button" id="start-test" type="button">Take test</button>
         </div>
         <div class="test-mode-bar"><p class="test-mode-label">FULL-SCREEN TEST MODE · Your answers are saved until you submit or leave.</p><button class="text-button" id="exit-test" type="button">Exit test</button></div>
         <div class="quiz-top">
@@ -920,7 +920,7 @@
         quizHost.appendChild(card);
       });
       updateProgress();
-      startTestButton.disabled = activeQuestions.length === 0;
+      startTestButton.disabled = false;
     }
 
     function updateProgress() {
@@ -929,8 +929,24 @@
       quizStatus.textContent = activeQuestions.length + " questions loaded · No time limit";
     }
 
+    function redirectToStudentAuth() {
+      const accountSection = document.getElementById("student-account");
+      const loginEmail = document.querySelector("#login-form input[name='email']");
+      showAuthMessage("Please sign in or create a student account before starting your test.", "error");
+      accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => loginEmail?.focus({ preventScroll: true }), 450);
+    }
+
     async function enterTestMode() {
-      if (!activeQuestions.length) return;
+      if (!studentSession) {
+        redirectToStudentAuth();
+        return;
+      }
+      if (!activeQuestions.length) {
+        showAuthMessage("Your question set is still loading. Please wait a moment, then tap Take test again.", "error");
+        document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       testMode = true;
       document.body.classList.add("test-mode");
       window.scrollTo(0, 0);
@@ -1024,7 +1040,7 @@
           quizHost.innerHTML = '<p class="feedback">Create a student account or sign in to load the MCQ sets and save your marks.</p>';
           setPicker.disabled = true;
           document.getElementById("load-quiz").disabled = true;
-          startTestButton.disabled = true; submitButton.disabled = true;
+          startTestButton.disabled = false; submitButton.disabled = true;
           return;
         }
         setStudentSession(session.student);

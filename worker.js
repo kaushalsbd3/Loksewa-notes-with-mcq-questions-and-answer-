@@ -364,7 +364,19 @@ export default {
       headers.set("x-content-type-options", "nosniff");
       return new Response(page.body, { status: page.status, headers });
     }
-    if (path === "/admin" || path === "/admin/") { return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow"}}); }
+    if (path === "/admin" || path === "/admin/") { return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, no follow"}}); }
+    const assetAliases = { "/assignments": "/assignments.html", "/assignments/": "/assignments.html", "/manage-assignments": "/manage-assignments.html", "/manage-assignments/": "/manage-assignments.html" };
+    if (assetAliases[path]) {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
+      const assetUrl = new URL(assetAliases[path], url);
+      const page = await env.ASSETS.fetch(new Request(assetUrl, request));
+      const headers = new Headers(page.headers);
+      headers.set("cache-control", "no-store");
+      headers.set("x-content-type-options", "nosniff");
+      headers.set("referrer-policy", "same-origin");
+      if (path.startsWith("/manage-assignments")) headers.set("x-robots-tag", "noindex, nofollow");
+      return new Response(page.body, {status:page.status,statusText:page.statusText,headers});
+    }
     if (["/data/mcq-bank.json","/worker.js","/wrangler.toml","/README.md","/.gitignore"].includes(path) || path.startsWith("/.git/") || path.startsWith("/.github/")) return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});
     if (path.startsWith("/api/")) {
       try { return await handleApi(request,env); }

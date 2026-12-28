@@ -763,7 +763,7 @@
         quizStatus.textContent = parsedTotal + " verified question records loaded · Set counts: " + counts.join(" / ");
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
         setPicker.options[1].textContent = "All available sets · " + parsedTotal + " questions";
-        [2,3,4].forEach(n => { setPicker.options[n+1].textContent = "Set " + n + " · " + counts[n-1] + " questions"; });
+        [2,3,4].forEach(n => { setPicker.options[n].textContent = "Set " + n + " · " + counts[n-1] + " questions"; });
         setPicker.value = "1";
         loadSelectedSet();
       } catch (error) {

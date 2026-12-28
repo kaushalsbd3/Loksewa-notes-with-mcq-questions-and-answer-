@@ -32,9 +32,8 @@ export async function handleAssignments(request, env, url, helpers) {
     const cls = url.searchParams.get("class"), roll = Number(url.searchParams.get("roll"));
     if (!validRoll(cls, roll)) return json({ error: "Choose your class and roll number." }, 400);
     const list = await env.DB.prepare("SELECT id,title,instructions,due_at AS dueAt,question_name AS questionName FROM assignments WHERE class=? ORDER BY due_at DESC").bind(cls).all();
-    const mine = await env.DB.prepare("SELECT s.assignment_id AS assignmentId,s.file_name AS fileName,s.submitted_at AS submittedAt,s.marks,s.feedback FROM submissions s JOIN assignments a ON a.id=s.assignment_id WHERE a.class=? AND s.roll=? ORDER BY s.id").bind(cls, roll).all();
-    const latest = new Map(mine.results.map(s => [s.assignmentId, s]));
-    return json({ assignments: list.results.map(a => ({ ...a, closed: Date.now() > Date.parse(a.dueAt), submission: latest.get(a.id) || null })) });
+    // Submissions, marks and feedback are for the administrator only.
+    return json({ assignments: list.results.map(a => ({ ...a, closed: Date.now() > Date.parse(a.dueAt) })) });
   }
 
   if (path === "/api/assignments/question" && method === "GET") {

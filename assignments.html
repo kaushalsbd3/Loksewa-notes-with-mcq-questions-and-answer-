@@ -26,19 +26,16 @@ async function load(){
     add(c,"h2",a.title);add(c,"p",(a.closed?"Closed · was due ":"Due ")+when(a.dueAt),"muted");
     if(a.instructions)add(c,"p",a.instructions,"pre");
     if(a.questionName){const l=add(c,"a","Download question file");l.href="/api/assignments/question?id="+a.id;}
-    const s=a.submission;
-    add(c,"p",s?"Submitted: "+s.fileName+" · "+when(s.submittedAt):"Not submitted yet.");
-    if(s&&(s.marks||s.feedback))add(c,"p","Marks: "+(s.marks||"-")+(s.feedback?"\nFeedback: "+s.feedback:""),"pre");
     if(a.closed)continue;
     const input=add(c,"input");input.type="file";input.accept="application/pdf";
-    const b=add(c,"button",s?"Upload again":"Upload PDF");
+    const b=add(c,"button","Upload PDF");
     b.onclick=async()=>{
       if(!input.files[0]){$("status").textContent="Choose a PDF file first.";alert($("status").textContent);return;}
       if(!confirm("Upload as Class "+cls+", Roll "+roll+"?"))return;
       b.disabled=true;
       const f=new FormData();f.append("id",a.id);f.append("roll",roll);f.append("file",input.files[0]);
       try{const res=await fetch("/api/assignments/submit",{method:"POST",body:f}),out=await res.json();
-        if(!res.ok)throw new Error(out.error);alert("Uploaded.");await load();}
+        if(!res.ok)throw new Error(out.error);alert("Uploaded. Only your teacher can see it.");input.value="";b.disabled=false;}
       catch(e){alert(e.message||"Upload failed.");b.disabled=false;}
     };
   }

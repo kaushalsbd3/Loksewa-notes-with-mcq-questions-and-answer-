@@ -34,6 +34,9 @@ async function load(){
       const link=add(row,"a","Download PDF");link.href="/api/admin/assignments/file?id="+s.id;
       const marks=add(row,"input",null,"full");marks.placeholder="Marks";marks.value=s.marks||"";marks.maxLength=20;
       const note=add(row,"textarea",null,"full");note.placeholder="Feedback";note.value=s.feedback||"";
+      for(const old of d.submissions.filter(x=>x.assignmentId===a.id&&x.roll===roll&&x.id!==s.id)){
+        const l=add(row,"a","Earlier upload: "+new Date(old.submittedAt).toLocaleString(),"full");l.href="/api/admin/assignments/file?id="+old.id;
+      }
       const b=add(row,"button","Save marks");
       b.onclick=async()=>{const res=await fetch("/api/admin/assignments/mark",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:s.id,marks:marks.value,feedback:note.value})});b.textContent=res.ok?"Saved":"Could not save";};
     }

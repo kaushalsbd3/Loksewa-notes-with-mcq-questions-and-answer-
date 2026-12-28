@@ -94,7 +94,7 @@
         "wL²/8",
         "wL²/12",
         "wL²/10",
-        "wL²/рав"
+        "wL²/16"
       ],
       "answer": "a"
     },
@@ -437,12 +437,12 @@
     {
       "set": 4,
       "number": 92,
-      "text": "The most suitable type of foundation where a weak soil layer overlies a firm stratum at shallow depth is generally",
+      "text": "A raft foundation is generally preferred when",
       "options": [
-        "Pile foundation",
-        "Raft foundation",
-        "Under-reamed pile",
-        "Well foundation"
+        "A single column carries a small load on dense gravel",
+        "The soil has low bearing capacity over a large area and differential settlement must be controlled",
+        "A firm rock stratum is exposed at ground level",
+        "Only a retaining wall requires shallow support"
       ],
       "answer": "b"
     },

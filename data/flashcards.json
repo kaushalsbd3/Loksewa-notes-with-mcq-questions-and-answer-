@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "subjects": {
+    "structural-engineering": [
+      {
+        "id": "se-fc-01",
+        "question": "What is a structure in civil engineering?",
+        "answer": "An assembly of connected elements designed to safely resist and transfer applied loads to the supports and foundations.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "A structure must satisfy strength, stability, serviceability and durability requirements."
+      },
+      {
+        "id": "se-fc-02",
+        "question": "What is a dead load?",
+        "answer": "A permanent load due to the self-weight of structural members and other fixed components.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Dead loads are generally present throughout the life of the structure."
+      },
+      {
+        "id": "se-fc-03",
+        "question": "What is a live load?",
+        "answer": "A variable or imposed load arising from occupancy, movable equipment, furniture and similar uses.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Live loads can change in magnitude and position during the life of a structure."
+      },
+      {
+        "id": "se-fc-04",
+        "question": "What is the main function of a beam?",
+        "answer": "A beam primarily carries loads acting transverse to its longitudinal axis and transfers them to supports mainly through bending and shear.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Beams commonly develop bending moments and shear forces under transverse loading."
+      },
+      {
+        "id": "se-fc-05",
+        "question": "What is a factor of safety?",
+        "answer": "The ratio of a defined limiting or failure capacity to the corresponding allowable or working demand, according to the design method.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "The exact definition depends on whether the design is based on stress, load, resistance or another limit state."
+      }
+    ],
+    "grade-11-engineering-surveying": [],
+    "grade-11-applied-mechanics": [],
+    "grade-11-geo-technical-engineering": [],
+    "grade-11-estimating-costing-supervision": [],
+    "grade-12-mechanics-of-structure": [],
+    "grade-12-fluid-mechanics": [],
+    "grade-12-rcc-structure": [],
+    "grade-12-construction-management": [],
+    "grade-11-civil-engineering-curriculum-grade-9-12-": [],
+    "federal-general-awareness-general-ability": [],
+    "federal-general-technical-subject": [],
+    "loksewa-resource-general-awareness-current-affairs": [],
+    "loksewa-resource-public-management-governance": [],
+    "loksewa-resource-engineering-mechanics": [],
+    "loksewa-resource-strength-of-materials": [],
+    "loksewa-resource-engineering-drawing": [],
+    "loksewa-resource-surveying": [],
+    "loksewa-resource-building-materials": [],
+    "loksewa-resource-construction-technology": [],
+    "loksewa-resource-structural-analysis": [],
+    "loksewa-resource-reinforced-concrete-design": [],
+    "loksewa-resource-steel-structure-design": [],
+    "loksewa-resource-soil-mechanics": [],
+    "loksewa-resource-foundation-engineering": [],
+    "loksewa-resource-fluid-mechanics-hydraulics": [],
+    "loksewa-resource-engineering-hydrology": [],
+    "loksewa-resource-irrigation-engineering": [],
+    "loksewa-resource-water-supply-engineering": [],
+    "loksewa-resource-wastewater-sanitation": [],
+    "loksewa-resource-environmental-engineering": [],
+    "loksewa-resource-highway-engineering": [],
+    "loksewa-resource-transportation-engineering": [],
+    "loksewa-resource-estimating-costing": [],
+    "loksewa-resource-contracts-procurement": [],
+    "loksewa-resource-construction-project-management": []
+  }
+}

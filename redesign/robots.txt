@@ -1,0 +1,4 @@
+# Note: search engines normally discover robots.txt at the domain root.
+User-agent: *
+Allow: /redesign/
+Sitemap: https://kaushalsubedi.com.np/redesign/sitemap.xml

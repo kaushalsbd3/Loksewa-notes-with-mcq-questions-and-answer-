@@ -224,9 +224,9 @@
     .quiz-set-choice.is-selected { border: 2px solid #3157d5; background: linear-gradient(145deg,#eef3ff 0%,#f8faff 100%); box-shadow: 0 0 0 3px rgb(49 87 213 / 9%),0 14px 30px rgb(49 87 213 / 10%); }
     .quiz-set-choice.is-selected .set-card-number { background: #3157d5; color: #fff; }
     .quiz-set-choice.is-selected .set-card-check { opacity: 1; }
-    .quiz-set-choice:last-child { grid-column: 1 / -1; min-height: 116px; flex-direction: row; align-items: center; }
+    
     .quiz-set-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
-    @media (max-width: 560px) { .quiz-set-choices { grid-template-columns: 1fr; gap: 12px; } .quiz-set-choice,.quiz-set-choice:last-child { min-height: 128px; grid-column: auto; padding: 19px; } }
+    @media (max-width: 560px) { .quiz-set-choices { grid-template-columns: 1fr; gap: 12px; } .quiz-set-choice { min-height: 128px; grid-column: auto; padding: 19px; } }
     .quiz-panel:not(.quiz-started) .quiz-toolbar label[for="quiz-set"],
     .quiz-panel:not(.quiz-started) #quiz-set { display: inline-flex; }
     .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
@@ -861,18 +861,16 @@
       <div class="quiz-panel">
         <div class="quiz-toolbar">
           <div class="quiz-set-choices" role="group" aria-label="Choose a question set">
-            <button class="quiz-set-choice" type="button" data-quiz-set="1" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">01</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 1</strong><span>73 practice questions</span></span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">02</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 2</strong><span>99 practice questions</span></span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">03</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 3</strong><span>99 practice questions</span></span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">04</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 4</strong><span>84 unique practice questions</span></span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="all" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">ALL</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>All Sets</strong><span>355 questions · Complete practice bank</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="1" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">01</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 1</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">02</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 2</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">03</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 3</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">04</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 4</strong><span>100 practice questions</span></span></button>
           </div>
           <select id="quiz-set" class="quiz-set-native" aria-hidden="true" tabindex="-1">
-            <option value="1">Set 1 · 73 questions</option>
-            <option value="2">Set 2 · 99 questions (Q59 omitted)</option>
-            <option value="3">Set 3 · 99 questions (Q35 omitted)</option>
-            <option value="4">Set 4 · 84 unique questions (Q45 and duplicate Q77 omitted)</option>
-            <option value="all">All available questions · 355</option>
+            <option value="1">Set 1 · 100 questions</option>
+            <option value="2">Set 2 · 100 questions</option>
+            <option value="3">Set 3 · 100 questions</option>
+            <option value="4">Set 4 · 100 questions</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
           <label for="quiz-timer">Timer</label>
@@ -1260,11 +1258,11 @@
     function loadSelectedSet() {
       const selected = setPicker.value;
       retryMode = false;
-      activeQuestions = questionBank.filter(q => selected === "all" || String(q.set) === selected).map(q => ({...q}));
+      activeQuestions = questionBank.filter(q => String(q.set) === selected).map(q => ({...q}));
       renderQuiz();
       if (!activeQuestions.length && questionBank.length) {
         quizStatus.textContent = "No parsed questions were assigned to Set " + selected + ". The document's set headings need checking.";
-        quizHost.innerHTML = '<p class="feedback">No questions were found in this set. Choose All Sets to check whether the questions were loaded under another set.</p>';
+        quizHost.innerHTML = '<p class="feedback">No questions were found in this set. Please choose one of the four sets and try again.</p>';
       }
     }
 

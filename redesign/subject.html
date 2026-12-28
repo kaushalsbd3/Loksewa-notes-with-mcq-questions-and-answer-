@@ -64,7 +64,7 @@
         if (!element) { element = document.createElement("meta"); element.setAttribute(attribute, key); document.head.appendChild(element); }
         element.setAttribute("content", value);
       };
-      const updateSubjectSeo = (subject) => {
+      const updateSubjectSeo = (subject, isCurriculumSubject) => {
         const title = `${subject.name} | EducationHub`;
         const description = String(subject.description || `Study ${subject.name} as part of the Grade 11 and 12 Civil Engineering learning resources on EducationHub.`).slice(0, 300);
         const canonical = "https://kaushalsubedi.com.np/redesign/subject.html?slug=" + encodeURIComponent(subject.slug);
@@ -78,10 +78,14 @@
         let canonicalLink = document.head.querySelector('link[rel="canonical"]');
         if (!canonicalLink) { canonicalLink = document.createElement("link"); canonicalLink.rel = "canonical"; document.head.appendChild(canonicalLink); }
         canonicalLink.href = canonical;
-        const courseSchema = { "@context": "https://schema.org", "@type": "Course", "name": subject.name, "description": description, "url": canonical, "inLanguage": "en-NP", "educationalLevel": subject.level || "Civil Engineering", "about": "Civil Engineering", "provider": { "@type": "Organization", "name": "EducationHub", "url": "https://kaushalsubedi.com.np/redesign/" } };
         let schemaNode = document.getElementById("course-schema");
-        if (!schemaNode) { schemaNode = document.createElement("script"); schemaNode.id = "course-schema"; schemaNode.type = "application/ld+json"; document.head.appendChild(schemaNode); }
-        schemaNode.textContent = JSON.stringify(courseSchema);
+        if (isCurriculumSubject) {
+          const courseSchema = { "@context": "https://schema.org", "@type": "Course", "name": subject.name, "description": description, "url": canonical, "inLanguage": "en-NP", "educationalLevel": subject.level || "Civil Engineering", "about": "Civil Engineering", "provider": { "@type": "Organization", "name": "EducationHub", "url": "https://kaushalsubedi.com.np/redesign/" } };
+          if (!schemaNode) { schemaNode = document.createElement("script"); schemaNode.id = "course-schema"; schemaNode.type = "application/ld+json"; document.head.appendChild(schemaNode); }
+          schemaNode.textContent = JSON.stringify(courseSchema);
+        } else if (schemaNode) {
+          schemaNode.remove();
+        }
       };
 
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -118,13 +122,13 @@
         }
       };
 
-      const renderSubject = (subject, practiceData) => {
+      const renderSubject = (subject, practiceData, isCurriculumSubject) => {
         const topics = Array.isArray(subject.topics) ? subject.topics : [];
         const studied = readProgress(subject.slug);
         const count = topics.length;
         const percent = count ? Math.round((studied.size / count) * 100) : 0;
 
-        updateSubjectSeo(subject);
+        updateSubjectSeo(subject, isCurriculumSubject);
         breadcrumbCurrent.textContent = subject.name;
 
         const topicMarkup = count ? topics.map((topic, index) => {
@@ -235,11 +239,12 @@
       ]).then(([data, flashcardsData, quizzesData]) => {
         const subjects = Array.isArray(data.subjects) ? data.subjects : [];
         let subject = subjects.find((item) => item.slug === slug);
+        const isCurriculumSubject = Boolean(subject);
         const flashcards = flashcardsData.subjects && Array.isArray(flashcardsData.subjects[slug]) ? flashcardsData.subjects[slug] : [];
         const quiz = quizzesData.subjects && Array.isArray(quizzesData.subjects[slug]) ? quizzesData.subjects[slug] : [];
         if (!subject && (flashcards.length || quiz.length)) subject = { slug: slug, name: "Structural Engineering", description: "Foundational structural engineering flashcards and quiz practice.", level: "Practice library", topics: [] };
         if (!subject) { showError("Subject not found.", "The requested subject slug does not exist in data/content.json or the practice libraries."); return; }
-        renderSubject(subject, { flashcards: flashcards, quiz: quiz });
+        renderSubject(subject, { flashcards: flashcards, quiz: quiz }, isCurriculumSubject);
       }).catch((error) => {
         showError("Unable to load subject content.", `${error.message} Check that the subject and practice JSON files are available.`);
       });

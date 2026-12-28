@@ -35,6 +35,57 @@
     .page-view { display: none; min-height: calc(100vh - 76px); }
     .page-view.is-active { display: block; animation: page-enter .32s ease both; }
     @keyframes page-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Curriculum-first EducationHub homepage */
+    .curriculum-hero { padding: clamp(58px, 7vw, 94px) 0 clamp(56px, 6vw, 78px); background: linear-gradient(115deg, #f2f6ff 0%, #f8fbff 52%, #eef7f2 100%); }
+    .curriculum-hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr); align-items: center; gap: clamp(34px, 6vw, 78px); }
+    .curriculum-hero-copy { max-width: 690px; }
+    .curriculum-hero .eyebrow { color: #3157d5; }
+    .curriculum-hero h1 { max-width: 650px; font-size: clamp(39px, 5.3vw, 64px); line-height: 1.06; letter-spacing: -.055em; }
+    .curriculum-hero .hero-copy { max-width: 650px; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.8; }
+    .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+    .home-secondary-link { color: #3157d5; font-size: 14px; font-weight: 800; text-decoration: none; }
+    .home-secondary-link:hover, .home-bottom-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .curriculum-note { margin: 25px 0 0; color: #64748b; font-size: 13px; line-height: 1.6; }
+    .curriculum-note strong { color: #334155; }
+    .curriculum-hero-panel { padding: clamp(22px, 3vw, 31px); border: 1px solid #dce5f2; border-radius: 22px; background: rgb(255 255 255 / 88%); box-shadow: 0 22px 55px rgb(34 55 92 / 9%); }
+    .curriculum-panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .curriculum-panel-label, .home-bottom-kicker { color: #64748b; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .curriculum-panel-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #e9efff; color: #3157d5; font-size: 12px; font-weight: 900; }
+    .curriculum-stage { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; padding: 5px 0; }
+    .curriculum-stage-number { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #edf2ff; color: #3157d5; font-size: 12px; font-weight: 900; }
+    .curriculum-stage strong { display: block; margin: 1px 0 4px; color: #17233b; font-size: 16px; }
+    .curriculum-stage p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.6; }
+    .curriculum-stage-divider { height: 1px; margin: 18px 0 18px 52px; background: #e9edf3; }
+    .curriculum-stage-extra .curriculum-stage-number { background: #e8f5ed; color: #247047; font-size: 19px; }
+    .curriculum-panel-foot { margin: 24px 0 0; padding-top: 17px; border-top: 1px solid #e9edf3; color: #3157d5; font-size: 12px; font-weight: 800; }
+    .home-content { padding-top: clamp(45px, 6vw, 72px); padding-bottom: 36px; }
+    .home-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); align-items: end; gap: 42px; margin-bottom: 28px; }
+    .home-intro h2 { max-width: 600px; margin: 0; color: #17233b; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -.04em; }
+    .home-intro > p { margin: 0 0 3px; color: #64748b; font-size: 15px; line-height: 1.8; }
+    .home-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .home-pillar { min-height: 205px; padding: 23px; border: 1px solid #e4eaf2; border-radius: 16px; background: #fff; }
+    .home-pillar-icon { display: inline-grid; width: 34px; height: 34px; place-items: center; margin-bottom: 20px; border-radius: 10px; background: #edf2ff; color: #3157d5; font-size: 11px; font-weight: 900; }
+    .home-pillar h3 { margin: 0 0 9px; color: #17233b; font-size: 17px; }
+    .home-pillar p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.75; }
+    .home-bottom-note { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 26px; padding: 20px 23px; border-radius: 15px; background: #f3f6fc; }
+    .home-bottom-note > div { display: grid; gap: 5px; }
+    .home-bottom-note strong { color: #17233b; font-size: 16px; }
+    .home-bottom-note a { color: #3157d5; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    @media (max-width: 760px) {
+      .curriculum-hero-inner, .home-intro { grid-template-columns: 1fr; }
+      .curriculum-hero-inner { gap: 34px; }
+      .home-intro { gap: 14px; }
+      .home-pillars { grid-template-columns: 1fr; }
+      .home-pillar { min-height: 0; }
+    }
+    @media (max-width: 480px) {
+      .curriculum-hero { padding: 48px 0; }
+      .curriculum-hero h1 { font-size: clamp(37px, 10vw, 48px); }
+      .home-actions { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .home-bottom-note { align-items: flex-start; flex-direction: column; }
+    }
+
     @media (prefers-reduced-motion: reduce) { .page-view.is-active { animation: none; } }
     .page-view > main { min-height: 60vh; }
     .site-header {
@@ -400,27 +451,71 @@
   </header>
 
   <div class="page-view is-active" id="page-home" data-page="home" aria-hidden="false">
-<section class="hero" id="home">
-    <div class="wrap hero-inner">
-      <div>
-        <p class="eyebrow">Your public service exam companion</p>
-        <h1>Prepare with purpose. Serve with confidence.</h1>
-        <p class="hero-copy">Clear study outlines and quick practice for Loksewa candidates. Start with the essentials, build a steady routine, and keep learning one topic at a time.</p>
-        <a class="button" href="#notes" data-page-target="notes">Explore study notes <span aria-hidden="true">&nbsp;→</span></a>
+  <section class="hero curriculum-hero" id="home">
+    <div class="wrap hero-inner curriculum-hero-inner">
+      <div class="curriculum-hero-copy">
+        <p class="eyebrow">EducationHub · Civil Engineering</p>
+        <h1>Learn Civil Engineering. Build your future.</h1>
+        <p class="hero-copy">A learning platform for Grade 11 and Grade 12 Civil Engineering students in Nepal. Explore the subject through clear, structured learning resources based on the curriculum prescribed by the Curriculum Development Centre (CDC).</p>
+        <div class="home-actions">
+          <a class="button" href="#civil-library" data-page-target="civil-library">Explore learning resources <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="home-secondary-link" href="#practice" data-page-target="practice">Try supplementary MCQs <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="curriculum-note"><strong>Our foundation:</strong> The CDC-prescribed Grade 11 and Grade 12 Civil Engineering curriculum.</p>
       </div>
-      <aside class="hero-note" aria-label="Study guide">
-        <span class="big-number">01</span>
-        <p>Review a topic, test what you remember, then revisit anything you missed.</p>
-        <div class="note-divider"></div>
-        <p><strong>Starter guide:</strong> General knowledge, constitution, geography, and public administration.</p>
+      <aside class="curriculum-hero-panel" aria-label="EducationHub learning approach">
+        <div class="curriculum-panel-top">
+          <span class="curriculum-panel-label">The learning pathway</span>
+          <span class="curriculum-panel-mark" aria-hidden="true">EH</span>
+        </div>
+        <div class="curriculum-stage">
+          <span class="curriculum-stage-number">01</span>
+          <div><strong>Grade 11</strong><p>Build the fundamentals of Civil Engineering.</p></div>
+        </div>
+        <div class="curriculum-stage-divider"></div>
+        <div class="curriculum-stage">
+          <span class="curriculum-stage-number">02</span>
+          <div><strong>Grade 12</strong><p>Develop knowledge and apply concepts to engineering practice.</p></div>
+        </div>
+        <div class="curriculum-stage-divider"></div>
+        <div class="curriculum-stage curriculum-stage-extra">
+          <span class="curriculum-stage-number">+</span>
+          <div><strong>Extra practice</strong><p>Use MCQs to revise concepts and check your understanding.</p></div>
+        </div>
+        <p class="curriculum-panel-foot">Understand first. Practise to reinforce.</p>
       </aside>
     </div>
   </section>
-<main class="wrap"><div class="stats" aria-label="Study hub contents">
-      <div class="stat"><strong>4 core areas</strong><span>Starter note outlines</span></div>
-      <div class="stat"><strong>355 MCQs</strong><span>Civil Engineering · 4 verified sets</span></div>
-      <div class="stat"><strong>Free to use</strong><span>Study at your own pace</span></div>
-    </div></main>
+  <main class="wrap home-content">
+    <section class="home-intro" aria-labelledby="home-intro-title">
+      <div>
+        <p class="eyebrow dark">What EducationHub is about</p>
+        <h2 id="home-intro-title">One place for your Civil Engineering learning journey.</h2>
+      </div>
+      <p>EducationHub is designed to support classroom learning, topic-by-topic study and revision. The CDC curriculum guides what matters; learning materials help explain it, and practice questions provide an additional way to review.</p>
+    </section>
+    <div class="home-pillars">
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">01</span>
+        <h3>Curriculum comes first</h3>
+        <p>Grade 11 and Grade 12 Civil Engineering content is the central focus, with the CDC-prescribed curriculum as the reference point.</p>
+      </article>
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">02</span>
+        <h3>Learn concepts clearly</h3>
+        <p>Study subject topics step by step, strengthen technical understanding and connect classroom theory with engineering applications.</p>
+      </article>
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">03</span>
+        <h3>Practise as a supplement</h3>
+        <p>MCQ sets are an additional learning tool for revision and self-assessment—not a replacement for the core curriculum.</p>
+      </article>
+    </div>
+    <section class="home-bottom-note" aria-label="EducationHub motto">
+      <div><span class="home-bottom-kicker">EducationHub</span><strong>Knowledge Makes the Difference.</strong></div>
+      <a href="#practice" data-page-target="practice">Explore MCQ practice <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
 </div>
 <div class="page-view" id="page-about" data-page="about" aria-hidden="true"><main class="wrap"><section class="profile-section" id="about" aria-labelledby="profile-title">
       <div class="profile-card">

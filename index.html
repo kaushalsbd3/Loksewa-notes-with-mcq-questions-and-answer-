@@ -943,6 +943,17 @@
     const startTestButton = document.getElementById("start-test");
     const exitDialog = document.getElementById("exit-dialog");
     const exitTestButton = document.getElementById("exit-test");
+    const testSettingControls = [setPicker, document.getElementById("quiz-timer"), document.getElementById("quiz-negative"), document.getElementById("load-quiz")];
+    let previousTestSettingStates = null;
+    function lockTestSettings(locked) {
+      if (locked) {
+        previousTestSettingStates = testSettingControls.map(control => control.disabled);
+        testSettingControls.forEach(control => { control.disabled = true; });
+      } else if (previousTestSettingStates) {
+        testSettingControls.forEach((control, index) => { control.disabled = previousTestSettingStates[index]; });
+        previousTestSettingStates = null;
+      }
+    }
 
     function loadMammoth() {
       return new Promise((resolve, reject) => {
@@ -1145,6 +1156,7 @@
         return;
       }
       testMode = true;
+      lockTestSettings(true);
       testStartedAt = Date.now();
       startTimer();
       document.body.classList.add("test-mode");
@@ -1161,6 +1173,7 @@
 
     async function leaveTestMode() {
       testMode = false;
+      lockTestSettings(false);
       stopTimer();
       exitDialog.close();
       if (!submitted) {

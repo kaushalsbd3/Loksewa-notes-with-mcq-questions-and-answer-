@@ -202,6 +202,13 @@
     .my-result strong { display: block; color: var(--ink); font-size: 15px; }
     .my-result .result-mark { color: var(--green); font-weight: 800; white-space: nowrap; }
     @media (max-width: 720px) { .auth-grid { grid-template-columns: 1fr; } .session-head { align-items: flex-start; flex-direction: column; } }
+    .quiz-panel:not(.quiz-started) .quiz-toolbar > :not(#start-test),
+    .quiz-panel:not(.quiz-started) .quiz-top,
+    .quiz-panel:not(.quiz-started) #quiz-questions,
+    .quiz-panel:not(.quiz-started) .quiz-actions,
+    .quiz-panel:not(.quiz-started) #quiz-results,
+    .quiz-panel:not(.quiz-started) .quiz-source { display: none !important; }
+    .quiz-panel:not(.quiz-started) #start-test { display: flex; min-width: 190px; margin: 12px auto; }
     .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
     .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
     .quiz-top p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -828,7 +835,7 @@
         <div>
           <p class="eyebrow dark">Civil Engineering · Loksewa</p>
           <h2 id="practice-title">MCQ Practice</h2>
-          <p>Set 1 has 73 questions. Set 2 has 99 complete questions (Q59 omitted). Set 3 has 99 complete questions (Q35 omitted because its options are unreadable). Q51 retains its matching table. Set 4 has 84 unique questions (Q45 omitted because its source options are incomplete; Q77 duplicates Set 3 Q68). Optional timer and negative marking; answers are checked after submission.</p>
+          <p>Prepare your settings and tap <strong>Take test</strong> when you are ready. Questions, progress and test details stay hidden until the test begins.</p>
         </div>
       </div>
       <div class="quiz-panel">
@@ -1143,6 +1150,7 @@
         return;
       }
       testMode = true;
+      document.querySelector('.quiz-panel').classList.add('quiz-started');
       lockTestSettings(true);
       testStartedAt = Date.now();
       startTimer();
@@ -1166,6 +1174,7 @@
       if (!submitted) {
         activeQuestions.forEach(q => { delete q.selected; });
         renderQuiz();
+        document.querySelector('.quiz-panel').classList.remove('quiz-started');
       }
       document.body.classList.remove("test-mode");
       if (document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (error) { /* Ignore browser fullscreen exit errors. */ } }
@@ -1349,6 +1358,7 @@
     document.getElementById("logout-button").addEventListener("click", async () => {
       try { await apiRequest("/api/logout", {method:"POST",body:"{}"}); } catch (error) {}
       setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();
+      document.querySelector('.quiz-panel').classList.remove('quiz-started');
       quizHost.innerHTML = '<p class="feedback">Sign in above to access the MCQ question bank.</p>';
       setPicker.disabled = true; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = false; submitButton.disabled = true;
       quizStatus.textContent = "Signed out."; showAuthMessage("You have safely signed out.","success");

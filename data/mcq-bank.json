@@ -4138,6 +4138,18 @@
     },
     {
       "set": 4,
+      "number": 45,
+      "text": "In the Critical Path Method (CPM), the critical path is the path with",
+      "options": [
+        "The fewest activities",
+        "The longest total project duration",
+        "The lowest-cost activities only",
+        "The largest number of resources"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
       "number": 46,
       "text": "Pick up the incorrect statement from the following. The width of the right-of-way is decided to accommodate",
       "options": [
@@ -4510,6 +4522,18 @@
     },
     {
       "set": 4,
+      "number": 77,
+      "text": "The total float of an activity is the time by which it can be delayed without delaying",
+      "options": [
+        "Its immediate predecessor",
+        "The project completion time",
+        "The start of the project",
+        "The earliest start of every activity"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
       "number": 78,
       "text": "The condition not applicable to water cement ratio law is",
       "options": [
@@ -4783,30 +4807,6 @@
         "Only longitudinal bending tension"
       ],
       "answer": "a"
-    },
-    {
-      "set": 4,
-      "number": 101,
-      "text": "In the Critical Path Method (CPM), the critical path is the path with",
-      "options": [
-        "The fewest activities",
-        "The longest total project duration",
-        "The lowest-cost activities only",
-        "The largest number of resources"
-      ],
-      "answer": "b"
-    },
-    {
-      "set": 4,
-      "number": 102,
-      "text": "The total float of an activity is the time by which it can be delayed without delaying",
-      "options": [
-        "Its immediate predecessor",
-        "The project completion time",
-        "The start of the project",
-        "The earliest start of every activity"
-      ],
-      "answer": "b"
     }
   ]
 }

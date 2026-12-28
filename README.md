@@ -1,6 +1,6 @@
-# Loksewa Study Hub
+# EducationHub
 
-Study notes and MCQ practice for Loksewa candidates.
+A curriculum-first learning platform for Grade 11 and Grade 12 Civil Engineering students in Nepal, based on the CDC curriculum. Supplementary MCQ practice and separate Loksewa resources are also provided.
 
 **Website:** https://kaushalsubedi.com.np
 

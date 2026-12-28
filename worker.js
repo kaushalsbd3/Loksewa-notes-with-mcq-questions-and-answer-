@@ -118,6 +118,54 @@ async function handleApi(request, env) {
     const student = await getStudent(request, env);
     return json({ authenticated: !!student, student: student ? { id: student.id, email: student.email, displayName: student.display_name } : null });
   }
+  if (path === "/api/auth/google/config" && request.method === "GET") {
+    return json({ clientId: String(env.GOOGLE_CLIENT_ID || "") });
+  }
+  if (path === "/api/auth/google" && request.method === "POST") {
+    if (!sameOrigin(request)) return json({error:"Cross-origin request rejected."},403);
+    const clientId = String(env.GOOGLE_CLIENT_ID || "");
+    if (!clientId) return json({error:"Google sign-in is not configured yet. Please use email and password for now."},503);
+    const data = await bodyJson(request);
+    const credential = String(data.credential || "");
+    if (!credential || credential.length > 10000) return json({error:"Google sign-in could not be verified. Please try again."},400);
+    let claims;
+    try {
+      const response = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(credential));
+      if (!response.ok) return json({error:"Google sign-in token is invalid or expired. Please try again."},401);
+      claims = await response.json();
+    } catch {
+      return json({error:"Google sign-in could not be verified right now. Please try again."},503);
+    }
+    const expiry = Number(claims.exp || 0);
+    const issuer = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
+    const email = String(claims.email || "").trim().toLowerCase();
+    if (claims.aud !== clientId || !issuer || !expiry || expiry <= Math.floor(Date.now()/1000) || String(claims.email_verified) !== "true" || !isEmail(email) || !claims.sub) {
+      return json({error:"Google account verification failed. Use a verified Google account and try again."},401);
+    }
+    if (email === String(env.ADMIN_EMAIL || "").toLowerCase()) return json({error:"This email is reserved for the EducationHub administrator."},403);
+    let student = await env.DB.prepare("SELECT id,email,display_name,status FROM students WHERE email=?").bind(email).first();
+    if (student && student.status !== "active") return json({error:"This student account is not active. Please contact EducationHub."},403);
+    if (!student) {
+      const id = crypto.randomUUID();
+      const name = String(claims.name || claims.given_name || email.split("@")[0]).trim().slice(0,80) || "Student";
+      const salt = randomToken();
+      const hash = await passwordHash(randomToken(), salt);
+      try {
+        await env.DB.prepare("INSERT INTO students (id,email,display_name,password_hash,password_salt) VALUES (?,?,?,?,?)").bind(id,email,name,hash,salt).run();
+      } catch {
+        student = await env.DB.prepare("SELECT id,email,display_name,status FROM students WHERE email=?").bind(email).first();
+        if (!student || student.status !== "active") return json({error:"Could not create your student account. Please try again."},409);
+      }
+      if (!student) {
+        student = {id,email,display_name:name,status:"active"};
+        await audit(env,id,"student.registered",{provider:"google"});
+      }
+    }
+    await env.DB.prepare("UPDATE students SET last_login_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?").bind(student.id).run();
+    await audit(env,student.id,"student.login",{provider:"google"});
+    const token = await makeSession(student.id,env);
+    return json({ok:true,student:{id:student.id,email:student.email,displayName:student.display_name}},200,{"set-cookie":sessionCookie(token)});
+  }
   if (path === "/api/register" && request.method === "POST") {
     if (!sameOrigin(request)) return json({ error: "Cross-origin request rejected." }, 403);
     const data = await bodyJson(request);

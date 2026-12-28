@@ -4,9 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Study a Civil Engineering subject topic by topic on EducationHub.">
-  <title>Subject | EducationHub</title>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <meta name="description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
+  <link rel="canonical" href="https://kaushalsubedi.com.np/redesign/subject.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EducationHub">
+  <meta property="og:locale" content="en_NP">
+  <meta property="og:title" content="Civil Engineering Subject | EducationHub">
+  <meta property="og:description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
+  <meta property="og:url" content="https://kaushalsubedi.com.np/redesign/subject.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Civil Engineering Subject | EducationHub">
+  <meta name="twitter:description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
+<title>Civil Engineering Subject | EducationHub</title>
+<style id="critical-css">
+:root{--page:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#647089;--line:#e4e8f0;--brand:#2458c6;--font-body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);line-height:1.65}a{color:var(--brand);text-underline-offset:3px}.wrap{width:min(100% - 36px,1080px);margin-inline:auto}h1{font-weight:800} .page-subject .site-header{background:var(--surface);border-bottom:1px solid var(--line)}.page-subject .header-inner{width:min(100% - 36px,920px);min-height:68px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.page-subject .brand{font-size:1.08rem;font-weight:800;color:var(--ink);text-decoration:none}.page-subject .brand span{color:var(--brand)}.page-subject .header-link{font-weight:650;text-decoration:none}.page-subject main{width:min(100% - 36px,920px);margin-inline:auto;padding-block:24px 64px}.page-subject .breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;color:var(--muted);font-size:.9rem}.page-subject .loading{padding:28px 0;color:var(--muted)}
+</style>
+  <link rel="preload" href="./assets/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./assets/styles.css"></noscript>
 </head>
 <body class="page-subject">
   <header class="site-header">
@@ -34,8 +48,8 @@
     <div>EducationHub · Knowledge Makes the Difference.</div>
   </footer>
 
-  <script src="./assets/flashcards.js"></script>
-  <script src="./assets/quiz.js"></script>
+  <script src="./assets/flashcards.js" defer></script>
+  <script src="./assets/quiz.js" defer></script>
   <script>
     (() => {
       "use strict";
@@ -45,6 +59,30 @@
       const slug = params.get("slug");
       const contentRoot = document.getElementById("subject-content");
       const breadcrumbCurrent = document.getElementById("breadcrumb-current");
+      const setSeoMeta = (selector, attribute, key, value) => {
+        let element = document.head.querySelector(selector);
+        if (!element) { element = document.createElement("meta"); element.setAttribute(attribute, key); document.head.appendChild(element); }
+        element.setAttribute("content", value);
+      };
+      const updateSubjectSeo = (subject) => {
+        const title = `${subject.name} | EducationHub`;
+        const description = String(subject.description || `Study ${subject.name} as part of the Grade 11 and 12 Civil Engineering learning resources on EducationHub.`).slice(0, 300);
+        const canonical = "https://kaushalsubedi.com.np/redesign/subject.html?slug=" + encodeURIComponent(subject.slug);
+        document.title = title;
+        setSeoMeta('meta[name="description"]', "name", "description", description);
+        setSeoMeta('meta[property="og:title"]', "property", "og:title", title);
+        setSeoMeta('meta[property="og:description"]', "property", "og:description", description);
+        setSeoMeta('meta[property="og:url"]', "property", "og:url", canonical);
+        setSeoMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+        setSeoMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
+        let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) { canonicalLink = document.createElement("link"); canonicalLink.rel = "canonical"; document.head.appendChild(canonicalLink); }
+        canonicalLink.href = canonical;
+        const courseSchema = { "@context": "https://schema.org", "@type": "Course", "name": subject.name, "description": description, "url": canonical, "inLanguage": "en-NP", "educationalLevel": subject.level || "Civil Engineering", "about": "Civil Engineering", "provider": { "@type": "Organization", "name": "EducationHub", "url": "https://kaushalsubedi.com.np/redesign/" } };
+        let schemaNode = document.getElementById("course-schema");
+        if (!schemaNode) { schemaNode = document.createElement("script"); schemaNode.id = "course-schema"; schemaNode.type = "application/ld+json"; document.head.appendChild(schemaNode); }
+        schemaNode.textContent = JSON.stringify(courseSchema);
+      };
 
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -86,7 +124,7 @@
         const count = topics.length;
         const percent = count ? Math.round((studied.size / count) * 100) : 0;
 
-        document.title = `${subject.name} | EducationHub`;
+        updateSubjectSeo(subject);
         breadcrumbCurrent.textContent = subject.name;
 
         const topicMarkup = count ? topics.map((topic, index) => {

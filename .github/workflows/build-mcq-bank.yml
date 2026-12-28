@@ -35,5 +35,6 @@ jobs:
             echo "Question bank is already up to date."
           else
             git commit -m "Build static MCQ question bank from source DOCX"
+            git pull --rebase origin main
             git push
           fi

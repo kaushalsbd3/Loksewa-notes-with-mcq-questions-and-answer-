@@ -60,14 +60,21 @@ function parseQuestionBank(rawText) {
 (async () => {
   if (!fs.existsSync(source)) throw new Error("Source DOCX not found: " + source);
   const result = await mammoth.extractRawText({ path: source });
-  fs.writeFileSync(path.join(outDir, "mcq-extract-debug.txt"), result.value);
   const parsedResult = parseQuestionBank(result.value);
   const questions = parsedResult.questions;
-  const counts = [1, 2, 3, 4].map(set => questions.filter(q => q.set === set).length);
+  const sourceCounts = [1, 2, 3, 4].map(set => questions.filter(q => q.set === set).length);
+  const publishedQuestions = questions.filter(q => q.set === 1).sort((a, b) => a.number - b.number);
+  const counts = [publishedQuestions.length, 0, 0, 0];
+  const expectedSet1Numbers = Array.from({ length: 73 }, (_, i) => i + 1);
+  if (publishedQuestions.length !== 73 || publishedQuestions.some((q, i) => q.number !== expectedSet1Numbers[i])) {
+    throw new Error("Set 1 must contain the complete sequence Q1–Q73 before publishing.");
+  }
   const report = {
     source: "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
     extractedQuestionCount: questions.length,
     setCounts: counts,
+    sourceSetCounts: sourceCounts,
+    publishedCount: publishedQuestions.length,
     generatedAt: new Date().toISOString(),
     incompleteCount: parsedResult.incomplete.length,
     incompleteSamples: parsedResult.incomplete.slice(0, 20),
@@ -79,11 +86,13 @@ function parseQuestionBank(rawText) {
       source: report.source,
       generatedAt: report.generatedAt,
       setCounts: counts,
-      questions
+      questions: publishedQuestions
     }, null, 2) + "\n");
   }
   fs.writeFileSync(path.join(outDir, "mcq-build-report.json"), JSON.stringify(report, null, 2) + "\n");
 
   console.log(JSON.stringify(report, null, 2));
-  console.log("Incomplete question records: " + parsedResult.incomplete.length);
+  fs.rmSync(path.join(outDir, "mcq-extract-debug.txt"), { force: true });
+  console.log("Published Set 1: " + publishedQuestions.length + " questions. Source parse counts: " + sourceCounts.join(" / "));
+  console.log("Incomplete records outside the initial Set 1 release: " + parsedResult.incomplete.length);
 })();

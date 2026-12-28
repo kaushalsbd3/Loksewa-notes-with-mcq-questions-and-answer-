@@ -230,8 +230,15 @@ async function handleApi(request, env) {
     const data = await bodyJson(request);
     const username = String(data.username || "");
     const password = String(data.password || "");
+    const ipHash = await sha256(request.headers.get("CF-Connecting-IP") || "unknown");
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>datetime('now','-15 minutes')").bind(ipHash).first();
+    if ((recent?.total || 0) >= 5) return json({error:"Too many sign-in attempts. Please wait 15 minutes and try again."},429);
     const parts = String(env.ADMIN_CREDENTIALS || "").split(".");
-    if (username !== "admin" || parts.length !== 2 || !password || (await passwordHash(password,parts[0])) !== parts[1]) return json({error:"Username or password is incorrect."},401);
+    if (username !== "admin" || parts.length !== 2 || !password || (await passwordHash(password,parts[0])) !== parts[1]) {
+      await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(ipHash).run();
+      return json({error:"Username or password is incorrect."},401);
+    }
+    await env.DB.prepare("DELETE FROM admin_login_attempts WHERE ip_hash=?").bind(ipHash).run();
     const token = randomToken(), hash = await sha256(token);
     const expiry = new Date(Date.now() + ADMIN_SESSION_SECONDS * 1000).toISOString();
     await env.DB.prepare("INSERT INTO admin_sessions (id_hash,expires_at) VALUES (?,?)").bind(hash,expiry).run();

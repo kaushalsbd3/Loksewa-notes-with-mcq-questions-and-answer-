@@ -6,7 +6,7 @@
 .full{display:block;width:100%;margin:8px 0}button{background:#3157d5;color:#fff;border:0;font-weight:700}a{color:#3157d5}.muted{color:#64748b;font-size:14px}.row{border-top:1px solid #e2e8f0;padding:10px 0}
 </style></head><body><main>
 <a href="/admin">← Admin (sign in there first)</a><h1>Assignments</h1>
-<form id="new" class="card"><h2>New assignment</h2>
+<form id="new" class="card" hidden><h2>New assignment</h2>
 <label>Class <select name="class"><option value="11">11</option><option value="12">12</option></select></label>
 <input class="full" name="title" placeholder="Title" maxlength="120" required>
 <textarea class="full" name="instructions" placeholder="Instructions" rows="4"></textarea>
@@ -20,6 +20,7 @@ function add(parent,tag,text,cls){const e=document.createElement(tag);if(text!=n
 async function load(){
   const r=await fetch("/api/admin/assignments",{cache:"no-store"}),d=await r.json();
   if(!r.ok){$("status").textContent=d.error;return;}
+  $("new").hidden=false;
   $("list").replaceChildren();
   for(const a of d.assignments){
     const c=add($("list"),"details",null,"card");

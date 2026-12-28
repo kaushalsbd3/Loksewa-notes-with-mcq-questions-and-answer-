@@ -6,18 +6,21 @@
 button{background:#3157d5;color:#fff;border:0;font-weight:700}a{color:#3157d5}input[type=file]{display:block;width:100%;margin:12px 0}.muted{color:#64748b;font-size:14px}.pre{white-space:pre-wrap}
 </style></head><body><main>
 <a href="/">← EducationHub</a><h1>Assignments</h1>
+<div id="notices"></div>
 <div class="card"><label>Class <select id="cls"><option value="11">11</option><option value="12">12</option></select></label>
-<label>Roll <select id="roll"></select></label> <button id="show">Show</button></div>
+<label>Roll <select id="roll"></select></label> <label>PIN <input id="pin" type="password" inputmode="numeric" maxlength="6" size="7"></label> <button id="show">Show</button></div>
 <p id="status" role="status"></p><div id="list"></div>
 <script>
 const sizes={"11":10,"12":5}, $=id=>document.getElementById(id);
 function rolls(){$("roll").replaceChildren(...Array.from({length:sizes[$("cls").value]},(_,i)=>new Option(i+1,i+1)));$("list").replaceChildren();}
-$("cls").onchange=rolls; $("roll").onchange=()=>$("list").replaceChildren(); rolls();
+const clear=()=>{$("list").replaceChildren();$("pin").value="";$("status").textContent="";};
+$("cls").onchange=()=>{rolls();clear();}; $("roll").onchange=clear; rolls();
 function add(parent,tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;}
 const when=v=>new Date(v).toLocaleString();
 async function load(){
   const cls=$("cls").value, roll=$("roll").value;
-  const r=await fetch("/api/assignments?class="+cls+"&roll="+roll,{cache:"no-store"}), d=await r.json();
+  const pin=$("pin").value;
+  const r=await fetch("/api/assignments/mine",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({class:cls,roll,pin})}), d=await r.json();
   $("list").replaceChildren();
   if(!r.ok){$("status").textContent=d.error;return;}
   if(!d.assignments.length)add($("list"),"p","Assignments coming soon.");
@@ -26,6 +29,9 @@ async function load(){
     add(c,"h2",a.title);add(c,"p",(a.closed?"Closed · was due ":"Due ")+when(a.dueAt),"muted");
     if(a.instructions)add(c,"p",a.instructions,"pre");
     if(a.questionName){const l=add(c,"a","Download question file");l.href="/api/assignments/question?id="+a.id;}
+    const s=a.submission;
+    add(c,"p",s?"Submitted: "+s.fileName+" · "+when(s.submittedAt):"Not submitted yet.");
+    if(s&&(s.marks||s.feedback))add(c,"p","Marks: "+(s.marks||"-")+(s.feedback?"\nFeedback: "+s.feedback:""),"pre");
     if(a.closed)continue;
     const input=add(c,"input");input.type="file";input.accept="application/pdf";
     const b=add(c,"button","Upload PDF");
@@ -33,13 +39,14 @@ async function load(){
       if(!input.files[0]){$("status").textContent="Choose a PDF file first.";alert($("status").textContent);return;}
       if(!confirm("Upload as Class "+cls+", Roll "+roll+"?"))return;
       b.disabled=true;
-      const f=new FormData();f.append("id",a.id);f.append("roll",roll);f.append("file",input.files[0]);
+      const f=new FormData();f.append("id",a.id);f.append("roll",roll);f.append("pin",pin);f.append("file",input.files[0]);
       try{const res=await fetch("/api/assignments/submit",{method:"POST",body:f}),out=await res.json();
-        if(!res.ok)throw new Error(out.error);alert("Uploaded. Only your teacher can see it.");input.value="";b.disabled=false;}
+        if(!res.ok)throw new Error(out.error);alert("Uploaded.");await load();}
       catch(e){alert(e.message||"Upload failed.");b.disabled=false;}
     };
   }
   $("status").textContent="Class "+cls+", Roll "+roll;
 }
 $("show").onclick=load;
+fetch("/api/notices").then(r=>r.json()).then(d=>{for(const n of d.notices||[]){const c=add($("notices"),"div",null,"card");add(c,"strong","Notice");add(c,"p",n.message,"pre");add(c,"p",when(n.createdAt),"muted");}});
 </script></main></body></html>

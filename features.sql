@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS student_pins (class TEXT NOT NULL, roll INTEGER NOT NULL, pin TEXT NOT NULL, PRIMARY KEY(class, roll));
+CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, message TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS question_explanations (set_no INTEGER NOT NULL, question_no INTEGER NOT NULL, explanation TEXT NOT NULL, PRIMARY KEY(set_no, question_no));

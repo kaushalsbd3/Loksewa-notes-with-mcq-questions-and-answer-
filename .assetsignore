@@ -13,3 +13,5 @@ worker.js
 .git/
 assignments.js
 assignments.sql
+features.js
+features.sql

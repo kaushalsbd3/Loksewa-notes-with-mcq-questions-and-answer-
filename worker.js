@@ -1,3 +1,4 @@
+import { handleFeatures } from "./features.js";
 import { handleAssignments } from "./assignments.js";
 const COOKIE = "__Host-eh_session";
 const ADMIN_COOKIE = "__Host-eh_admin";
@@ -214,23 +215,28 @@ async function handleApi(request, env) {
       if (!expected.has(key) || submitted.has(key) || (choice !== null && !/^[a-d]$/.test(choice))) return json({error:"The submitted answers do not match this test."},400);
       submitted.set(key,choice);
     }
+    const notes = await env.DB.prepare("SELECT set_no,question_no,explanation FROM question_explanations").all();
+    const explanations = new Map((notes.results || []).map(n => [n.set_no + ":" + n.question_no, n.explanation]));
     const review = questions.map(q => {
       const key = q.set_no + ":" + q.question_no;
       const selected = submitted.get(key) || null;
-      return {set:q.set_no,number:q.question_no,selected,correctAnswer:q.correct_answer,isCorrect:selected === q.correct_answer};
+      return {set:q.set_no,number:q.question_no,selected,correctAnswer:q.correct_answer,isCorrect:selected === q.correct_answer,explanation:explanations.get(key) || null};
     });
     const correct = review.filter(item => item.isCorrect).length;
     const attempted = review.filter(item => item.selected !== null).length;
     const wrong = attempted - correct;
     const unanswered = questions.length - attempted;
-    const percentage = Number((correct / questions.length * 100).toFixed(2));
+    // Negative marking takes off 20% of a mark for each wrong answer.
+    const negative = data.negative === true;
+    const score = negative ? Math.max(0, Number((correct - wrong * 0.2).toFixed(2))) : correct;
+    const percentage = Number((score / questions.length * 100).toFixed(2));
     const duration = Number.isInteger(data.durationSeconds) ? Math.max(0,Math.min(86400,data.durationSeconds)) : null;
     const attemptId = crypto.randomUUID();
     const statements = [env.DB.prepare("INSERT INTO quiz_attempts (id,student_id,question_set,question_count,attempted_count,correct_count,wrong_count,unanswered_count,percentage,duration_seconds) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(attemptId,student.id,set,questions.length,attempted,correct,wrong,unanswered,percentage,duration)];
     for (const item of review) statements.push(env.DB.prepare("INSERT INTO quiz_attempt_answers (attempt_id,question_set,question_number,selected_answer,correct_answer,is_correct) VALUES (?,?,?,?,?,?)").bind(attemptId,item.set,item.number,item.selected,item.correctAnswer,item.isCorrect ? 1 : 0));
     statements.push(env.DB.prepare("INSERT INTO audit_events (actor_student_id,event_type,detail_json) VALUES (?,?,?)").bind(student.id,"quiz.submitted",JSON.stringify({attemptId,set,questionCount:questions.length,correct,percentage})));
     await env.DB.batch(statements);
-    return json({ok:true,attempt:{id:attemptId,set,total:questions.length,attempted,correct,wrong,unanswered,percentage,durationSeconds:duration},review},201);
+    return json({ok:true,attempt:{id:attemptId,set,total:questions.length,attempted,correct,wrong,unanswered,percentage,durationSeconds:duration,score,negative},review},201);
   }
   if (path === "/api/my-attempts" && request.method === "GET") {
     const student = await getStudent(request,env);
@@ -294,6 +300,7 @@ async function handleApi(request, env) {
     return json({attempts:result.results || []});
   }
   if (path.startsWith("/api/assignments") || path.startsWith("/api/admin/assignments")) return handleAssignments(request, env, url, { json, sameOrigin, requireAdmin, sha256 });
+  if (path === "/api/notices" || /^\/api\/admin\/(notices|questions|explanations|marks\.csv|quiz\.csv)/.test(path)) return handleFeatures(request, env, url, { json, sameOrigin, requireAdmin });
   return json({error:"API endpoint not found."},404);
 }
 export default {

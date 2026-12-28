@@ -832,7 +832,7 @@
         <div>
           <p class="eyebrow dark">Civil Engineering · Loksewa</p>
           <h2 id="practice-title">MCQ Practice</h2>
-          <p>Set 1 has 73 questions. Set 2 has 99 complete questions (Q59 omitted). Set 3 has 99 complete questions (Q35 omitted because its options are unreadable). Q51 retains its matching table. Set 4 has 84 unique questions (Q45 omitted because its source options are incomplete; Q77 duplicates Set 3 Q68). No timer; answers are checked after submission.</p>
+          <p>Set 1 has 73 questions. Set 2 has 99 complete questions (Q59 omitted). Set 3 has 99 complete questions (Q35 omitted because its options are unreadable). Q51 retains its matching table. Set 4 has 84 unique questions (Q45 omitted because its source options are incomplete; Q77 duplicates Set 3 Q68). Optional timer and negative marking; answers are checked after submission.</p>
         </div>
       </div>
       <div class="quiz-panel">
@@ -846,17 +846,22 @@
             <option value="all">All available questions · 355</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
+          <label for="quiz-timer">Timer</label>
+          <select id="quiz-timer"><option value="0">No timer</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="120">120 minutes</option></select>
+          <label><input id="quiz-negative" type="checkbox"> Negative marking (−20%)</label>
           <button class="button" id="start-test" type="button">Take test</button>
         </div>
         <div class="test-mode-bar"><p class="test-mode-label">FULL-SCREEN TEST MODE · Your answers are saved until you submit or leave.</p><button class="text-button" id="exit-test" type="button">Exit test</button></div>
         <div class="quiz-top">
           <p id="quiz-status" aria-live="polite">Loading the question bank…</p>
+          <span class="score" id="time-left" hidden></span>
           <span class="score" id="progress">0 attempted</span>
         </div>
         <div id="quiz-questions" aria-live="polite"></div>
         <div class="quiz-actions">
           <button class="button" id="submit-quiz" type="button" disabled>Submit answers</button>
           <button class="text-button" id="retake-quiz" type="button" hidden>Retake quiz</button>
+          <button class="text-button" id="retry-wrong" type="button" hidden>Retry wrong questions</button>
         </div>
         <div id="quiz-results" class="quiz-results" aria-live="polite" hidden></div>
         <p class="quiz-source">Question text and printed answer keys are loaded from the original MCQ collection. Questions that cannot be parsed cleanly are not silently rewritten.</p>
@@ -1015,7 +1020,56 @@
       return parsed;
     }
 
+    let timerId = 0;
+    let lastReview = null;
+    let retryMode = false;
+    const retryButton = document.getElementById("retry-wrong");
+    function stopTimer() { window.clearInterval(timerId); document.getElementById("time-left").hidden = true; }
+    function startTimer() {
+      stopTimer();
+      const minutes = Number(document.getElementById("quiz-timer").value);
+      if (!minutes || retryMode) return;
+      const end = Date.now() + minutes * 60000, box = document.getElementById("time-left");
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        box.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") + " left";
+        box.hidden = false;
+        if (!left) { window.clearInterval(timerId); document.getElementById("submit-dialog").close(); exitDialog.close(); submitQuiz(); }
+      };
+      tick(); timerId = window.setInterval(tick, 500);
+    }
+    // Practice round: checked on this device, not saved.
+    function checkRetry() {
+      submitted = true; submitButton.disabled = true;
+      let right = 0;
+      activeQuestions.forEach((q, index) => {
+        const item = lastReview.get(q.set + ":" + q.number);
+        if (q.selected === item.correctAnswer) right++;
+        markCard(quizHost.children[index], item, q.selected);
+      });
+      progressDisplay.textContent = right + " correct / " + activeQuestions.length;
+      quizStatus.textContent = "Practice round checked. Not saved.";
+      retakeButton.hidden = false;
+    }
+    function markCard(card, item, selected) {
+      card.querySelectorAll(".answer").forEach(button => {
+        button.disabled = true;
+        if (button.dataset.choice === item.correctAnswer) button.classList.add("correct");
+        else if (button.dataset.choice === selected) button.classList.add("incorrect");
+      });
+      if (item.explanation) { const p = document.createElement("p"); p.className = "feedback"; p.textContent = "Explanation: " + item.explanation; card.appendChild(p); }
+    }
+    function retryWrong() {
+      retryMode = true;
+      activeQuestions = activeQuestions.filter(q => { const item = lastReview.get(q.set + ":" + q.number); return q.selected !== item.correctAnswer; })
+        .map(q => { const copy = {...q}; delete copy.selected; return copy; });
+      renderQuiz();
+      quizHost.scrollIntoView({ behavior: "smooth" });
+    }
+
     function renderQuiz() {
+      stopTimer();
+      retryButton.hidden = true;
       quizHost.innerHTML = "";
       resultsPanel.hidden = true;
       submitted = false;
@@ -1053,12 +1107,13 @@
       });
       updateProgress();
       startTestButton.disabled = false;
+      if (testMode) startTimer();
     }
 
     function updateProgress() {
       const attempted = activeQuestions.filter(q => q.selected).length;
       progressDisplay.textContent = attempted + " / " + activeQuestions.length + " attempted";
-      quizStatus.textContent = activeQuestions.length + " questions loaded · No time limit";
+      quizStatus.textContent = activeQuestions.length + " questions loaded";
     }
 
     function redirectToStudentAuth() {
@@ -1081,6 +1136,7 @@
       }
       testMode = true;
       testStartedAt = Date.now();
+      startTimer();
       document.body.classList.add("test-mode");
       window.scrollTo(0, 0);
       try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (error) { /* Immersive layout remains available if fullscreen is blocked. */ }
@@ -1095,6 +1151,7 @@
 
     async function leaveTestMode() {
       testMode = false;
+      stopTimer();
       exitDialog.close();
       if (!submitted) {
         activeQuestions.forEach(q => { delete q.selected; });
@@ -1107,6 +1164,7 @@
 
     async function submitQuiz() {
       if (submitted || !studentSession || !activeQuestions.length) return;
+      if (retryMode) { checkRetry(); return; }
       submitted = true;
       submitButton.disabled = true;
       submitButton.textContent = "Saving result…";
@@ -1114,18 +1172,16 @@
         const durationSeconds = testStartedAt ? Math.max(0, Math.round((Date.now() - testStartedAt) / 1000)) : 0;
         const data = await apiRequest("/api/quiz/submit", {
           method: "POST",
-          body: JSON.stringify({ set: setPicker.value, durationSeconds, answers: activeQuestions.map(q => ({ set: q.set, number: q.number, choice: q.selected || null })) })
+          body: JSON.stringify({ set: setPicker.value, durationSeconds, negative: document.getElementById("quiz-negative").checked, answers: activeQuestions.map(q => ({ set: q.set, number: q.number, choice: q.selected || null })) })
         });
         const review = new Map(data.review.map(item => [item.set + ":" + item.number, item]));
         activeQuestions.forEach((q, index) => {
           const card = quizHost.children[index];
           const item = review.get(q.set + ":" + q.number);
-          [...card.querySelectorAll(".answer")].forEach(button => {
-            button.disabled = true;
-            if (item && button.dataset.choice === item.correctAnswer) button.classList.add("correct");
-            if (item && button.dataset.choice === item.selected && !item.isCorrect) button.classList.add("incorrect");
-          });
+          if (item) markCard(card, item, item.selected);
         });
+        lastReview = review;
+        stopTimer();
         const result = data.attempt;
         resultsPanel.innerHTML = '<h3>Quiz results · Saved to your account</h3><div class="result-grid">' +
           '<div class="result-item"><strong>' + result.total + '</strong><span>Total questions</span></div>' +
@@ -1133,9 +1189,10 @@
           '<div class="result-item"><strong>' + result.correct + '</strong><span>Correct</span></div>' +
           '<div class="result-item"><strong>' + result.wrong + '</strong><span>Wrong</span></div>' +
           '<div class="result-item"><strong>' + Number(result.percentage).toFixed(1) + '%</strong><span>Percentage</span></div></div>' +
-          '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + result.unanswered + ' · Your result is now stored securely.</p>';
+          '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + result.unanswered + (result.negative ? ' · Score after negative marking: ' + result.score : '') + ' · Your result is now stored securely.</p>';
         resultsPanel.hidden = false;
         retakeButton.hidden = false;
+        retryButton.hidden = result.correct === result.total;
         quizStatus.textContent = "Submission saved successfully.";
         progressDisplay.textContent = result.correct + " correct / " + result.total;
         await loadStudentResults();
@@ -1149,6 +1206,7 @@
       }
     }
     function retakeQuiz() {
+      if (retryMode) { loadSelectedSet(); return; }
       activeQuestions.forEach(q => { delete q.selected; });
       renderQuiz();
       submitButton.disabled = activeQuestions.length === 0;
@@ -1156,6 +1214,7 @@
 
     function loadSelectedSet() {
       const selected = setPicker.value;
+      retryMode = false;
       activeQuestions = questionBank.filter(q => selected === "all" || String(q.set) === selected).map(q => ({...q}));
       renderQuiz();
       if (!activeQuestions.length && questionBank.length) {
@@ -1290,6 +1349,7 @@
     document.getElementById("keep-answering").addEventListener("click", () => submitDialog.close());
     document.getElementById("confirm-submit").addEventListener("click", () => { submitDialog.close(); submitQuiz(); });
     retakeButton.addEventListener("click", retakeQuiz);
+    retryButton.addEventListener("click", retryWrong);
     setPicker.addEventListener("change", () => {
       if (questionBank.length) loadSelectedSet();
     });

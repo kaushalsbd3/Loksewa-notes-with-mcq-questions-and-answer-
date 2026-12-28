@@ -231,7 +231,7 @@
   <main class="wrap">
     <div class="stats" aria-label="Study hub contents">
       <div class="stat"><strong>4 core areas</strong><span>Starter note outlines</span></div>
-      <div class="stat"><strong>356 MCQs</strong><span>Civil Engineering · 4 verified sets</span></div>
+      <div class="stat"><strong>355 MCQs</strong><span>Civil Engineering · 4 verified sets</span></div>
       <div class="stat"><strong>Free to use</strong><span>Study at your own pace</span></div>
     </div>
 
@@ -487,7 +487,7 @@
         <div>
           <p class="eyebrow dark">Civil Engineering · Loksewa</p>
           <h2 id="practice-title">MCQ Practice</h2>
-          <p>Set 1 has 73 questions. Set 2 has 99 complete questions (Q59 omitted). Set 3 has 99 complete questions (Q35 omitted because its options are unreadable). Q51 retains its matching table. Set 4 has 85 questions (Q45 omitted because its source options are incomplete). No timer; answers are checked after submission.</p>
+          <p>Set 1 has 73 questions. Set 2 has 99 complete questions (Q59 omitted). Set 3 has 99 complete questions (Q35 omitted because its options are unreadable). Q51 retains its matching table. Set 4 has 84 unique questions (Q45 omitted because its source options are incomplete; Q77 duplicates Set 3 Q68). No timer; answers are checked after submission.</p>
         </div>
       </div>
       <div class="quiz-panel">
@@ -497,8 +497,8 @@
             <option value="1">Set 1 · 73 questions</option>
             <option value="2">Set 2 · 99 questions (Q59 omitted)</option>
             <option value="3">Set 3 · 99 questions (Q35 omitted)</option>
-            <option value="4">Set 4 · 85 questions (Q45 omitted)</option>
-            <option value="all">All available questions · 356</option>
+            <option value="4">Set 4 · 84 unique questions (Q45 and duplicate Q77 omitted)</option>
+            <option value="all">All available questions · 355</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
         </div>
@@ -764,7 +764,7 @@
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
         setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions (Q59 omitted)";
         setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions (Q35 omitted)";
-        setPicker.options[3].textContent = "Set 4 · " + counts[3] + " questions (Q45 omitted)";
+        setPicker.options[3].textContent = "Set 4 · " + counts[3] + " unique questions (Q45 and duplicate Q77 omitted)";
         setPicker.options[4].textContent = "All available questions · " + parsedTotal;
         setPicker.value = "1";
         loadSelectedSet();

@@ -348,7 +348,7 @@ async function handleApi(request, env) {
     return json({attempts:result.results || []});
   }
   if (path.startsWith("/api/assignments") || path.startsWith("/api/admin/assignments")) return handleAssignments(request, env, url, { json, sameOrigin, requireAdmin, sha256 });
-  if (path === "/api/notices" || /^\/api\/admin\/(notices|questions|explanations|marks\.csv|quiz\.csv)/.test(path)) return handleFeatures(request, env, url, { json, sameOrigin, requireAdmin });
+  if (path === "/api/notices" || /^\/api\/admin\/(notices|questions|explanations|all-marks\.csv|marks\.csv|quiz\.csv)/.test(path)) return handleFeatures(request, env, url, { json, sameOrigin, requireAdmin });
   return json({error:"API endpoint not found."},404);
 }
 export default {

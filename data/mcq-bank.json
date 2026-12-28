@@ -1,9 +1,9 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "generatedAt": "2026-12-28T02:49:00.455Z",
+  "generatedAt": "2026-12-28T02:49:47.685Z",
   "setCounts": [
     73,
-    0,
+    99,
     0,
     0
   ],
@@ -881,6 +881,1194 @@
         "1.8 times the hole diameter",
         "1.9 times the hole diameter",
         "1.7 times the hole diameter"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 1,
+      "text": "Plaster of Paris is obtained by calcining",
+      "options": [
+        "Bauxite",
+        "Gypsum",
+        "Kankar",
+        "Lime stone"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 2,
+      "text": "For the manufacture of Portland cement the proportions of raw material used are",
+      "options": [
+        "Lime 63%; silica 22%; other ingredients 15%",
+        "Silica 63%; lime 22%; other ingredient 15%",
+        "Silica 40%; lime 40%; other ingredients 40%",
+        "Silica 70%; lime 20%; other ingredients 20%"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 3,
+      "text": "To retard the initial setting time of cement, the compound responsible is",
+      "options": [
+        "Tri-calcium silicate",
+        "Di-calcium silicate",
+        "Gypsum",
+        "Tri-calcium aluminate"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 4,
+      "text": "Quick setting cement is produced by adding",
+      "options": [
+        "Less amount of gypsum is very fine powdered form",
+        "More amount of gypsum is very fine powdered form",
+        "Aluminium sulphate in very fine powdered form",
+        "Pozzolana in very fine powdered form"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 5,
+      "text": "If P is the percentage of water required for normal consistency, water to be added for determination of initial setting time is",
+      "options": [
+        "0.70 P",
+        "0.75 P",
+        "0.80 P",
+        "0.85 P"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 6,
+      "text": "Pick up the correct statement from the following",
+      "options": [
+        "Adding 5% to 6% moisture content by weight, increases the volume of dry sand from 18% to 38%",
+        "The bulking of fine is more than that of coarse sand",
+        "If the percentage constant of moisture exceeds 10% increase in bulk of sand starts decreasing",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 7,
+      "text": "Strength of cement concrete primarily depends upon",
+      "options": [
+        "Quality of water",
+        "Quantity of aggregate",
+        "Quantity of cement",
+        "Water-cement ratio"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 8,
+      "text": "The most valuable timber may be obtained from",
+      "options": [
+        "Chir",
+        "Shisham",
+        "Sal",
+        "Teak"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 9,
+      "text": "The timber having maximum resistance against white ants is obtained from",
+      "options": [
+        "Chir",
+        "Shisham",
+        "Sal",
+        "Teak"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 10,
+      "text": "Due to attack of dry rot, the timber",
+      "options": [
+        "Cracks",
+        "Shrinks",
+        "Reduces to powder",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 11,
+      "text": "The detention period in a septic tank is assumed to be",
+      "options": [
+        "20 minutes",
+        "25 minutes",
+        "30 minutes",
+        "None of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 12,
+      "text": "The inspection pit or chamber is a manhole provided in a base drainage system",
+      "options": [
+        "At every change of direction",
+        "At every change of gradient",
+        "At every 30 m intervals",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 13,
+      "text": "The value of \"C\" of Indian type W.C shown in the figure below is\n\n\n\nFig. (PDF p. 9): Indian type W.C. cross-section with dimensions A, B, C",
+      "options": [
+        "400 mm",
+        "450 mm",
+        "500 mm",
+        "550 mm"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 14,
+      "text": "The diameter of a domestic sewer pipe laid at gradient 1 in 100 is recommended",
+      "options": [
+        "100 mm",
+        "150 mm",
+        "200 mm",
+        "175 mm"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 15,
+      "text": "Pick up the incorrect statement from the following",
+      "options": [
+        "Lead is the average horizontal straight distance between the borrow pit and the place of spreading soil",
+        "The lead is calculated for each block of the excavated area",
+        "The unit of lead is 50 m for a distance up to 500 m",
+        "The unit of lead is 1 km where the lead exceeds 2 km"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 16,
+      "text": "What will be the area of cross-section if width of formation is B, the height of the embankment is d and side slope is S:1, for a highway with no transverse slope?",
+      "options": [
+        "Bd + Sd2",
+        "B + d + Sd",
+        "B × d − Sd1/2",
+        "½ × (Bd + Sd2)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 17,
+      "text": "In the mid-section formula",
+      "options": [
+        "The mean depth is the average of depths of two consecutive sections",
+        "The area of mid-sections is calculated by using mean depth",
+        "The volume of the earth work is calculated by multiplying the mid-section area by the distance between the two sections",
+        "All of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 18,
+      "text": "The ground surface slopes 1 in 50 along a proposed railway embankment 150 m in length. The height of the embankment at zero chainage is 0.5 m, the width is 11 m and side slopes 2:1. If the falling gradient of the embankment is 1 in 150, the quantity of the earthwork calculated by prismoidal formula is",
+      "options": [
+        "3250 m",
+        "3225 m",
+        "3275 m",
+        "None of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 19,
+      "text": "A cement concrete road is 1000 m long, 8 m wide and 15 cm thick over the sub-base of 10 cm thick gravel. The box cutting in road crust is",
+      "options": [
+        "500 m3",
+        "1000 m3",
+        "1500 m3",
+        "2000 m3"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 20,
+      "text": "Berms are provided in canal if these are",
+      "options": [
+        "Fully in excavation",
+        "Partially in excavation and partially in embankment",
+        "Fully in embankment",
+        "All of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 21,
+      "text": "The main principle of surveying is to work",
+      "options": [
+        "from part to the whole",
+        "from whole to the part",
+        "from higher level to the lower level",
+        "from lower level to higher level"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 22,
+      "text": "In case of a direct Vernier scale",
+      "options": [
+        "Graduations increase in opposite direction in which graduations of the main scale increase",
+        "Smallest division is longer than smallest division of the main scale",
+        "Graduations increase in the same direction in which graduations of the main scale increase",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 23,
+      "text": "The slope correction for a length of 30 m along a gradient of 1 in 20 is",
+      "options": [
+        "3.75 cm",
+        "0.375 cm",
+        "37.5 cm",
+        "2.75 cm"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 24,
+      "text": "Correction per chain length of 100 links along a slope having a rise of 1 unit in n horizontal units is",
+      "options": [
+        "100/n2",
+        "100/n",
+        "100 n2",
+        "100/n3"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 25,
+      "text": "In chain surveying field work is limited to",
+      "options": [
+        "Linear measurements only",
+        "Angular measurements only",
+        "Both linear and angular measurements",
+        "All options are correct"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 26,
+      "text": "If the chain line which runs along N-S direction is horizontal and the ground in E-W direction is slopping",
+      "options": [
+        "It is possible to set offsets correctly on east side",
+        "It is possible to set offsets correctly on east side",
+        "It is not possible to set offsets correctly on west side",
+        "It is possible to set offsets correctly on both sides"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 27,
+      "text": "The conventional sign shown in the figure below represents a\n\n\n\nFig. (PDF p. 11): Conventional sign — railway line crossing over road",
+      "options": [
+        "Bridge carrying railway below road",
+        "Bridge carrying road below railway",
+        "Bridge carrying road and railway at the same level",
+        "A level crossing"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 28,
+      "text": "The real image of an object formed by the objective must lie",
+      "options": [
+        "In the plane of cross hairs",
+        "At the center of the telescope",
+        "At the optical center of the eye piece",
+        "Anywhere inside the telescope"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 29,
+      "text": "A relatively fixed point of known elevation above datum is called",
+      "options": [
+        "Bench mark",
+        "Datum point",
+        "Reduced level",
+        "Reference point"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 30,
+      "text": "For true difference in elevations between two points A and B the level must be set up",
+      "options": [
+        "At any point between A and B",
+        "At the exact mid-point of A and B",
+        "Near the point A",
+        "Near the point B"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 31,
+      "text": "The property of a soil which permits water to percolate through it, is called",
+      "options": [
+        "Moisture content",
+        "Permeability",
+        "Capillarity",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 32,
+      "text": "If the specific gravity and voids in soil sample are G and e respectively, the hydraulic gradient i, is",
+      "options": [
+        "(G − 1)/(1 + e)",
+        "(G + 1)/(1 − e)",
+        "(1 − G)/(1 + e)",
+        "(1 + G)/(1 + e)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 33,
+      "text": "The shear strength in plastic undrained clay, is due to",
+      "options": [
+        "Inter-granular friction",
+        "Internal friction",
+        "Cohesion",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 34,
+      "text": "The Mohr's straight theory is based on the following fact",
+      "options": [
+        "Material fails essentially by shear",
+        "Ultimate strength of the material is determined by the stress in the plane of slip",
+        "Failure criterion is independent of the intermediate principal stress",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 35,
+      "text": "To avoid an interruption in the flow of a siphon, an air vessel is provided",
+      "options": [
+        "At the inlet",
+        "At the outlet",
+        "At the summit",
+        "At any point between the inlet and outlet"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 36,
+      "text": "The line of action of the buoyant force acts through the centroid of the",
+      "options": [
+        "Submerged body",
+        "Volume of the floating body",
+        "Volume of the fluid vertically above the body",
+        "Displaced volume of the fluid"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 37,
+      "text": "The time oscillation of a floating body with increase in metacentric height will be",
+      "options": [
+        "Same",
+        "Higher",
+        "Lower",
+        "Lower/higher depending weight of body"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 38,
+      "text": "Euler's equation for motion of liquids is based on the assumption that the",
+      "options": [
+        "Flow is streamline",
+        "Flow takes place continuously",
+        "Flow is homogeneous and incompressible",
+        "Flow is turbulent"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 39,
+      "text": "In order to replace a compound pipe by a new pipe, the pipes will be equivalent when following are same for both the pipes",
+      "options": [
+        "Length and flow",
+        "Diameter and flow",
+        "Loss of head and flow",
+        "Length and loss of head"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 40,
+      "text": "Steady flow occurs when",
+      "options": [
+        "Conditions change steadily with time",
+        "Conditions do not change with time at any point",
+        "Conditions are same at adjacent points with time",
+        "Velocity vector at any point remains constant"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 41,
+      "text": "A body is said to be provided optimum amount of streamlining when",
+      "options": [
+        "Friction drag is minimum",
+        "Pressure drag is minimum",
+        "Profile drag (i.e. sum of friction drag and pressure drag) is minimum",
+        "Production of friction and pressure drag is minimum"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 42,
+      "text": "The losses in open channel vary as proportional to",
+      "options": [
+        "Velocity (V)",
+        "V2",
+        "√V",
+        "V3"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 43,
+      "text": "If ρ is density of fluid, then pressure of fluid due to water hammer is direct proportional to",
+      "options": [
+        "ρ",
+        "1/√ρ",
+        "√ρ",
+        "ρ2"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 44,
+      "text": "The hydraulic radius is given by",
+      "options": [
+        "Wetted perimeter divided by area",
+        "Area divide by square of wetted perimeter",
+        "Area divided by wetted perimeter",
+        "Square root of area"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 45,
+      "text": "Pick up the correct sequence of the part of a canal system from the following",
+      "options": [
+        "Head work > distributary canal > minor",
+        "Head works > main canal > branch canal > distributary > minor",
+        "Head works > main canal > branch canal > minor > distributary",
+        "Head works > branch canal > main canal > distributary > minor"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 46,
+      "text": "Which one of the following statements is correct?",
+      "options": [
+        "The canal system and the drainage system are complementary",
+        "The canal system runs on ridges, gets divided into smaller channels and spreads its water on the land",
+        "The drainage system runs along the lowest line, collects drainage water from the slopes and joins the main stream",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 47,
+      "text": "If L is the length of vehicles in meters, C is the clear distance between two consecutive vehicles (stopping sight distance), V is the speed of vehicles in km per hour, the maximum number N of vehicles/hour is",
+      "options": [
+        "N = 1000V / (L + C)",
+        "N = (L + C) / 1000V",
+        "N = 1000L / (C + V)",
+        "N = 1000C / (L + C)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 48,
+      "text": "If n is the length of a rail in meters, the number of sleepers per rail length generally varies from",
+      "options": [
+        "n to (n+2)",
+        "(n+2) to (n+4)",
+        "(n+3) to (n+6)",
+        "(n+4) to (n+5)"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 49,
+      "text": "The density of population over 40 hectares is 250/hectare. If water supply demand per day is 200 liters and sewage discharge is 80% of water supply, the sewage flow in sewers of separate system is",
+      "options": [
+        "0.05552 cumec",
+        "0.05554 cumec",
+        "0.05556 cumec",
+        "0.05558 cumec"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 50,
+      "text": "Before discharging the foul sewage into rivers, it is generally treated by",
+      "options": [
+        "Screening",
+        "Sedimentation",
+        "Oxidation",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 51,
+      "text": "The ratio of lateral strain to axial strain of a homogeneous material is known",
+      "options": [
+        "Yield ratio",
+        "Hooke's ratio",
+        "Poisson's ratio",
+        "Plastic ratio"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 52,
+      "text": "The normal and tangential components of stress on an inclined plane through θ° to the direction of the force will be equal if θ is",
+      "options": [
+        "45°",
+        "30°",
+        "60°",
+        "90°"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 53,
+      "text": "The locus of the end point of the resultant of the normal and tangential components of the stress on an inclined plane is",
+      "options": [
+        "Circle",
+        "Parabola",
+        "Ellipse",
+        "Straight line"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 54,
+      "text": "Principal planes are subjected to",
+      "options": [
+        "Normal stresses only",
+        "Tangential stresses only",
+        "Normal stresses as well as tangential stresses",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 55,
+      "text": "The strain energy due to volumetric strain",
+      "options": [
+        "is directly proportional to the volume",
+        "is directly proportional to the square of exerted pressure",
+        "is inversely proportional to Bulk modulus",
+        "all options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 56,
+      "text": "A simply supported beam carries a varying load from zero at one end and w at the other end. If the length of the beam is a, the shear force will be zero at a distance x from least loaded point where x is",
+      "options": [
+        "a/2",
+        "a/3",
+        "a/√3",
+        "(a√3)/2"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 57,
+      "text": "For a strongest rectangular beam cut from a circular log, the ratio of the width and depth is",
+      "options": [
+        "0.303",
+        "0.404",
+        "0.505",
+        "0.707"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 58,
+      "text": "The maximum magnitude of shear stress due to shear force F on a rectangular section of area A at the neutral axis is",
+      "options": [
+        "F/A",
+        "F/2A",
+        "3F/2A",
+        "2F/3A"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 60,
+      "text": "A cantilever of length 2 cm and depth 10 cm tapers in plan from a width 24 cm to zero at its free end. If the modulus of elasticity of the material is 106 N/mm2, the deflection of the free end is",
+      "options": [
+        "2 mm",
+        "3 mm",
+        "4 mm",
+        "Insufficient data"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 61,
+      "text": "A truss containing j joints and m members will be a simple truss if",
+      "options": [
+        "m = 2j − 3",
+        "j = 2m − 3",
+        "m = 3j − 2",
+        "j = 3m − 2"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 62,
+      "text": "In the truss shown in the figure below, the force in member BC is\n\n\n\nFig. (PDF p. 15): Cantilever truss ABCDE with 100 t downward load at B and 30° angle at C",
+      "options": [
+        "100 t compressive",
+        "100 t tensile",
+        "Zero",
+        "Indeterminate"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 63,
+      "text": "A concrete having a slump of 6.5 cm is said to be",
+      "options": [
+        "Dry",
+        "Earth moist",
+        "Semi-plastic",
+        "Plastic"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 64,
+      "text": "Concrete is unsuitable for compaction by a vibrator if it is",
+      "options": [
+        "Dry",
+        "Earth moist",
+        "Semi-plastic",
+        "Plastic"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 65,
+      "text": "The increased cohesiveness of concrete, makes it",
+      "options": [
+        "Less liable to segregation",
+        "More liable to segregation",
+        "More liable to bleeding",
+        "More liable for surface scaling in frosty weather"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 66,
+      "text": "After casting, an ordinary cement concrete on drying",
+      "options": [
+        "Expands",
+        "Either expands or shrinks",
+        "Shrinks",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 67,
+      "text": "To obtain cement dry powder lime stones and shales or their slurry is burnt in a rotary kiln at a temperature between",
+      "options": [
+        "1100°C and 1200°C",
+        "1200°C and 1300°C",
+        "1300°C and 1400°C",
+        "1400°C and 1500°C"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 68,
+      "text": "The minimum percentage of chemical ingredient of cement is that of",
+      "options": [
+        "Magnesium oxide",
+        "Iron oxide",
+        "Alumina",
+        "Lime"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 69,
+      "text": "Pick up the correct proportions of chemical ingredients of cement",
+      "options": [
+        "Lime: Silica: Alumina: Iron oxide = 63:22:6:3",
+        "Silica: Lime: Alumina: Iron oxide = 63:22:6:3",
+        "Alumina: Silica: Lime: Iron oxide = 63:22:6:3",
+        "Iron oxide: Alumina: Silica: Lime = 63:22:6:3"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 70,
+      "text": "Pick up the correct statement from the following",
+      "options": [
+        "Lime in excess, causes the cement to expand and disintegrate",
+        "Silica in excess, causes the cement to set slowly",
+        "Alumina in excess, reduces the strength of the cement",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 71,
+      "text": "For an ordinary Portland cement",
+      "options": [
+        "Residual does not exceed 10% when sieved through IS Sieve No. 9",
+        "Soundness varies from 5 to 10 mm",
+        "Initial setting time is not less than 30 minutes",
+        "Compressive stress after 7 days, is not less than 175 kg/cm2"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 72,
+      "text": "The commercial name of white and colored cement in India is",
+      "options": [
+        "Colocrete",
+        "Rainbow cement",
+        "Silvicrete",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 73,
+      "text": "Inert material of a cement concrete mix is",
+      "options": [
+        "Water",
+        "Cement",
+        "Aggregate",
+        "None of these"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 74,
+      "text": "According to IS: 382-1963, a good aggregate should be",
+      "options": [
+        "Chemically inert",
+        "Sufficiently strong",
+        "Hard and durable",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 75,
+      "text": "An aggregate is known as cyclopean aggregate if its size is more than",
+      "options": [
+        "4.75 mm",
+        "30 mm",
+        "60 mm",
+        "75 mm"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 76,
+      "text": "The bulk density of aggregates does not depend upon",
+      "options": [
+        "Size and shape of aggregates",
+        "Specific gravity of aggregates",
+        "Grading of aggregates",
+        "Size and shape of the container"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 77,
+      "text": "The aggregate containing moisture in pores and having its surface dry is known as",
+      "options": [
+        "Moist aggregates",
+        "Very dry aggregates",
+        "Dry aggregates",
+        "Saturated surface dry aggregate"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 78,
+      "text": "If 20 kg of coarse aggregate is sieved through 80 mm, 40 mm, 20 mm, 10 mm, 4.75 mm, 2.36 mm, 1.18 mm, 600 micron, 300 micron, and 150 micron standard sieves and the weights retained are 0 kg, 2 kg, 8 kg, 6 kg, 4 kg, respectively, the fineness modulus of the aggregate lies in the range of",
+      "options": [
+        "6.85 - 7.10",
+        "7.20 - 7.45",
+        "7.50 - 7.75",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 79,
+      "text": "Pick up the correct statement from the following",
+      "options": [
+        "Gypsum in cement decreases the setting time",
+        "The first compound of cement which reacts with water is C2S",
+        "Bulking of sand is less when its particles are fine",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 80,
+      "text": "The datum temperature for maturity by Plowman, is",
+      "options": [
+        "23°C",
+        "0°C",
+        "−5.6°C",
+        "−11.7°C"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 81,
+      "text": "Minimum spacing between horizontal parallel reinforcement of different sizes should not be less than",
+      "options": [
+        "One diameter of thinner bar",
+        "One diameter of thicker bar",
+        "Sum of the diameters of thinner and thicker bars",
+        "Twice the diameter of thinner bar"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 82,
+      "text": "The minimum thickness of the cover at the end of a reinforcing bar should not be less than twice the diameter of the bar subject to a minimum of",
+      "options": [
+        "10 mm",
+        "15 mm",
+        "20 mm",
+        "25 mm"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 83,
+      "text": "The width of the flange of a T-beam, which may be considered to act effectively with the rib depends upon",
+      "options": [
+        "Breadth of the rib",
+        "Overall thickness of the rib",
+        "Center to center distance between T-beams",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 84,
+      "text": "In a single reinforced beam, if the permissible stress in concrete reaches earlier than that in steel, the beam section is called",
+      "options": [
+        "Under-reinforced section",
+        "Over reinforced section",
+        "Economic section",
+        "Critical section"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 85,
+      "text": "Pick up the incorrect statement from the following. Tensile reinforcement bars of a rectangular beam",
+      "options": [
+        "Are curtailed if not required to resist the bending moment",
+        "Are bent up at suitable places to serve as shear reinforcement",
+        "Are bent down at suitable places to serve as shear reinforcement",
+        "Are maintained at bottom to provide at least local bond stress"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 86,
+      "text": "A part of the slab may be considered as the flange of the T-beam if",
+      "options": [
+        "Flange has adequate reinforcement transverse to beam",
+        "It is built integrally with the beam",
+        "It is effectively bonded together with the beam",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 87,
+      "text": "Though the effective depth of a T-beam is the distance between the top compression edge to the center of the tensile reinforcement for heavy loads it is taken as",
+      "options": [
+        "1/8th of span",
+        "1/10th of span",
+        "1/12th of span",
+        "1/16th of span"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 88,
+      "text": "For the design of a simply supported T-beam the ratio of the effective span to the overall depth of the beam is limited to",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 89,
+      "text": "The width of the rib of a T-beam is generally kept between",
+      "options": [
+        "1/7 to 1/3 of rib depth",
+        "1/3 to 1/2 of rib depth",
+        "1/2 to 3/4 of rib depth",
+        "1/3 to 2/3 of rib depth"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 90,
+      "text": "The neutral axis of a T-beam exists",
+      "options": [
+        "Within the flange",
+        "At the bottom edge of the slab",
+        "Below the slab",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 91,
+      "text": "As per Indian Standards, rolled steel beam sections are classified into",
+      "options": [
+        "Two series",
+        "Three series",
+        "Four series",
+        "Five series"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 92,
+      "text": "The channels get twisted symmetrically with regard to its axis",
+      "options": [
+        "Parallel to flanges",
+        "Parallel to web",
+        "Perpendicular to flanges",
+        "Perpendicular to web"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 93,
+      "text": "Bulb angles are used in",
+      "options": [
+        "Column building",
+        "Bridge building",
+        "Ship building",
+        "Water tank building"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 94,
+      "text": "Live load",
+      "options": [
+        "Varies in magnitude",
+        "Varies in position",
+        "Is expressed as uniformly distributed load",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 95,
+      "text": "The permissible stress, to which a structural member can be subjected to, is known as",
+      "options": [
+        "Bearing stress",
+        "Working stress",
+        "Tensile stress",
+        "Compressive stress"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 2,
+      "number": 96,
+      "text": "The ratio of longitudinal stress to strain within elastic limit is known as",
+      "options": [
+        "Modulus elasticity",
+        "Shear modulus of elasticity",
+        "Bulk modulus of elasticity",
+        "Tangent modulus of elasticity"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 97,
+      "text": "Poisson's ratio for steel within elastic limit ranges from",
+      "options": [
+        "0.15 to 0.20",
+        "0.25 to 0.24",
+        "0.25 to 0.33",
+        "0.33 to 0.35"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 98,
+      "text": "Diameter of a rivet hole is made larger than the diameter of the rivet by",
+      "options": [
+        "1.0 mm for rivet diameter upto 12 mm",
+        "1.5 mm for rivet diameter exceeding 25 mm",
+        "2.0 mm for rivet diameter over 25 mm",
+        "none of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 99,
+      "text": "An imaginary line along which rivets are placed is known as",
+      "options": [
+        "Rivet line",
+        "Scrieve line",
+        "Backline",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 2,
+      "number": 100,
+      "text": "The main type of butt joints is a double cover",
+      "options": [
+        "Shear riveted joint",
+        "Chain riveted joint",
+        "Zig-zag riveted joint",
+        "All options are correct"
       ],
       "answer": "d"
     }

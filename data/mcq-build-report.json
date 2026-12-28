@@ -3,7 +3,7 @@
   "extractedQuestionCount": 355,
   "setCounts": [
     73,
-    0,
+    99,
     0,
     0
   ],
@@ -13,8 +13,9 @@
     99,
     84
   ],
-  "publishedCount": 73,
-  "generatedAt": "2026-12-28T02:49:00.455Z",
+  "publishedCount": 172,
+  "set2Note": "Set 2 Q59 is withheld because the uploaded DOCX only contains option (c) and does not provide the other three options.",
+  "generatedAt": "2026-12-28T02:49:47.685Z",
   "incompleteCount": 8,
   "incompleteSamples": [
     {

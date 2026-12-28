@@ -16,7 +16,7 @@
   "publishedCount": 400,
   "set2Note": "The scanned source Q59 was incomplete; a new CDC-aligned question fills Q59 in the published bank.",
   "set3Note": "The scanned source Q35 had unreadable options; a new CDC-aligned question fills Q35 in the published bank.",
-  "set4Note": "All 84 unique questions in the prior published Set 4 bank are retained; 16 new CDC-aligned questions bring the set to 100.",
+  "set4Note": "All 84 questions from the prior published Set 4 bank are retained; 16 new questions fill the missing slots and extend the sequence to Q100.",
   "generatedAt": "2026-12-28T00:00:00.000Z",
   "incompleteCount": 4,
   "incompleteSamples": [
@@ -47,7 +47,7 @@
   "notes": [
     "All 355 questions in the previous published bank are retained unchanged.",
     "45 new CDC-aligned questions complete four sets of exactly 100 questions each.",
-    "Set 2 Q59 and Set 3 Q35 fill previously missing slots; Set 1 receives Q74-Q100; Set 4 receives Q87-Q102.",
+    "Set 4 receives 16 new questions: two fill missing number slots and 14 are numbered Q87-Q100.",
     "New questions align with the CDC Secondary Level Curriculum 2078 Grade 11-12 Civil Engineering disciplinary subjects."
   ]
 }

@@ -208,14 +208,25 @@
     .quiz-panel:not(.quiz-started) .quiz-actions,
     .quiz-panel:not(.quiz-started) #quiz-results,
     .quiz-panel:not(.quiz-started) .quiz-source { display: none !important; }
-    .quiz-panel:not(.quiz-started) #start-test { display: flex; min-width: 190px; margin: 12px auto; }
-    .quiz-set-choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; width: 100%; }
-    .quiz-set-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 70px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-    .quiz-set-choice strong { font-size: 14px; }
-    .quiz-set-choice span { color: var(--muted); font-size: 12px; }
-    .quiz-set-choice.is-selected { border: 2px solid var(--blue, #3157d5); background: #f0f4ff; box-shadow: 0 0 0 2px #3157d51a; }
+    .quiz-panel:not(.quiz-started) #start-test { display: none; min-width: 220px; margin: 22px auto 4px; padding: 14px 28px; font-size: 16px; }
+    .quiz-panel:not(.quiz-started).has-selected-set #start-test { display: flex; }
+    .quiz-set-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: 100%; }
+    .quiz-set-choice { position: relative; display: flex; min-height: 154px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px; overflow: hidden; border: 1px solid #dce5f2; border-radius: 18px; background: linear-gradient(145deg,#fff 0%,#f7f9ff 100%); color: #17233b; text-align: left; cursor: pointer; font: inherit; transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+    .quiz-set-choice::after { position: absolute; right: -28px; bottom: -58px; width: 130px; height: 130px; border: 1px solid rgb(49 87 213 / 10%); border-radius: 50%; box-shadow: 0 0 0 18px rgb(49 87 213 / 3%),0 0 0 36px rgb(49 87 213 / 2%); content: ""; pointer-events: none; }
+    .quiz-set-choice:hover { transform: translateY(-3px); border-color: #9aaddd; box-shadow: 0 12px 28px rgb(31 55 104 / 9%); }
+    .quiz-set-choice:focus-visible { outline: 3px solid #7895ec; outline-offset: 3px; }
+    .quiz-set-choice .set-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .quiz-set-choice .set-card-number { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #edf2ff; color: #3157d5; font-size: 13px; font-weight: 900; }
+    .quiz-set-choice .set-card-check { color: #3157d5; font-size: 20px; font-weight: 900; opacity: 0; }
+    .quiz-set-choice .set-card-copy { display: grid; gap: 4px; }
+    .quiz-set-choice strong { color: #17233b; font-size: clamp(18px,2vw,22px); letter-spacing: -.025em; }
+    .quiz-set-choice span { color: #64748b; font-size: 13px; }
+    .quiz-set-choice.is-selected { border: 2px solid #3157d5; background: linear-gradient(145deg,#eef3ff 0%,#f8faff 100%); box-shadow: 0 0 0 3px rgb(49 87 213 / 9%),0 14px 30px rgb(49 87 213 / 10%); }
+    .quiz-set-choice.is-selected .set-card-number { background: #3157d5; color: #fff; }
+    .quiz-set-choice.is-selected .set-card-check { opacity: 1; }
+    .quiz-set-choice:last-child { grid-column: 1 / -1; min-height: 116px; flex-direction: row; align-items: center; }
     .quiz-set-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
-    @media (max-width: 720px) { .quiz-set-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } .quiz-set-choice:last-child { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .quiz-set-choices { grid-template-columns: 1fr; gap: 12px; } .quiz-set-choice,.quiz-set-choice:last-child { min-height: 128px; grid-column: auto; padding: 19px; } }
     .quiz-panel:not(.quiz-started) .quiz-toolbar label[for="quiz-set"],
     .quiz-panel:not(.quiz-started) #quiz-set { display: inline-flex; }
     .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
@@ -850,11 +861,11 @@
       <div class="quiz-panel">
         <div class="quiz-toolbar">
           <div class="quiz-set-choices" role="group" aria-label="Choose a question set">
-            <button class="quiz-set-choice is-selected" type="button" data-quiz-set="1" aria-pressed="true"><strong>Set 1</strong><span>73 questions</span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><strong>Set 2</strong><span>99 questions</span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><strong>Set 3</strong><span>99 questions</span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><strong>Set 4</strong><span>84 unique questions</span></button>
-            <button class="quiz-set-choice" type="button" data-quiz-set="all" aria-pressed="false"><strong>All Sets</strong><span>355 questions</span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="1" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">01</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 1</strong><span>73 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">02</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 2</strong><span>99 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">03</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 3</strong><span>99 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">04</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 4</strong><span>84 unique practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="all" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">ALL</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>All Sets</strong><span>355 questions · Complete practice bank</span></span></button>
           </div>
           <select id="quiz-set" class="quiz-set-native" aria-hidden="true" tabindex="-1">
             <option value="1">Set 1 · 73 questions</option>
@@ -1402,21 +1413,25 @@
     document.getElementById("confirm-submit").addEventListener("click", () => { submitDialog.close(); submitQuiz(); });
     retakeButton.addEventListener("click", retakeQuiz);
     retryButton.addEventListener("click", retryWrong);
+    let userSelectedQuizSet = false;
     function syncSetChoiceButtons() {
       document.querySelectorAll("[data-quiz-set]").forEach(button => {
-        const selected = button.dataset.quizSet === setPicker.value;
+        const selected = userSelectedQuizSet && button.dataset.quizSet === setPicker.value;
         button.classList.toggle("is-selected", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
+      document.querySelector(".quiz-panel")?.classList.toggle("has-selected-set", userSelectedQuizSet);
     }
     document.querySelectorAll("[data-quiz-set]").forEach(button => {
       button.addEventListener("click", () => {
+        userSelectedQuizSet = true;
         setPicker.value = button.dataset.quizSet;
         syncSetChoiceButtons();
         if (questionBank.length) loadSelectedSet();
       });
     });
     setPicker.addEventListener("change", () => {
+      userSelectedQuizSet = true;
       syncSetChoiceButtons();
       if (questionBank.length) loadSelectedSet();
     });

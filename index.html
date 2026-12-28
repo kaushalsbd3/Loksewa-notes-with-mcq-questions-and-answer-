@@ -1352,6 +1352,13 @@
 
     function loadSelectedSet() {
       const selected = setPicker.value;
+      if (!testMode) {
+        document.querySelector('.quiz-panel').classList.remove('quiz-started');
+        submitted = false;
+        submitButton.disabled = true;
+        retakeButton.hidden = true;
+        retryButton.hidden = true;
+      }
       retryMode = false;
       activeQuestions = questionBank.filter(q => String(q.set) === selected).map(q => ({...q}));
       activeQuestions.forEach(q => { delete q.selected; });

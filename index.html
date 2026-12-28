@@ -235,6 +235,8 @@
     .nav-links { gap: 28px; }
     .nav-links a { font-size: 14px; }
     .nav-links .nav-cta { padding: 10px 17px; border-radius: 11px; box-shadow: 0 5px 14px rgb(49 87 213 / 18%); }
+    .nav-links .nav-auth { padding: 9px 15px; border: 1px solid #3157d5; border-radius: 11px; background: #fff; color: #2446b8; font-weight: 800; white-space: nowrap; }
+    .nav-links .nav-auth:hover, .nav-links .nav-auth:focus-visible { background: #edf2ff; color: #17358f; }
     .hero { padding: clamp(58px,8vw,100px) 0; background: radial-gradient(circle at 82% 22%,rgb(73 105 213 / 36%),transparent 28%), linear-gradient(120deg,#14264d 0%,#1b3672 58%,#3157a5 100%); }
     .hero::after { border-color: rgb(255 255 255 / 10%); }
     .hero-inner { grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); gap: clamp(30px,6vw,76px); }
@@ -392,6 +394,7 @@
         <a href="#notes" data-page-target="notes">Study notes</a>
         <a href="#civil-library" data-page-target="civil-library">7th level Civil</a>
         <a class="nav-cta" href="#practice" data-page-target="practice">Practice MCQs</a>
+        <a class="nav-auth" id="header-auth-link" href="#practice" data-page-target="practice" aria-label="Sign in to your student account">Sign in</a>
       </nav>
     </div>
   </header>
@@ -1080,6 +1083,11 @@
     }
     function setStudentSession(student) {
       studentSession = student || null;
+      const headerAuthLink = document.getElementById("header-auth-link");
+      if (headerAuthLink) {
+        headerAuthLink.textContent = studentSession ? "My account" : "Sign in";
+        headerAuthLink.setAttribute("aria-label", studentSession ? "Open your student account" : "Sign in to your student account");
+      }
       document.getElementById("auth-forms").hidden = !!studentSession;
       document.getElementById("student-session").hidden = !studentSession;
       if (studentSession) {
@@ -1174,6 +1182,10 @@
     pageLinks.forEach(link => link.addEventListener("click", event => {
       event.preventDefault();
       showPage(link.dataset.pageTarget);
+      if (link.id === "header-auth-link" && !studentSession) {
+        const emailField = document.querySelector("#login-form input[name=email]");
+        if (emailField) emailField.focus({ preventScroll: true });
+      }
     }));
     window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));
     const initialPage = location.hash.slice(1);

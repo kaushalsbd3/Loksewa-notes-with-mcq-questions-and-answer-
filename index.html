@@ -792,6 +792,8 @@
     let activeQuestions = [];
     let submitted = false;
     let testMode = false;
+    let studentSession = null;
+    let testStartedAt = 0;
     const startTestButton = document.getElementById("start-test");
     const exitDialog = document.getElementById("exit-dialog");
     const exitTestButton = document.getElementById("exit-test");
@@ -953,40 +955,49 @@
       document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function submitQuiz() {
-      if (submitted || !activeQuestions.length) return;
+    async function submitQuiz() {
+      if (submitted || !studentSession || !activeQuestions.length) return;
       submitted = true;
-      let correct = 0;
-      let wrong = 0;
-      let unanswered = 0;
-      activeQuestions.forEach((q, index) => {
-        const card = quizHost.children[index];
-        const buttons = [...card.querySelectorAll(".answer")];
-        buttons.forEach((button) => {
-          button.disabled = true;
-          if (button.dataset.choice === q.answer) button.classList.add("correct");
-          if (button.dataset.choice === q.selected && q.selected !== q.answer) button.classList.add("incorrect");
-        });
-        if (!q.selected) unanswered++;
-        else if (q.selected === q.answer) correct++;
-        else wrong++;
-      });
-      const total = activeQuestions.length;
-      const percent = total ? (correct / total * 100).toFixed(1) : "0.0";
-      resultsPanel.innerHTML = '<h3>Quiz results</h3><div class="result-grid">' +
-        '<div class="result-item"><strong>' + total + '</strong><span>Total questions</span></div>' +
-        '<div class="result-item"><strong>' + (total - unanswered) + '</strong><span>Attempted</span></div>' +
-        '<div class="result-item"><strong>' + correct + '</strong><span>Correct</span></div>' +
-        '<div class="result-item"><strong>' + wrong + '</strong><span>Wrong</span></div>' +
-        '<div class="result-item"><strong>' + percent + '%</strong><span>Percentage</span></div></div>' +
-        '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + unanswered + '</p>';
-      resultsPanel.hidden = false;
       submitButton.disabled = true;
-      retakeButton.hidden = false;
-      quizStatus.textContent = "Submission complete · Review the highlighted answers below.";
-      progressDisplay.textContent = correct + " correct / " + total;
+      submitButton.textContent = "Saving result…";
+      try {
+        const durationSeconds = testStartedAt ? Math.max(0, Math.round((Date.now() - testStartedAt) / 1000)) : 0;
+        const data = await apiRequest("/api/quiz/submit", {
+          method: "POST",
+          body: JSON.stringify({ set: setPicker.value, durationSeconds, answers: activeQuestions.map(q => ({ set: q.set, number: q.number, choice: q.selected || null })) })
+        });
+        const review = new Map(data.review.map(item => [item.set + ":" + item.number, item]));
+        activeQuestions.forEach((q, index) => {
+          const card = quizHost.children[index];
+          const item = review.get(q.set + ":" + q.number);
+          [...card.querySelectorAll(".answer")].forEach(button => {
+            button.disabled = true;
+            if (item && button.dataset.choice === item.correctAnswer) button.classList.add("correct");
+            if (item && button.dataset.choice === item.selected && !item.isCorrect) button.classList.add("incorrect");
+          });
+        });
+        const result = data.attempt;
+        resultsPanel.innerHTML = '<h3>Quiz results · Saved to your account</h3><div class="result-grid">' +
+          '<div class="result-item"><strong>' + result.total + '</strong><span>Total questions</span></div>' +
+          '<div class="result-item"><strong>' + result.attempted + '</strong><span>Attempted</span></div>' +
+          '<div class="result-item"><strong>' + result.correct + '</strong><span>Correct</span></div>' +
+          '<div class="result-item"><strong>' + result.wrong + '</strong><span>Wrong</span></div>' +
+          '<div class="result-item"><strong>' + Number(result.percentage).toFixed(1) + '%</strong><span>Percentage</span></div></div>' +
+          '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + result.unanswered + ' · Your result is now stored securely.</p>';
+        resultsPanel.hidden = false;
+        retakeButton.hidden = false;
+        quizStatus.textContent = "Submission saved successfully.";
+        progressDisplay.textContent = result.correct + " correct / " + result.total;
+        await loadStudentResults();
+      } catch (error) {
+        submitted = false;
+        showAuthMessage(error.message, "error");
+        quizStatus.textContent = error.message;
+      } finally {
+        submitButton.textContent = "Submit answers";
+        submitButton.disabled = submitted || !studentSession;
+      }
     }
-
     function retakeQuiz() {
       activeQuestions.forEach(q => { delete q.selected; });
       renderQuiz();
@@ -1005,34 +1016,103 @@
 
     async function initializeQuestionBank() {
       try {
-        quizStatus.textContent = "Loading the question bank…";
-        const response = await fetch("data/mcq-bank.json", { cache: "no-store" });
-        if (!response.ok) throw new Error("The static question bank is not published yet (" + response.status + ").");
-        const bank = await response.json();
-        if (!Array.isArray(bank.questions)) throw new Error("The question bank file has an invalid format.");
-        questionBank = bank.questions.filter(q =>
-          q && Number.isInteger(Number(q.set)) &&
-          typeof q.text === "string" && Array.isArray(q.options) &&
-          q.options.length === 4 && q.options.every(option => String(option).trim()) &&
-          /^[a-d]$/i.test(q.answer)
-        );
+        const session = await apiRequest("/api/me");
+        if (!session.authenticated) {
+          setStudentSession(null);
+          questionBank = []; activeQuestions = [];
+          quizStatus.textContent = "Sign in above to access the question bank.";
+          quizHost.innerHTML = '<p class="feedback">Create a student account or sign in to load the MCQ sets and save your marks.</p>';
+          setPicker.disabled = true;
+          document.getElementById("load-quiz").disabled = true;
+          startTestButton.disabled = true; submitButton.disabled = true;
+          return;
+        }
+        setStudentSession(session.student);
+        const bank = await apiRequest("/api/quiz/questions?set=all");
+        if (!Array.isArray(bank.questions)) throw new Error("The question bank has an invalid format.");
+        questionBank = bank.questions.filter(q => q && Number.isInteger(Number(q.set)) && typeof q.text === "string" && Array.isArray(q.options) && q.options.length === 4 && q.options.every(option => String(option).trim()));
         const counts = [1,2,3,4].map(n => questionBank.filter(q => Number(q.set) === n).length);
-        const parsedTotal = counts.reduce((a,b) => a+b,0);
-        if (counts[0] === 0) throw new Error("No complete Set 1 questions were found in the generated bank.");
-        quizStatus.textContent = parsedTotal + " verified question records loaded · Set counts: " + counts.join(" / ");
+        const total = counts.reduce((a,b) => a+b,0);
+        if (total !== 355) throw new Error("The saved question bank is incomplete. Please contact EducationHub.");
+        quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
         setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions (Q59 omitted)";
         setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions (Q35 omitted)";
         setPicker.options[3].textContent = "Set 4 · " + counts[3] + " unique questions (Q45 and duplicate Q77 omitted)";
-        setPicker.options[4].textContent = "All available questions · " + parsedTotal;
-        setPicker.value = "1";
-        loadSelectedSet();
+        setPicker.options[4].textContent = "All available questions · " + total;
+        setPicker.disabled = false; document.getElementById("load-quiz").disabled = false;
+        setPicker.value = "1"; loadSelectedSet();
       } catch (error) {
         quizStatus.textContent = "Question bank unavailable: " + error.message;
-        quizHost.innerHTML = '<p class="feedback">The question bank could not be loaded. Please refresh after the source document has been processed. The original DOCX remains available below.</p>';
+        quizHost.innerHTML = '<p class="feedback">Could not load the secure question bank. Please refresh and sign in again.</p>';
         submitButton.disabled = true;
       }
     }
+    async function apiRequest(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const response = await fetch(path, { ...options, headers, credentials: "same-origin", cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The request could not be completed.");
+      return data;
+    }
+    function showAuthMessage(message, type = "") {
+      const target = document.getElementById("auth-message");
+      target.textContent = message; target.className = "auth-message" + (type ? " " + type : "");
+    }
+    function setStudentSession(student) {
+      studentSession = student || null;
+      document.getElementById("auth-forms").hidden = !!studentSession;
+      document.getElementById("student-session").hidden = !studentSession;
+      if (studentSession) {
+        document.getElementById("student-name").textContent = studentSession.displayName;
+        document.getElementById("student-email").textContent = studentSession.email;
+        showAuthMessage("Signed in. Your submitted test marks are saved privately to your account.", "success");
+        loadStudentResults();
+      } else {
+        document.getElementById("student-name").textContent = "";
+        document.getElementById("student-email").textContent = "";
+        document.getElementById("my-results").textContent = "Sign in to view your saved test results.";
+      }
+    }
+    async function loadStudentResults() {
+      if (!studentSession) return;
+      const host = document.getElementById("my-results");
+      try {
+        const data = await apiRequest("/api/my-attempts"); host.replaceChildren();
+        if (!data.attempts.length) { const empty = document.createElement("p"); empty.className = "auth-help"; empty.textContent = "No submitted tests yet. Your results will appear here."; host.appendChild(empty); return; }
+        data.attempts.forEach(attempt => {
+          const item = document.createElement("div"); item.className = "my-result";
+          const details = document.createElement("div"); const title = document.createElement("strong");
+          title.textContent = attempt.questionSet === "all" ? "All question sets" : "Set " + attempt.questionSet;
+          const date = document.createElement("p"); date.textContent = new Date(attempt.submittedAt).toLocaleString(); details.append(title,date);
+          const mark = document.createElement("span"); mark.className = "result-mark";
+          mark.textContent = attempt.correct + " / " + attempt.total + " · " + Number(attempt.percentage).toFixed(1) + "%";
+          item.append(details,mark); host.appendChild(item);
+        });
+      } catch (error) { host.textContent = "Could not load your saved results. Please refresh."; }
+    }
+    document.getElementById("register-form").addEventListener("submit", async event => {
+      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button[type=submit]"); button.disabled = true;
+      try {
+        const data = await apiRequest("/api/register", { method:"POST", body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,password:form.elements.password.value}) });
+        form.reset(); setStudentSession(data.student); await initializeQuestionBank();
+      } catch (error) { showAuthMessage(error.message,"error"); } finally { button.disabled = false; }
+    });
+    document.getElementById("login-form").addEventListener("submit", async event => {
+      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button[type=submit]"); button.disabled = true;
+      try {
+        const data = await apiRequest("/api/login", { method:"POST", body:JSON.stringify({email:form.elements.email.value,password:form.elements.password.value}) });
+        form.reset(); setStudentSession(data.student); await initializeQuestionBank();
+      } catch (error) { showAuthMessage(error.message,"error"); } finally { button.disabled = false; }
+    });
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      try { await apiRequest("/api/logout", {method:"POST",body:"{}"}); } catch (error) {}
+      setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();
+      quizHost.innerHTML = '<p class="feedback">Sign in above to access the MCQ question bank.</p>';
+      setPicker.disabled = true; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = true; submitButton.disabled = true;
+      quizStatus.textContent = "Signed out."; showAuthMessage("You have safely signed out.","success");
+    });
 
     document.getElementById("load-quiz").addEventListener("click", loadSelectedSet);
     startTestButton.addEventListener("click", enterTestMode);
@@ -1050,6 +1130,8 @@
     setPicker.addEventListener("change", () => {
       if (questionBank.length) loadSelectedSet();
     });
+    setPicker.disabled = true;
+    document.getElementById("load-quiz").disabled = true;
     initializeQuestionBank();
 
     // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,

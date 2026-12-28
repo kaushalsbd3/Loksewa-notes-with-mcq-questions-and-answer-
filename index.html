@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14264d">
-  <meta name="description" content="Free Loksewa exam preparation notes and multiple-choice practice questions for Nepal.">
-  <title>EducationHub | Loksewa Notes &amp; MCQ Practice</title>
+  <meta name="description" content="EducationHub supports Grade 11 and 12 Civil Engineering learning in Nepal, with CDC-based study resources and supplementary MCQ practice.">
+  <title>EducationHub | Grade 11–12 Civil Engineering</title>
   <style>
     :root {
       color-scheme: light;
@@ -388,6 +388,17 @@
     .practice { scroll-margin-top: 90px; }
     .practice > .section-heading { margin-bottom: 22px; }
     .quiz-panel { padding: clamp(20px,4vw,38px); border: 1px solid #e4e9f2; border-radius: 21px; background: #fff; box-shadow: 0 18px 48px rgb(20 38 77 / 7%); }
+    /* Questions and results remain hidden until Take test is pressed. */
+    .quiz-panel:not(.quiz-started) .quiz-top,
+    .quiz-panel:not(.quiz-started) #quiz-questions,
+    .quiz-panel:not(.quiz-started) .quiz-actions,
+    .quiz-panel:not(.quiz-started) #quiz-results,
+    .quiz-panel:not(.quiz-started) .test-mode-bar { display: none !important; }
+    .quiz-panel:not(.quiz-started) #load-quiz { display: none; }
+    @media (max-width: 720px) {
+      .nav-links { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; white-space: nowrap; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
     .quiz-toolbar { padding: 15px; border: 1px solid #e8edf5; border-radius: 14px; background: #f8faff; }
     .quiz-toolbar label { color: #31446b; }
     .quiz-toolbar select { min-height: 46px; border-color: #dbe3f0; border-radius: 10px; }
@@ -582,7 +593,7 @@
         <div class="profile-intro">
           <p class="eyebrow dark">About the creator</p>
           <h2 id="profile-title">Kaushal Subedi</h2>
-          <p>I created EducationHub to make Loksewa study notes and MCQ practice easier to access.</p>
+          <p>I created EducationHub to support Grade 11 and 12 Civil Engineering learning through accessible study resources and supplementary practice.</p>
         </div>
         <div class="profile-details" aria-label="Creator profile">
           <div class="profile-detail"><span>Location</span><strong>Nawalparasi, Nepal</strong></div>
@@ -1047,8 +1058,10 @@
       if (locked) {
         previousTestSettingStates = testSettingControls.map(control => control.disabled);
         testSettingControls.forEach(control => { control.disabled = true; });
+        document.querySelectorAll("[data-quiz-set]").forEach(button => { button.disabled = true; });
       } else if (previousTestSettingStates) {
         testSettingControls.forEach((control, index) => { control.disabled = previousTestSettingStates[index]; });
+        document.querySelectorAll("[data-quiz-set]").forEach(button => { button.disabled = false; });
         previousTestSettingStates = null;
       }
     }
@@ -1237,10 +1250,8 @@
 
     function redirectToStudentAuth() {
       const accountSection = document.getElementById("student-account");
-      const loginEmail = document.querySelector("#login-form input[name='email']");
-      showAuthMessage("Please sign in or create a student account before starting your test.", "error");
+      showAuthMessage("Please continue with Google sign-in before starting your test.", "error");
       accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.setTimeout(() => loginEmail?.focus({ preventScroll: true }), 450);
     }
 
     async function enterTestMode() {
@@ -1249,16 +1260,19 @@
         redirectToStudentAuth();
         return;
       }
-      if (!activeQuestions.length) {
-        showAuthMessage("Your question set is still loading. Please wait a moment, then tap Take test again.", "error");
-        document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!userSelectedQuizSet) {
+        showAuthMessage("Choose one of the four question sets before starting.", "error");
+        return;
+      }
+      loadSelectedSet();
+      if (activeQuestions.length !== 100) {
+        showAuthMessage("This set does not contain exactly 100 valid questions. The test cannot start until the question bank is corrected.", "error");
         return;
       }
       testMode = true;
       document.querySelector('.quiz-panel').classList.add('quiz-started');
       lockTestSettings(true);
-      testStartedAt = Date.now();
-      startTimer();
+      renderQuiz();
       document.body.classList.add("test-mode");
       window.scrollTo(0, 0);
       try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (error) { /* Immersive layout remains available if fullscreen is blocked. */ }
@@ -1340,11 +1354,13 @@
       const selected = setPicker.value;
       retryMode = false;
       activeQuestions = questionBank.filter(q => String(q.set) === selected).map(q => ({...q}));
-      renderQuiz();
-      if (!activeQuestions.length && questionBank.length) {
-        quizStatus.textContent = "No parsed questions were assigned to Set " + selected + ". The document's set headings need checking.";
-        quizHost.innerHTML = '<p class="feedback">No questions were found in this set. Please choose one of the four sets and try again.</p>';
-      }
+      activeQuestions.forEach(q => { delete q.selected; });
+      quizHost.replaceChildren();
+      resultsPanel.hidden = true;
+      quizStatus.textContent = activeQuestions.length
+        ? "Set " + selected + " selected · " + activeQuestions.length + " questions ready. Tap Take test to begin."
+        : "No valid questions were found in Set " + selected + ".";
+      progressDisplay.textContent = "Set " + selected + " selected";
     }
 
     async function initializeQuestionBank() {
@@ -1366,15 +1382,21 @@
         questionBank = bank.questions.filter(q => q && Number.isInteger(Number(q.set)) && typeof q.text === "string" && Array.isArray(q.options) && q.options.length === 4 && q.options.every(option => String(option).trim()));
         const counts = [1,2,3,4].map(n => questionBank.filter(q => Number(q.set) === n).length);
         const total = counts.reduce((a,b) => a+b,0);
-        if (!total || total !== bank.questions.length) throw new Error("The saved question bank is incomplete. Please contact EducationHub.");
+        const exactSets = [1,2,3,4].every(n => {
+          const rows = questionBank.filter(q => Number(q.set) === n);
+          return rows.length === 100 && new Set(rows.map(q => Number(q.number))).size === 100 && rows.every(q => Number(q.number) >= 1 && Number(q.number) <= 100);
+        });
+        if (!exactSets || total !== bank.questions.length || total !== 400) throw new Error("The saved question bank must contain exactly 100 valid questions in each of the four sets. Please contact EducationHub.");
         quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
         setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions";
         setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions";
         setPicker.options[3].textContent = "Set 4 · " + counts[3] + " questions";
         setPicker.disabled = false; document.getElementById("load-quiz").disabled = false;
-        const requestedSet = ["1","2","3","4"].includes(setPicker.value) ? setPicker.value : "1";
-        setPicker.value = requestedSet; loadSelectedSet();
+        startTestButton.disabled = false;
+        quizHost.replaceChildren();
+        quizStatus.textContent = "400 questions ready · Select one of the four sets, then tap Take test.";
+        progressDisplay.textContent = "No set selected";
       } catch (error) {
         quizStatus.textContent = "Question bank unavailable: " + error.message;
         quizHost.innerHTML = '<p class="feedback">Could not load the secure question bank. Please refresh and sign in again.</p>';
@@ -1554,8 +1576,7 @@
       event.preventDefault();
       showPage(link.dataset.pageTarget);
       if (link.id === "header-auth-link" && !studentSession) {
-        const emailField = document.querySelector("#login-form input[name=email]");
-        if (emailField) emailField.focus({ preventScroll: true });
+        document.getElementById("student-account")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }));
     window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));

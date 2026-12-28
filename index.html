@@ -1586,7 +1586,7 @@
 
     // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
     // name-3.pdf and so on get their own buttons automatically.
-    const isMissing = async (url) => (await fetch(url, { method: "HEAD" })).status === 404;
+    const isMissing = async (url) => !(await fetch(url, { method: "HEAD", cache: "no-store" })).ok;
 
     document.querySelectorAll("a.pdf-button").forEach(async (link) => {
       try {

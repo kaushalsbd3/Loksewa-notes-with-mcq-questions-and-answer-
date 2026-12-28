@@ -291,8 +291,8 @@ export default {
     const rawBase = "https://raw.githubusercontent.com/kaushalsbd3/Loksewa-notes-with-mcq-questions-and-answer-/main/";
     if (path === "/" || path === "/index.html") {
       // Serve the latest committed EducationHub homepage from the repository.
-      let page = await fetch(rawBase + "index.html", { method: request.method });
-      if (!page.ok) page = await env.ASSETS.fetch(new Request(new URL("/", url), { method: request.method }));
+      const page = await fetch(rawBase + "index.html", { method: request.method });
+      if (!page.ok) return new Response("EducationHub homepage is temporarily unavailable.", { status: 503, headers: { "cache-control": "no-store" } });
       const headers = new Headers(page.headers);
       headers.set("content-type", "text/html; charset=utf-8");
       headers.set("cache-control", "no-store");
@@ -317,17 +317,24 @@ export default {
       return new Response(bytes, { headers: { "content-type": "application/gzip", "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" } });
     }
     if (path === "/admin" || path === "/admin/") { return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow"}}); }
-    const assetAliases = { "/assignments": "/assignments", "/assignments/": "/assignments", "/manage-assignments": "/manage-assignments", "/manage-assignments/": "/manage-assignments" };
-    if (assetAliases[path]) {
+    const pageAliases = { "/assignments": "assignments.html", "/assignments/": "assignments.html", "/manage-assignments": "manage-assignments.html", "/manage-assignments/": "manage-assignments.html" };
+    if (pageAliases[path]) {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
-      const assetUrl = new URL(assetAliases[path], url);
-      const page = await env.ASSETS.fetch(new Request(assetUrl, request));
+      const page = await fetch(rawBase + pageAliases[path], { method: request.method });
+      if (!page.ok) return new Response("This page is temporarily unavailable.", {status:503,headers:{"cache-control":"no-store"}});
       const headers = new Headers(page.headers);
+      headers.set("content-type", "text/html; charset=utf-8");
       headers.set("cache-control", "no-store");
       headers.set("x-content-type-options", "nosniff");
       headers.set("referrer-policy", "same-origin");
       if (path.startsWith("/manage-assignments")) headers.set("x-robots-tag", "noindex, nofollow");
       return new Response(page.body, {status:page.status,statusText:page.statusText,headers});
+    }
+    if (path === "/pdfs/school/applied-mechanics-first-terminal.pdf") {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
+      const pdf = await fetch(rawBase + "pdfs/school/applied-mechanics-first-terminal.pdf", { method: request.method });
+      if (!pdf.ok) return new Response("PDF not found.", {status:404});
+      return new Response(pdf.body, {status:pdf.status,headers:{"content-type":"application/pdf","content-disposition":"inline","cache-control":"public, max-age=300","x-content-type-options":"nosniff"}});
     }
     if (["/data/mcq-bank.json","/worker.js","/wrangler.toml","/README.md","/.gitignore"].includes(path) || path.startsWith("/.git/") || path.startsWith("/.github/")) return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});
     if (path.startsWith("/api/")) {

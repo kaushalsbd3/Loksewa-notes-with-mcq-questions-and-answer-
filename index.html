@@ -299,6 +299,15 @@
     .nav-links a.nav-cta { background: transparent !important; color: var(--muted); box-shadow: none !important; }
     .nav-links a.nav-cta:hover:not([aria-current="page"]) { background: #edf2ff !important; color: #2446b8; }
     .nav-links a.nav-cta[aria-current="page"] { background: transparent !important; color: #fff !important; box-shadow: none !important; }
+    /* Touchscreens can keep :hover/:focus styles after a tap. Keep the nav item neutral; the sliding indicator alone shows selection. */
+    .nav-links a[data-page-target]:not(.nav-auth):focus:not(:focus-visible) { outline: none; background: transparent !important; }
+    @media (hover: none) {
+      .nav-links a.nav-cta:hover, .nav-links a.nav-cta:active { background: transparent !important; }
+      .nav-links a.nav-cta:not([aria-current="page"]):hover,
+      .nav-links a.nav-cta:not([aria-current="page"]):active { color: var(--muted) !important; }
+      .nav-links a.nav-cta[aria-current="page"]:hover,
+      .nav-links a.nav-cta[aria-current="page"]:active { color: #fff !important; }
+    }
     .hero { padding: clamp(58px,8vw,100px) 0; background: radial-gradient(circle at 82% 22%,rgb(73 105 213 / 36%),transparent 28%), linear-gradient(120deg,#14264d 0%,#1b3672 58%,#3157a5 100%); }
     .hero::after { border-color: rgb(255 255 255 / 10%); }
     .hero-inner { grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); gap: clamp(30px,6vw,76px); }

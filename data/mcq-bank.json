@@ -1,10 +1,10 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "generatedAt": "2026-12-28T02:54:36.641Z",
+  "generatedAt": "2026-12-28T02:55:37.504Z",
   "setCounts": [
     73,
     99,
-    0,
+    99,
     0
   ],
   "questions": [
@@ -2071,6 +2071,1194 @@
         "All options are correct"
       ],
       "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 1,
+      "text": "The standard size of brick as per Indian standards is",
+      "options": [
+        "20 cm × 10 cm × 10 cm",
+        "23 cm × 12 cm × 8 cm",
+        "19 cm × 9 cm × 9 cm",
+        "18 cm × 9 cm × 9 cm"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 2,
+      "text": "The quick lime as it comes from kiln is called",
+      "options": [
+        "Milk lime",
+        "hydraulic lime",
+        "Lump lime",
+        "Hydrated lime"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 3,
+      "text": "How does the seasoning of timber help?   1. It increases the weight of timber   2. It improves the strength properties of timber",
+      "options": [
+        "Only 1",
+        "Only 2",
+        "Both 1 and 2",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 4,
+      "text": "The ductility value of bitumen is",
+      "options": [
+        "Equal to that of tar",
+        "More than that of tar",
+        "Less than that of tar",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 5,
+      "text": "The penetration test on bitumen is used for determining its",
+      "options": [
+        "Grade",
+        "Ductility",
+        "Viscosity",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 6,
+      "text": "Quartzite is a",
+      "options": [
+        "Sandy rock",
+        "Siliceous rock",
+        "Organic rock",
+        "Calcareous rock"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 7,
+      "text": "Plaster of Paris can be obtained from the calcinations of",
+      "options": [
+        "Lime stone",
+        "Gypsum",
+        "Dolomite",
+        "Bauxite"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 8,
+      "text": "A brick masonry could fail due to",
+      "options": [
+        "Rupture along a vertical joint in poorly bonded walls",
+        "Shearing along a horizontal plane",
+        "Crushing due to overloading",
+        "Any of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 9,
+      "text": "Which of the following statements is correct?",
+      "options": [
+        "Excess of alumina in the clay makes the brick brittle and weak",
+        "Excess of alumina in the clay makes the brick crack and warp on drying",
+        "Excess of alumina in the clay leaves high power deposit on the brick",
+        "Excess of alumina in the clay improves impermeability and durability of the brick"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 10,
+      "text": "The compressive strength of 100 mm cube as compared to 150 mm cube is always",
+      "options": [
+        "less",
+        "more",
+        "equal",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 11,
+      "text": "Which of the following is the most correct estimate?",
+      "options": [
+        "Plinth area estimate",
+        "Cube rate estimate",
+        "Detailed estimate",
+        "Building cost index estimate"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 12,
+      "text": "The technique of finding the fair price of an existing building or property is known as",
+      "options": [
+        "Estimation",
+        "Valuation",
+        "Pricing",
+        "Costing"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 13,
+      "text": "The value of the property (without being dismantled) at the end of the useful life period is known as",
+      "options": [
+        "Scrap value",
+        "Salvation value",
+        "Junk value",
+        "Book value"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 14,
+      "text": "The value of the dismantled material less the cost of dismantling is called",
+      "options": [
+        "Scrap value",
+        "Salvation value",
+        "Rateable value",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 15,
+      "text": "The plan of a building is in the form of a rectangle with centre line dimensions of outer walls as 14.7 m × 9.7 m. The thickness of the wall in super structure is 0.30 m. What is the floor area of the building?",
+      "options": [
+        "143 m2",
+        "139 m2",
+        "152 m2",
+        "None of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 16,
+      "text": "If the bearing is not specified for the lintel, in the estimation it is usually taken as",
+      "options": [
+        "thickness of lintel subjected to a minimum value of 12 cm",
+        "3/4 of lintel thickness or 12 cm whichever is larger",
+        "1/2 of lintel thickness",
+        "15 cm"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 17,
+      "text": "In the estimation of plastering surface the deductions are not made for",
+      "options": [
+        "ends of beams",
+        "ends of rafters",
+        "small openings upto 0.5 m2",
+        "None of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 18,
+      "text": "The approximate volume of cement required to prepare 100 m3 of 1:2:4 concrete is",
+      "options": [
+        "16 m3",
+        "32 m3",
+        "25 m3",
+        "21 m3"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 19,
+      "text": "Whenever the whitewashing or distempering is done on corrugated iron sheets, in the estimation the plan area of the sheets is increased by",
+      "options": [
+        "2%",
+        "7%",
+        "10%",
+        "14%"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 20,
+      "text": "When actual cost of construction plus certain profit is paid to the contractor then such a contract is known as",
+      "options": [
+        "Unscheduled contract",
+        "Nominated contract",
+        "Cost plus percentage contract",
+        "Work order"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 21,
+      "text": "Closed contours with higher value inside represents a",
+      "options": [
+        "depression",
+        "hill",
+        "plain surface",
+        "none of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 22,
+      "text": "In a theodolite the line of collimation is",
+      "options": [
+        "Parallel to axis of plate levels",
+        "Parallel to the vertical axis",
+        "Perpendicular to the trunnion axis",
+        "Parallel to the horizontal axis"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 23,
+      "text": "How does the size of the theodolite specified?",
+      "options": [
+        "By the length of telescope",
+        "By the diameter of vertical circle",
+        "By the diameter of upper plate",
+        "By the diameter of lower plate"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 24,
+      "text": "In the surveys, the slope correction applied to the base line is",
+      "options": [
+        "Always cumulative",
+        "Always Compensating",
+        "sometimes cumulative, sometimes compensating",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 25,
+      "text": "Contour interval on map sheet denotes",
+      "options": [
+        "Vertical distance of Contour lines above the datum plane",
+        "Vertical distance between two successive contour lines",
+        "Slope distance between two successive Contour lines",
+        "Horizontal distance between two successive Contour lines"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 26,
+      "text": "Which of the following is the correct meaning of the term 'level line' in surveying?",
+      "options": [
+        "The line parallel to the mean spheroidal surface of earth",
+        "The line is horizontal",
+        "The line passing through the centre of cross-hairs and the centre of the eye piece",
+        "The line passing through the objective lens and the eye piece of a dumpy or tilting level"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 27,
+      "text": "The type of surveying in which the curvature of the earth is taken into account is called",
+      "options": [
+        "Geodetic surveying",
+        "Plane surveying",
+        "Preliminary surveying",
+        "Topographical surveying"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 28,
+      "text": "The method of leveling used to carry out reconnaissance of area is",
+      "options": [
+        "Check leveling",
+        "Fly leveling",
+        "Profile leveling",
+        "Simple leveling"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 29,
+      "text": "In a closed traverse",
+      "options": [
+        "difference between fore-bearing and back-bearing should be 90°",
+        "sum of included angles should be (2N − 4) times right angle, where N represents the number of sides",
+        "sum of included angles should be (2N − 1) times right angle, where N is the number of sides",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 30,
+      "text": "The Horizontal angle which the true meridian makes with magnetic meridian is called",
+      "options": [
+        "Magnetic declination",
+        "True declination",
+        "Dip",
+        "Azimuth"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 31,
+      "text": "The void ratio of a soil sample having a porosity of 0.32 and a moisture content of 25% will be",
+      "options": [
+        "0.33",
+        "0.47",
+        "0.78",
+        "1.28"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 32,
+      "text": "A loose uniform sand with rounded grains has effective grain size of 0.05 cm. Co-efficient of permeability of the sand is",
+      "options": [
+        "0.25 cm/sec",
+        "0.5 cm/sec",
+        "1 cm/sec",
+        "1.25 cm/sec"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 33,
+      "text": "Which of the following factor(s) can affect the bearing capacity of the soil?",
+      "options": [
+        "Grain size of the soil",
+        "Shape of footing",
+        "Size of the footing",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 34,
+      "text": "Which of the following soils has the uniformity coefficient of more than 10?",
+      "options": [
+        "Well graded soil",
+        "Coarse soil",
+        "Uniform soil",
+        "Poor soil"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 36,
+      "text": "A ship's model of scale 1:100 had a wave resistance of 1 N at its design speed. The corresponding wave resistance (in N) in prototype will be",
+      "options": [
+        "100",
+        "10000",
+        "1000000",
+        "1000"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 37,
+      "text": "If the capillary rise of water in a 1 mm diameter tube is 3 cm, the height of capillary rise of water in a 0.2 mm diameter tube in centimeter will be",
+      "options": [
+        "1.5",
+        "7.5",
+        "15",
+        "75"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 38,
+      "text": "The pressure intensity is same in all directions at a point in a fluid",
+      "options": [
+        "only when fluid is frictionless and incompressible",
+        "only when fluid is frictionless and is at rest",
+        "only when fluid is frictionless",
+        "when there is no relative motion of one fluid layer relative to other"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 39,
+      "text": "Flow at constant rate through a tapering pipe is",
+      "options": [
+        "steady and uniform flow",
+        "steady and non-uniform flow",
+        "unsteady and uniform flow",
+        "unsteady and non-uniform flow"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 40,
+      "text": "The motion of air mass in a tornado is a",
+      "options": [
+        "free vortex motion",
+        "forced vortex motion",
+        "free vortex at centre and forced vortex outside",
+        "forced vortex at centre and free vortex outside"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 41,
+      "text": "Apart from inertial force, which of the following forces is most important in motion of submarines under water?",
+      "options": [
+        "viscous force",
+        "gravity force",
+        "compressive force",
+        "surface tension force"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 42,
+      "text": "When an ideal fluid flows past a sphere",
+      "options": [
+        "highest intensity of pressure occurs around the circumference at right angle to direction of flow",
+        "lowest pressure intensity occurs at front stagnation point",
+        "lowest pressure intensity occurs at rear stagnation point",
+        "total drag is zero"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 43,
+      "text": "Which of the following fluids can be classified as non-Newtonian?",
+      "options": [
+        "Kerosene oil and Diesel oil",
+        "Human blood and Toothpaste",
+        "Diesel oil and Water",
+        "Kerosene and Water"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 44,
+      "text": "In the selection of turbine by specific speed or head, which one of the following statements is not correct?",
+      "options": [
+        "For specific speed 10-35, Kaplan turbines",
+        "For specific speed 60-300, Francis",
+        "For head above 300 m, Francis turbines",
+        "For head above 300 m, Pelton wheel"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 45,
+      "text": "The field irrigation requirements is computed as",
+      "options": [
+        "Consumptive use + field application losses",
+        "Net irrigation requirement + field application losses",
+        "Net irrigation requirement + conveyance losses",
+        "Consumptive use + conveyance losses"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 46,
+      "text": "Rainfall hyetograph shows the variation of",
+      "options": [
+        "Cumulative rainfall with time",
+        "Rainfall intensity with time",
+        "Rainfall depth over an area",
+        "Rainfall intensity with time cumulative rainfall"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 47,
+      "text": "Due to slipping of the wheels the rail forms",
+      "options": [
+        "Crushed head",
+        "Battered ends",
+        "Split head",
+        "Horizontal fissure"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 48,
+      "text": "On horizontal curve, if the pavement is kept horizontal across the alignment, then the pressure on the outer wheels will be",
+      "options": [
+        "more than the pressure under inner wheels",
+        "less than pressure under inner wheels",
+        "equal to the pressure on inner wheels",
+        "zero"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 49,
+      "text": "Anaerobic treatment is best suited for",
+      "options": [
+        "High efficiency",
+        "Toxic wastes",
+        "Dilute inorganic wastes",
+        "Strong organic wastes"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 50,
+      "text": "Pollutant Standards Index (PSI) value in between 101-199 denotes the air quality as",
+      "options": [
+        "Good",
+        "Moderate",
+        "Unhealthy",
+        "Hazardous"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 51,
+      "text": "Match List - I with List - II and select the correct answer from the options given below the lists:\n\nList - I\n\nList - II\n\nA. Young's modulus\nLateral strain to linear strain within elastic limit\n\nB. Poisson's ratio\nStress to strain within elastic limit\n\nC. Bulk modulus\nShear stress to shear strain within elastic limit\n\nD. Rigidity modulus\nDirect stress to corresponding volumetric strain",
+      "options": [
+        "A-2; B-1; C-4; D-3",
+        "A-3; B-1; C-4; D-2",
+        "A-3; B-4; C-1; D-2",
+        "A-2; B-4; C-1; D-3"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 52,
+      "text": "The ratio of young's modulus to modulus of rigidity for a material having Poisson's ratio 0.2 is",
+      "options": [
+        "2.4",
+        "0.416",
+        "0.357",
+        "2.8"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 53,
+      "text": "What is the slope at the end of simply supported beam of span 2 m and load 5 kg/unit length over the entire span?",
+      "options": [
+        "1 / 16EI",
+        "5 / 3EI",
+        "1 / 3EI",
+        "1 / 20EI"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 54,
+      "text": "A circular shaft is subjected to a torque 'T' which is half of the bending moment applied, then the ratio of maximum bending stress and maximum shear stress is",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1.5"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 55,
+      "text": "When both ends of a column are fixed, the crippling load is F. If one end of the column is made free, the value of crippling load will be changed to",
+      "options": [
+        "F/4",
+        "F/2",
+        "F/16",
+        "4F"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 56,
+      "text": "A cantilever beam is shown in the figure. Find the magnitude and direction of moment to be applied at free end for zero vertical deflection.\n\n\n\nFig. (PDF p. 26): Cantilever beam, 2 m length, 9 kN downward point load at free end",
+      "options": [
+        "9 kNm clockwise",
+        "9 kNm anti-clockwise",
+        "12 kNm clockwise",
+        "12 kNm anti-clockwise"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 57,
+      "text": "What will be the relation between E (Young's modulus of Elasticity) and K (bulk modulus), when Poisson's ratio is 0.25?",
+      "options": [
+        "E = K",
+        "E = 2K",
+        "E = 1.5K",
+        "E = K = 0"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 58,
+      "text": "Moment of Inertia of a triangular section, about an axis passing through its center of gravity is",
+      "options": [
+        "bh3/12",
+        "bh3/36",
+        "bh3/32",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 59,
+      "text": "The hoop stress induced in a thin cylinder by winding it with wire under tension will be",
+      "options": [
+        "compressive",
+        "tensile",
+        "shear",
+        "zero"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 60,
+      "text": "The shape of cable under uniformly distributed horizontal load is",
+      "options": [
+        "parabolic",
+        "catenary",
+        "circular",
+        "triangular"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 61,
+      "text": "The strain energy stored in a body due to external loading, within the elastic limit is known as",
+      "options": [
+        "Malleability",
+        "ductility",
+        "toughness",
+        "resilience"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 62,
+      "text": "The area under stress strain curve represents",
+      "options": [
+        "breaking strength of material",
+        "toughness of material",
+        "hardness of material",
+        "energy required to cause failure"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 63,
+      "text": "The partial factor of safety for concrete as per IS 456-2000",
+      "options": [
+        "1.5",
+        "1.15",
+        "0.87",
+        "0.466"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 64,
+      "text": "Approximate ratio of the strength of the cement concrete of 7 days to that of 28 days is",
+      "options": [
+        "0.56",
+        "0.85",
+        "1",
+        "1.15"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 65,
+      "text": "Durability of concrete is proportional to",
+      "options": [
+        "sand content",
+        "water-cement ratio",
+        "aggregate ratio",
+        "cement-aggregate ratio"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 66,
+      "text": "The Young's modulus of concrete (Ec) is given by",
+      "options": [
+        "1000 fck",
+        "5000√fck",
+        "5000 fck",
+        "1000√fck"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 67,
+      "text": "Low temperature during concrete laying",
+      "options": [
+        "increases strength",
+        "decreases strength",
+        "has no effect on strength",
+        "depends on other factors"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 68,
+      "text": "Water cement ratio is generally expressed in volume of water required per",
+      "options": [
+        "10 kg",
+        "20 kg",
+        "30 kg",
+        "50 kg"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 69,
+      "text": "The entrained air in concrete",
+      "options": [
+        "increases workability",
+        "decreases workability",
+        "increases strength",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 70,
+      "text": "Poisson's ratio for concrete",
+      "options": [
+        "increases with richer mix",
+        "decreases with richer mix",
+        "remains constant",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 71,
+      "text": "The test most suitable for concrete of very low workability is",
+      "options": [
+        "Slum test",
+        "Compaction factor test",
+        "Vee-Bee test",
+        "All options are correct"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 72,
+      "text": "The design shear stress in reinforced cement concrete depends on   1. Characteristic strength of concrete   2. Percentage of longitudinal tensile reinforcement   3. Characteristic strength of steel",
+      "options": [
+        "Only 1",
+        "Only 2",
+        "Only 3",
+        "Both 1 and 2"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 73,
+      "text": "The strength and quality of concrete depends on",
+      "options": [
+        "aggregate shape",
+        "aggregate grading",
+        "surface area of the aggregate",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 74,
+      "text": "In the conventional pre-stressing, the diagonal tension in concrete",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Does not change",
+        "May increase or decrease"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 75,
+      "text": "The approximate allowable stress in axial compression in reinforced concrete is",
+      "options": [
+        "0.25 fck",
+        "0.44 fck",
+        "0.33 fck",
+        "0.30 fck"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 76,
+      "text": "The tensile strength of concrete to be used in the design of reinforced concrete members is",
+      "options": [
+        "0.2 fck",
+        "0.1 fck",
+        "0.7√fck",
+        "0.5 fck"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 77,
+      "text": "The minimum quantity of cement content that is needed in 1 m3 of a reinforced concrete which is not directly exposed to weather is about (in kg)",
+      "options": [
+        "200",
+        "250",
+        "300",
+        "350"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 78,
+      "text": "The allowable tensile stress in high yield strength deformed steel stirrups used in reinforced cement concrete is (in N/mm2)",
+      "options": [
+        "140",
+        "190",
+        "230",
+        "260"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 79,
+      "text": "M 10 grade of concrete approximates mix.",
+      "options": [
+        "1:3:6",
+        "1:1:2",
+        "1:2:4",
+        "1:1.5:3"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 80,
+      "text": "The process of proper and accurate measurement of concrete ingredients for uniformity of proportion is known as",
+      "options": [
+        "batching",
+        "grading",
+        "mixing",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 81,
+      "text": "The slope of curve of S.F.D (Shear Force Diagram) at any section will be equal to",
+      "options": [
+        "the slope of loading at the section",
+        "the ordinate of loading diagram at the section",
+        "the area of loading diagram from the end to that section",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 82,
+      "text": "The two criteria for the determination of allowable bearing capacity of a foundation are",
+      "options": [
+        "tensile failure and compression failure",
+        "tensile failure and settlement",
+        "bond failure and shear failure",
+        "shear failure and settlement"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 83,
+      "text": "The working stress (in N/mm2) for structural steel in tension is the order of",
+      "options": [
+        "15",
+        "75",
+        "150",
+        "750"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 84,
+      "text": "If the storey height is equal to length of RCC wall, the percentage increase in strength is",
+      "options": [
+        "0",
+        "10",
+        "20",
+        "30"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 85,
+      "text": "In constructions, why are the lintels preferred to arches?   1. Arches will not last long   2. Arches require more head room to span the openings like doors, windows etc.   3. Arches require strong abutments to withstand arch thrust",
+      "options": [
+        "Only 1",
+        "Only 2",
+        "Only 3",
+        "Both 2 and 3"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 86,
+      "text": "For a design of a simply supported beam under uniformly distributed load",
+      "options": [
+        "check the section at centre for Bending Moment as well as for shear",
+        "check the section at centre for Bending Moment and at the support for shear",
+        "Check at the centre for shear and at the support for Bending Moment",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 87,
+      "text": "What does the influence line for Bending Moment indicate?   1. Bending moment at any section on the structure for a given positions of load   2. Bending moment at given section for any positions of a point load",
+      "options": [
+        "Only 1",
+        "Only 2",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 88,
+      "text": "The minimum percentage of shear reinforcement in R.C.C beam is",
+      "options": [
+        "0.85/fy",
+        "0.4",
+        "4",
+        "40 Sv / fy d"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 89,
+      "text": "The maximum allowable percentage of tension reinforcement in R.C.C. beams is",
+      "options": [
+        "0.85/fy",
+        "0.4",
+        "4",
+        "40 Sv / fy d"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 90,
+      "text": "The maximum diameter of the reinforcement bars in R.C.C. slabs is",
+      "options": [
+        "20 mm",
+        "16 mm",
+        "Span/100",
+        "Thickness of slab/8"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 91,
+      "text": "The influence lines for any stress function are used for obtaining the maximum value due to",
+      "options": [
+        "a single point load only",
+        "uniform live load only",
+        "several point loads",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 92,
+      "text": "Bolts are most suitable to carry",
+      "options": [
+        "shear",
+        "bending",
+        "axial tension",
+        "shear and bending"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 93,
+      "text": "The ratio of the stresses produced by suddenly applied and gradually applied loads on a bar is",
+      "options": [
+        "0.25",
+        "0.5",
+        "1",
+        "2"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 3,
+      "number": 94,
+      "text": "Maximum allowable shear stress in a section is 100 kg/cm2. If bar is subjected to tensile force of 5000 kg and if the section is square shaped, what will be the dimension of sides of the squares?",
+      "options": [
+        "10 cm",
+        "5 cm",
+        "12 cm",
+        "√12 cm"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 95,
+      "text": "Most efficient and economical section used as a beam is",
+      "options": [
+        "I-section",
+        "Circular section",
+        "Angles",
+        "H-section"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 96,
+      "text": "A T-beam behaves as a rectangular beam of width equal to its flange if its neutral axis",
+      "options": [
+        "coincides with centroid of reinforcement",
+        "coincides with centroid of T-section",
+        "remains within the flange",
+        "remains in the web"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 97,
+      "text": "A column has effective length L when its both ends are fixed. What will be the new effective length if one end becomes hinged?",
+      "options": [
+        "L",
+        "0.5L",
+        "1.41L",
+        "2L"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 98,
+      "text": "For a standard 45° fillet, the ratio of size of fillet to throat thickness is",
+      "options": [
+        "1:1",
+        "1:√2",
+        "√2:1",
+        "2:1"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 3,
+      "number": 99,
+      "text": "Centre to centre distance of adjacent rivet or bolt holes measured in the direction of stress is called",
+      "options": [
+        "Gauge",
+        "Pitch",
+        "Lap",
+        "Edge distance"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 100,
+      "text": "A simply supported beam of span L and flexural rigidity EI, carries a unit point load at its centre. The strain energy in the beam due to bending is",
+      "options": [
+        "L3 / 48EI",
+        "L3 / 192EI",
+        "L3 / 96EI",
+        "L3 / 16EI"
+      ],
+      "answer": "c"
     }
   ]
 }

@@ -125,7 +125,7 @@ async function handleApi(request, env) {
   if (path === "/api/auth/google" && request.method === "POST") {
     if (!sameOrigin(request)) return json({error:"Cross-origin request rejected."},403);
     const clientId = String(env.GOOGLE_CLIENT_ID || "");
-    if (!clientId) return json({error:"Google sign-in is not configured yet. Please use email and password for now."},503);
+    if (!clientId) return json({error:"Google sign-in is not configured yet. Please contact the EducationHub administrator."},503);
     const data = await bodyJson(request);
     const credential = String(data.credential || "");
     if (!credential || credential.length > 10000) return json({error:"Google sign-in could not be verified. Please try again."},400);
@@ -255,7 +255,7 @@ async function handleApi(request, env) {
   }
   if (path === "/api/admin/me" && request.method === "GET") {
     const session = await getAdminSession(request,env);
-    return json({authenticated:!!session,username:session ? "admin" : null},session ? 200 : 401);
+    return json({authenticated:!!session,email:session ? String(env.ADMIN_EMAIL || "").toLowerCase() : null},session ? 200 : 401);
   }
   if (path === "/api/admin/logout" && request.method === "POST") {
     if (!sameOrigin(request)) return json({error:"Cross-origin request rejected."},403);

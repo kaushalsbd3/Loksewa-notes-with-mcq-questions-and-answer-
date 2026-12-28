@@ -164,6 +164,24 @@
     .quiz-source a { color: var(--green); font-weight: 700; }
     @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2, 1fr); } }
 
+    body.test-mode { background: #f4f7f4; }
+    body.test-mode .site-header, body.test-mode .hero, body.test-mode main > section:not(.practice), body.test-mode .site-footer { display: none !important; }
+    body.test-mode main { width: 100%; max-width: none; padding: 0; }
+    body.test-mode .practice { margin: 0; }
+    body.test-mode .practice > .section-heading { display: none; }
+    body.test-mode .quiz-panel { min-height: 100vh; padding: clamp(16px, 3vw, 34px); border: 0; border-radius: 0; box-shadow: none; }
+    body.test-mode .quiz-top { position: sticky; top: 0; z-index: 2; padding: 12px 0; background: var(--paper); }
+    body.test-mode #quiz-questions { max-width: 1050px; margin-inline: auto; }
+    body.test-mode .quiz-toolbar { justify-content: space-between; }
+    .test-mode-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; max-width: 1050px; margin: 0 auto 16px; }
+    body.test-mode .test-mode-bar { display: flex; }
+    .test-mode-label { margin: 0; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .exit-dialog { width: min(420px, calc(100% - 32px)); padding: 25px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 25%); }
+    .exit-dialog::backdrop { background: rgb(8 22 18 / 70%); backdrop-filter: blur(4px); }
+    .exit-dialog h3 { margin-bottom: 8px; }
+    .exit-dialog p { color: var(--muted); }
+    .exit-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .exit-dialog .stay-button { padding: 9px 15px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); cursor: pointer; font-weight: 750; }
     .text-button { padding: 8px 0; border: 0; background: none; color: var(--green); cursor: pointer; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
     .site-footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .footer-row { display: flex; justify-content: space-between; gap: 16px; }
@@ -501,7 +519,9 @@
             <option value="all">All available questions · 355</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
+          <button class="button" id="start-test" type="button" disabled>Take test</button>
         </div>
+        <div class="test-mode-bar"><p class="test-mode-label">FULL-SCREEN TEST MODE · Your answers are saved until you submit or leave.</p><button class="text-button" id="exit-test" type="button">Exit test</button></div>
         <div class="quiz-top">
           <p id="quiz-status" aria-live="polite">Loading the question bank…</p>
           <span class="score" id="progress">0 attempted</span>
@@ -514,6 +534,11 @@
         <div id="quiz-results" class="quiz-results" aria-live="polite" hidden></div>
         <p class="quiz-source">Question text and printed answer keys are loaded from the <a href="pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx" target="_blank" rel="noopener">original MCQ collection</a>. Questions that cannot be parsed cleanly are not silently rewritten.</p>
       </div>
+      <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-dialog-title">
+        <h3 id="exit-dialog-title">Do you want to leave the test?</h3>
+        <p>Your current answers will be lost if you leave before submitting.</p>
+        <div class="exit-dialog-actions"><button class="stay-button" id="stay-test" type="button">No, stay</button><button class="button" id="confirm-exit-test" type="button">Yes, leave</button></div>
+      </dialog>
     </section>
   </main>
 
@@ -563,6 +588,10 @@
     let questionBank = [];
     let activeQuestions = [];
     let submitted = false;
+    let testMode = false;
+    const startTestButton = document.getElementById("start-test");
+    const exitDialog = document.getElementById("exit-dialog");
+    const exitTestButton = document.getElementById("exit-test");
 
     function loadMammoth() {
       return new Promise((resolve, reject) => {
@@ -686,12 +715,35 @@
         quizHost.appendChild(card);
       });
       updateProgress();
+      startTestButton.disabled = activeQuestions.length === 0;
     }
 
     function updateProgress() {
       const attempted = activeQuestions.filter(q => q.selected).length;
       progressDisplay.textContent = attempted + " / " + activeQuestions.length + " attempted";
       quizStatus.textContent = activeQuestions.length + " questions loaded · No time limit";
+    }
+
+    async function enterTestMode() {
+      if (!activeQuestions.length) return;
+      testMode = true;
+      document.body.classList.add("test-mode");
+      window.scrollTo(0, 0);
+      try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (error) { /* Immersive layout remains available if fullscreen is blocked. */ }
+    }
+
+    function requestExitTest() {
+      if (!testMode) return;
+      if (typeof exitDialog.showModal === "function") exitDialog.showModal();
+      else if (window.confirm("Do you want to leave the test? Your current answers will be lost.")) leaveTestMode();
+    }
+
+    async function leaveTestMode() {
+      testMode = false;
+      exitDialog.close();
+      document.body.classList.remove("test-mode");
+      if (document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (error) { /* Ignore browser fullscreen exit errors. */ } }
+      document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function submitQuiz() {
@@ -776,6 +828,16 @@
     }
 
     document.getElementById("load-quiz").addEventListener("click", loadSelectedSet);
+    startTestButton.addEventListener("click", enterTestMode);
+    exitTestButton.addEventListener("click", requestExitTest);
+    document.getElementById("stay-test").addEventListener("click", () => exitDialog.close());
+    document.getElementById("confirm-exit-test").addEventListener("click", leaveTestMode);
+    window.addEventListener("beforeunload", (event) => {
+      if (testMode && !submitted) { event.preventDefault(); event.returnValue = ""; }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (testMode && !document.fullscreenElement) document.body.classList.add("test-mode");
+    });
     submitButton.addEventListener("click", submitQuiz);
     retakeButton.addEventListener("click", retakeQuiz);
     setPicker.addEventListener("change", () => {

@@ -3,11 +3,18 @@
   "extractedQuestionCount": 355,
   "setCounts": [
     73,
+    0,
+    0,
+    0
+  ],
+  "sourceSetCounts": [
+    73,
     99,
     99,
     84
   ],
-  "generatedAt": "2026-12-28T02:29:33.326Z",
+  "publishedCount": 73,
+  "generatedAt": "2026-12-28T02:31:21.851Z",
   "incompleteCount": 8,
   "incompleteSamples": [
     {

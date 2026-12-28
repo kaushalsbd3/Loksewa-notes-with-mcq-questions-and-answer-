@@ -27,7 +27,7 @@ async function sha256(value) {
 }
 async function passwordHash(password, salt) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: unb64url(salt), iterations: 310000, hash: "SHA-256" }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: unb64url(salt), iterations: 100000, hash: "SHA-256" }, key, 256);
   return b64url(new Uint8Array(bits));
 }
 function randomToken() { return b64url(crypto.getRandomValues(new Uint8Array(32))); }
@@ -249,8 +249,9 @@ async function handleApi(request, env) {
       const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>datetime('now','-15 minutes')").bind(ipHash).first();
       if ((recent?.total || 0) >= 5) return json({error:"Too many sign-in attempts. Please wait 15 minutes and try again."},429);
       stage = "credential verification";
-      const parts = String(env.ADMIN_CREDENTIALS || "").split(".");
-      if (username !== "admin" || parts.length !== 2 || !password || (await passwordHash(password,parts[0])) !== parts[1]) {
+      const expected = String(env.ADMIN_PASSWORD || "");
+      if (expected.length < 12) return json({error:"Administrator password is not set up. Add an ADMIN_PASSWORD secret of at least 12 characters in Cloudflare."},503);
+      if (username !== "admin" || (await sha256(password)) !== (await sha256(expected))) {
         await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(ipHash).run();
         return json({error:"Username or password is incorrect."},401);
       }

@@ -6,6 +6,7 @@ on:
     paths:
       - "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx"
       - "scripts/build-mcq-bank.cjs"
+      - "data/mcq-additional-questions.json"
       - ".github/workflows/build-mcq-bank.yml"
   workflow_dispatch:
 

@@ -5,6 +5,7 @@ Upload into **this folder** (`pdfs/school/`).
 | File for | Name your file |
 |---|---|
 | Curriculum | `curriculum.pdf` |
+| Applied Mechanics notes | `applied-mechanics.pdf` |
 | Trigonometric levelling notes | `trigonometric-levelling.pdf` |
 | Horizontal curve notes | `horizontal-curves.pdf` |
 | Applied Mechanics first terminal paper | `applied-mechanics-first-terminal.pdf` |

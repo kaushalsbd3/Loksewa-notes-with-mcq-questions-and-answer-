@@ -173,10 +173,10 @@
     .note-link { display: inline-block; margin-top: 14px; }
     .pdf-button.unavailable, .pdf-button.unavailable:hover { background: var(--mint); color: var(--muted); cursor: default; }
     .parts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .school-panel { margin-bottom: 16px; }
+    .school-group + h3 { margin-top: 24px; }
     .school-links { display: grid; gap: 10px; justify-items: end; font-size: 13px; text-align: right; }
     .school-links .pdf-button { display: inline-block; margin-left: 8px; }
-    @media (max-width: 560px) { .school-panel .book-card { flex-direction: column; align-items: flex-start; } .school-links { justify-items: start; text-align: left; } }
+    @media (max-width: 560px) { #school-library .book-card { flex-direction: column; align-items: flex-start; } .school-links { justify-items: start; text-align: left; } }
     .note-card .parts { margin-top: 14px; }
     .note-card .parts .note-link { margin-top: 0; }
     .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
@@ -843,33 +843,26 @@
         <div>
           <p class="eyebrow dark">CDC curriculum · Civil Engineering</p>
           <h2 id="school-library-title">Grade 11 and 12 library</h2>
-          <p>Notes and question papers, arranged by subject.</p>
+          <p>Study the notes, practise with question papers, or check the syllabus.</p>
         </div>
       </div>
-      <div class="library-panel school-panel">
-        <h3>Curriculum</h3>
-        <div class="book-list">
-          <article class="book-card">
-            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p></div>
-            <a class="pdf-button" href="pdfs/school/curriculum.pdf" target="_blank" rel="noopener">Open PDF</a>
-          </article>
-        </div>
+
+      <div class="library-tabs" role="tablist" aria-label="Grade 11 and 12 resources">
+        <button class="library-tab" id="tab-school-notes" type="button" role="tab" aria-selected="true" aria-controls="panel-school-notes" tabindex="0">Notes</button>
+        <button class="library-tab" id="tab-school-papers" type="button" role="tab" aria-selected="false" aria-controls="panel-school-papers" tabindex="-1">Question papers</button>
+        <button class="library-tab" id="tab-school-syllabus" type="button" role="tab" aria-selected="false" aria-controls="panel-school-syllabus" tabindex="-1">Syllabus</button>
       </div>
-      <div class="library-panel school-panel">
+
+      <div class="library-panel" id="panel-school-notes" role="tabpanel" aria-labelledby="tab-school-notes" tabindex="0">
         <h3>Grade 11</h3>
-        <div class="book-list">
+        <div class="book-list school-group">
           <article class="book-card">
             <div><h4>Engineering Surveying</h4><p>Plane table, theodolite, contouring, tacheometry and curves.</p></div>
-            <div class="school-links">
-              <span>Trigonometric levelling <a class="pdf-button" href="pdfs/school/trigonometric-levelling.pdf" target="_blank" rel="noopener">Open PDF</a></span>
-              <span>Horizontal curves <a class="pdf-button" href="pdfs/school/horizontal-curves.pdf" target="_blank" rel="noopener">Open PDF</a></span>
-            </div>
+            <div class="school-links"><span>Trigonometric levelling <a class="pdf-button" href="pdfs/school/trigonometric-levelling.pdf" target="_blank" rel="noopener">Open PDF</a></span><span>Horizontal curves <a class="pdf-button" href="pdfs/school/horizontal-curves.pdf" target="_blank" rel="noopener">Open PDF</a></span></div>
           </article>
           <article class="book-card">
             <div><h4>Applied Mechanics</h4><p>Forces, friction, centre of gravity and structural analysis.</p></div>
-            <div class="school-links">
-              <span>Question paper <a class="pdf-button" href="pdfs/school/applied-mechanics-first-terminal.pdf" target="_blank" rel="noopener">Open PDF</a></span>
-            </div>
+            <a class="pdf-button" href="pdfs/school/applied-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
             <div><h4>Geo-Technical Engineering</h4><p>Soil properties, permeability, shear strength and foundations.</p></div>
@@ -880,10 +873,8 @@
             <a class="pdf-button" href="pdfs/school/estimating-costing-supervision.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
-      </div>
-      <div class="library-panel school-panel">
         <h3>Grade 12</h3>
-        <div class="book-list">
+        <div class="book-list school-group">
           <article class="book-card">
             <div><h4>Mechanics of Structure</h4><p>Loads, supports, shear force, bending moment and trusses.</p></div>
             <a class="pdf-button" href="pdfs/school/mechanics-of-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
@@ -899,6 +890,24 @@
           <article class="book-card">
             <div><h4>Construction Management</h4><p>Planning, CPM and PERT, contracts, quality and safety.</p></div>
             <a class="pdf-button" href="pdfs/school/construction-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel" id="panel-school-papers" role="tabpanel" aria-labelledby="tab-school-papers" tabindex="0" hidden>
+        <h3>Grade 11</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Applied Mechanics</h4><p>First terminal examination · 50 marks · 2 hours.</p></div>
+            <a class="pdf-button" href="pdfs/school/applied-mechanics-first-terminal.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel" id="panel-school-syllabus" role="tabpanel" aria-labelledby="tab-school-syllabus" tabindex="0" hidden>
+        <h3>Official syllabus</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p></div>
+            <a class="pdf-button" href="pdfs/school/curriculum.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
       </div>
@@ -989,7 +998,7 @@
     const libraryTabs = [...document.querySelectorAll('[role="tab"]')];
 
     function activateLibraryTab(activeTab, moveFocus = false) {
-      libraryTabs.forEach((tab) => {
+      libraryTabs.filter((tab) => tab.parentElement === activeTab.parentElement).forEach((tab) => {
         const isActive = tab === activeTab;
         tab.setAttribute("aria-selected", String(isActive));
         tab.tabIndex = isActive ? 0 : -1;
@@ -998,17 +1007,19 @@
       if (moveFocus) activeTab.focus();
     }
 
-    libraryTabs.forEach((tab, index) => {
+    libraryTabs.forEach((tab) => {
+      const group = libraryTabs.filter((other) => other.parentElement === tab.parentElement);
+      const index = group.indexOf(tab);
       tab.addEventListener("click", () => activateLibraryTab(tab));
       tab.addEventListener("keydown", (event) => {
         let nextIndex;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % libraryTabs.length;
-        if (event.key === "ArrowLeft") nextIndex = (index - 1 + libraryTabs.length) % libraryTabs.length;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % group.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + group.length) % group.length;
         if (event.key === "Home") nextIndex = 0;
-        if (event.key === "End") nextIndex = libraryTabs.length - 1;
+        if (event.key === "End") nextIndex = group.length - 1;
         if (nextIndex !== undefined) {
           event.preventDefault();
-          activateLibraryTab(libraryTabs[nextIndex], true);
+          activateLibraryTab(group[nextIndex], true);
         }
       });
     });

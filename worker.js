@@ -143,7 +143,13 @@ async function handleApi(request, env) {
     if (claims.aud !== clientId || !issuer || !expiry || expiry <= Math.floor(Date.now()/1000) || String(claims.email_verified) !== "true" || !isEmail(email) || !claims.sub) {
       return json({error:"Google account verification failed. Use a verified Google account and try again."},401);
     }
-    if (email === String(env.ADMIN_EMAIL || "").toLowerCase()) return json({error:"This email is reserved for the EducationHub administrator."},403);
+    const adminEmail = String(env.ADMIN_EMAIL || "").trim().toLowerCase();
+    if (adminEmail && email === adminEmail) {
+      const token = randomToken(), hash = await sha256(token);
+      const expiry = new Date(Date.now() + ADMIN_SESSION_SECONDS * 1000).toISOString();
+      await env.DB.prepare("INSERT INTO admin_sessions (id_hash,expires_at) VALUES (?,?)").bind(hash,expiry).run();
+      return json({ok:true,role:"admin",admin:{email}},200,{"set-cookie":adminSessionCookie(token)});
+    }
     let student = await env.DB.prepare("SELECT id,email,display_name,status FROM students WHERE email=?").bind(email).first();
     if (student && student.status !== "active") return json({error:"This student account is not active. Please contact EducationHub."},403);
     if (!student) {
@@ -167,58 +173,8 @@ async function handleApi(request, env) {
     const token = await makeSession(student.id,env);
     return json({ok:true,student:{id:student.id,email:student.email,displayName:student.display_name}},200,{"set-cookie":sessionCookie(token)});
   }
-  if (path === "/api/register" && request.method === "POST") {
-    if (!sameOrigin(request)) return json({ error: "Cross-origin request rejected." }, 403);
-    const data = await bodyJson(request);
-    const name = String(data.name || "").trim();
-    const email = String(data.email || "").trim().toLowerCase();
-    const password = String(data.password || "");
-    if (name.length < 2 || name.length > 80) return json({ error: "Enter a name between 2 and 80 characters." }, 400);
-    if (!isEmail(email)) return json({ error: "Enter a valid email address." }, 400);
-    if (email === String(env.ADMIN_EMAIL || "").toLowerCase()) return json({ error: "This email is reserved for the EducationHub administrator." }, 403);
-    if (password.length < 10 || password.length > 128) return json({ error: "Password must contain 10 to 128 characters." }, 400);
-    const exists = await env.DB.prepare("SELECT id FROM students WHERE email=?").bind(email).first();
-    if (exists) return json({ error: "An account with this email already exists. Please sign in." }, 409);
-    const salt = randomToken();
-    const hash = await passwordHash(password, salt);
-    const id = crypto.randomUUID();
-    try {
-      await env.DB.prepare("INSERT INTO students (id,email,display_name,password_hash,password_salt) VALUES (?,?,?,?,?)").bind(id,email,name,hash,salt).run();
-    } catch { return json({ error: "Could not create the account. Please try again." }, 409); }
-    await audit(env,id,"student.registered");
-    const token = await makeSession(id,env);
-    return json({ ok:true, student:{id,email,displayName:name} },201,{"set-cookie":sessionCookie(token)});
-  }
-  if (path === "/api/login" && request.method === "POST") {
-    if (!sameOrigin(request)) return json({ error:"Cross-origin request rejected." },403);
-    const data = await bodyJson(request);
-    const email = String(data.email || "").trim().toLowerCase();
-    const password = String(data.password || "");
-    if (!isEmail(email) || !password) return json({error:"Enter your email and password."},400);
-    // Limits: 5 tries per address and email, 30 per address, in 15 minutes.
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const pairKey = await sha256("student|" + ip + "|" + email);
-    const ipKey = await sha256("student-ip|" + ip);
-    const countSql = "SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>datetime('now','-15 minutes')";
-    const [pair, byIp] = await Promise.all([env.DB.prepare(countSql).bind(pairKey).first(), env.DB.prepare(countSql).bind(ipKey).first()]);
-    if ((pair?.total || 0) >= 5 || (byIp?.total || 0) >= 30) return json({error:"Too many sign-in attempts. Please wait 15 minutes and try again."},429);
-    const recordFailure = () => env.DB.batch([pairKey, ipKey].map(key => env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(key)));
-    const student = await env.DB.prepare("SELECT id,email,display_name,password_hash,password_salt,status FROM students WHERE email=?").bind(email).first();
-    if (!student || student.status !== "active") {
-      await recordFailure();
-      return json({error:"Email or password is incorrect."},401);
-    }
-    const hash = await passwordHash(password,student.password_salt);
-    if (hash !== student.password_hash) {
-      await recordFailure();
-      await audit(env,student.id,"student.login_failed");
-      return json({error:"Email or password is incorrect."},401);
-    }
-    await env.DB.prepare("DELETE FROM admin_login_attempts WHERE ip_hash=?").bind(pairKey).run();
-    await env.DB.prepare("UPDATE students SET last_login_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?").bind(student.id).run();
-    await audit(env,student.id,"student.login");
-    const token = await makeSession(student.id,env);
-    return json({ok:true,student:{id:student.id,email:student.email,displayName:student.display_name}},200,{"set-cookie":sessionCookie(token)});
+  if ((path === "/api/register" || path === "/api/login") && request.method === "POST") {
+    return json({error:"Password sign-in is disabled. Continue with Google."},410);
   }
   if (path === "/api/logout" && request.method === "POST") {
     if (!sameOrigin(request)) return json({error:"Cross-origin request rejected."},403);
@@ -294,33 +250,7 @@ async function handleApi(request, env) {
     return json({attempts:result.results || []});
   }
   if (path === "/api/admin/login" && request.method === "POST") {
-    let stage = "request validation";
-    try {
-      if (!sameOrigin(request)) return json({error:"Cross-origin request rejected."},403);
-      const data = await bodyJson(request);
-      const username = String(data.username || "");
-      const password = String(data.password || "");
-      stage = "rate-limit check";
-      const ipHash = await sha256(request.headers.get("CF-Connecting-IP") || "unknown");
-      const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>datetime('now','-15 minutes')").bind(ipHash).first();
-      if ((recent?.total || 0) >= 5) return json({error:"Too many sign-in attempts. Please wait 15 minutes and try again."},429);
-      stage = "credential verification";
-      const expected = String(env.ADMIN_PASSWORD || "");
-      if (expected.length < 8) return json({error:"Administrator password is not set up. Add an ADMIN_PASSWORD secret of at least 8 characters in Cloudflare."},503);
-      if (username !== "admin" || (await sha256(password)) !== (await sha256(expected))) {
-        await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(ipHash).run();
-        return json({error:"Username or password is incorrect."},401);
-      }
-      stage = "session creation";
-      await env.DB.prepare("DELETE FROM admin_login_attempts WHERE ip_hash=?").bind(ipHash).run();
-      const token = randomToken(), hash = await sha256(token);
-      const expiry = new Date(Date.now() + ADMIN_SESSION_SECONDS * 1000).toISOString();
-      await env.DB.prepare("INSERT INTO admin_sessions (id_hash,expires_at) VALUES (?,?)").bind(hash,expiry).run();
-      return json({ok:true},200,{"set-cookie":adminSessionCookie(token)});
-    } catch (error) {
-      console.error("EducationHub administrator login failed at " + stage, error?.stack || error);
-      return json({error:"Administrator sign-in service error at: " + stage + ". Please share this message with support."},500);
-    }
+    return json({error:"Password sign-in is disabled. Continue with Google."},410);
   }
   if (path === "/api/admin/me" && request.method === "GET") {
     const session = await getAdminSession(request,env);

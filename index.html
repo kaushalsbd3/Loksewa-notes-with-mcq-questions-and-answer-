@@ -1252,7 +1252,7 @@
           questionBank = []; activeQuestions = [];
           quizStatus.textContent = "Sign in above to access the question bank.";
           quizHost.innerHTML = '<p class="feedback">Create a student account or sign in to load the MCQ sets and save your marks.</p>';
-          setPicker.disabled = true;
+          setPicker.disabled = false;
           document.getElementById("load-quiz").disabled = true;
           startTestButton.disabled = false; submitButton.disabled = true;
           return;
@@ -1362,7 +1362,7 @@
       setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();
       document.querySelector('.quiz-panel').classList.remove('quiz-started');
       quizHost.innerHTML = '<p class="feedback">Sign in above to access the MCQ question bank.</p>';
-      setPicker.disabled = true; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = false; submitButton.disabled = true;
+      setPicker.disabled = false; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = false; submitButton.disabled = true;
       quizStatus.textContent = "Signed out."; showAuthMessage("You have safely signed out.","success");
     });
 
@@ -1391,7 +1391,7 @@
     setPicker.addEventListener("change", () => {
       if (questionBank.length) loadSelectedSet();
     });
-    setPicker.disabled = true;
+    setPicker.disabled = false;
     document.getElementById("load-quiz").disabled = true;
     initializeQuestionBank();
 

@@ -13,7 +13,7 @@ ADMIN_EMAIL = "Kaushalsbd3@gmail.com"
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/", "/index.html", "/api/*", "/data/mcq-bank.json", "/worker.js", "/wrangler.toml", "/README.md", "/.gitignore", "/.git/*", "/.github/*", "/admin", "/admin/*", "/assignments", "/assignments/", "/assignments/*", "/manage-assignments", "/manage-assignments/", "/manage-assignments/*"]
+run_worker_first = ["/", "/index.html", "/api/*", "/data/mcq-bank.json", "/worker.js", "/wrangler.toml", "/README.md", "/.gitignore", "/.git/*", "/.github/*", "/admin", "/admin/*", "/assignments", "/assignments/*", "/manage-assignments", "/manage-assignments/*"]
 
 [[kv_namespaces]]
 binding = "FILES"

@@ -295,6 +295,10 @@
     .nav-links .nav-cta { padding: 10px 17px; border-radius: 11px; box-shadow: 0 5px 14px rgb(49 87 213 / 18%); }
     .nav-links .nav-auth { padding: 9px 15px; border: 1px solid #3157d5; border-radius: 11px; background: #fff; color: #2446b8; font-weight: 800; white-space: nowrap; }
     .nav-links .nav-auth:hover, .nav-links .nav-auth:focus-visible { background: #edf2ff; color: #17358f; }
+    /* Practice MCQs is a normal navigation item; the animated active pill supplies its blue fill only when selected. */
+    .nav-links a.nav-cta { background: transparent !important; color: var(--muted); box-shadow: none !important; }
+    .nav-links a.nav-cta:hover:not([aria-current="page"]) { background: #edf2ff !important; color: #2446b8; }
+    .nav-links a.nav-cta[aria-current="page"] { background: transparent !important; color: #fff !important; box-shadow: none !important; }
     .hero { padding: clamp(58px,8vw,100px) 0; background: radial-gradient(circle at 82% 22%,rgb(73 105 213 / 36%),transparent 28%), linear-gradient(120deg,#14264d 0%,#1b3672 58%,#3157a5 100%); }
     .hero::after { border-color: rgb(255 255 255 / 10%); }
     .hero-inner { grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); gap: clamp(30px,6vw,76px); }

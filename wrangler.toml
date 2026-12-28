@@ -9,6 +9,7 @@ database_id = "a8183dc0-dad9-4a74-be86-d5d0f26b55cf"
 
 [vars]
 ADMIN_EMAIL = "Kaushalsbd3@gmail.com"
+GOOGLE_CLIENT_ID = "725314943187-4oilcvcepr3a86932vs423vtjhmdnlu7.apps.googleusercontent.com"
 
 [assets]
 directory = "."

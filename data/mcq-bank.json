@@ -1,11 +1,11 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "generatedAt": "2026-12-28T03:02:18.889Z",
+  "generatedAt": "2026-12-28T00:00:00.000Z",
   "setCounts": [
-    73,
-    99,
-    99,
-    84
+    100,
+    100,
+    100,
+    100
   ],
   "questions": [
     {
@@ -885,6 +885,330 @@
       "answer": "d"
     },
     {
+      "set": 1,
+      "number": 74,
+      "text": "The void ratio of a soil is defined as the ratio of",
+      "options": [
+        "Volume of voids to total volume",
+        "Volume of voids to volume of solids",
+        "Volume of water to volume of solids",
+        "Volume of solids to total volume"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 75,
+      "text": "The relationship between porosity (n) and void ratio (e) is",
+      "options": [
+        "n = e/(1 + e)",
+        "n = 1 + e",
+        "n = e/(1 - e)",
+        "n = 1/e"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 76,
+      "text": "According to the principle of effective stress, effective stress is equal to",
+      "options": [
+        "Pore-water pressure minus total stress",
+        "Total stress plus pore-water pressure",
+        "Total stress minus pore-water pressure",
+        "Total stress multiplied by pore-water pressure"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 1,
+      "number": 77,
+      "text": "Darcy's law for one-dimensional flow through saturated soil is expressed as",
+      "options": [
+        "Q = k i A",
+        "Q = k A/i",
+        "Q = i/(kA)",
+        "Q = k/(iA)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 78,
+      "text": "The usual unit of coefficient of permeability in SI is",
+      "options": [
+        "m²/s",
+        "m/s",
+        "m³/s",
+        "N/m²"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 79,
+      "text": "A quick condition in saturated cohesionless soil is likely to develop when",
+      "options": [
+        "Downward seepage increases effective stress",
+        "Upward seepage force reduces effective stress to nearly zero",
+        "The soil is completely dry",
+        "The water table is far below the ground"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 80,
+      "text": "According to the Mohr-Coulomb failure criterion, soil shear strength is",
+      "options": [
+        "c + σ tan φ",
+        "σ/c + tan φ",
+        "c tan φ + σ",
+        "σ tan φ - c"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 81,
+      "text": "In the standard penetration test, the reported N-value is the number of blows for",
+      "options": [
+        "The first 150 mm penetration",
+        "The final 300 mm penetration after the seating drive",
+        "The full 600 mm penetration",
+        "The first 300 mm penetration only"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 82,
+      "text": "The main purpose of a plate load test at a proposed foundation site is to assess",
+      "options": [
+        "Soil colour",
+        "Bearing response of soil under loading",
+        "Groundwater chemical quality",
+        "Particle-size distribution only"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 83,
+      "text": "An isolated footing is generally provided to support",
+      "options": [
+        "A single column",
+        "A long retaining wall",
+        "A complete row of columns",
+        "A road embankment"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 84,
+      "text": "For a simple retaining wall with level backfill, the active lateral earth pressure intensity generally",
+      "options": [
+        "Remains constant with depth",
+        "Decreases linearly with depth",
+        "Increases linearly with depth",
+        "Acts only at the top"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 1,
+      "number": 85,
+      "text": "In a cantilever retaining wall, the heel is the portion of base slab",
+      "options": [
+        "Projecting in front of the stem",
+        "Extending behind the stem under the backfill",
+        "At the top of the stem",
+        "Provided only below the toe"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 86,
+      "text": "A geotextile placed between subgrade soil and granular road base is commonly used for",
+      "options": [
+        "Increasing bitumen content",
+        "Separation and filtration",
+        "Reducing pavement width",
+        "Replacing all compaction"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 87,
+      "text": "By the average end-area method, the volume of earthwork between two cross-sections is",
+      "options": [
+        "L(A1 + A2)",
+        "L(A1 + A2)/2",
+        "L(A1 - A2)/2",
+        "A1A2/L"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 88,
+      "text": "In property valuation, depreciation refers to",
+      "options": [
+        "Increase in value due to demand",
+        "Reduction in value due to age, wear or obsolescence",
+        "The original purchase price",
+        "The annual rental income"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 89,
+      "text": "A detailed specification of construction work primarily states",
+      "options": [
+        "Only the contractor's profit",
+        "Materials, workmanship and execution requirements",
+        "Only the project completion date",
+        "The market value of nearby land"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 90,
+      "text": "The plinth area of a building is generally measured at",
+      "options": [
+        "The floor level using the external dimensions of the building",
+        "The carpet area only",
+        "The centre line of internal partitions only",
+        "The roof projection line"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 91,
+      "text": "The centre-line method of building estimation is particularly convenient when",
+      "options": [
+        "Wall thicknesses and offsets are uniform",
+        "Every wall has a different thickness and alignment",
+        "No plan is available",
+        "Only excavation is measured"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 92,
+      "text": "In plane-table surveying, orientation by backsighting is carried out by",
+      "options": [
+        "Setting the table without reference to a previous station",
+        "Aligning the table with the previously plotted line and sighting the previous station",
+        "Using only a spirit level",
+        "Measuring magnetic declination at every point"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 93,
+      "text": "The principal function of an alidade in plane-table surveying is to",
+      "options": [
+        "Measure vertical angles precisely",
+        "Sight an object and draw the ray",
+        "Measure the length of a chain",
+        "Determine soil density"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 94,
+      "text": "The vertical difference in elevation between successive contour lines is called",
+      "options": [
+        "Horizontal equivalent",
+        "Contour interval",
+        "Contour gradient",
+        "Benchmark interval"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 95,
+      "text": "The tangent length of a simple circular curve with radius R and deflection angle Δ is",
+      "options": [
+        "R sin(Δ/2)",
+        "R tan(Δ/2)",
+        "2R tan Δ",
+        "R cos(Δ/2)"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 96,
+      "text": "A transition curve is provided between a straight and a circular curve mainly to",
+      "options": [
+        "Change curvature gradually",
+        "Increase the road gradient suddenly",
+        "Remove the need for superelevation",
+        "Shorten the sight distance"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 97,
+      "text": "In the height-of-instrument method of levelling, the height of instrument is calculated as",
+      "options": [
+        "RL of benchmark minus backsight",
+        "RL of benchmark plus backsight",
+        "RL of benchmark plus foresight",
+        "Backsight minus foresight"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 98,
+      "text": "The closing error in a closed levelling circuit is the difference between",
+      "options": [
+        "The longest and shortest staff readings",
+        "Computed closing RL and the known RL of the closing benchmark",
+        "Backsight and intermediate sight",
+        "The instrument height and staff length"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 99,
+      "text": "Lami's theorem applies to a body in equilibrium under",
+      "options": [
+        "Two parallel forces",
+        "Three coplanar concurrent forces",
+        "Four non-concurrent forces",
+        "A single force and a couple"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 100,
+      "text": "Varignon's theorem states that the moment of a resultant about a point equals",
+      "options": [
+        "The sum of the moments of component forces about that point",
+        "The product of all component forces",
+        "The average moment of the forces",
+        "The moment of the largest component only"
+      ],
+      "answer": "a"
+    },
+    {
       "set": 2,
       "number": 1,
       "text": "Plaster of Paris is obtained by calcining",
@@ -1579,6 +1903,18 @@
         "2F/3A"
       ],
       "answer": "c"
+    },
+    {
+      "set": 2,
+      "number": 59,
+      "text": "The factor of safety against shear failure of soil is commonly defined as the ratio of",
+      "options": [
+        "Applied shear stress to shear strength",
+        "Shear strength to mobilized shear stress",
+        "Pore pressure to total stress",
+        "Void ratio to porosity"
+      ],
+      "answer": "b"
     },
     {
       "set": 2,
@@ -2479,6 +2815,18 @@
         "Poor soil"
       ],
       "answer": "a"
+    },
+    {
+      "set": 3,
+      "number": 35,
+      "text": "In theodolite surveying, the process of turning the telescope about its vertical axis in the horizontal plane is called",
+      "options": [
+        "Transiting",
+        "Swinging",
+        "Plunging",
+        "Levelling"
+      ],
+      "answer": "b"
     },
     {
       "set": 3,
@@ -4267,6 +4615,198 @@
         "on columns monolithically built with slab"
       ],
       "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 87,
+      "text": "A simply supported beam with a pin support at one end and a roller support at the other has how many independent reaction components in a plane?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 88,
+      "text": "For a beam carrying a distributed load w per unit length, the rate of change of shear force with respect to distance is",
+      "options": [
+        "Equal to w",
+        "Equal to -w",
+        "Equal to bending moment",
+        "Always zero"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 89,
+      "text": "The slope of the bending-moment diagram at a section is equal to the",
+      "options": [
+        "Shear force at that section",
+        "Applied load intensity",
+        "Support reaction only",
+        "Axial force"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 90,
+      "text": "A point of contraflexure in a beam is a point where",
+      "options": [
+        "Shear force is maximum",
+        "Bending moment changes sign",
+        "Deflection is always maximum",
+        "The support reaction becomes zero"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 91,
+      "text": "Bernoulli's equation for ideal fluid flow expresses conservation of",
+      "options": [
+        "Mass only",
+        "Linear momentum only",
+        "Mechanical energy along a streamline",
+        "Temperature along a streamline"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 92,
+      "text": "The Reynolds number represents the ratio of",
+      "options": [
+        "Viscous force to pressure force",
+        "Inertial force to viscous force",
+        "Gravity force to elastic force",
+        "Surface tension to gravity force"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 93,
+      "text": "A hydraulic jump in an open channel is a transition from",
+      "options": [
+        "Subcritical flow to supercritical flow",
+        "Supercritical flow to subcritical flow",
+        "Uniform flow to no flow",
+        "Laminar flow to seepage flow"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 94,
+      "text": "At the throat of a properly operating venturimeter, the fluid pressure is generally",
+      "options": [
+        "Higher than at the inlet",
+        "Lower than at the inlet",
+        "Equal to atmospheric pressure in every case",
+        "Independent of velocity"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 95,
+      "text": "The Darcy-Weisbach equation for head loss due to friction in a full pipe is",
+      "options": [
+        "hf = f(L/D)(V²/2g)",
+        "hf = f(D/L)(2g/V²)",
+        "hf = LV/(fD)",
+        "hf = fLVD"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 96,
+      "text": "A pump in a pipeline is installed primarily to",
+      "options": [
+        "Remove all friction",
+        "Add energy to the flowing fluid",
+        "Reduce the fluid density",
+        "Make the pipe diameter zero"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 97,
+      "text": "In reinforced concrete design, the serviceability limit state mainly concerns",
+      "options": [
+        "Deflection and cracking under service loads",
+        "Only ultimate collapse",
+        "Only foundation settlement",
+        "Only steel yield strength"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 98,
+      "text": "The effective depth of an RCC beam is the distance from the extreme compression fibre to the",
+      "options": [
+        "Bottom surface of concrete",
+        "Centroid of tensile reinforcement",
+        "Centroid of compression reinforcement",
+        "Neutral axis in every case"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 99,
+      "text": "The development length of a reinforcing bar is provided mainly to",
+      "options": [
+        "Transfer the required stress between steel and surrounding concrete by bond",
+        "Reduce the concrete cover to zero",
+        "Prevent all shrinkage",
+        "Increase the nominal span"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 100,
+      "text": "In an RCC beam, stirrups are primarily provided to resist",
+      "options": [
+        "Shear and diagonal tension",
+        "Only direct compression",
+        "Only temperature change",
+        "Only longitudinal bending tension"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 101,
+      "text": "In the Critical Path Method (CPM), the critical path is the path with",
+      "options": [
+        "The fewest activities",
+        "The longest total project duration",
+        "The lowest-cost activities only",
+        "The largest number of resources"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 102,
+      "text": "The total float of an activity is the time by which it can be delayed without delaying",
+      "options": [
+        "Its immediate predecessor",
+        "The project completion time",
+        "The start of the project",
+        "The earliest start of every activity"
+      ],
+      "answer": "b"
     }
   ]
 }

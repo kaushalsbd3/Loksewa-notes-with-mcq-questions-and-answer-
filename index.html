@@ -1344,7 +1344,7 @@
       }
     }
     function retakeQuiz() {
-      if (retryMode) { loadSelectedSet(); return; }
+      if (retryMode) { loadSelectedSet(); renderQuiz(); return; }
       activeQuestions.forEach(q => { delete q.selected; });
       renderQuiz();
       submitButton.disabled = activeQuestions.length === 0;
@@ -1384,7 +1384,7 @@
         const total = counts.reduce((a,b) => a+b,0);
         const exactSets = [1,2,3,4].every(n => {
           const rows = questionBank.filter(q => Number(q.set) === n);
-          return rows.length === 100 && new Set(rows.map(q => Number(q.number))).size === 100 && rows.every(q => Number(q.number) >= 1 && Number(q.number) <= 100);
+          return rows.length === 100 && rows.every(q => Number.isInteger(Number(q.number)) && Number(q.number) >= 1 && Number(q.number) <= 100) && new Set(rows.map(q => Number(q.number))).size === 100;
         });
         if (!exactSets || total !== bank.questions.length || total !== 400) throw new Error("The saved question bank must contain exactly 100 valid questions in each of the four sets. Please contact EducationHub.");
         quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";

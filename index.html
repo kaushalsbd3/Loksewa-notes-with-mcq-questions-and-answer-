@@ -202,7 +202,7 @@
     .my-result strong { display: block; color: var(--ink); font-size: 15px; }
     .my-result .result-mark { color: var(--green); font-weight: 800; white-space: nowrap; }
     @media (max-width: 720px) { .auth-grid { grid-template-columns: 1fr; } .session-head { align-items: flex-start; flex-direction: column; } }
-    .quiz-panel:not(.quiz-started) .quiz-toolbar > :not(#start-test),
+    .quiz-panel:not(.quiz-started) .quiz-toolbar > :not(#start-test):not(label[for="quiz-set"]):not(#quiz-set),
     .quiz-panel:not(.quiz-started) .quiz-top,
     .quiz-panel:not(.quiz-started) #quiz-questions,
     .quiz-panel:not(.quiz-started) .quiz-actions,
@@ -1271,7 +1271,8 @@
         setPicker.options[3].textContent = "Set 4 · " + counts[3] + " unique questions (Q45 and duplicate Q77 omitted)";
         setPicker.options[4].textContent = "All available questions · " + total;
         setPicker.disabled = false; document.getElementById("load-quiz").disabled = false;
-        setPicker.value = "1"; loadSelectedSet();
+        const requestedSet = ["1","2","3","4","all"].includes(setPicker.value) ? setPicker.value : "1";
+        setPicker.value = requestedSet; loadSelectedSet();
       } catch (error) {
         quizStatus.textContent = "Question bank unavailable: " + error.message;
         quizHost.innerHTML = '<p class="feedback">Could not load the secure question bank. Please refresh and sign in again.</p>';

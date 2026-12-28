@@ -88,7 +88,7 @@ function parseQuestionBank(rawText) {
     set4Questions.push({set:4,number:4,text:"The term frog means",options:["an apparatus to lift the stone","a depression on a face of brick","vertical joint in a brick work","soaking brick in water"],answer:"b"});
     set4Questions.sort((a,b)=>a.number-b.number);
   }
-  // Supplemental questions fill source gaps and extend each published set to Q1–Q100.
+  // Loksewa Civil Engineer (Officer Level 7, General Civil) MCQs fill source gaps and extend each set to Q1–Q100.
   const supplementPath = path.join(outDir, "mcq-additional-questions.json");
   const supplement = fs.existsSync(supplementPath) ? JSON.parse(fs.readFileSync(supplementPath, "utf8")) : { questions: [] };
   const bySet = { 1: set1Questions, 2: set2Questions, 3: set3Questions, 4: set4Questions };
@@ -102,7 +102,7 @@ function parseQuestionBank(rawText) {
   const counts = [set1Questions.length, set2Questions.length, set3Questions.length, set4Questions.length];
   const expectedNumbers = Array.from({ length: 100 }, (_, i) => i + 1);
   for (const [setNo, list] of [[1, set1Questions], [2, set2Questions], [3, set3Questions], [4, set4Questions]]) {
-    if (list.length !== 100 || list.some((q, i) => q.number !== expectedNumbers[i])) throw new Error("Set " + setNo + " must contain exactly Q1–Q100 after applying curriculum supplements.");
+    if (list.length !== 100 || list.some((q, i) => q.number !== expectedNumbers[i])) throw new Error("Set " + setNo + " must contain exactly Q1–Q100 after applying Loksewa Civil Engineer supplements.");
   }
   const report = {
     source: "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
@@ -110,9 +110,9 @@ function parseQuestionBank(rawText) {
     setCounts: counts,
     sourceSetCounts: sourceCounts,
     publishedCount: publishedQuestions.length,
-    set2Note: "The scanned source Q59 is incomplete; a new CDC-aligned question fills Q59 in the published bank.",
-    set3Note: "The scanned source Q35 has unreadable options; a new CDC-aligned question fills Q35 in the published bank. Q51's matching table is preserved as one question.",
-    set4Note: "The 84 unique source questions are retained and 16 curriculum-aligned questions are added to reach 100.",
+    set2Note: "The scanned source Q59 is incomplete; a Loksewa Civil Engineer technical MCQ fills Q59 in the published bank.",
+    set3Note: "The scanned source Q35 has unreadable options; a Loksewa Civil Engineer technical MCQ fills Q35 in the published bank. Q51's matching table is preserved as one question.",
+    set4Note: "The 84 unique source questions are retained and 16 Loksewa Civil Engineer technical MCQs are added to reach 100.",
     generatedAt: new Date().toISOString(),
     additionalQuestionCount: (supplement.questions || []).length,
     incompleteCount: parsedResult.incomplete.length,

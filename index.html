@@ -1146,6 +1146,7 @@
     }
 
     async function enterTestMode() {
+      if (testMode) return;
       if (!studentSession) {
         redirectToStudentAuth();
         return;

@@ -82,7 +82,8 @@ function parseQuestionBank(rawText) {
   const set1Questions = questions.filter(q => q.set === 1).sort((a, b) => a.number - b.number);
   const set2Questions = questions.filter(q => q.set === 2).sort((a, b) => a.number - b.number);
   const set3Questions = questions.filter(q => q.set === 3).sort((a, b) => a.number - b.number);
-  const set4Questions = questions.filter(q => q.set === 4).sort((a, b) => a.number - b.number);
+  // Set 4 Q77 duplicates Set 3 Q68 exactly, so keep only one copy in the bank.
+  const set4Questions = questions.filter(q => q.set === 4 && q.number !== 77).sort((a, b) => a.number - b.number);
   if (!set4Questions.some(q => q.number === 4)) {
     set4Questions.push({set:4,number:4,text:"The term frog means",options:["an apparatus to lift the stone","a depression on a face of brick","vertical joint in a brick work","soaking brick in water"],answer:"b"});
     set4Questions.sort((a,b)=>a.number-b.number);
@@ -92,7 +93,7 @@ function parseQuestionBank(rawText) {
   const expectedSet1Numbers = Array.from({ length: 73 }, (_, i) => i + 1);
   const expectedSet2Numbers = Array.from({ length: 100 }, (_, i) => i + 1).filter(n => n !== 59);
   const expectedSet3Numbers = Array.from({ length: 100 }, (_, i) => i + 1).filter(n => n !== 35);
-  const expectedSet4Numbers = Array.from({ length: 86 }, (_, i) => i + 1).filter(n => n !== 45);
+  const expectedSet4Numbers = Array.from({ length: 86 }, (_, i) => i + 1).filter(n => n !== 45 && n !== 77);
   if (set1Questions.length !== 73 || set1Questions.some((q, i) => q.number !== expectedSet1Numbers[i])) {
     throw new Error("Set 1 must contain the complete sequence Q1–Q73 before publishing.");
   }
@@ -102,7 +103,7 @@ function parseQuestionBank(rawText) {
   if (set3Questions.length !== 99 || set3Questions.some((q, i) => q.number !== expectedSet3Numbers[i])) {
     throw new Error("Set 3 must contain all 99 complete source questions, preserving original numbering and the unclear Q35 gap.");
   }
-  if (set4Questions.length !== 85 || set4Questions.some((q, i) => q.number !== expectedSet4Numbers[i])) throw new Error("Set 4 must contain Q1–Q86, withholding only Q45.");
+  if (set4Questions.length !== 84 || set4Questions.some((q, i) => q.number !== expectedSet4Numbers[i])) throw new Error("Set 4 must contain Q1–Q86, withholding Q45 and duplicate Q77.");
   const report = {
     source: "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
     extractedQuestionCount: questions.length,
@@ -111,7 +112,7 @@ function parseQuestionBank(rawText) {
     publishedCount: publishedQuestions.length,
     set2Note: "Set 2 Q59 is withheld because the uploaded DOCX only contains option (c) and does not provide the other three options.",
     set3Note: "Set 3 Q35 is withheld because the uploaded DOCX does not provide readable answer options. Q51's matching table is preserved as one question.",
-    set4Note: "Set 4 has 85 questions; Q45 is withheld because its source extraction is incomplete. Q4 is preserved with its four legible options and printed answer (b).",
+    set4Note: "Set 4 has 84 unique questions; Q45 is withheld because its source extraction is incomplete, and Q77 is omitted because it duplicates Set 3 Q68. Q4 is preserved with its four legible options and printed answer (b).",
     generatedAt: new Date().toISOString(),
     incompleteCount: parsedResult.incomplete.length,
     incompleteSamples: parsedResult.incomplete.slice(0, 20),

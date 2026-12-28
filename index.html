@@ -173,6 +173,10 @@
     .note-link { display: inline-block; margin-top: 14px; }
     .pdf-button.unavailable, .pdf-button.unavailable:hover { background: var(--mint); color: var(--muted); cursor: default; }
     .parts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .school-panel { margin-bottom: 16px; }
+    .school-links { display: grid; gap: 10px; justify-items: end; font-size: 13px; text-align: right; }
+    .school-links .pdf-button { display: inline-block; margin-left: 8px; }
+    @media (max-width: 560px) { .school-panel .book-card { flex-direction: column; align-items: flex-start; } .school-links { justify-items: start; text-align: left; } }
     .note-card .parts { margin-top: 14px; }
     .note-card .parts .note-link { margin-top: 0; }
     .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
@@ -498,6 +502,7 @@
         <a href="#about" data-page-target="about">About</a>
         <a href="#notes" data-page-target="notes">Study notes</a>
         <a href="#civil-library" data-page-target="civil-library">7th level Civil</a>
+        <a href="#school-library" data-page-target="school-library">Grade 11–12</a>
         <a class="nav-cta" href="#practice" data-page-target="practice">Practice MCQs</a>
         <a href="/assignments">Assignments</a>
         <a class="nav-auth" id="header-auth-link" href="#practice" data-page-target="practice" aria-label="Sign in to your student account">Sign in</a>
@@ -832,6 +837,71 @@
         </div>
       </div>
       <p class="syllabus-note">These are starter subject categories, not an official syllabus. Check the latest Public Service Commission notice for your post.</p>
+    </section></main></div>
+<div class="page-view" id="page-school-library" data-page="school-library" aria-hidden="true"><main class="wrap"><section class="library-section" id="school-library" aria-labelledby="school-library-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">CDC curriculum · Civil Engineering</p>
+          <h2 id="school-library-title">Grade 11 and 12 library</h2>
+          <p>Notes and question papers, arranged by subject.</p>
+        </div>
+      </div>
+      <div class="library-panel school-panel">
+        <h3>Curriculum</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p></div>
+            <a class="pdf-button" href="pdfs/school/curriculum.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel school-panel">
+        <h3>Grade 11</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Engineering Surveying</h4><p>Plane table, theodolite, contouring, tacheometry and curves.</p></div>
+            <div class="school-links">
+              <span>Trigonometric levelling <a class="pdf-button" href="pdfs/school/trigonometric-levelling.pdf" target="_blank" rel="noopener">Open PDF</a></span>
+              <span>Horizontal curves <a class="pdf-button" href="pdfs/school/horizontal-curves.pdf" target="_blank" rel="noopener">Open PDF</a></span>
+            </div>
+          </article>
+          <article class="book-card">
+            <div><h4>Applied Mechanics</h4><p>Forces, friction, centre of gravity and structural analysis.</p></div>
+            <div class="school-links">
+              <span>Question paper <a class="pdf-button" href="pdfs/school/applied-mechanics-first-terminal.pdf" target="_blank" rel="noopener">Open PDF</a></span>
+            </div>
+          </article>
+          <article class="book-card">
+            <div><h4>Geo-Technical Engineering</h4><p>Soil properties, permeability, shear strength and foundations.</p></div>
+            <a class="pdf-button" href="pdfs/school/geo-technical-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Estimating, Costing &amp; Supervision</h4><p>Earthwork, valuation, specifications and estimates.</p></div>
+            <a class="pdf-button" href="pdfs/school/estimating-costing-supervision.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel school-panel">
+        <h3>Grade 12</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Mechanics of Structure</h4><p>Loads, supports, shear force, bending moment and trusses.</p></div>
+            <a class="pdf-button" href="pdfs/school/mechanics-of-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Fluid Mechanics</h4><p>Hydrostatics, pipe flow and open channel flow.</p></div>
+            <a class="pdf-button" href="pdfs/school/fluid-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>RCC Structure</h4><p>Design of reinforced concrete, steel and timber elements.</p></div>
+            <a class="pdf-button" href="pdfs/school/rcc-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Construction Management</h4><p>Planning, CPM and PERT, contracts, quality and safety.</p></div>
+            <a class="pdf-button" href="pdfs/school/construction-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
     </section></main></div>
 <div class="page-view" id="page-practice" data-page="practice" aria-hidden="true"><main class="wrap"><section class="account-section" id="student-account" aria-labelledby="student-account-title">
       <div class="section-heading"><div><p class="eyebrow dark">Student portal</p><h2 id="student-account-title">Sign in to save your MCQ results</h2><p>Create an account to attempt tests and view your own result history.</p></div></div>

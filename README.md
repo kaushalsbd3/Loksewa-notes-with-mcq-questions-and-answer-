@@ -10,6 +10,7 @@ Study notes and MCQ practice for Loksewa candidates.
 |---|---|
 | Study notes | [pdfs/notes](https://github.com/kaushalsbd3/loksewa-notes-with-mcq-questions-and-answer-/tree/main/pdfs/notes) |
 | 7th level Civil books | [pdfs/civil](https://github.com/kaushalsbd3/loksewa-notes-with-mcq-questions-and-answer-/tree/main/pdfs/civil) |
+| Grade 11 and 12 | [pdfs/school](https://github.com/kaushalsbd3/loksewa-notes-with-mcq-questions-and-answer-/tree/main/pdfs/school) |
 
 Each folder lists the file names to use.
 

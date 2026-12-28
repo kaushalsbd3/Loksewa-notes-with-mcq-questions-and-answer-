@@ -1288,12 +1288,11 @@
         if (!total || total !== bank.questions.length) throw new Error("The saved question bank is incomplete. Please contact EducationHub.");
         quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
-        setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions (Q59 omitted)";
-        setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions (Q35 omitted)";
-        setPicker.options[3].textContent = "Set 4 · " + counts[3] + " unique questions (Q45 and duplicate Q77 omitted)";
-        setPicker.options[4].textContent = "All available questions · " + total;
+        setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions";
+        setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions";
+        setPicker.options[3].textContent = "Set 4 · " + counts[3] + " questions";
         setPicker.disabled = false; document.getElementById("load-quiz").disabled = false;
-        const requestedSet = ["1","2","3","4","all"].includes(setPicker.value) ? setPicker.value : "1";
+        const requestedSet = ["1","2","3","4"].includes(setPicker.value) ? setPicker.value : "1";
         setPicker.value = requestedSet; loadSelectedSet();
       } catch (error) {
         quizStatus.textContent = "Question bank unavailable: " + error.message;

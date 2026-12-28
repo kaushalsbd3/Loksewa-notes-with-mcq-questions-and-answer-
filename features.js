@@ -48,6 +48,16 @@ export async function handleFeatures(request, env, url, { json, sameOrigin, requ
     const r = await env.DB.prepare("SELECT a.class,p.roll,a.title,a.due_at,s.submitted_at,s.marks,s.feedback FROM assignments a JOIN student_pins p ON p.class=a.class LEFT JOIN submissions s ON s.id=(SELECT MAX(id) FROM submissions WHERE assignment_id=a.id AND roll=p.roll) ORDER BY a.class,a.due_at,p.roll").all();
     return csv("assignment-marks.csv", [["Class","Roll","Assignment","Due (UTC)","Submitted (UTC)","Marks","Feedback"], ...r.results.map(x => [x.class,x.roll,x.title,x.due_at,x.submitted_at || "not submitted",x.marks,x.feedback])]);
   }
+  if (path === "/api/admin/all-marks.csv" && method === "GET") {
+    const [assignmentRows, quizRows] = await Promise.all([
+      env.DB.prepare("SELECT a.class,p.roll,a.title,s.submitted_at AS submittedAt,s.marks,s.feedback FROM assignments a JOIN student_pins p ON p.class=a.class LEFT JOIN submissions s ON s.id=(SELECT MAX(id) FROM submissions WHERE assignment_id=a.id AND roll=p.roll) ORDER BY a.class,a.due_at,p.roll").all(),
+      env.DB.prepare("SELECT st.display_name,st.email,a.question_set,a.correct_count,a.wrong_count,a.question_count,a.percentage,a.submitted_at FROM quiz_attempts a JOIN students st ON st.id=a.student_id ORDER BY a.submitted_at DESC").all()
+    ]);
+    const combined = [["Type","Class","Roll","Student name","Email","Assessment","Submitted (UTC)","Marks / %","Correct","Wrong","Total questions","Feedback"]];
+    for (const x of assignmentRows.results || []) combined.push(["Assignment",x.class,x.roll,"","",x.title,x.submittedAt || "not submitted",x.marks ?? "", "", "", "",x.feedback || ""]);
+    for (const x of quizRows.results || []) combined.push(["Loksewa MCQ","","",x.display_name,x.email,x.question_set === "all" ? "All question sets" : "Set " + x.question_set,x.submitted_at,x.percentage + "%",x.correct_count,x.wrong_count,x.question_count,""]);
+    return csv("educationhub-all-student-marks.csv", combined);
+  }
   if (path === "/api/admin/quiz.csv" && method === "GET") {
     const r = await env.DB.prepare("SELECT s.display_name,s.email,a.question_set,a.correct_count,a.wrong_count,a.question_count,a.percentage,a.submitted_at FROM quiz_attempts a JOIN students s ON s.id=a.student_id ORDER BY a.submitted_at DESC").all();
     return csv("quiz-results.csv", [["Name","Email","Set","Correct","Wrong","Total","Percentage","Submitted (UTC)"], ...r.results.map(x => Object.values(x))]);

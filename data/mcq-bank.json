@@ -1,11 +1,11 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "generatedAt": "2026-12-28T02:59:44.732Z",
+  "generatedAt": "2026-12-28T03:01:33.258Z",
   "setCounts": [
     73,
     99,
     99,
-    0
+    85
   ],
   "questions": [
     {
@@ -3259,6 +3259,1026 @@
         "L3 / 16EI"
       ],
       "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 1,
+      "text": "Rocks formed due to alteration of original structure due to heat and excessive pressure is called",
+      "options": [
+        "Sedimentary rock",
+        "Igneous rocks",
+        "Metamorphic rocks",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 2,
+      "text": "Granite mainly composed of quartz and feldspar particles is obtained from",
+      "options": [
+        "Sedimentary rocks",
+        "Metamorphic rocks",
+        "Igneous rocks",
+        "All options are correct"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 3,
+      "text": "In stone masonry, stones (stratified rocks) are so placed that the direction of pressure to the plane of bending is",
+      "options": [
+        "Normal",
+        "Parallel",
+        "At 30°",
+        "At 45°"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 4,
+      "text": "The term frog means",
+      "options": [
+        "an apparatus to lift the stone",
+        "a depression on a face of brick",
+        "vertical joint in a brick work",
+        "soaking brick in water"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 5,
+      "text": "The minimum compressive strength of 2nd class bricks should be",
+      "options": [
+        "70 kg/cm2",
+        "90 kg/cm2",
+        "100 kg/cm2",
+        "120 kg/cm2"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 6,
+      "text": "A pug mill is used for",
+      "options": [
+        "Softening brick earth",
+        "moulding brick earth",
+        "tempering brick earth",
+        "providing brick earth"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 7,
+      "text": "The lime which contains high percentage of calcium oxide is generally called",
+      "options": [
+        "fat lime",
+        "rich lime",
+        "white lime",
+        "all of the above"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 8,
+      "text": "Lime putty",
+      "options": [
+        "is made from hydraulic lime",
+        "is made by adding lime to water",
+        "can be used only upto three days",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 9,
+      "text": "For lime concrete",
+      "options": [
+        "slump is 50 to 70 mm",
+        "flexural strength at 90 days is 0.2 N/mm2",
+        "compressive strength at 90 days is 1.5 N/mm2",
+        "All options are correct"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 10,
+      "text": "The minimum width of a septic tank is taken",
+      "options": [
+        "70 cm",
+        "75 cm",
+        "80 cm",
+        "90 cm"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 11,
+      "text": "The trap which is provided to disconnect the house drain from the street sewer is called",
+      "options": [
+        "Master trap",
+        "Intercepting trap",
+        "Interception manhole",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 12,
+      "text": "Anti-siphonage pipe is connected to",
+      "options": [
+        "Main soil pipe",
+        "Bottom of P trap W.C",
+        "Top of P trap W.C",
+        "Side of the water closet"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 13,
+      "text": "The cross-sections for a highway is taken at",
+      "options": [
+        "right angle to the triangle",
+        "30 meters apart",
+        "intermediate points having abrupt change is gradient",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 14,
+      "text": "The assumption on which the trapezoidal formula for volume is based, is",
+      "options": [
+        "The end sections are parallel planes",
+        "The mid-area of a pyramid is half the average area of the ends",
+        "The volume of the prismoidal is over-estimated and hence a prismoidal correction is applied",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 15,
+      "text": "The area of the cross-section of a road fully in banking shown in the figure below is\n\n\n\nFig. (PDF p. 32): Road cross-section fully in banking (top width 2b, depth d, side slope S:1, ground slope r:1)",
+      "options": [
+        "[Sb2 + r2(2bd + Sd)2] / (r2 − S2)",
+        "[Sb2 + r2(2bd − Sd)2] / (r2 − S2)",
+        "[Sb2 + r2(2bd + Sd)2] / (r − S)",
+        "[Sb2 + r2(2bd − Sd)2] / (r − S)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 16,
+      "text": "A portion of an embankment having a uniform up-gradient 1 in 500 is circular with radius 1000 m of the center line. It subtends 180° at the center. If the height of the bank is 1 m at lower end, and side slopes 2:1, the earth work involved",
+      "options": [
+        "26,000 m3",
+        "26,500 m3",
+        "27,000 m3",
+        "27,500 m3"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 17,
+      "text": "The concrete work for the following part of the building of specified thickness is measured in square meters",
+      "options": [
+        "Roof slabs",
+        "Floors",
+        "D.P.C",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 18,
+      "text": "The item of steel work is measured sq. m is",
+      "options": [
+        "Collapsible gates",
+        "Rolling shutters",
+        "Steel doors",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 19,
+      "text": "For 12 mm thick cement plastering 1:6 on 100 sq. m, new brick work, the quantity of cement required is",
+      "options": [
+        "0.200 m3",
+        "0.217 m3",
+        "0.340 m3",
+        "None of these"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 20,
+      "text": "The distance between steps for measuring downhill to obtain better accuracy",
+      "options": [
+        "decreases with decrease of slope",
+        "increases with increase of slope",
+        "decreases with increase of slope",
+        "decreases with decrease of weight of the chain"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 21,
+      "text": "The correction to be applied to each 30 meter chain length along θ° slope is",
+      "options": [
+        "30(sec θ − 1) m",
+        "30(sin θ − 1) m",
+        "30(cos θ − 1) m",
+        "30(tan θ − 1) m"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 22,
+      "text": "Correction per chain length of 100 links along a slope of α° is",
+      "options": [
+        "1.5α2 / 100",
+        "1.5α / 100",
+        "1.5α3 / 100",
+        "1.5α3"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 23,
+      "text": "An angle of 45° with a chain line may be set out with",
+      "options": [
+        "optical square",
+        "open cross staff",
+        "French cross staff",
+        "prismatic square"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 24,
+      "text": "The conventional sign shown in the figure below represents a\n\n\n\nFig. (PDF p. 33): Conventional sign — bridge crossing",
+      "options": [
+        "Bridge carrying railway below the road.",
+        "Bridge carrying road below railway.",
+        "Bridge carrying road railway at the same level.",
+        "A level crossing"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 25,
+      "text": "The surface of zero elevation around the earth, which is slightly irregular and curved is known as",
+      "options": [
+        "mean sea level",
+        "geoid surface",
+        "level surface",
+        "horizontal surface"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 26,
+      "text": "The imaginary line passing through the intersection of cross hairs and the optical center of the objective is known as",
+      "options": [
+        "line of sight",
+        "line of collimation",
+        "axis of the telescope",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 27,
+      "text": "The sensitiveness of a level tube decreases if",
+      "options": [
+        "radius of curvature of its inner surface is increased",
+        "diameter of the tube is increased",
+        "length of the vapour bubble is increased",
+        "both viscosity and surface tension are increased"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 28,
+      "text": "The rise and fall method of reduction of levels, provides a check on",
+      "options": [
+        "back sights",
+        "foresights",
+        "both back sights and foresights",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 29,
+      "text": "If the plane table is not horizontal in a direction at right angles to the alidade, the line of sight is parallel to the fiducial edge only for",
+      "options": [
+        "horizontal sights",
+        "inclined sight upward",
+        "inclined sight upward",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 30,
+      "text": "Pick up the correct statement from the following",
+      "options": [
+        "The void space between the soil grains, is filled partly with air & partly with water",
+        "In perfectly saturated soil, the voids are completely filled with water",
+        "In dry soil, the voids are completely filled with air",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 31,
+      "text": "The ratio of the difference between the void ratio of the soil in its loosest state and its natural void ratio (e) to the difference the void ratios in the loosest and fully dense state, is generally termed as",
+      "options": [
+        "Degree of density",
+        "relativity",
+        "density index",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 32,
+      "text": "If the void ratio is 0.67, water content is 0.188 and specific gravity is 2.68, the degree of saturation of the soil, is",
+      "options": [
+        "25%",
+        "40%",
+        "60%",
+        "75%"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 33,
+      "text": "The coefficient of compressibility of soil, is the ratio of",
+      "options": [
+        "stress to strain",
+        "strain to stress",
+        "stress to settlement",
+        "rate of loading to that of settlement"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 34,
+      "text": "The value of mass density in kg·sec2/m4 for water at 0°C is",
+      "options": [
+        "1",
+        "1000",
+        "100",
+        "101.9"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 35,
+      "text": "Viscosity of water in comparison to mercury is",
+      "options": [
+        "higher",
+        "lower",
+        "same",
+        "higher/lower depending on temperature"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 36,
+      "text": "Center of gravity of thin hollow cone lies on the axis of symmetry at a height of",
+      "options": [
+        "one-half of the total height above base",
+        "one-third of the total height above base",
+        "one-fourth of the total height above base",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 37,
+      "text": "Which of the following meters is not associated with viscosity",
+      "options": [
+        "Red wood",
+        "Say bolt",
+        "Engler",
+        "Orsat"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 38,
+      "text": "If mercury in a barometer is replaced by water, the height of 3.75 cm of mercury will be following cm of water",
+      "options": [
+        "51 cm",
+        "50 cm",
+        "52 cm",
+        "52.2 cm"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 39,
+      "text": "If w is the specific weight of liquid and h the depth of any point from the surface, then pressure intensity at that point will be",
+      "options": [
+        "h",
+        "wh",
+        "w/h",
+        "h/w"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 40,
+      "text": "Which of the following is the unit of kinematic viscosity",
+      "options": [
+        "Pascal",
+        "Poise",
+        "Stoke",
+        "Faraday"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 41,
+      "text": "If 850 kg liquid occupies volume of one cubic meter, then 0.85 represents its",
+      "options": [
+        "Specific weight",
+        "Specific mass",
+        "Specific gravity",
+        "Specific density"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 42,
+      "text": "A liquid would wet the solid, if adhesion forces as compared to cohesion forces are",
+      "options": [
+        "less",
+        "more",
+        "equal",
+        "less at low temperature and more at high temperature"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 43,
+      "text": "The resultant upward pressure of a fluid on a floating body is equal to the weight of the fluid displaced by the body. The definition is according to",
+      "options": [
+        "Buoyancy",
+        "Equilibrium of a floating body",
+        "Archimedes principle",
+        "Bernoulli's theorem"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 44,
+      "text": "If the irrigation efficiency is 80%, conveyance losses are 20% and the actual depth of the watering is 16 cm, the depth of water required at the canal outlet is",
+      "options": [
+        "10 cm",
+        "15 cm",
+        "20 cm",
+        "25 cm"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 46,
+      "text": "Pick up the incorrect statement from the following. The width of the right-of-way is decided to accommodate",
+      "options": [
+        "formation width",
+        "side slopes",
+        "horizontal curve",
+        "vertical curve"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 47,
+      "text": "Widening of gauge is provided if degree of the curve is",
+      "options": [
+        "3° or less",
+        "3° to 4½°",
+        "More than 4½°",
+        "None of the above"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 48,
+      "text": "Pick up the correct statement from the following",
+      "options": [
+        "The maximum rate of storm run-off is called peak drainage discharge",
+        "Rational method of estimating peak run off, may be used precisely for areas less than 50 hectares",
+        "The period after which the entire area starts contributing to the run off is called the time of concentration",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 49,
+      "text": "If the length of overland flow from the critical point to the mouth of drain is 13.58 km and difference in level between the critical point and drain mouth is 10 m, the inlet time is",
+      "options": [
+        "2 hours",
+        "4 hours",
+        "6 hours",
+        "8 hours"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 50,
+      "text": "If ΣH and ΣV are the algebraic sums of the forces resolved horizontally and vertically respectively, and ΣM is the algebraic sum of the moments of forces about any point for the equilibrium of the body acted upon",
+      "options": [
+        "ΣH = 0",
+        "ΣV = 0",
+        "ΣM = 0",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 51,
+      "text": "The force acting normally on the cross section of a bar shown in the figure below introduce\n\n\n\nFig. (PDF p. 36): Vertical bar with axial tensile load P acting outward at both ends",
+      "options": [
+        "Compressive stress",
+        "tensile stress",
+        "shear stress",
+        "None of the above"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 52,
+      "text": "A material is said to be perfectly elastic if",
+      "options": [
+        "It regains its original shape on removal of load",
+        "It regains its original shape partially on removal of the load",
+        "It does not regains its original shape at all",
+        "None of the above"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 53,
+      "text": "Ab and Ac are the cross section of bronze and copper bars of equal length. σb, σc are their respective stresses due to load P. If Pb and Pc are the loads shared by them",
+      "options": [
+        "σb/σc = Eb/Ec",
+        "P = Pb + Pc",
+        "P = Abσb + Acσc",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 54,
+      "text": "The ratio of shear stress and shear strain of an elastic metal is",
+      "options": [
+        "Modulus of rigidity",
+        "Both Modulus of rigidity & Shear modulus",
+        "Young's modulus",
+        "Modulus of Elasticity"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 55,
+      "text": "A load of 1960 N is raised at the end of a steel wire. The minimum diameter of the wire so the stress in the wire does not exceed 100 N/mm2",
+      "options": [
+        "4.0 mm",
+        "4.5 mm",
+        "5.0 mm",
+        "5.5 mm"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 56,
+      "text": "A bar L meter long and having its area of cross-section A, is subjected to a gradually applied tensile load W. The strain energy stored in the bar is",
+      "options": [
+        "WL / 2AE",
+        "WL / AE",
+        "W2L / AE",
+        "W2L / 2AE"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 57,
+      "text": "The Shear Force diagram of a loaded beam shown in the figure below is that of\n\n\n\nFig. (PDF p. 37): Triangular hatched Shear Force Diagram",
+      "options": [
+        "a simply supported beam with isolated central load",
+        "a simply supported beam with uniformly distributed load",
+        "a cantilever beam with an isolated load at free end",
+        "a cantilever with uniformly distributed load"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 58,
+      "text": "The maximum bending moment for a simply supported beam with a uniformly distributed load w per unit length is",
+      "options": [
+        "wL/2",
+        "wL2/4",
+        "wL2/8",
+        "wL2/12"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 59,
+      "text": "A simply supported beam which carries a uniformly distributed load has two equal overhangs. To have maximum B.M. produced in the beam least possible, the ratio of the length of overhang to the total length of the beam is",
+      "options": [
+        "0.207",
+        "0.307",
+        "0.407",
+        "0.508"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 60,
+      "text": "The point of a contraflexure is the point where",
+      "options": [
+        "B.M changes sign",
+        "B.M is maximum",
+        "B.M is minimum",
+        "S.F is zero"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 61,
+      "text": "The assumption in the theory of bending of beams is",
+      "options": [
+        "Material is homogenous and isotropic",
+        "Plane cross-section remain plane before and after bending",
+        "Young's modulus is same in tension as well as compression",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 62,
+      "text": "To hydrate 500 kg cement fully water needed is",
+      "options": [
+        "100 kg",
+        "110 kg",
+        "120 kg",
+        "130 kg"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 63,
+      "text": "The entrained air in concrete",
+      "options": [
+        "increases workability",
+        "decreases workability",
+        "decreases resistance to weathering",
+        "increases strength"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 64,
+      "text": "To produce impermeable concrete",
+      "options": [
+        "thorough mixing of concrete is required",
+        "proper compaction of concrete is required",
+        "proper curing of concrete is required",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 65,
+      "text": "Pick up the correct statements from the following",
+      "options": [
+        "Water cement paste hardens due to hydration",
+        "During hardening cement binds the aggregates together",
+        "Cement provides strength, durability and water tightness to the concrete",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 66,
+      "text": "The maximum percentage of chemical ingredient of cement is that of",
+      "options": [
+        "magnesium oxide",
+        "iron oxide",
+        "aluminum",
+        "lime"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 67,
+      "text": "Efflorescence in cement is caused due to an excess of",
+      "options": [
+        "alumina",
+        "iron oxide",
+        "silica",
+        "alkalies"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 68,
+      "text": "Pick up the incorrect statement from the following.",
+      "options": [
+        "The degree of grinding of cement is called fineness",
+        "The process of changing cement paste into hard mass, is known as setting of cement",
+        "The phenomenon by virtue of which cement does not allow transmission of sound, is known as soundness of cement",
+        "The heat generated during chemical reaction of cement with water is known as heat of hydration"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 69,
+      "text": "You are asked to construct a massive dam, the type of cement you will use is",
+      "options": [
+        "Ordinary Portland cement",
+        "rapid hardening cement",
+        "low heat cement",
+        "blast furnace slag cement"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 70,
+      "text": "The diameter of the Vicat plunger is 10 mm and its length varies from",
+      "options": [
+        "20 mm to 30 mm",
+        "30 mm to 40 mm",
+        "40 mm to 50 mm",
+        "50 mm to 60 mm"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 71,
+      "text": "If 1500 g of water is required to have a cement paste 1875 g of normal consistency the percentage of water is",
+      "options": [
+        "20%",
+        "25%",
+        "30%",
+        "35%"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 72,
+      "text": "Pick up the incorrect statement from the following.",
+      "options": [
+        "cement and standard sand mortar are used in the ratio of 1:3",
+        "water is added to the ratio of P/4 + 3 percentage of water where P is the percentage of water for standard consistency",
+        "A cube mould of 7.06 cm × 7.06 cm × 7.06 cm is used",
+        "The prepared moulds are kept in an atmosphere of 50% relative humidity"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 73,
+      "text": "An aggregate is said to be flaky if its dimension is less than",
+      "options": [
+        "2/3 mean diameter",
+        "3/4 mean diameter",
+        "3/5 mean diameter",
+        "5/8 mean diameter"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 74,
+      "text": "Los Angeles machine is used to test the aggregate for",
+      "options": [
+        "crushing strength",
+        "impact value",
+        "abrasion resistance",
+        "water absorption"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 75,
+      "text": "The impurity of mixing water which affects the setting time and strength of concrete is",
+      "options": [
+        "sodium sulphates",
+        "sodium chlorides",
+        "sodium carbonates and bicarbonates",
+        "calcium chlorides"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 76,
+      "text": "Pozzolana cement is used with confidence for construction of",
+      "options": [
+        "dams",
+        "massive foundations",
+        "abutments",
+        "All options are correct"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 77,
+      "text": "Water cement ratio is generally expressed in volume of water required per",
+      "options": [
+        "10 kg",
+        "20 kg",
+        "30 kg",
+        "50 kg"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 78,
+      "text": "The condition not applicable to water cement ratio law is",
+      "options": [
+        "internal moisture conditions on hydration continue till strength is gained",
+        "concrete specimens may be tested at any temperature",
+        "concrete specimens are needed to be of same age",
+        "concrete specimens are needed to be of same size"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 79,
+      "text": "According to Water-Cement Ratio Law, the strength of workable plastic concrete",
+      "options": [
+        "decreases linearly with decreasing water cement ratio",
+        "decreases parabolically with decreasing water cement ratio",
+        "increases linearly with decreasing water cement ratio",
+        "increases parabolically with decreasing water cement ratio"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 80,
+      "text": "If l1 and l2 are the lengths of long and short spans of a two way slab simply supported on four edges and carrying a load w per unit area, the ratio of the loads split into w1 and w2 acting on strips parallel to l1 and l2 is",
+      "options": [
+        "w1/w2 = l2/l1",
+        "w1/w2 = (l2/l1)2",
+        "w1/w2 = (l2/l1)3",
+        "w1/w2 = (l2/l1)4"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 81,
+      "text": "If the ratio of long and short spans of a two way slab with corners held down is r, the actual B.M. is given by",
+      "options": [
+        "(5/6) · [r / (1 + r2)] · M",
+        "(5/6) · [r2 / (1 + r2)] · M",
+        "(5/6) · [r2 / (1 + r3)] · M",
+        "(5/6) · [r2 / (1 + r4)] · M"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 82,
+      "text": "According to IS:456, slabs which span in two directions with corners held down are assumed to be divided in each direction into middle strips and edge strips such that the width of the middle strip is",
+      "options": [
+        "half of the width of the slab",
+        "two-third of the width of the slab",
+        "three-fourth of the width of the slab",
+        "four-fifth of the width of the slab"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 4,
+      "number": 83,
+      "text": "A bull nose brick is not used for",
+      "options": [
+        "rounding off sharp corners",
+        "pillars",
+        "decoration purpose",
+        "arches"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 84,
+      "text": "If the sides of a slab simply supported on edges and spanning in two directions are equal, the maximum bending moment is multiplied by",
+      "options": [
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 85,
+      "text": "Design of a two-way slab simply supported on edges and having no provision to prevent the corners from lifting, is made by",
+      "options": [
+        "Rankine formula",
+        "Marcus formula",
+        "Rankine Grashoff formula",
+        "Grashoff formula"
+      ],
+      "answer": "d"
+    },
+    {
+      "set": 4,
+      "number": 86,
+      "text": "A flat slab is supported",
+      "options": [
+        "on beams",
+        "on columns",
+        "on both beams and columns",
+        "on columns monolithically built with slab"
+      ],
+      "answer": "d"
     }
   ]
 }

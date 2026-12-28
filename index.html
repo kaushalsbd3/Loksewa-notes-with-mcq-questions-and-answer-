@@ -185,6 +185,10 @@
     .auth-form h3 { margin: 0 0 2px; font-size: 18px; }
     .auth-form label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+    .google-signin-wrap { display: grid; justify-items: center; gap: 9px; margin-top: 18px; }
+    .google-signin-divider { display: flex; width: 100%; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+    .google-signin-divider::before, .google-signin-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+    #google-signin-button { min-height: 42px; }
     .auth-form .button { width: 100%; margin-top: 3px; }
     .auth-help, .auth-message { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
     .auth-message.error { color: #a3342b; }
@@ -447,6 +451,7 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -818,6 +823,11 @@
             <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
             <button class="button" type="submit">Sign in</button>
           </form>
+        </div>
+        <div class="google-signin-wrap">
+          <div class="google-signin-divider"><span>OR CONTINUE WITH</span></div>
+          <div id="google-signin-button" aria-label="Sign in with Google"></div>
+          <p class="auth-help" id="google-signin-help">Use your Google account to create an account or sign in.</p>
         </div>
         <div id="student-session" hidden>
           <div class="session-head"><p>Signed in as <strong id="student-name"></strong><span id="student-email"></span></p><button class="text-button" id="logout-button" type="button">Sign out</button></div>
@@ -1306,6 +1316,35 @@
         });
       } catch (error) { host.textContent = "Could not load your saved results. Please refresh."; }
     }
+    async function initializeGoogleSignIn() {
+      const host = document.getElementById("google-signin-button");
+      const help = document.getElementById("google-signin-help");
+      try {
+        const config = await apiRequest("/api/auth/google/config");
+        if (!config.clientId) { help.textContent = "Google sign-in is being configured. You can still use email and password."; return; }
+        const loadGoogle = () => {
+          if (!window.google?.accounts?.id) { setTimeout(loadGoogle, 150); return; }
+          window.google.accounts.id.initialize({
+            client_id: config.clientId,
+            callback: async response => {
+              const button = host.querySelector("div") || host;
+              button.setAttribute("aria-busy", "true");
+              try {
+                const data = await apiRequest("/api/auth/google", {method:"POST",body:JSON.stringify({credential:response.credential})});
+                setStudentSession(data.student); await initializeQuestionBank();
+              } catch (error) { showAuthMessage(error.message,"error"); }
+              finally { button.removeAttribute("aria-busy"); }
+            },
+            auto_select: false,
+            cancel_on_tap_outside: true
+          });
+          window.google.accounts.id.renderButton(host, {theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:280,logo_alignment:"left"});
+          help.textContent = "Your Google email will be used for your student account.";
+        };
+        loadGoogle();
+      } catch (error) { help.textContent = "Google sign-in is temporarily unavailable. Use email and password instead."; }
+    }
+    initializeGoogleSignIn();
     document.getElementById("register-form").addEventListener("submit", async event => {
       event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button[type=submit]"); button.disabled = true;
       try {

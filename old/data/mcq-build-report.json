@@ -1,0 +1,47 @@
+{
+  "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
+  "extractedQuestionCount": 355,
+  "setCounts": [
+    100,
+    100,
+    100,
+    100
+  ],
+  "sourceSetCounts": [
+    73,
+    99,
+    99,
+    84
+  ],
+  "publishedCount": 400,
+  "set2Note": "The scanned source Q59 is incomplete; a Loksewa Civil Engineer Level 7 technical MCQ fills Q59 in the published bank.",
+  "set3Note": "The scanned source Q35 has unreadable options; a Loksewa Civil Engineer Level 7 technical MCQ fills Q35 in the published bank. Q51's matching table is preserved as one question.",
+  "set4Note": "The 84 unique source questions are retained and 16 Loksewa Civil Engineer Level 7 technical MCQs are added to reach 100.",
+  "generatedAt": "2026-12-28T06:18:25.065Z",
+  "additionalQuestionCount": 45,
+  "incompleteCount": 4,
+  "incompleteSamples": [
+    {
+      "set": 2,
+      "number": 59,
+      "sample": "The ratio of maximum and average shear stresses on a rectangular section is(c) 1.5Ans. (c)   [Note: Other option labels (a), (b), (d) are smudged/unclear in the scan; OCR shows value \"2\" nearby.]"
+    },
+    {
+      "set": 3,
+      "number": 35,
+      "sample": "An odd shaped body weighing 7.5 kg and occupying 0.01 cubic metre volume will be completely submerged in a fluid having specific gravity ofAns. (d)   [Note: Options are missing/unclear in the source scan.]"
+    },
+    {
+      "set": 4,
+      "number": 4,
+      "sample": "The term frog means(a) an apparatus to lift the stone(b) a depression on a face of brick(c) vertical joint in a brick work(d) soaking brick in waterAns. (b)"
+    },
+    {
+      "set": 4,
+      "number": 45,
+      "sample": "The intensity of irrigation means(a) percentage of Culturable commanded area to be irrigated annually(b) percentage of gross commanded area to be irrigated annually(c) percentage of the mean of culturable commanded area "
+    }
+  ],
+  "warnings": [],
+  "supplementSource": "Lok Sewa Aayog Nepal — Civil Engineer, Federal Gazetted Third Class (Officer Level 7), General Civil technical syllabus"
+}

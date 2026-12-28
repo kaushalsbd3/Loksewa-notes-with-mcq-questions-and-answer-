@@ -1,0 +1,546 @@
+{
+  "source": "Lok Sewa Aayog Nepal — Civil Engineer, Federal Gazetted Third Class (Officer Level 7), General Civil technical syllabus",
+  "generatedAt": "2026-12-28",
+  "questions": [
+    {
+      "set": 1,
+      "number": 74,
+      "text": "For a normally consolidated clay, the coefficient of earth pressure at rest (K₀) is commonly estimated by Jaky's expression as",
+      "options": [
+        "1 − sin φ",
+        "1 + sin φ",
+        "sin φ",
+        "tan²(45° + φ/2)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 75,
+      "text": "For a saturated soil, the relation between total stress (σ), pore-water pressure (u) and effective stress (σ′) is",
+      "options": [
+        "σ′ = σ + u",
+        "σ′ = σ − u",
+        "σ′ = u − σ",
+        "σ′ = σu"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 76,
+      "text": "For one-dimensional consolidation, the time factor is expressed as",
+      "options": [
+        "Tᵥ = Cᵥt/H²",
+        "Tᵥ = H²/(Cᵥt)",
+        "Tᵥ = CᵥH/t",
+        "Tᵥ = t/(CᵥH)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 77,
+      "text": "For a homogeneous soil under Terzaghi's bearing-capacity theory, the ultimate gross bearing capacity of a strip footing is",
+      "options": [
+        "cNᶜ + qNq + 0.5γBNγ",
+        "cNq + qNᶜ + γBNγ",
+        "cNᶜ + qNγ + 0.5γBNq",
+        "c + q + γB"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 78,
+      "text": "The critical hydraulic gradient for quicksand condition in a cohesionless soil is approximately",
+      "options": [
+        "(Gₛ − 1)/(1 + e)",
+        "(1 + e)/(Gₛ − 1)",
+        "Gₛ(1 + e)",
+        "e/Gₛ"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 79,
+      "text": "In a standard Proctor compaction test, the optimum moisture content corresponds to",
+      "options": [
+        "Maximum dry density",
+        "Minimum dry density",
+        "Maximum void ratio",
+        "Zero air voids"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 80,
+      "text": "The Mohr-Coulomb failure envelope for a soil in terms of effective stress is",
+      "options": [
+        "τ = c′ + σ′ tan φ′",
+        "τ = σ′/tan φ′",
+        "τ = c′ tan φ′ + σ′",
+        "τ = σ′ − c′"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 81,
+      "text": "For a simply supported beam of span L carrying a uniformly distributed load w over the entire span, the maximum bending moment is",
+      "options": [
+        "wL²/8",
+        "wL²/12",
+        "wL²/10",
+        "wL²/16"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 82,
+      "text": "The point of contraflexure in a beam is the location where",
+      "options": [
+        "Shear force is zero",
+        "Bending moment changes sign",
+        "Deflection is maximum",
+        "Slope is zero"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 83,
+      "text": "The degree of static indeterminacy of a plane pin-jointed truss is given by",
+      "options": [
+        "m + r − 2j",
+        "2j − m − r",
+        "m + 2j − r",
+        "3m − 2j"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 84,
+      "text": "For a prismatic beam, the flexural rigidity is",
+      "options": [
+        "EI",
+        "EA",
+        "GJ",
+        "E/I"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 85,
+      "text": "In the moment distribution method, the distribution factor of a member at a joint is",
+      "options": [
+        "Member stiffness divided by total stiffness at the joint",
+        "Total stiffness divided by member stiffness",
+        "Carry-over moment divided by fixed-end moment",
+        "Joint moment divided by span"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 86,
+      "text": "The effective length of a compression member hinged at both ends is",
+      "options": [
+        "L/2",
+        "L",
+        "2L",
+        "0.7L"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 87,
+      "text": "For a rectangular beam section of width b and effective depth d, the section modulus about its centroidal horizontal axis is",
+      "options": [
+        "bd²/6",
+        "bd³/12",
+        "b²d/6",
+        "bd²/12"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 88,
+      "text": "The principal purpose of providing development length to reinforcing bars is to",
+      "options": [
+        "Prevent corrosion",
+        "Develop the required stress in the bar through bond",
+        "Reduce concrete shrinkage",
+        "Increase concrete cover"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 89,
+      "text": "In limit state design of reinforced concrete, the characteristic strength is generally defined as the strength below which not more than what percentage of test results are expected to fall?",
+      "options": [
+        "1%",
+        "5%",
+        "10%",
+        "15%"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 90,
+      "text": "The slump test of fresh concrete primarily measures",
+      "options": [
+        "Compressive strength",
+        "Workability/consistency",
+        "Tensile strength",
+        "Durability"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 91,
+      "text": "The main purpose of a superplasticizer in concrete is to",
+      "options": [
+        "Increase water demand",
+        "Improve workability at a given water-cement ratio or reduce water demand",
+        "Accelerate corrosion",
+        "Replace cement completely"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 92,
+      "text": "For a closed traverse, the algebraic sum of latitudes and the algebraic sum of departures should each be",
+      "options": [
+        "Equal to perimeter",
+        "Zero, subject to observational error",
+        "Equal to area",
+        "Equal to the longest side"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 93,
+      "text": "In reciprocal levelling across an obstacle, the principal objective is to eliminate the effects of",
+      "options": [
+        "Curvature and refraction only",
+        "Collimation error, curvature and refraction",
+        "Staff graduation error only",
+        "Magnetic declination"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 94,
+      "text": "The multiplying constant in stadia tacheometry with anallactic lens is commonly",
+      "options": [
+        "50",
+        "75",
+        "100",
+        "150"
+      ],
+      "answer": "c"
+    },
+    {
+      "set": 1,
+      "number": 95,
+      "text": "The length of a simple circular curve is given by (Δ in degrees)",
+      "options": [
+        "πRΔ/180",
+        "2πR/Δ",
+        "R sin Δ",
+        "πR/Δ"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 96,
+      "text": "For a highway curve, superelevation is primarily provided to",
+      "options": [
+        "Counteract the centrifugal force and reduce lateral friction demand",
+        "Increase stopping distance",
+        "Reduce pavement thickness",
+        "Eliminate sight-distance requirements"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 97,
+      "text": "The California Bearing Ratio (CBR) test is primarily used in the design of",
+      "options": [
+        "Flexible pavements",
+        "RCC beams",
+        "Steel trusses",
+        "Water-retaining structures"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 98,
+      "text": "In the rational method, peak runoff is estimated using Q = CIA. If C is dimensionless, I is in m/s and A is in m², the unit of Q is",
+      "options": [
+        "m²/s",
+        "m³/s",
+        "m/s",
+        "m³"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 1,
+      "number": 99,
+      "text": "The duty of water is the",
+      "options": [
+        "Area irrigated per unit discharge flowing continuously during the base period",
+        "Depth of water applied in one irrigation",
+        "Discharge required per hectare at the field",
+        "Time between two successive irrigations"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 1,
+      "number": 100,
+      "text": "In the average end-area method, earthwork volume between two sections separated by distance L is",
+      "options": [
+        "L(A₁ + A₂)/2",
+        "L(A₁ − A₂)/2",
+        "LA₁A₂",
+        "L√(A₁A₂)/2"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 2,
+      "number": 59,
+      "text": "In PERT analysis, the expected activity duration for optimistic (a), most likely (m) and pessimistic (b) times is",
+      "options": [
+        "(a + m + b)/3",
+        "(a + 4m + b)/6",
+        "(a + 2m + b)/4",
+        "(4a + m + b)/6"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 3,
+      "number": 35,
+      "text": "For a cantilever retaining wall, the factor of safety against overturning about the toe is the ratio of",
+      "options": [
+        "Overturning moment to resisting moment",
+        "Resisting moment to overturning moment",
+        "Driving force to frictional resistance",
+        "Active pressure to passive pressure"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 45,
+      "text": "In CPM, the total float of an activity is calculated as",
+      "options": [
+        "LS − ES (or LF − EF)",
+        "ES − LS",
+        "EF − LF",
+        "Duration − free float"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 77,
+      "text": "For a simply supported beam carrying a central point load P, the maximum bending moment is",
+      "options": [
+        "PL/2",
+        "PL/4",
+        "PL/8",
+        "PL/16"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 87,
+      "text": "The Euler critical buckling load for a pin-ended slender column of length L is",
+      "options": [
+        "π²EI/L²",
+        "2π²EI/L²",
+        "πEI/L",
+        "EI/L²"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 88,
+      "text": "The radius of gyration of a plane area is defined as",
+      "options": [
+        "√(I/A)",
+        "I/A",
+        "A/I",
+        "√(A/I)"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 89,
+      "text": "For a rectangular open channel, the most economical section has hydraulic radius equal to",
+      "options": [
+        "Depth/2",
+        "Depth",
+        "Width/2",
+        "Width"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 90,
+      "text": "The hydraulic gradient line in a pipe represents the sum of",
+      "options": [
+        "Pressure head and datum head",
+        "Velocity head and datum head",
+        "Pressure head and velocity head",
+        "All three energy heads"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 91,
+      "text": "For laminar flow through a circular pipe, the Darcy friction factor is",
+      "options": [
+        "64/Re",
+        "16/Re",
+        "0.316/Re",
+        "Re/64"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 92,
+      "text": "A raft foundation is generally preferred when",
+      "options": [
+        "A single column carries a small load on dense gravel",
+        "The soil has low bearing capacity over a large area and differential settlement must be controlled",
+        "A firm rock stratum is exposed at ground level",
+        "Only a retaining wall requires shallow support"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 93,
+      "text": "The primary function of a cut-off wall below a hydraulic structure is to",
+      "options": [
+        "Increase uplift pressure",
+        "Lengthen the seepage path and reduce seepage/piping risk",
+        "Increase downstream velocity",
+        "Act as an energy dissipator"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 94,
+      "text": "In water treatment, alum is commonly used as a",
+      "options": [
+        "Disinfectant",
+        "Coagulant",
+        "Softening agent",
+        "Oxidizing agent"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 95,
+      "text": "The BOD₅ test measures the oxygen consumed by microorganisms over",
+      "options": [
+        "3 days at 20°C",
+        "5 days at 20°C",
+        "7 days at 27°C",
+        "5 hours at 20°C"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 96,
+      "text": "In a sewer designed for self-cleansing, the minimum velocity should be sufficient to",
+      "options": [
+        "Keep all solids permanently in suspension under every flow",
+        "Prevent deposition of settleable solids under design conditions",
+        "Cause scouring of the sewer lining",
+        "Ensure critical flow"
+      ],
+      "answer": "b"
+    },
+    {
+      "set": 4,
+      "number": 97,
+      "text": "In rate analysis, the cost of an item of work is generally built up from",
+      "options": [
+        "Materials, labour, equipment, overheads and contractor's profit",
+        "Only material cost",
+        "Only labour cost and taxes",
+        "Tender premium alone"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 98,
+      "text": "In a bill of quantities, work items are primarily described to",
+      "options": [
+        "Specify measurable work and provide a basis for tender pricing and payment",
+        "Record only the contractor's equipment",
+        "Replace construction drawings",
+        "Determine land ownership"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 99,
+      "text": "The benefit-cost ratio of a project is conventionally calculated as",
+      "options": [
+        "Present value of benefits divided by present value of costs",
+        "Present value of costs divided by annual revenue",
+        "Net present value divided by project life",
+        "Initial cost divided by annual benefits"
+      ],
+      "answer": "a"
+    },
+    {
+      "set": 4,
+      "number": 100,
+      "text": "Under the Nepal Engineering Council framework, the principal purpose of professional registration is to",
+      "options": [
+        "Authorize professional practice subject to prescribed legal requirements",
+        "Guarantee employment in government service",
+        "Exempt engineers from professional accountability",
+        "Replace the need for technical standards"
+      ],
+      "answer": "a"
+    }
+  ]
+}

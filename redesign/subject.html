@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Study a Civil Engineering subject topic by topic on EducationHub.">
+  <title>Subject | EducationHub</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f8fc;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #647089;
+      --line: #e4e8f0;
+      --brand: #2458c6;
+      --brand-dark: #19469f;
+      --brand-soft: #edf3ff;
+      --success: #18794e;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(24, 39, 75, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.65; }
+    a { color: var(--brand); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid #f0a72f; outline-offset: 3px;
+    }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .header-inner, main, .site-footer { width: min(100% - 36px, 920px); margin-inline: auto; }
+    .header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { color: var(--ink); text-decoration: none; font-size: 1.08rem; font-weight: 800; letter-spacing: -.03em; }
+    .brand span { color: var(--brand); }
+    .header-link { font-size: .92rem; font-weight: 650; text-decoration: none; }
+    main { padding-block: 30px 64px; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--muted); font-size: .9rem; margin-bottom: 22px; }
+    .breadcrumbs a { text-decoration: none; }
+    .crumb-separator { color: #a1aabd; }
+    .hero { padding: clamp(22px, 5vw, 42px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg, #fff 0%, #f1f5ff 100%); box-shadow: var(--shadow); }
+    .eyebrow { color: var(--brand); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.13; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .description { max-width: 700px; margin: 14px 0 0; color: var(--muted); font-size: 1.04rem; }
+    .topic-count { display: inline-flex; margin-top: 18px; padding: 6px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: .86rem; font-weight: 750; }
+    .progress-card { margin-top: 20px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .progress-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+    .progress-heading strong { font-size: .98rem; }
+    .progress-value { color: var(--brand); font-variant-numeric: tabular-nums; font-weight: 800; }
+    .progress-track { height: 11px; border-radius: 999px; background: #e9edf5; overflow: hidden; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2458c6, #4b86ef); transition: width .2s ease; }
+    .progress-caption { margin: 9px 0 0; color: var(--muted); font-size: .86rem; }
+    .syllabus { margin-top: 30px; }
+    .section-heading { margin: 0 0 14px; font-size: 1.35rem; letter-spacing: -.025em; }
+    .topic-list { display: grid; gap: 11px; }
+    .topic-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .topic-row details { min-width: 0; }
+    .topic-row summary { cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 30px; font-weight: 700; list-style: none; }
+    .topic-row summary::-webkit-details-marker { display: none; }
+    .topic-row summary::before { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .16s ease; }
+    .topic-row details[open] summary::before { transform: rotate(45deg); }
+    .topic-notes { margin: 12px 0 2px 20px; padding: 12px 15px; border-left: 3px solid #cbd9f7; background: #f8faff; border-radius: 0 10px 10px 0; color: #47536a; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .study-toggle { display: inline-flex; align-items: center; gap: 7px; padding-top: 3px; color: var(--muted); font-size: .84rem; white-space: nowrap; cursor: pointer; }
+    .study-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--success); }
+    .study-toggle:has(input:checked) { color: var(--success); font-weight: 700; }
+    .empty-state, .error-state { padding: 22px; border: 1px dashed #cbd3e1; border-radius: 15px; background: var(--surface); color: var(--muted); }
+    .empty-state strong, .error-state strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .bottom-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 18px; border: 1px solid var(--brand); border-radius: 12px; background: var(--brand); color: #fff; font-weight: 750; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    .button:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .button.secondary { background: var(--surface); color: var(--brand); }
+    .button.secondary:hover { background: var(--brand-soft); }
+    .site-footer { padding-block: 20px 32px; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--line); }
+    .loading { color: var(--muted); padding: 28px 0; }
+    @media (max-width: 480px) {
+      .header-inner, main, .site-footer { width: min(100% - 28px, 920px); }
+      .header-inner { min-height: 60px; }
+      main { padding-top: 22px; }
+      .topic-row { grid-template-columns: 1fr; gap: 8px; }
+      .study-toggle { padding-left: 20px; }
+      .bottom-actions { display: grid; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="EducationHub home">Education<span>Hub</span></a>
+      <a class="header-link" href="./index.html">All subjects</a>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="crumb-separator" aria-hidden="true">/</span>
+      <a href="./index.html">Subjects</a>
+      <span class="crumb-separator" aria-hidden="true">/</span>
+      <span id="breadcrumb-current" aria-current="page">Loading subject…</span>
+    </nav>
+
+    <div id="subject-content" aria-live="polite">
+      <p class="loading">Loading subject content…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>EducationHub · Knowledge Makes the Difference.</div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DATA_URL = "../data/content.json";
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+      const contentRoot = document.getElementById("subject-content");
+      const breadcrumbCurrent = document.getElementById("breadcrumb-current");
+
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+
+      const topicTitle = (topic, index) => {
+        if (typeof topic === "string") return topic;
+        return topic.title || topic.name || topic.heading || `Topic ${index + 1}`;
+      };
+
+      const topicNotes = (topic) => {
+        if (typeof topic === "string") return "";
+        return topic.notes || topic.description || topic.content || "";
+      };
+
+      const storageKey = (subjectSlug) => `ks.progress.${subjectSlug}`;
+
+      const readProgress = (subjectSlug) => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey(subjectSlug)) || "[]");
+          return new Set(Array.isArray(parsed) ? parsed.filter(Number.isInteger) : []);
+        } catch {
+          return new Set();
+        }
+      };
+
+      const saveProgress = (subjectSlug, studied) => {
+        try {
+          localStorage.setItem(storageKey(subjectSlug), JSON.stringify([...studied].sort((a, b) => a - b)));
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      const renderSubject = (subject) => {
+        const topics = Array.isArray(subject.topics) ? subject.topics : [];
+        const studied = readProgress(subject.slug);
+        const count = topics.length;
+        const percent = count ? Math.round((studied.size / count) * 100) : 0;
+
+        document.title = `${subject.name} | EducationHub`;
+        breadcrumbCurrent.textContent = subject.name;
+
+        const topicMarkup = count ? topics.map((topic, index) => {
+          const title = topicTitle(topic, index);
+          const notes = topicNotes(topic);
+          const isStudied = studied.has(index);
+          return `
+            <article class="topic-row">
+              <details>
+                <summary>${escapeHtml(title)}</summary>
+                <div class="topic-notes">${notes ? escapeHtml(notes) : "No notes have been added for this topic yet."}</div>
+              </details>
+              <label class="study-toggle">
+                <input type="checkbox" data-topic-index="${index}" ${isStudied ? "checked" : ""}>
+                <span>Mark as studied</span>
+              </label>
+            </article>`;
+        }).join("") : `
+          <div class="empty-state">
+            <strong>Topic details are not available yet.</strong>
+            This subject is listed in the content library, but no individual topic entries have been added to data/content.json yet.
+          </div>`;
+
+        contentRoot.innerHTML = `
+          <section class="hero" aria-labelledby="subject-title">
+            <p class="eyebrow">${escapeHtml(subject.level || "Civil Engineering")}</p>
+            <h1 id="subject-title">${escapeHtml(subject.name)}</h1>
+            <p class="description">${escapeHtml(subject.description || "Explore the topics and study notes for this subject.")}</p>
+            <span class="topic-count">${count} ${count === 1 ? "topic" : "topics"}</span>
+          </section>
+
+          <section class="progress-card" aria-labelledby="progress-title">
+            <div class="progress-heading">
+              <strong id="progress-title">Your study progress</strong>
+              <span class="progress-value" id="progress-value">${percent}%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Topics studied" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+              <div class="progress-fill" id="progress-fill" style="width: ${percent}%"></div>
+            </div>
+            <p class="progress-caption" id="progress-caption">${studied.size} of ${count} topics marked as studied</p>
+          </section>
+
+          <section class="syllabus" aria-labelledby="syllabus-title">
+            <h2 class="section-heading" id="syllabus-title">Syllabus and study topics</h2>
+            <div class="topic-list" id="topic-list">${topicMarkup}</div>
+          </section>
+
+          <nav class="bottom-actions" aria-label="Subject actions">
+            <a class="button" href="../index.html#page-practice">Practice with quizzes →</a>
+            <a class="button secondary" href="./index.html">← Back to all subjects</a>
+          </nav>`;
+
+        const updateProgress = () => {
+          const current = readProgress(subject.slug);
+          const value = count ? Math.round((current.size / count) * 100) : 0;
+          document.getElementById("progress-value").textContent = `${value}%`;
+          document.getElementById("progress-fill").style.width = `${value}%`;
+          document.getElementById("progress-track").setAttribute("aria-valuenow", String(value));
+          document.getElementById("progress-caption").textContent = `${current.size} of ${count} topics marked as studied`;
+        };
+
+        contentRoot.querySelectorAll("[data-topic-index]").forEach((checkbox) => {
+          checkbox.addEventListener("change", () => {
+            const current = readProgress(subject.slug);
+            const index = Number(checkbox.dataset.topicIndex);
+            if (checkbox.checked) current.add(index);
+            else current.delete(index);
+            if (!saveProgress(subject.slug, current)) {
+              checkbox.checked = !checkbox.checked;
+              window.alert("Your browser could not save study progress. Check your storage settings and try again.");
+              return;
+            }
+            updateProgress();
+          });
+        });
+      };
+
+      const showError = (title, message) => {
+        contentRoot.innerHTML = `<div class="error-state"><strong>${escapeHtml(title)}</strong>${escapeHtml(message)}</div><div class="bottom-actions"><a class="button secondary" href="./index.html">← Back to all subjects</a></div>`;
+        breadcrumbCurrent.textContent = "Subject unavailable";
+        document.title = "Subject unavailable | EducationHub";
+      };
+
+      if (!slug) {
+        showError("No subject selected.", "Open this page with a subject slug, for example subject.html?slug=grade-11-engineering-surveying.");
+        return;
+      }
+
+      fetch(DATA_URL, { headers: { "Accept": "application/json" } })
+        .then((response) => {
+          if (!response.ok) throw new Error(`Content file request failed (${response.status}).`);
+          return response.json();
+        })
+        .then((data) => {
+          const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+          const subject = subjects.find((item) => item.slug === slug);
+          if (!subject) {
+            showError("Subject not found.", "The requested subject slug does not exist in data/content.json.");
+            return;
+          }
+          renderSubject(subject);
+        })
+        .catch((error) => {
+          showError("Unable to load subject content.", `${error.message} Check that data/content.json is available at the repository root.`);
+        });
+    })();
+  </script>
+</body>
+</html>

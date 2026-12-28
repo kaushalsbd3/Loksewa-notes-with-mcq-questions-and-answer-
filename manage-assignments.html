@@ -34,6 +34,7 @@
 const $=id=>document.getElementById(id);
 function add(parent,tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;}
 async function load(){
+ try {
   const r=await fetch("/api/admin/assignments",{cache:"no-store"}),d=await r.json();
   if(!r.ok){$("status").textContent=d.error;return;}
   $("new").hidden=false; $("tools").hidden=false;
@@ -65,21 +66,27 @@ async function load(){
         const l=add(row,"a","Earlier upload: "+new Date(old.submittedAt).toLocaleString(),"full");l.href="/api/admin/assignments/file?id="+old.id;
       }
       const b=add(row,"button","Save marks");
-      b.onclick=async()=>{const res=await fetch("/api/admin/assignments/mark",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:s.id,marks:marks.value,feedback:note.value})});b.textContent=res.ok?"Saved":"Could not save";};
+      b.onclick=async()=>{b.disabled=true;try{const res=await fetch("/api/admin/assignments/mark",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:s.id,marks:marks.value,feedback:note.value})});b.textContent=res.ok?"Saved":"Could not save";}catch(error){b.textContent="Retry save";}finally{b.disabled=false;}};
     }
   }
+ } catch(error) { $("status").textContent="Could not load administrator tools. Check your connection and sign in again."; }
 }
-async function send(path,body){const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}),d=await r.json();if(!r.ok){alert(d.error);return null;}return d;}
-async function notices(){const d=await (await fetch("/api/notices",{cache:"no-store"})).json();$("notices").replaceChildren();for(const n of d.notices){const row=add($("notices"),"div",null,"row");add(row,"p",n.message);add(row,"button","Delete").onclick=async()=>{if(confirm("Delete this notice?")&&await send("/api/admin/notices/delete",{id:n.id}))notices();};}}
+async function send(path,body){try{const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}),d=await r.json().catch(()=>({error:"The server returned an unreadable response."}));if(!r.ok){alert(d.error||"Request failed.");return null;}return d;}catch(error){alert("Could not reach EducationHub. Check your connection and try again.");return null;}}
+async function notices(){try{const r=await fetch("/api/notices",{cache:"no-store"}),d=await r.json();if(!r.ok)throw new Error("Notice list unavailable.");$("notices").replaceChildren();for(const n of d.notices||[]){const row=add($("notices"),"div",null,"row");add(row,"p",n.message);add(row,"button","Delete").onclick=async()=>{if(confirm("Delete this notice?")&&await send("/api/admin/notices/delete",{id:n.id}))notices();};}}catch(error){add($("notices"),"p","Could not load notices. Refresh the page to try again.","muted");}}
 $("post").onclick=async()=>{if(await send("/api/admin/notices",{message:$("notice").value})){$("notice").value="";notices();}};
 $("question").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=await send("/api/admin/questions",{set:f.get("set"),text:f.get("text"),options:["a","b","c","d"].map(k=>f.get(k)),answer:f.get("answer")});if(d){alert("Added as Set "+f.get("set")+" question "+d.number+".");e.target.reset();}};
 $("explain").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=await send("/api/admin/explanations",{set:f.get("set"),number:f.get("number"),explanation:f.get("explanation")});if(d){alert("Saved for: "+d.question);e.target.reset();}};
 $("new").onsubmit=async e=>{
   e.preventDefault();const form=e.target,b=form.querySelector("button");b.disabled=true;
-  const f=new FormData(form);f.append("dueAt",new Date(f.get("due")).toISOString());
-  const r=await fetch("/api/admin/assignments",{method:"POST",body:f}),d=await r.json();
-  $("status").textContent=r.ok?"Assignment published.":d.error;b.disabled=false;
-  if(r.ok){form.reset();load();}
+  try {
+    const f=new FormData(form),due=new Date(f.get("due"));
+    if(Number.isNaN(due.getTime()))throw new Error("Choose a valid due date and time.");
+    f.append("dueAt",due.toISOString());
+    const r=await fetch("/api/admin/assignments",{method:"POST",body:f}),d=await r.json().catch(()=>({error:"The server returned an unreadable response."}));
+    if(!r.ok)throw new Error(d.error||"Could not publish the assignment.");
+    $("status").textContent="Assignment published.";form.reset();await load();
+  } catch(error) { $("status").textContent=error.message||"Could not publish the assignment. Check your connection."; }
+  finally { b.disabled=false; }
 };
 load();
 </script></main></body></html>

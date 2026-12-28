@@ -1,12 +1,55 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "extractedQuestionCount": 0,
+  "extractedQuestionCount": 355,
   "setCounts": [
-    0,
-    0,
-    0,
-    0
+    73,
+    99,
+    99,
+    84
   ],
-  "generatedAt": "2026-12-28T02:28:48.441Z",
+  "generatedAt": "2026-12-28T02:29:33.326Z",
+  "incompleteCount": 8,
+  "incompleteSamples": [
+    {
+      "set": 2,
+      "number": 59,
+      "sample": "The ratio of maximum and average shear stresses on a rectangular section is(c) 1.5Ans. (c)   [Note: Other option labels (a), (b), (d) are smudged/unclear in the scan; OCR shows value \"2\" nearby.]"
+    },
+    {
+      "set": 3,
+      "number": 35,
+      "sample": "An odd shaped body weighing 7.5 kg and occupying 0.01 cubic metre volume will be completely submerged in a fluid having specific gravity ofAns. (d)   [Note: Options are missing/unclear in the source scan.]"
+    },
+    {
+      "set": 3,
+      "number": 51,
+      "sample": "Match List - I with List - II and select the correct answer from the options given below the lists:\n\nList - I\n\nList - II\n\nA. Young's modulus"
+    },
+    {
+      "set": 3,
+      "number": 1,
+      "sample": "Lateral strain to linear strain within elastic limit\n\nB. Poisson's ratio"
+    },
+    {
+      "set": 3,
+      "number": 2,
+      "sample": "Stress to strain within elastic limit\n\nC. Bulk modulus"
+    },
+    {
+      "set": 3,
+      "number": 3,
+      "sample": "Shear stress to shear strain within elastic limit\n\nD. Rigidity modulus"
+    },
+    {
+      "set": 4,
+      "number": 4,
+      "sample": "The term frog means(a) an apparatus to lift the stone(b) a depression on a face of brick(c) vertical joint in a brick work(d) soaking brick in waterAns. (b)"
+    },
+    {
+      "set": 4,
+      "number": 45,
+      "sample": "The intensity of irrigation means(a) percentage of Culturable commanded area to be irrigated annually(b) percentage of gross commanded area to be irrigated annually(c) percentage of the mean of culturable commanded area "
+    }
+  ],
   "warnings": []
 }

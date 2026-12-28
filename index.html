@@ -487,18 +487,15 @@
         <div>
           <p class="eyebrow dark">Civil Engineering · Loksewa</p>
           <h2 id="practice-title">MCQ Practice</h2>
-          <p>Start with Set 1. More sets will appear here as their source questions are extracted and verified. No timer. Your answers are checked only after submission.</p>
+          <p>Set 1 is ready with 73 questions. Additional sets will be added after their source questions are checked. No timer. Your answers are checked only after submission.</p>
         </div>
       </div>
       <div class="quiz-panel">
         <div class="quiz-toolbar">
           <label for="quiz-set">Question set</label>
           <select id="quiz-set">
-            <option value="1">Set 1</option>
-            <option value="all">All available sets</option>
-            <option value="2">Set 2</option>
-            <option value="3">Set 3</option>
-            <option value="4">Set 4</option>
+            <option value="1">Set 1 · 73 questions</option>
+            <option value="all">All available questions · 73</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
         </div>
@@ -762,8 +759,7 @@
         if (counts[0] === 0) throw new Error("No complete Set 1 questions were found in the generated bank.");
         quizStatus.textContent = parsedTotal + " verified question records loaded · Set counts: " + counts.join(" / ");
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
-        setPicker.options[1].textContent = "All available sets · " + parsedTotal + " questions";
-        [2,3,4].forEach(n => { setPicker.options[n].textContent = "Set " + n + " · " + counts[n-1] + " questions"; });
+        setPicker.options[1].textContent = "All available questions · " + parsedTotal;
         setPicker.value = "1";
         loadSelectedSet();
       } catch (error) {

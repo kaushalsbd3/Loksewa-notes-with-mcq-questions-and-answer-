@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14264d">
+  <meta name="description" content="EducationHub supports Grade 11 and 12 Civil Engineering learning in Nepal, with CDC-based study resources and supplementary MCQ practice.">
+  <title>EducationHub | Grade 11–12 Civil Engineering</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332e;
+      --muted: #63746f;
+      --green: #176b52;
+      --green-dark: #123c35;
+      --mint: #e8f3ed;
+      --paper: #fffefa;
+      --line: #dce6df;
+      --gold: #edc777;
+      --shadow: 0 16px 42px rgb(18 60 53 / 9%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: #f6f8f4;
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+
+    .page-view { display: none; min-height: calc(100vh - 76px); }
+    .page-view.is-active { display: block; animation: page-enter .32s ease both; }
+    @keyframes page-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Curriculum-first EducationHub homepage */
+    .curriculum-hero { padding: clamp(58px, 7vw, 94px) 0 clamp(56px, 6vw, 78px); background: linear-gradient(115deg, #f2f6ff 0%, #f8fbff 52%, #eef7f2 100%); }
+    .curriculum-hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr); align-items: center; gap: clamp(34px, 6vw, 78px); }
+    .curriculum-hero-copy { max-width: 690px; }
+    .curriculum-hero .eyebrow { color: #3157d5; }
+    .curriculum-hero h1 { max-width: 650px; font-size: clamp(39px, 5.3vw, 64px); line-height: 1.06; letter-spacing: -.055em; }
+    .curriculum-hero .hero-copy { max-width: 650px; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.8; }
+    .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+    .home-secondary-link { color: #3157d5; font-size: 14px; font-weight: 800; text-decoration: none; }
+    .home-secondary-link:hover, .home-bottom-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .curriculum-note { margin: 25px 0 0; color: #64748b; font-size: 13px; line-height: 1.6; }
+    .curriculum-note strong { color: #334155; }
+    .curriculum-hero-panel { padding: clamp(22px, 3vw, 31px); border: 1px solid #dce5f2; border-radius: 22px; background: rgb(255 255 255 / 88%); box-shadow: 0 22px 55px rgb(34 55 92 / 9%); }
+    .curriculum-panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .curriculum-panel-label, .home-bottom-kicker { color: #64748b; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .curriculum-panel-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #e9efff; color: #3157d5; font-size: 12px; font-weight: 900; }
+    .curriculum-stage { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; padding: 5px 0; }
+    .curriculum-stage-number { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #edf2ff; color: #3157d5; font-size: 12px; font-weight: 900; }
+    .curriculum-stage strong { display: block; margin: 1px 0 4px; color: #17233b; font-size: 16px; }
+    .curriculum-stage p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.6; }
+    .curriculum-stage-divider { height: 1px; margin: 18px 0 18px 52px; background: #e9edf3; }
+    .curriculum-stage-extra .curriculum-stage-number { background: #e8f5ed; color: #247047; font-size: 19px; }
+    .curriculum-panel-foot { margin: 24px 0 0; padding-top: 17px; border-top: 1px solid #e9edf3; color: #3157d5; font-size: 12px; font-weight: 800; }
+    .home-content { padding-top: clamp(45px, 6vw, 72px); padding-bottom: 36px; }
+    .home-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); align-items: end; gap: 42px; margin-bottom: 28px; }
+    .home-intro h2 { max-width: 600px; margin: 0; color: #17233b; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -.04em; }
+    .home-intro > p { margin: 0 0 3px; color: #64748b; font-size: 15px; line-height: 1.8; }
+    .home-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .home-pillar { min-height: 205px; padding: 23px; border: 1px solid #e4eaf2; border-radius: 16px; background: #fff; }
+    .home-pillar-icon { display: inline-grid; width: 34px; height: 34px; place-items: center; margin-bottom: 20px; border-radius: 10px; background: #edf2ff; color: #3157d5; font-size: 11px; font-weight: 900; }
+    .home-pillar h3 { margin: 0 0 9px; color: #17233b; font-size: 17px; }
+    .home-pillar p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.75; }
+    .home-bottom-note { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 26px; padding: 20px 23px; border-radius: 15px; background: #f3f6fc; }
+    .home-bottom-note > div { display: grid; gap: 5px; }
+    .home-bottom-note strong { color: #17233b; font-size: 16px; }
+    .home-bottom-note a { color: #3157d5; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    @media (max-width: 760px) {
+      .curriculum-hero-inner, .home-intro { grid-template-columns: 1fr; }
+      .curriculum-hero-inner { gap: 34px; }
+      .home-intro { gap: 14px; }
+      .home-pillars { grid-template-columns: 1fr; }
+      .home-pillar { min-height: 0; }
+    }
+    @media (max-width: 480px) {
+      .curriculum-hero { padding: 48px 0; }
+      .curriculum-hero h1 { font-size: clamp(37px, 10vw, 48px); }
+      .home-actions { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .home-bottom-note { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .page-view.is-active { animation: none; } }
+    .page-view > main { min-height: 60vh; }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgb(220 230 223 / 80%);
+      background: rgb(255 254 250 / 94%);
+      backdrop-filter: blur(12px);
+    }
+    .nav-row { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: white;
+      font-size: 20px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .nav-links .nav-cta { padding: 9px 15px; border-radius: 9px; background: var(--green); color: white; }
+
+    .hero { position: relative; overflow: hidden; padding: 78px 0 72px; background: var(--green-dark); color: white; }
+    .hero::after {
+      position: absolute;
+      top: -190px;
+      right: -100px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgb(255 255 255 / 3%), 0 0 0 96px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 50px; }
+    .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 670px; margin-bottom: 18px; font-size: clamp(38px, 5.5vw, 62px); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy { max-width: 570px; margin-bottom: 26px; color: #d7e5dc; font-size: 17px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--gold); color: #243b31; cursor: pointer; font-weight: 750; text-decoration: none; }
+    .button:hover { background: #f4d797; }
+    .hero-note { padding: 24px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 17px; background: rgb(255 255 255 / 7%); }
+    .hero-note .big-number { display: block; margin-bottom: 2px; color: var(--gold); font-size: 38px; font-weight: 800; line-height: 1.1; }
+    .hero-note p { margin: 0; color: #d7e5dc; }
+    .hero-note .note-divider { height: 1px; margin: 20px 0; background: rgb(255 255 255 / 16%); }
+
+    main { padding: 56px 0 76px; }
+    section { scroll-margin-top: 92px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .section-heading h2 { margin-bottom: 4px; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .eyebrow.dark { margin-bottom: 7px; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: -1px 0 55px; }
+    .stat { padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .stat strong { display: block; font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note-card { padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 4px 12px rgb(18 60 53 / 3%); }
+    .note-card .tag { display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 99px; background: var(--mint); color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .note-card h3 { margin-bottom: 8px; font-size: 18px; }
+    .note-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+    .library-section { margin-top: 58px; }
+    .library-help { margin: 0 0 18px; padding: 13px 16px; border-left: 3px solid var(--green); border-radius: 0 9px 9px 0; background: var(--mint); color: var(--green-dark); font-size: 14px; }
+    .library-help code, .book-card code { overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .library-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 14px; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+    .library-tab { flex: 0 0 auto; padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 750; scroll-snap-align: start; }
+    .library-tab:hover { border-color: #a7c7b4; color: var(--green); }
+    .library-tab[aria-selected="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .library-panel { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 4px 12px rgb(18 60 53 / 3%); }
+    .library-panel h3 { margin-bottom: 17px; font-size: 20px; }
+    .book-list { display: grid; gap: 11px; }
+    .book-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: white; }
+    .book-card h4 { margin: 0 0 3px; font-size: 16px; }
+    .book-card p { margin: 0 0 5px; color: var(--muted); font-size: 13px; }
+    .book-card code { color: var(--green); }
+    .pdf-button { flex: 0 0 auto; padding: 8px 12px; border-radius: 8px; background: var(--green); color: white; font-size: 13px; font-weight: 750; text-decoration: none; }
+    .pdf-button:hover { background: var(--green-dark); }
+    .note-link { display: inline-block; margin-top: 14px; }
+    .pdf-button.unavailable, .pdf-button.unavailable:hover { background: var(--mint); color: var(--muted); cursor: default; }
+    .parts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .school-group + h3 { margin-top: 24px; }
+    .school-links { display: grid; gap: 10px; justify-items: end; font-size: 13px; text-align: right; }
+    .school-links .pdf-button { display: inline-block; margin-left: 8px; }
+    @media (max-width: 560px) { #school-library .book-card { flex-direction: column; align-items: flex-start; } .school-links { justify-items: start; text-align: left; } }
+    .note-card .parts { margin-top: 14px; }
+    .note-card .parts .note-link { margin-top: 0; }
+    .syllabus-note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
+
+    .practice { margin-top: 58px; }
+    .account-section { margin: 0 0 58px; }
+    .account-card { padding: clamp(18px,3vw,28px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 8px 28px rgb(20 38 77 / 5%); }
+    .auth-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .auth-form { display: grid; gap: 11px; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; }
+    .auth-form h3 { margin: 0 0 2px; font-size: 18px; }
+    .auth-form label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+    .google-signin-wrap { display: grid; justify-items: center; gap: 9px; margin-top: 18px; }
+    .google-signin-divider { display: flex; width: 100%; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+    .google-signin-divider::before, .google-signin-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+    #google-signin-button { min-height: 42px; }
+    .auth-form .button { width: 100%; margin-top: 3px; }
+    .auth-help, .auth-message { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .auth-message.error { color: #a3342b; }
+    .auth-message.success { color: #176b52; }
+    .session-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .session-head p { margin: 0; }
+    .session-head strong { display: block; }
+    .my-results { display: grid; gap: 9px; margin-top: 17px; }
+    .my-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .my-result p { margin: 0; color: var(--muted); font-size: 13px; }
+    .my-result strong { display: block; color: var(--ink); font-size: 15px; }
+    .my-result .result-mark { color: var(--green); font-weight: 800; white-space: nowrap; }
+    @media (max-width: 720px) { .auth-grid { grid-template-columns: 1fr; } .session-head { align-items: flex-start; flex-direction: column; } }
+    .quiz-panel:not(.quiz-started) .quiz-toolbar > :not(.quiz-set-choices):not(#start-test):not(label[for="quiz-set"]):not(#quiz-set),
+    .quiz-panel:not(.quiz-started) .quiz-top,
+    .quiz-panel:not(.quiz-started) #quiz-questions,
+    .quiz-panel:not(.quiz-started) .quiz-actions,
+    .quiz-panel:not(.quiz-started) #quiz-results,
+    .quiz-panel:not(.quiz-started) .quiz-source { display: none !important; }
+    .quiz-panel:not(.quiz-started) #start-test { display: none; min-width: 220px; margin: 22px auto 4px; padding: 14px 28px; font-size: 16px; }
+    .quiz-panel:not(.quiz-started).has-selected-set #start-test { display: flex; }
+    .quiz-set-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: 100%; }
+    .quiz-set-choice { position: relative; display: flex; min-height: 154px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px; overflow: hidden; border: 1px solid #dce5f2; border-radius: 18px; background: linear-gradient(145deg,#fff 0%,#f7f9ff 100%); color: #17233b; text-align: left; cursor: pointer; font: inherit; transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+    .quiz-set-choice::after { position: absolute; right: -28px; bottom: -58px; width: 130px; height: 130px; border: 1px solid rgb(49 87 213 / 10%); border-radius: 50%; box-shadow: 0 0 0 18px rgb(49 87 213 / 3%),0 0 0 36px rgb(49 87 213 / 2%); content: ""; pointer-events: none; }
+    .quiz-set-choice:hover { transform: translateY(-3px); border-color: #9aaddd; box-shadow: 0 12px 28px rgb(31 55 104 / 9%); }
+    .quiz-set-choice:focus-visible { outline: 3px solid #7895ec; outline-offset: 3px; }
+    .quiz-set-choice .set-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .quiz-set-choice .set-card-number { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #edf2ff; color: #3157d5; font-size: 13px; font-weight: 900; }
+    .quiz-set-choice .set-card-check { color: #3157d5; font-size: 20px; font-weight: 900; opacity: 0; }
+    .quiz-set-choice .set-card-copy { display: grid; gap: 4px; }
+    .quiz-set-choice strong { color: #17233b; font-size: clamp(18px,2vw,22px); letter-spacing: -.025em; }
+    .quiz-set-choice span { color: #64748b; font-size: 13px; }
+    .quiz-set-choice.is-selected { border: 2px solid #3157d5; background: linear-gradient(145deg,#eef3ff 0%,#f8faff 100%); box-shadow: 0 0 0 3px rgb(49 87 213 / 9%),0 14px 30px rgb(49 87 213 / 10%); }
+    .quiz-set-choice.is-selected .set-card-number { background: #3157d5; color: #fff; }
+    .quiz-set-choice.is-selected .set-card-check { opacity: 1; }
+    
+    .quiz-set-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    @media (max-width: 560px) { .quiz-set-choices { grid-template-columns: 1fr; gap: 12px; } .quiz-set-choice { min-height: 128px; grid-column: auto; padding: 19px; } }
+    .quiz-panel:not(.quiz-started) .quiz-toolbar label[for="quiz-set"],
+    .quiz-panel:not(.quiz-started) #quiz-set { display: inline-flex; }
+    .quiz-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+    .quiz-top p { margin: 0; color: var(--muted); font-size: 14px; }
+    .score { padding: 6px 12px; border-radius: 99px; background: var(--mint); color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .question { padding: 21px 0; border-top: 1px solid var(--line); }
+    .question:first-of-type { border-top: 0; }
+    .question h3 { margin-bottom: 14px; font-size: 17px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .answer {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .15s, background .15s;
+    }
+    .answer:hover:not(:disabled), .answer:focus-visible { border-color: var(--green); background: #f1f8f3; }
+    .answer:disabled { cursor: default; opacity: 1; }
+    .answer.correct { border-color: #74b692; background: #e7f5eb; color: #205a37; }
+    .answer.incorrect { border-color: #d89187; background: #fff0ed; color: #8b332a; }
+    .feedback { min-height: 24px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .quiz-actions { display: flex; align-items: center; gap: 15px; margin-top: 10px; }
+    .quiz-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .quiz-toolbar label { font-size: 14px; font-weight: 750; }
+    .quiz-toolbar select { min-height: 42px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+    .quiz-toolbar .button, .quiz-actions .button { min-height: 42px; padding: 8px 15px; font-size: 14px; }
+    .question .q-meta { margin-bottom: 6px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .answer.selected { border-color: var(--green); background: #e8f3ed; box-shadow: inset 0 0 0 1px var(--green); }
+    .answer.correct { border-color: #74b692; background: #e7f5eb; color: #205a37; }
+    .answer.incorrect { border-color: #d89187; background: #fff0ed; color: #8b332a; }
+    .quiz-results { margin-top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #f7faf6; }
+    .result-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .result-item { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+    .result-item strong { display: block; font-size: 21px; }
+    .result-item span { color: var(--muted); font-size: 12px; }
+    .quiz-source { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
+    .quiz-source a { color: var(--green); font-weight: 700; }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    body.test-mode { background: #f4f7f4; }
+    body.test-mode .site-header, body.test-mode .hero, body.test-mode main > section:not(.practice), body.test-mode .site-footer, body.test-mode .page-view:not(#page-practice) { display: none !important; }
+    body.test-mode #page-practice { display: block !important; min-height: 100vh; }
+    body.test-mode main { width: 100%; max-width: none; padding: 0; }
+    body.test-mode .practice { margin: 0; }
+    body.test-mode .practice > .section-heading { display: none; }
+    body.test-mode .quiz-panel { min-height: 100vh; padding: clamp(16px, 3vw, 34px); border: 0; border-radius: 0; box-shadow: none; }
+    body.test-mode .quiz-top { position: sticky; top: 0; z-index: 2; padding: 12px 0; background: var(--paper); }
+    body.test-mode #quiz-questions { max-width: 1050px; margin-inline: auto; }
+    body.test-mode .quiz-toolbar { justify-content: space-between; }
+    .test-mode-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; max-width: 1050px; margin: 0 auto 16px; }
+    body.test-mode .test-mode-bar { display: flex; }
+    .test-mode-label { margin: 0; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .exit-dialog { width: min(420px, calc(100% - 32px)); padding: 25px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 25%); }
+    .exit-dialog::backdrop { background: rgb(8 22 18 / 70%); backdrop-filter: blur(4px); }
+    .exit-dialog h3 { margin-bottom: 8px; }
+    .exit-dialog p { color: var(--muted); }
+    .exit-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .exit-dialog .stay-button { padding: 9px 15px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); cursor: pointer; font-weight: 750; }
+    .text-button { padding: 8px 0; border: 0; background: none; color: var(--green); cursor: pointer; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    .site-footer p { margin: 0; }
+    :focus-visible { outline: 3px solid #e5b953; outline-offset: 3px; }
+
+    /* Refined learning-platform design: clear hierarchy, calm surfaces, mobile-first controls. */
+    :root {
+      --ink: #172b4d;
+      --muted: #64748b;
+      --green: #3157d5;
+      --green-dark: #14264d;
+      --mint: #edf2ff;
+      --paper: #ffffff;
+      --line: #e2e8f0;
+      --gold: #a9f0d1;
+      --shadow: 0 18px 50px rgb(20 38 77 / 8%);
+    }
+    body { background: #f5f7fb; color: var(--ink); }
+    .wrap { width: min(1180px, calc(100% - 48px)); }
+    .site-header { background: rgb(255 255 255 / 92%); border-bottom-color: #e7ebf3; }
+    .nav-row { min-height: 76px; }
+    .brand { gap: 12px; font-size: 16px; letter-spacing: -.025em; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(145deg,#3157d5,#172d68); box-shadow: 0 7px 18px rgb(49 87 213 / 22%); }
+    .nav-links { gap: 28px; }
+    .nav-links { position: relative; isolation: isolate; }
+    .nav-links .nav-indicator { position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; border-radius: 10px; background: linear-gradient(135deg,#3157d5,#2446b8); box-shadow: 0 6px 16px rgb(49 87 213 / 23%); opacity: 0; pointer-events: none; transform: translate3d(0,0,0); transition: transform .42s cubic-bezier(.2,.8,.2,1), width .32s ease, height .32s ease, opacity .18s ease; }
+    .nav-links a[data-page-target]:not(.nav-auth) { position: relative; z-index: 1; display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 9px 13px; border-radius: 10px; transition: color .22s ease, background .22s ease; }
+    .nav-links a[data-page-target]:not(.nav-auth)[aria-current="page"] { color: #fff; }
+    .nav-links .nav-cta { background: transparent; color: var(--muted); box-shadow: none; }
+    .nav-links .nav-cta:hover { background: #edf2ff; color: #2446b8; }
+    @media (prefers-reduced-motion: reduce) { .nav-links .nav-indicator { transition: none; } .nav-links a[data-page-target]:not(.nav-auth) { transition: none; } }
+    .nav-links a { font-size: 14px; }
+    .nav-links .nav-cta { padding: 10px 17px; border-radius: 11px; box-shadow: 0 5px 14px rgb(49 87 213 / 18%); }
+    .nav-links .nav-auth { padding: 9px 15px; border: 1px solid #3157d5; border-radius: 11px; background: #fff; color: #2446b8; font-weight: 800; white-space: nowrap; }
+    .nav-links .nav-auth:hover, .nav-links .nav-auth:focus-visible { background: #edf2ff; color: #17358f; }
+    /* Practice MCQs is a normal navigation item; the animated active pill supplies its blue fill only when selected. */
+    .nav-links a.nav-cta { background: transparent !important; color: var(--muted); box-shadow: none !important; }
+    .nav-links a.nav-cta:hover:not([aria-current="page"]) { background: #edf2ff !important; color: #2446b8; }
+    .nav-links a.nav-cta[aria-current="page"] { background: transparent !important; color: #fff !important; box-shadow: none !important; }
+    /* Touchscreens can keep :hover/:focus styles after a tap. Keep the nav item neutral; the sliding indicator alone shows selection. */
+    .nav-links a[data-page-target]:not(.nav-auth):focus:not(:focus-visible) { outline: none; background: transparent !important; }
+    @media (hover: none) {
+      .nav-links a.nav-cta:hover, .nav-links a.nav-cta:active { background: transparent !important; }
+      .nav-links a.nav-cta:not([aria-current="page"]):hover,
+      .nav-links a.nav-cta:not([aria-current="page"]):active { color: var(--muted) !important; }
+      .nav-links a.nav-cta[aria-current="page"]:hover,
+      .nav-links a.nav-cta[aria-current="page"]:active { color: #fff !important; }
+    }
+    .hero { padding: clamp(58px,8vw,100px) 0; background: radial-gradient(circle at 82% 22%,rgb(73 105 213 / 36%),transparent 28%), linear-gradient(120deg,#14264d 0%,#1b3672 58%,#3157a5 100%); }
+    .hero::after { border-color: rgb(255 255 255 / 10%); }
+    .hero-inner { grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); gap: clamp(30px,6vw,76px); }
+    .eyebrow { letter-spacing: .12em; }
+    h1 { max-width: 720px; font-size: clamp(40px,5.4vw,66px); letter-spacing: -.06em; }
+    .hero-copy { max-width: 590px; color: #dce6ff; line-height: 1.75; }
+    .button { min-height: 48px; padding: 11px 19px; border-radius: 11px; background: #a9f0d1; color: #14264d; box-shadow: 0 7px 18px rgb(0 0 0 / 10%); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { background: #c0f7df; transform: translateY(-1px); box-shadow: 0 10px 22px rgb(0 0 0 / 14%); }
+    .hero-note { padding: 27px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 22px; background: rgb(255 255 255 / 9%); box-shadow: 0 18px 55px rgb(4 14 40 / 18%); backdrop-filter: blur(14px); }
+    .hero-note .big-number { font-size: 44px; }
+    main { padding: 48px 0 88px; }
+    .stats { gap: 16px; margin: -2px 0 64px; }
+    .stat { padding: 22px 23px; border: 1px solid #e6eaf2; border-radius: 17px; background: #fff; box-shadow: 0 5px 18px rgb(20 38 77 / 3%); }
+    .stat strong { color: #1d356e; font-size: 22px; letter-spacing: -.025em; }
+    .stat span { font-size: 13px; }
+    .profile-section { margin: 0 0 64px; }
+    .profile-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,.7fr); gap: 28px; padding: clamp(22px,4vw,36px); border: 1px solid #e5eaf2; border-radius: 20px; background: linear-gradient(135deg,#fff 0%,#f7f9ff 100%); box-shadow: 0 8px 28px rgb(20 38 77 / 5%); }
+    .profile-intro h2 { margin: 0 0 8px; font-size: clamp(24px,3vw,32px); letter-spacing: -.04em; }
+    .profile-intro > p:last-child { max-width: 560px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: center; }
+    .profile-detail { padding: 14px 15px; border: 1px solid #e5eaf2; border-radius: 12px; background: #fff; }
+    .profile-detail span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-detail strong { color: #1d356e; font-size: 14px; }
+    .profile-motto { grid-column: 1 / -1; padding: 15px 17px; border-radius: 12px; background: #edf2ff; color: #14264d; }
+    .profile-motto span { display: block; margin-bottom: 4px; color: #52699e; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-motto strong { font-size: 16px; }
+    @media (max-width: 700px) { .profile-card { grid-template-columns: 1fr; gap: 20px; } }
+    @media (max-width: 420px) { .profile-details { grid-template-columns: 1fr; } .profile-motto { grid-column: auto; } }
+    .section-heading { margin-bottom: 25px; }
+    .section-heading h2 { font-size: clamp(27px,3vw,36px); letter-spacing: -.045em; }
+    .notes-grid { gap: 17px; }
+    .note-card { padding: 23px; border: 1px solid #e5eaf2; border-radius: 17px; background: #fff; box-shadow: 0 5px 18px rgb(20 38 77 / 3%); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .note-card:hover { transform: translateY(-3px); border-color: #cbd6f6; box-shadow: 0 14px 30px rgb(20 38 77 / 8%); }
+    .note-card .tag { background: #edf2ff; color: #3157d5; }
+    .pdf-button { border-radius: 10px; background: #3157d5; }
+    .pdf-button:hover { background: #2344b3; }
+    .library-section, .practice { margin-top: 68px; }
+    .library-tabs { gap: 9px; padding-bottom: 14px; }
+    .library-tab { padding: 10px 15px; border-radius: 999px; background: #fff; }
+    .library-tab[aria-selected="true"] { border-color: #3157d5; background: #3157d5; box-shadow: 0 5px 14px rgb(49 87 213 / 18%); }
+    .library-panel { padding: clamp(20px,3vw,32px); border: 1px solid #e5eaf2; border-radius: 18px; box-shadow: 0 7px 22px rgb(20 38 77 / 4%); }
+    .book-card { padding: 18px; border-color: #e8edf5; border-radius: 13px; }
+    .practice { scroll-margin-top: 90px; }
+    .practice > .section-heading { margin-bottom: 22px; }
+    .quiz-panel { padding: clamp(20px,4vw,38px); border: 1px solid #e4e9f2; border-radius: 21px; background: #fff; box-shadow: 0 18px 48px rgb(20 38 77 / 7%); }
+    /* Questions and results remain hidden until Take test is pressed. */
+    .quiz-panel:not(.quiz-started) .quiz-top,
+    .quiz-panel:not(.quiz-started) #quiz-questions,
+    .quiz-panel:not(.quiz-started) .quiz-actions,
+    .quiz-panel:not(.quiz-started) #quiz-results,
+    .quiz-panel:not(.quiz-started) .test-mode-bar { display: none !important; }
+    .quiz-panel:not(.quiz-started) #load-quiz { display: none; }
+    @media (max-width: 720px) {
+      .nav-links { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; white-space: nowrap; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
+    .quiz-toolbar { padding: 15px; border: 1px solid #e8edf5; border-radius: 14px; background: #f8faff; }
+    .quiz-toolbar label { color: #31446b; }
+    .quiz-toolbar select { min-height: 46px; border-color: #dbe3f0; border-radius: 10px; }
+    .quiz-toolbar .button, .quiz-actions .button { min-height: 46px; border-radius: 10px; }
+    .score { padding: 8px 14px; background: #edf2ff; color: #2949b6; }
+    .question { padding: 25px 0; border-color: #e9edf4; }
+    .question h3 { max-width: 900px; font-size: clamp(17px,2vw,19px); line-height: 1.55; }
+    .question .q-meta { color: #3157d5; }
+    .answers { gap: 11px; }
+    .answer { min-height: 52px; padding: 13px 15px; border-color: #e1e7f0; border-radius: 12px; line-height: 1.5; transition: border-color .15s,background .15s,transform .15s; }
+    .answer:hover:not(:disabled) { transform: translateY(-1px); }
+    .answer.selected { border-color: #3157d5; background: #eef2ff; box-shadow: inset 0 0 0 1px #3157d5; }
+    .answer.correct { border-color: #70bd96; background: #eaf8f0; color: #205a37; }
+    .answer.incorrect { border-color: #e39a92; background: #fff1ef; color: #8b332a; }
+    .quiz-actions { padding-top: 18px; border-top: 1px solid #e9edf4; }
+    .quiz-results { border-radius: 15px; background: #f7f9ff; }
+    .result-item { border-radius: 12px; }
+    .site-footer { background: #fff; }
+    :focus-visible { outline: 3px solid #9ab2ff; outline-offset: 3px; }
+    body.test-mode .quiz-panel { background: #fff; }
+    body.test-mode .quiz-toolbar { display: none; }
+    body.test-mode .test-mode-bar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      padding: 12px 0;
+      background: #fff;
+      border-bottom: 1px solid #e9edf4;
+    }
+    body.test-mode .quiz-top { top: 47px; z-index: 3; }
+    .exit-dialog { border: 1px solid #e1e7f0; border-radius: 20px; }
+    .exit-dialog .button { background: #3157d5; color: #fff; }
+    .exit-dialog .button:hover { background: #2344b3; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 30px, 600px); }
+      .nav-row { min-height: 64px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: 12px; }
+      .hero { padding: 54px 0 58px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 25px; }
+      .hero-note { max-width: none; }
+      main { padding-top: 32px; }
+      .stats { gap: 10px; margin-bottom: 48px; }
+      .stat { padding: 17px; }
+      .library-section, .practice { margin-top: 52px; }
+      .quiz-toolbar { align-items: stretch; }
+      .quiz-toolbar label { width: 100%; }
+      .quiz-toolbar select { flex: 1 1 100%; width: 100%; }
+      .quiz-toolbar .button { flex: 1 1 auto; }
+      .quiz-panel { padding: 17px; }
+      .answer { min-height: 50px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 26px); }
+      .nav-links { overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }
+      .nav-links a { flex: 0 0 auto; }
+      .hero-note { padding: 21px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .stat strong { font-size: 19px; white-space: nowrap; }
+      .stat span { text-align: right; }
+      .answers { grid-template-columns: 1fr; }
+      .quiz-toolbar .button { width: 100%; }
+      .quiz-top { align-items: flex-start; flex-direction: column; }
+      .quiz-actions { align-items: stretch; flex-direction: column; }
+      .quiz-actions .button { width: 100%; }
+      body.test-mode .quiz-top { top: 48px; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      .nav-row { min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      .nav-links { position: relative; width: 100%; justify-content: space-between; gap: 4px; }
+      .nav-links a[data-page-target]:not(.nav-auth) { padding: 8px 9px; min-height: 38px; }
+      .nav-links a { font-size: 13px; }
+      .nav-links .nav-cta { padding: 6px 10px; }
+      .hero { padding: 54px 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+      .hero-note { max-width: 420px; }
+      main { padding-top: 40px; }
+      .stats { margin-bottom: 42px; }
+      .notes-grid { grid-template-columns: 1fr 1fr; }
+      .book-card { align-items: flex-start; flex-direction: column; gap: 11px; }
+    }
+    @media (max-width: 480px) {
+      .notes-grid, .stats, .answers { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    @media (max-width: 720px) {
+      .site-header .nav-links { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; gap: 7px; white-space: nowrap; scrollbar-width: none; }
+      .site-header .nav-links::-webkit-scrollbar { display: none; }
+    }
+
+    /* Federal Level 7 official syllabus interface */
+    .official-syllabus { margin: 4px 0 30px; padding: clamp(19px,3vw,30px); border: 1px solid #dfe6f2; border-radius: 20px; background: linear-gradient(145deg,#fff 0%,#f8faff 100%); box-shadow: 0 10px 30px rgb(20 38 77 / 5%); }
+    .syllabus-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+    .syllabus-heading h3 { margin:0 0 8px; color:#172b4d; font-size:clamp(23px,3vw,32px); letter-spacing:-.04em; }
+    .syllabus-heading p:last-child { max-width:760px; margin:0; color:#64748b; font-size:14px; line-height:1.7; }
+    .syllabus-stamp { flex:0 0 auto; display:grid; place-content:center; width:64px; height:64px; border-radius:17px; background:#edf2ff; color:#3157d5; text-align:center; font-size:11px; font-weight:900; line-height:1.35; }
+    .syllabus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:21px 0; }
+    .syllabus-secondary { background:#eaf0ff; color:#2446b8; }
+    .syllabus-secondary:hover { background:#dce6ff; }
+    .syllabus-text-link { color:#3157d5; font-size:13px; font-weight:800; text-decoration:none; }
+    .syllabus-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .syllabus-metrics article { display:grid; gap:3px; padding:15px; border:1px solid #e5eaf2; border-radius:13px; background:#fff; }
+    .syllabus-metrics span,.syllabus-metrics small { color:#64748b; font-size:11px; }
+    .syllabus-metrics strong { color:#1d356e; font-size:20px; letter-spacing:-.03em; }
+    .syllabus-callout { margin:14px 0 22px; padding:13px 15px; border-left:3px solid #3157d5; border-radius:0 10px 10px 0; background:#edf2ff; color:#31446b; font-size:13px; line-height:1.7; }
+    .syllabus-columns { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .syllabus-block,.syllabus-paper-two { padding:19px; border:1px solid #e5eaf2; border-radius:15px; background:#fff; }
+    .syllabus-block-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .syllabus-block-head h4 { margin:3px 0 0; color:#1d356e; font-size:18px; }
+    .syllabus-block-head > strong { flex:0 0 auto; color:#3157d5; font-size:17px; }
+    .syllabus-kicker { color:#64748b; font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    .syllabus-subject { display:flex; justify-content:space-between; gap:12px; margin:13px 0 6px; padding-top:11px; border-top:1px solid #edf0f5; color:#1d356e; font-size:13px; font-weight:800; }
+    .syllabus-subject b,.syllabus-weight-list b { color:#3157d5; }
+    .syllabus-block p,.syllabus-block li,.syllabus-section-list p { color:#64748b; font-size:12px; line-height:1.75; }
+    .syllabus-block p { margin:0; }
+    .syllabus-block ul { display:grid; gap:8px; margin:8px 0 0; padding-left:18px; }
+    .syllabus-block li strong { color:#334155; }
+    .syllabus-weight-list { display:grid; }
+    .syllabus-weight-list div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid #edf0f5; color:#475569; font-size:12px; }
+    .syllabus-details { margin-top:14px; padding:16px 19px; border:1px solid #e5eaf2; border-radius:14px; background:#fff; }
+    .syllabus-details summary { color:#2446b8; cursor:pointer; font-size:14px; font-weight:850; }
+    .syllabus-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; padding-top:17px; }
+    .syllabus-detail-grid strong { color:#1d356e; font-size:12px; }
+    .syllabus-detail-grid p { margin:5px 0 0; color:#64748b; font-size:12px; line-height:1.7; }
+    .syllabus-paper-two { margin-top:14px; }
+    .syllabus-paper-intro { margin:-4px 0 14px; color:#64748b; font-size:12px; }
+    .syllabus-section-list { display:grid; gap:10px; }
+    .syllabus-section-list article { display:grid; grid-template-columns:36px 1fr; gap:12px; padding:13px; border:1px solid #edf0f5; border-radius:12px; }
+    .syllabus-section-mark { display:grid; width:34px; height:34px; place-items:center; border-radius:10px; background:#edf2ff; color:#3157d5; font-weight:900; }
+    .syllabus-section-list article strong { color:#1d356e; font-size:14px; }
+    .syllabus-section-list article b { float:right; margin-left:10px; color:#3157d5; font-size:12px; }
+    .syllabus-section-list p { margin:5px 0 0; }
+    .syllabus-footnote { margin:15px 2px 0; color:#64748b; font-size:11px; line-height:1.7; }
+    @media(max-width:760px) { .syllabus-columns,.syllabus-detail-grid { grid-template-columns:1fr; } .syllabus-metrics { grid-template-columns:1fr 1fr; } }
+    @media(max-width:480px) { .syllabus-heading { gap:10px; } .syllabus-stamp { width:52px; height:52px; border-radius:13px; } .syllabus-metrics strong { font-size:18px; } .syllabus-actions { align-items:stretch; flex-direction:column; } .syllabus-actions .pdf-button { text-align:center; } .syllabus-section-list article b { float:none; display:block; margin:3px 0 0; } }
+  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" data-page-target="home" aria-label="EducationHub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 8.2C12.1 5.9 7.8 5.8 4.5 7.2v17c3.8-1.5 7.8-1.3 11.5 1.1 3.7-2.4 7.7-2.6 11.5-1.1v-17C24.2 5.8 19.9 5.9 16 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 8.5v16.6M8 11.2c2-.3 4-.1 5.8.8M24 11.2c-2-.3-4-.1-5.8.8M8 15c2-.3 4-.1 5.8.8M24 15c-2-.3-4-.1-5.8.8" stroke="#A9F0D1" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>EducationHub</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#home" data-page-target="home" aria-current="page">Home</a>
+        <a href="#about" data-page-target="about">About</a>
+        <a href="#notes" data-page-target="notes">Study notes</a>
+        <a href="#civil-library" data-page-target="civil-library">7th level Civil</a>
+        <a href="/level7-civil.html">Topic Studio</a>
+        <a href="#school-library" data-page-target="school-library">Grade 11–12</a>
+        <a class="nav-cta" href="#practice" data-page-target="practice">Practice MCQs</a>
+        <a href="/assignments">Assignments</a>
+        <a class="nav-auth" id="header-auth-link" href="#practice" data-page-target="practice" aria-label="Sign in to your student account">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-view is-active" id="page-home" data-page="home" aria-hidden="false">
+  <section class="hero curriculum-hero" id="home">
+    <div class="wrap hero-inner curriculum-hero-inner">
+      <div class="curriculum-hero-copy">
+        <p class="eyebrow">EducationHub · Civil Engineering</p>
+        <h1>Learn Civil Engineering. Build your future.</h1>
+        <p class="hero-copy">A learning platform for Grade 11 and Grade 12 Civil Engineering students in Nepal. Explore the subject through clear, structured learning resources based on the curriculum prescribed by the Curriculum Development Centre (CDC).</p>
+        <div class="home-actions">
+          <a class="button" href="#about" data-page-target="about">About EducationHub <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="home-secondary-link" href="#practice" data-page-target="practice">Try supplementary MCQs <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="curriculum-note"><strong>Our foundation:</strong> The CDC-prescribed Grade 11 and Grade 12 Civil Engineering curriculum.</p>
+      </div>
+      <aside class="curriculum-hero-panel" aria-label="EducationHub learning approach">
+        <div class="curriculum-panel-top">
+          <span class="curriculum-panel-label">The learning pathway</span>
+          <span class="curriculum-panel-mark" aria-hidden="true">EH</span>
+        </div>
+        <div class="curriculum-stage">
+          <span class="curriculum-stage-number">01</span>
+          <div><strong>Grade 11</strong><p>Build the fundamentals of Civil Engineering.</p></div>
+        </div>
+        <div class="curriculum-stage-divider"></div>
+        <div class="curriculum-stage">
+          <span class="curriculum-stage-number">02</span>
+          <div><strong>Grade 12</strong><p>Develop knowledge and apply concepts to engineering practice.</p></div>
+        </div>
+        <div class="curriculum-stage-divider"></div>
+        <div class="curriculum-stage curriculum-stage-extra">
+          <span class="curriculum-stage-number">+</span>
+          <div><strong>Extra practice</strong><p>Use MCQs to revise concepts and check your understanding.</p></div>
+        </div>
+        <p class="curriculum-panel-foot">Understand first. Practise to reinforce.</p>
+      </aside>
+    </div>
+  </section>
+  <main class="wrap home-content">
+    <section class="home-intro" aria-labelledby="home-intro-title">
+      <div>
+        <p class="eyebrow dark">What EducationHub is about</p>
+        <h2 id="home-intro-title">One place for your Civil Engineering learning journey.</h2>
+      </div>
+      <p>EducationHub is designed to support classroom learning, topic-by-topic study and revision. The CDC curriculum guides what matters; learning materials help explain it, and practice questions provide an additional way to review.</p>
+    </section>
+    <div class="home-pillars">
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">01</span>
+        <h3>Curriculum comes first</h3>
+        <p>Grade 11 and Grade 12 Civil Engineering content is the central focus, with the CDC-prescribed curriculum as the reference point.</p>
+      </article>
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">02</span>
+        <h3>Learn concepts clearly</h3>
+        <p>Study subject topics step by step, strengthen technical understanding and connect classroom theory with engineering applications.</p>
+      </article>
+      <article class="home-pillar">
+        <span class="home-pillar-icon" aria-hidden="true">03</span>
+        <h3>Practise as a supplement</h3>
+        <p>MCQ sets are an additional learning tool for revision and self-assessment—not a replacement for the core curriculum.</p>
+      </article>
+    </div>
+    <section class="home-bottom-note" aria-label="EducationHub motto">
+      <div><span class="home-bottom-kicker">EducationHub</span><strong>Knowledge Makes the Difference.</strong></div>
+      <span class="home-bottom-caption">Curriculum first · Practice to reinforce</span>
+    </section>
+  </main>
+</div>
+<div class="page-view" id="page-about" data-page="about" aria-hidden="true"><main class="wrap"><section class="profile-section" id="about" aria-labelledby="profile-title">
+      <div class="profile-card">
+        <div class="profile-intro">
+          <p class="eyebrow dark">About the creator</p>
+          <h2 id="profile-title">Kaushal Subedi</h2>
+          <p>I created EducationHub to support Grade 11 and 12 Civil Engineering learning through accessible study resources and supplementary practice.</p>
+        </div>
+        <div class="profile-details" aria-label="Creator profile">
+          <div class="profile-detail"><span>Location</span><strong>Nawalparasi, Nepal</strong></div>
+          <div class="profile-detail"><span>Education</span><strong>Bachelor's in Civil Engineering</strong></div>
+          <div class="profile-detail"><span>University</span><strong>Pokhara University</strong></div>
+          <div class="profile-detail"><span>Platform</span><strong>EducationHub</strong></div>
+          <div class="profile-motto"><span>Motto</span><strong>Knowledge Makes the Difference</strong></div>
+        </div>
+      </div>
+    </section></main></div>
+<div class="page-view" id="page-notes" data-page="notes" aria-hidden="true"><main class="wrap"><section id="notes" aria-labelledby="notes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Build your foundation</p>
+          <h2 id="notes-title">Study notes</h2>
+          <p>Use these outlines as a guide for your revision and add detail from your syllabus.</p>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <span class="tag">General knowledge</span>
+          <h3>Nepal at a glance</h3>
+          <p>Revise national symbols, geography, major rivers and mountains, important dates, and current affairs. Verify changing facts against recent official sources.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/general-knowledge.pdf" target="_blank" rel="noopener">Open notes</a>
+        </article>
+        <article class="note-card">
+          <span class="tag">Constitution</span>
+          <h3>Governance &amp; rights</h3>
+          <p>Outline the three levels of government, fundamental rights, directive principles, the legislature, executive, judiciary, and constitutional bodies.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/constitution.pdf" target="_blank" rel="noopener">Open notes</a>
+        </article>
+        <article class="note-card">
+          <span class="tag">Geography</span>
+          <h3>Land &amp; resources</h3>
+          <p>Review Nepal's physical regions, climate, watersheds, biodiversity, natural resources, and the opportunities and risks of development.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/geography.pdf" target="_blank" rel="noopener">Open notes</a>
+        </article>
+        <article class="note-card">
+          <span class="tag">Public administration</span>
+          <h3>Public service basics</h3>
+          <p>Study good governance, accountability, service delivery, inclusion, transparency, public ethics, and the role of civil servants.</p>
+          <a class="pdf-button note-link" href="pdfs/notes/public-administration.pdf" target="_blank" rel="noopener">Open notes</a>
+        </article>
+        <article class="note-card">
+          <span class="tag">Study method</span>
+          <h3>Make revision stick</h3>
+          <p>Break the syllabus into weekly topics. Use short recall sessions, practice questions, and a list of concepts to revisit.</p>
+        </article>
+        <article class="note-card">
+          <span class="tag">Exam readiness</span>
+          <h3>Plan your preparation</h3>
+          <p>Check the latest official syllabus and exam notices for your post. Set realistic milestones and reserve time for mock tests.</p>
+        </article>
+      </div>
+    </section></main></div>
+<div class="page-view" id="page-civil-library" data-page="civil-library" aria-hidden="true"><main class="wrap"><section class="library-section" id="civil-library" aria-labelledby="civil-library-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Loksewa · Engineering</p>
+          <h2 id="civil-library-title">7th-level Civil Engineering library</h2>
+          <p>Open the syllabus library or use the new topic-by-topic study area with 216 clickable lessons and downloadable revision packs.</p>
+          <p style="margin-top:12px"><a class="pdf-button" href="/level7-civil.html">Open Level 7 Topic Studio ↗</a></p>
+        </div>
+      </div>
+
+      <section class="official-syllabus" aria-labelledby="federal-syllabus-title">
+        <div class="syllabus-heading">
+          <div>
+            <p class="eyebrow dark">Federal Public Service Commission · Official curriculum</p>
+            <h3 id="federal-syllabus-title">Civil Engineer · Gazetted Third Class · Level 7</h3>
+            <p>General Civil group — General, Highway, Hydropower, Irrigation, Sanitary and Airport subgroups. Effective date stated in the PSC syllabus: 2080/07/20 BS.</p>
+          </div>
+          <div class="syllabus-stamp">PSC<br>LEVEL 7</div>
+        </div>
+        <div class="syllabus-actions">
+          <a class="pdf-button" href="https://psc.gov.np/site_uploads/course/20231110075916654de2d47126f.pdf" target="_blank" rel="noopener">Official PSC · Paper I PDF ↗</a>
+          <a class="pdf-button syllabus-secondary" href="https://exametix.com/syllabus/civil-engineer-general-highway-sanitary-irrigation-etc-federal-syllabus-2nd-paper/stream" target="_blank" rel="noopener">Paper II · 11-page PDF copy ↗</a>
+          <a class="syllabus-text-link" href="https://psc.gov.np/" target="_blank" rel="noopener">PSC website ↗</a>
+        </div>
+        <div class="syllabus-metrics" aria-label="Examination structure">
+          <article><span>Paper I · General</span><strong>100 marks</strong><small>100 MCQs · 90 minutes</small></article>
+          <article><span>Paper II · Technical</span><strong>100 marks</strong><small>Descriptive · 3 hours</small></article>
+          <article><span>Group test</span><strong>10 marks</strong><small>30-minute discussion</small></article>
+          <article><span>Interview</span><strong>30 marks</strong><small>Board interview</small></article>
+        </div>
+        <div class="syllabus-callout"><strong>Written exam pass mark:</strong> 40/100 in each paper. Paper I has 20% negative marking for each wrong MCQ; unanswered questions receive no deduction. Calculators are not allowed in the objective paper.</div>
+
+        <div class="syllabus-columns">
+          <article class="syllabus-block">
+            <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper I · Part I</span><h4>General Awareness &amp; General Ability</h4></div><strong>50 marks</strong></div>
+            <div class="syllabus-subject"><span>General Awareness &amp; Contemporary Issues</span><b>25</b></div>
+            <p>Nepal's physical, socio-cultural and economic geography and demography; natural resources; geographical and climatic diversity; modern history; current periodic plan; sustainable development, environment, pollution, climate change, biodiversity, science and technology; international affairs, UNO, SAARC and BIMSTEC; Constitution of Nepal (Parts 1–5 and schedules); federal, provincial and local governance; civil service laws, organisation, posts, recruitment and conduct; public services and service charter; public policy; management; government planning, budgeting and accounting; national and international current affairs.</p>
+            <div class="syllabus-subject"><span>General Reasoning</span><b>25</b></div>
+            <ul>
+              <li><strong>Logical reasoning · 9:</strong> Verbal ability, alphanumeric series, analogy, classification, coding-decoding, order and ranking, distance and directions, analytical/logical reasoning, assertion and reason, statement and conclusion, input-output, Venn diagrams.</li>
+              <li><strong>Numerical reasoning · 8:</strong> Arithmetic series, analogy, classification, arithmetic reasoning, fractions, percentage, ratio, average, profit and loss, time and work, dates and calendar, data sufficiency, interpretation and verification.</li>
+              <li><strong>Spatial reasoning · 8:</strong> Figure series, analogy, classification, matrix, pattern completion, embedded images, image formation and analysis, mirror and water images, cubes and dice, paper folding and cutting.</li>
+            </ul>
+          </article>
+          <article class="syllabus-block">
+            <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper I · Part II</span><h4>General Technical Subject</h4></div><strong>50 marks</strong></div>
+            <div class="syllabus-weight-list">
+              <div><span>Engineering Survey</span><b>7</b></div>
+              <div><span>Construction Materials</span><b>6</b></div>
+              <div><span>Geotechnical Engineering</span><b>6</b></div>
+              <div><span>Construction Management</span><b>6</b></div>
+              <div><span>Structural Engineering</span><b>5</b></div>
+              <div><span>Concrete Technology</span><b>5</b></div>
+              <div><span>Estimating, Costing, Specification &amp; Valuation</span><b>5</b></div>
+              <div><span>Engineering Drawing</span><b>4</b></div>
+              <div><span>Engineering Economics</span><b>3</b></div>
+              <div><span>Professional Practices</span><b>3</b></div>
+            </div>
+          </article>
+        </div>
+
+        <details class="syllabus-details">
+          <summary>Paper I · Technical topics covered under each subject</summary>
+          <div class="syllabus-detail-grid">
+            <div><strong>1. Structural Engineering · 5</strong><p>Centre of gravity, moment of inertia, radius of gyration; stress and strain; torsion and flexure; bending moment, shear force and deflection of beams and frames; determinate structures and energy methods; three-hinged systems and suspension cables; indeterminate structures, slope-deflection, moment distribution, influence lines, unit-load method, two-hinged arches; plastic analysis.</p></div>
+            <div><strong>2. Engineering Survey · 7</strong><p>Survey principles and classification; chain and tape measurement, ranging, scales and corrections; compass and errors; plane-table surveying; levelling, adjustments, benchmarks, booking, longitudinal/cross sections, reciprocal and trigonometric levelling; contouring and contour maps; theodolite traversing, coordinates and closing errors; tacheometry; total station and EDM; simple, vertical and transition curves; area, cut/fill volumes and mass-haul diagrams.</p></div>
+            <div><strong>3. Construction Materials · 6</strong><p>Physical, chemical and thermal properties; stones; ceramic tiles and bricks and their tests; lime, cement and mortar tests; steel and alloys; timber and Nepal's timber trees; asphalt, bitumen, tar, paints, varnishes and polymers; soil parameters; local and modern construction materials in Nepal.</p></div>
+            <div><strong>4. Concrete Technology · 5</strong><p>Concrete constituents and physical/chemical properties; water-cement ratio; grades and strength; mix design and testing; mixing, transportation, placing and curing; admixtures; high-strength and prestressed concrete.</p></div>
+            <div><strong>5. Geotechnical Engineering · 6</strong><p>Soil formation and transport/deposit-based classification; three-phase relationships, specific gravity and density tests; soil water, moisture and organic content; grain-size distribution, consistency limits, relative density and index tests; rock types and geological structures; Nepal's geographical divisions, earthquakes, waves and seismic faults; tunnel types, alignment survey, drainage, lighting, ventilation and tunnelling methods.</p></div>
+            <div><strong>6. Construction Management · 6</strong><p>Construction planning and scheduling, CPM, PERT and bar charts; contract types, bids, notices, bidding documents, prequalification, tender evaluation, contractor selection, contract conditions, quotations, direct purchase, dispute resolution and muster rolls; material procurement and handling; cost, quality and time control; project management; occupational health and safety; monitoring and evaluation; quality assurance; variations, alterations and omissions.</p></div>
+            <div><strong>7. Estimating, Costing, Specification &amp; Valuation · 5</strong><p>Types and uses of estimates; quantity calculation methods; estimating norms and rate analysis; bill of quantities; purpose, types and importance of specifications; valuation principles and methods.</p></div>
+            <div><strong>8. Engineering Drawing · 4</strong><p>Drawing sheets and components; scales, site plans and working drawings; perspective, orthographic and axonometric projections; first- and third-angle projection; drafting tools, conventions and symbols; topographic, electrical, plumbing and structural drawings; freehand drawing; school and hospital building design considerations.</p></div>
+            <div><strong>9. Engineering Economics · 3</strong><p>Benefit-cost analysis, cost classification, sensitivity analysis, internal rate of return, time value of money, economic equilibrium, demand, supply and production, net present value, financial and economic evaluation.</p></div>
+            <div><strong>10. Professional Practices · 3</strong><p>Ethics, integrity, professionalism and code of conduct; Nepal Engineering Council Act 2055 and Regulations 2056; relations with clients, contractors and fellow professionals; public procurement of works, goods and services; National Building Code hierarchy and implementation in Nepal; building bylaws.</p></div>
+          </div>
+        </details>
+
+        <div class="syllabus-paper-two">
+          <div class="syllabus-block-head"><div><span class="syllabus-kicker">Paper II</span><h4>Technical Subject · Descriptive</h4></div><strong>100 marks</strong></div>
+          <p class="syllabus-paper-intro">Four short-answer questions × 5 marks and eight long-answer questions × 10 marks. Each section has a separate answer booklet.</p>
+          <div class="syllabus-section-list">
+            <article><span class="syllabus-section-mark">A</span><div><strong>Structural &amp; Geotechnical Engineering</strong><b>30 marks</b><p>RCC design and analysis; steel and timber structures; earthquake-resistant buildings and mandatory design rules; bridge types, selection, loading and design including T-beam bridges and box culverts. Soil identification/classification, permeability, effective stress, seepage, compaction, shear strength, consolidation and settlement, slope stability and bioengineering; foundations, earth pressure, retaining structures, bearing capacity, foundation design/stabilisation, underpinning, dewatering, site investigation and in-situ tests.</p></div></article>
+            <article><span class="syllabus-section-mark">B</span><div><strong>Water Resources Engineering</strong><b>25 marks</b><p>Hydrology and sediment; rainfall and flow measurement, flow records, hydrographs and design floods; groundwater and sedimentation; fluid mechanics and hydraulics, pipes and open channels; irrigation requirements and methods, canals, diversion structures and drainage; river training; hydropower planning, dams, spillways, desanding basins, tunnels, penstocks, powerhouses and turbines.</p></div></article>
+            <article><span class="syllabus-section-mark">C</span><div><strong>Transportation Engineering</strong><b>25 marks</b><p>Highway planning and geometric design; subgrade, hill roads, drainage, materials, traffic engineering, pavement design, construction and maintenance; airport planning, runway and taxiway design, airport pavement, visual aids, heliports, STOLports and aerodrome certification.</p></div></article>
+            <article><span class="syllabus-section-mark">D</span><div><strong>Public Health Engineering</strong><b>20 marks</b><p>Water sources, quality, demand, intakes, treatment and distribution; wastewater quantity, sewer design, treatment and sludge disposal; community participation; solid waste management, air pollution, IEE and EIA.</p></div></article>
+          </div>
+        </div>
+        <p class="syllabus-footnote">This is the Federal PSC syllabus, not a Pradesh PSC syllabus and not the Grade 11–12 CDC curriculum. Laws, rules and policies are considered as amended up to three months before the examination date. Always read the vacancy-specific PSC notice for any later change.</p>
+      </section>
+
+      <div class="library-tabs" role="tablist" aria-label="Civil Engineering book subjects">
+        <button class="library-tab" id="tab-paper-one" type="button" role="tab" aria-selected="true" aria-controls="panel-paper-one" tabindex="0">Paper I</button>
+        <button class="library-tab" id="tab-basics" type="button" role="tab" aria-selected="false" aria-controls="panel-basics" tabindex="-1">Engineering Basics</button>
+        <button class="library-tab" id="tab-surveying" type="button" role="tab" aria-selected="false" aria-controls="panel-surveying" tabindex="-1">Surveying</button>
+        <button class="library-tab" id="tab-construction" type="button" role="tab" aria-selected="false" aria-controls="panel-construction" tabindex="-1">Materials &amp; Construction</button>
+        <button class="library-tab" id="tab-structures" type="button" role="tab" aria-selected="false" aria-controls="panel-structures" tabindex="-1">Structural</button>
+        <button class="library-tab" id="tab-geotech" type="button" role="tab" aria-selected="false" aria-controls="panel-geotech" tabindex="-1">Geotechnical</button>
+        <button class="library-tab" id="tab-hydraulics" type="button" role="tab" aria-selected="false" aria-controls="panel-hydraulics" tabindex="-1">Hydraulics &amp; Hydrology</button>
+        <button class="library-tab" id="tab-irrigation" type="button" role="tab" aria-selected="false" aria-controls="panel-irrigation" tabindex="-1">Irrigation</button>
+        <button class="library-tab" id="tab-water" type="button" role="tab" aria-selected="false" aria-controls="panel-water" tabindex="-1">Water &amp; Sanitation</button>
+        <button class="library-tab" id="tab-environment" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1">Environmental</button>
+        <button class="library-tab" id="tab-transport" type="button" role="tab" aria-selected="false" aria-controls="panel-transport" tabindex="-1">Transportation</button>
+        <button class="library-tab" id="tab-estimating" type="button" role="tab" aria-selected="false" aria-controls="panel-estimating" tabindex="-1">Estimating &amp; Contracts</button>
+        <button class="library-tab" id="tab-management" type="button" role="tab" aria-selected="false" aria-controls="panel-management" tabindex="-1">Project Management</button>
+      </div>
+
+      <div class="library-panel" id="panel-paper-one" role="tabpanel" aria-labelledby="tab-paper-one" tabindex="0">
+        <h3>Paper I · General and public service</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>General Awareness &amp; Current Affairs</h4><p>General knowledge and current affairs preparation.</p></div>
+            <a class="pdf-button" href="pdfs/civil/general-awareness.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Public Management &amp; Governance</h4><p>Public administration, governance, and service delivery.</p></div>
+            <a class="pdf-button" href="pdfs/civil/public-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-basics" role="tabpanel" aria-labelledby="tab-basics" tabindex="0" hidden>
+        <h3>Engineering basics</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Engineering Mechanics</h4><p>Statics, forces, equilibrium, and basic mechanics.</p></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Strength of Materials</h4><p>Stress, strain, bending, torsion, and material behavior.</p></div>
+            <a class="pdf-button" href="pdfs/civil/strength-of-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Engineering Drawing</h4><p>Technical drawing, plans, sections, and details.</p></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-drawing.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-surveying" role="tabpanel" aria-labelledby="tab-surveying" tabindex="0" hidden>
+        <h3>Surveying &amp; geomatics</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Surveying</h4><p>Levelling, traversing, setting out, and survey methods.</p></div>
+            <a class="pdf-button" href="pdfs/civil/surveying.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-construction" role="tabpanel" aria-labelledby="tab-construction" tabindex="0" hidden>
+        <h3>Materials &amp; construction</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Building Materials</h4><p>Properties, testing, and uses of common construction materials.</p></div>
+            <a class="pdf-button" href="pdfs/civil/building-materials.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Construction Technology</h4><p>Building construction methods, components, and practice.</p></div>
+            <a class="pdf-button" href="pdfs/civil/construction-technology.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-structures" role="tabpanel" aria-labelledby="tab-structures" tabindex="0" hidden>
+        <h3>Structural engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Structural Analysis</h4><p>Analysis of beams, frames, and structural systems.</p></div>
+            <a class="pdf-button" href="pdfs/civil/structural-analysis.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Reinforced Concrete Design</h4><p>Design concepts and detailing for reinforced concrete structures.</p></div>
+            <a class="pdf-button" href="pdfs/civil/reinforced-concrete-design.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Steel Structure Design</h4><p>Steel members, connections, and structural design basics.</p></div>
+            <a class="pdf-button" href="pdfs/civil/steel-structure-design.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-geotech" role="tabpanel" aria-labelledby="tab-geotech" tabindex="0" hidden>
+        <h3>Geotechnical engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Soil Mechanics</h4><p>Soil classification, compaction, seepage, and shear strength.</p></div>
+            <a class="pdf-button" href="pdfs/civil/soil-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Foundation Engineering</h4><p>Foundation types, bearing capacity, and settlement.</p></div>
+            <a class="pdf-button" href="pdfs/civil/foundation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-hydraulics" role="tabpanel" aria-labelledby="tab-hydraulics" tabindex="0" hidden>
+        <h3>Hydraulics &amp; hydrology</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Fluid Mechanics &amp; Hydraulics</h4><p>Fluid properties, flow, pipes, and open channels.</p></div>
+            <a class="pdf-button" href="pdfs/civil/fluid-mechanics-hydraulics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Engineering Hydrology</h4><p>Rainfall, runoff, floods, and water-resource estimation.</p></div>
+            <a class="pdf-button" href="pdfs/civil/engineering-hydrology.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-irrigation" role="tabpanel" aria-labelledby="tab-irrigation" tabindex="0" hidden>
+        <h3>Irrigation engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Irrigation Engineering</h4><p>Irrigation methods, canals, and water distribution.</p></div>
+            <a class="pdf-button" href="pdfs/civil/irrigation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" tabindex="0" hidden>
+        <h3>Water supply &amp; sanitation</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Water Supply Engineering</h4><p>Water sources, treatment, storage, and distribution.</p></div>
+            <a class="pdf-button" href="pdfs/civil/water-supply-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Wastewater &amp; Sanitation</h4><p>Wastewater collection, treatment, and sanitation systems.</p></div>
+            <a class="pdf-button" href="pdfs/civil/wastewater-sanitation.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-environment" role="tabpanel" aria-labelledby="tab-environment" tabindex="0" hidden>
+        <h3>Environmental engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Environmental Engineering</h4><p>Pollution control, solid waste, and environmental management.</p></div>
+            <a class="pdf-button" href="pdfs/civil/environmental-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-transport" role="tabpanel" aria-labelledby="tab-transport" tabindex="0" hidden>
+        <h3>Transportation engineering</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Highway Engineering</h4><p>Highway alignment, geometric design, and pavement basics.</p></div>
+            <a class="pdf-button" href="pdfs/civil/highway-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Transportation Engineering</h4><p>Transport planning, traffic, and transportation systems.</p></div>
+            <a class="pdf-button" href="pdfs/civil/transportation-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-estimating" role="tabpanel" aria-labelledby="tab-estimating" tabindex="0" hidden>
+        <h3>Estimating, costing &amp; contracts</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Estimating &amp; Costing</h4><p>Quantity estimation, rate analysis, and cost planning.</p></div>
+            <a class="pdf-button" href="pdfs/civil/estimating-costing.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Contracts &amp; Procurement</h4><p>Construction contracts, procurement, and tendering concepts.</p></div>
+            <a class="pdf-button" href="pdfs/civil/contracts-procurement.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="library-panel" id="panel-management" role="tabpanel" aria-labelledby="tab-management" tabindex="0" hidden>
+        <h3>Project &amp; construction management</h3>
+        <div class="book-list">
+          <article class="book-card">
+            <div><h4>Construction Project Management</h4><p>Planning, scheduling, monitoring, and site management.</p></div>
+            <a class="pdf-button" href="pdfs/civil/construction-project-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <p class="syllabus-note">The official Federal Level 7 syllabus is summarised above. The tabs below are supplementary study-resource categories; they do not replace the prescribed syllabus.</p>
+    </section></main></div>
+<div class="page-view" id="page-school-library" data-page="school-library" aria-hidden="true"><main class="wrap"><section class="library-section" id="school-library" aria-labelledby="school-library-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">CDC curriculum · Civil Engineering</p>
+          <h2 id="school-library-title">Grade 11 and 12 library</h2>
+          <p>Study the notes, practise with question papers, or check the syllabus.</p>
+        </div>
+      </div>
+
+      <div class="library-tabs" role="tablist" aria-label="Grade 11 and 12 resources">
+        <button class="library-tab" id="tab-school-notes" type="button" role="tab" aria-selected="true" aria-controls="panel-school-notes" tabindex="0">Notes</button>
+        <button class="library-tab" id="tab-school-papers" type="button" role="tab" aria-selected="false" aria-controls="panel-school-papers" tabindex="-1">Question papers</button>
+        <button class="library-tab" id="tab-school-syllabus" type="button" role="tab" aria-selected="false" aria-controls="panel-school-syllabus" tabindex="-1">Syllabus</button>
+      </div>
+
+      <div class="library-panel" id="panel-school-notes" role="tabpanel" aria-labelledby="tab-school-notes" tabindex="0">
+        <h3>Grade 11</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Engineering Surveying</h4><p>Plane table, theodolite, contouring, tacheometry and curves.</p></div>
+            <div class="school-links"><span>Trigonometric levelling <a class="pdf-button" href="pdfs/school/trigonometric-levelling.pdf" target="_blank" rel="noopener">Open PDF</a></span><span>Horizontal curves <a class="pdf-button" href="pdfs/school/horizontal-curves.pdf" target="_blank" rel="noopener">Open PDF</a></span></div>
+          </article>
+          <article class="book-card">
+            <div><h4>Applied Mechanics</h4><p>Forces, friction, centre of gravity and structural analysis.</p></div>
+            <a class="pdf-button" href="pdfs/school/applied-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Geo-Technical Engineering</h4><p>Soil properties, permeability, shear strength and foundations.</p></div>
+            <a class="pdf-button" href="pdfs/school/geo-technical-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Estimating, Costing &amp; Supervision</h4><p>Earthwork, valuation, specifications and estimates.</p></div>
+            <a class="pdf-button" href="pdfs/school/estimating-costing-supervision.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+        <h3>Grade 12</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Mechanics of Structure</h4><p>Loads, supports, shear force, bending moment and trusses.</p></div>
+            <a class="pdf-button" href="pdfs/school/mechanics-of-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Fluid Mechanics</h4><p>Hydrostatics, pipe flow and open channel flow.</p></div>
+            <a class="pdf-button" href="pdfs/school/fluid-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>RCC Structure</h4><p>Design of reinforced concrete, steel and timber elements.</p></div>
+            <a class="pdf-button" href="pdfs/school/rcc-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+          <article class="book-card">
+            <div><h4>Construction Management</h4><p>Planning, CPM and PERT, contracts, quality and safety.</p></div>
+            <a class="pdf-button" href="pdfs/school/construction-management.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel" id="panel-school-papers" role="tabpanel" aria-labelledby="tab-school-papers" tabindex="0" hidden>
+        <h3>Grade 11</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Applied Mechanics</h4><p>First terminal examination · 50 marks · 2 hours.</p></div>
+            <a class="pdf-button" href="pdfs/school/applied-mechanics-first-terminal.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+      <div class="library-panel" id="panel-school-syllabus" role="tabpanel" aria-labelledby="tab-school-syllabus" tabindex="0" hidden>
+        <h3>Official syllabus</h3>
+        <div class="book-list school-group">
+          <article class="book-card">
+            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p></div>
+            <a class="pdf-button" href="pdfs/school/curriculum.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </article>
+        </div>
+      </div>
+    </section></main></div>
+<div class="page-view" id="page-practice" data-page="practice" aria-hidden="true"><main class="wrap"><section class="account-section" id="student-account" aria-labelledby="student-account-title">
+      <div class="section-heading"><div><p class="eyebrow dark">Student portal</p><h2 id="student-account-title">Sign in to save your MCQ results</h2><p>Create an account to attempt tests and view your own result history.</p></div></div>
+      <div class="account-card">
+        <div class="auth-grid" id="auth-forms" hidden></div>
+        <div class="google-signin-wrap">
+          <div class="google-signin-divider"><span>SECURE GOOGLE SIGN-IN</span></div>
+          <div id="google-signin-button" aria-label="Sign in with Google"></div>
+          <p class="auth-help" id="google-signin-help">Continue securely with your Google account.</p>
+        </div>
+        <div id="student-session" hidden>
+          <div class="session-head"><p>Signed in as <strong id="student-name"></strong><span id="student-email"></span></p><button class="text-button" id="logout-button" type="button">Sign out</button></div>
+          <h3 style="margin:17px 0 0">Your saved test results</h3>
+          <div class="my-results" id="my-results"><p class="auth-help">Your submitted tests will appear here.</p></div>
+        </div>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite">Your Google account securely identifies you. Your test results are private to your account.</p>
+      </div>
+    </section>
+<section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Civil Engineering · Supplementary MCQ practice</p>
+          <h2 id="practice-title">MCQ Practice</h2>
+          <p>Prepare your settings and tap <strong>Take test</strong> when you are ready. Questions, progress and test details stay hidden until the test begins.</p>
+        </div>
+      </div>
+      <div class="quiz-panel">
+        <div class="quiz-toolbar">
+          <div class="quiz-set-choices" role="group" aria-label="Choose a question set">
+            <button class="quiz-set-choice" type="button" data-quiz-set="1" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">01</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 1</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="2" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">02</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 2</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="3" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">03</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 3</strong><span>100 practice questions</span></span></button>
+            <button class="quiz-set-choice" type="button" data-quiz-set="4" aria-pressed="false"><span class="set-card-top"><span class="set-card-number">04</span><span class="set-card-check" aria-hidden="true">✓</span></span><span class="set-card-copy"><strong>Set 4</strong><span>100 practice questions</span></span></button>
+          </div>
+          <select id="quiz-set" class="quiz-set-native" aria-hidden="true" tabindex="-1">
+            <option value="1">Set 1 · 100 questions</option>
+            <option value="2">Set 2 · 100 questions</option>
+            <option value="3">Set 3 · 100 questions</option>
+            <option value="4">Set 4 · 100 questions</option>
+          </select>
+          <button class="button" id="load-quiz" type="button">Load questions</button>
+          <label for="quiz-timer">Timer</label>
+          <select id="quiz-timer"><option value="0">No timer</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="120">120 minutes</option></select>
+          <label><input id="quiz-negative" type="checkbox"> Negative marking (−20%)</label>
+          <button class="button" id="start-test" type="button">Take test</button>
+        </div>
+        <div class="test-mode-bar"><p class="test-mode-label">FULL-SCREEN TEST MODE · Your answers are saved until you submit or leave.</p><button class="text-button" id="exit-test" type="button">Exit test</button></div>
+        <div class="quiz-top">
+          <p id="quiz-status" aria-live="polite">Loading the question bank…</p>
+          <span class="score" id="time-left" hidden></span>
+          <span class="score" id="progress">0 attempted</span>
+        </div>
+        <div id="quiz-questions" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button class="button" id="submit-quiz" type="button" disabled>Submit answers</button>
+          <button class="text-button" id="retake-quiz" type="button" hidden>Retake quiz</button>
+          <button class="text-button" id="retry-wrong" type="button" hidden>Retry wrong questions</button>
+        </div>
+        <div id="quiz-results" class="quiz-results" aria-live="polite" hidden></div>
+        <p class="quiz-source">Question text and printed answer keys are loaded from the original MCQ collection. Questions that cannot be parsed cleanly are not silently rewritten.</p>
+      </div>
+      <dialog class="exit-dialog" id="submit-dialog" aria-labelledby="submit-dialog-title">
+        <h3 id="submit-dialog-title">Submit with unanswered questions?</h3>
+        <p id="submit-dialog-text"></p>
+        <div class="exit-dialog-actions">
+          <button class="stay-button" id="keep-answering" type="button">Keep answering</button>
+          <button class="text-button" id="confirm-submit" type="button">Submit anyway</button>
+        </div>
+      </dialog>
+      <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-dialog-title">
+        <h3 id="exit-dialog-title">Do you want to leave the test?</h3>
+        <p>Your current answers will be lost if you leave before submitting.</p>
+        <div class="exit-dialog-actions"><button class="stay-button" id="stay-test" type="button">No, stay</button><button class="button" id="confirm-exit-test" type="button">Yes, leave</button></div>
+      </dialog>
+    </section></main></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>EducationHub · A simple place to learn and practise.</p>
+      <p>Always check the latest official syllabus and notices.</p>
+    </div>
+  </footer>
+
+  <script>
+    const libraryTabs = [...document.querySelectorAll('[role="tab"]')];
+
+    function activateLibraryTab(activeTab, moveFocus = false) {
+      libraryTabs.filter((tab) => tab.parentElement === activeTab.parentElement).forEach((tab) => {
+        const isActive = tab === activeTab;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !isActive;
+      });
+      if (moveFocus) activeTab.focus();
+    }
+
+    libraryTabs.forEach((tab) => {
+      const group = libraryTabs.filter((other) => other.parentElement === tab.parentElement);
+      const index = group.indexOf(tab);
+      tab.addEventListener("click", () => activateLibraryTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % group.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + group.length) % group.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = group.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          activateLibraryTab(group[nextIndex], true);
+        }
+      });
+    });
+
+    const sourceDocx = "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx";
+    const quizHost = document.getElementById("quiz-questions");
+    const quizStatus = document.getElementById("quiz-status");
+    const progressDisplay = document.getElementById("progress");
+    const resultsPanel = document.getElementById("quiz-results");
+    const submitButton = document.getElementById("submit-quiz");
+    const retakeButton = document.getElementById("retake-quiz");
+    const setPicker = document.getElementById("quiz-set");
+    let questionBank = [];
+    let activeQuestions = [];
+    let submitted = false;
+    let testMode = false;
+    let studentSession = null;
+    let testStartedAt = 0;
+    const startTestButton = document.getElementById("start-test");
+    const exitDialog = document.getElementById("exit-dialog");
+    const exitTestButton = document.getElementById("exit-test");
+    const testSettingControls = [setPicker, document.getElementById("quiz-timer"), document.getElementById("quiz-negative"), document.getElementById("load-quiz")];
+    let previousTestSettingStates = null;
+    function lockTestSettings(locked) {
+      if (locked) {
+        previousTestSettingStates = testSettingControls.map(control => control.disabled);
+        testSettingControls.forEach(control => { control.disabled = true; });
+        document.querySelectorAll("[data-quiz-set]").forEach(button => { button.disabled = true; });
+      } else if (previousTestSettingStates) {
+        testSettingControls.forEach((control, index) => { control.disabled = previousTestSettingStates[index]; });
+        document.querySelectorAll("[data-quiz-set]").forEach(button => { button.disabled = false; });
+        previousTestSettingStates = null;
+      }
+    }
+
+    function loadMammoth() {
+      return new Promise((resolve, reject) => {
+        if (window.mammoth) return resolve();
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js";
+        script.onload = () => window.mammoth ? resolve() : reject(new Error("Document reader did not load."));
+        script.onerror = () => reject(new Error("Could not load the document reader."));
+        document.head.appendChild(script);
+      });
+    }
+
+    function parseQuestionBank(rawText) {
+      // Mammoth preserves Word paragraphs, but tables may be returned as tab-separated
+      // cells. Split those cells as well so questions/options are not swallowed.
+      const lines = rawText
+        .replace(/\u00a0/g, " ")
+        .replace(/\r/g, "")
+        .split("\n")
+        .flatMap(line => line.split("\t"))
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      const parsed = [];
+      let setNo = 1;
+      let current = null;
+
+      const finish = () => {
+        if (current && current.text && current.options.every(Boolean) && current.answer) {
+          parsed.push(current);
+        }
+        current = null;
+      };
+
+      for (const line of lines) {
+        // Accept headings such as "Set 2", "SET-2", "Set No. 2", and "Set: 2".
+        const setMatch = line.match(/^set(?:\s*no\.?)?\s*[-:#]?\s*([1-4])(?:\b|$)/i);
+        if (setMatch) {
+          finish();
+          setNo = Number(setMatch[1]);
+          continue;
+        }
+
+        const answerMatch = line.match(/^(?:ans(?:wer)?)(?:\s*[:.\-])?\s*\(?([a-d])\)?(?:\b|$)/i);
+        if (answerMatch && current) {
+          current.answer = answerMatch[1].toLowerCase();
+          finish();
+          continue;
+        }
+
+        const optionMatch = line.match(/^\(?([a-d])\)?[.)]\s*(.*)$/i);
+        if (optionMatch && current) {
+          const optionIndex = optionMatch[1].toLowerCase().charCodeAt(0) - 97;
+          current.options[optionIndex] = optionMatch[2].trim();
+          current.lastField = optionMatch[1].toLowerCase();
+          continue;
+        }
+
+        // Accept "12. ...", "Q12. ...", "Question 12: ...", and "12) ...".
+        const questionMatch = line.match(/^(?:(?:question|q)\s*\.?)?(\d{1,3})\s*[.):\-]\s*(.+)$/i);
+        if (questionMatch) {
+          finish();
+          current = {
+            set: setNo,
+            number: Number(questionMatch[1]),
+            text: questionMatch[2].trim(),
+            options: ["", "", "", ""],
+            answer: "",
+            lastField: "q"
+          };
+          continue;
+        }
+
+        // Continue wrapped question/option text from the preceding Word paragraph.
+        if (current) {
+          if (current.lastField === "q") current.text += " " + line;
+          else if (current.lastField) {
+            const index = current.lastField.charCodeAt(0) - 97;
+            current.options[index] += " " + line;
+          }
+        }
+      }
+
+      finish();
+      return parsed;
+    }
+
+    let timerId = 0;
+    let lastReview = null;
+    let retryMode = false;
+    const retryButton = document.getElementById("retry-wrong");
+    function stopTimer() { window.clearInterval(timerId); document.getElementById("time-left").hidden = true; }
+    function startTimer() {
+      stopTimer();
+      const minutes = Number(document.getElementById("quiz-timer").value);
+      if (!minutes || retryMode) return;
+      const end = Date.now() + minutes * 60000, box = document.getElementById("time-left");
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        box.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") + " left";
+        box.hidden = false;
+        if (!left) { window.clearInterval(timerId); document.getElementById("submit-dialog").close(); exitDialog.close(); submitQuiz(); }
+      };
+      tick(); timerId = window.setInterval(tick, 500);
+    }
+    // Practice round: checked on this device, not saved.
+    function checkRetry() {
+      submitted = true; submitButton.disabled = true;
+      let right = 0;
+      activeQuestions.forEach((q, index) => {
+        const item = lastReview.get(q.set + ":" + q.number);
+        if (q.selected === item.correctAnswer) right++;
+        markCard(quizHost.children[index], item, q.selected);
+      });
+      progressDisplay.textContent = right + " correct / " + activeQuestions.length;
+      quizStatus.textContent = "Practice round checked. Not saved.";
+      retakeButton.hidden = false;
+    }
+    function markCard(card, item, selected) {
+      card.querySelectorAll(".answer").forEach(button => {
+        button.disabled = true;
+        if (button.dataset.choice === item.correctAnswer) button.classList.add("correct");
+        else if (button.dataset.choice === selected) button.classList.add("incorrect");
+      });
+      if (item.explanation) { const p = document.createElement("p"); p.className = "feedback"; p.textContent = "Explanation: " + item.explanation; card.appendChild(p); }
+    }
+    function retryWrong() {
+      retryMode = true;
+      activeQuestions = activeQuestions.filter(q => { const item = lastReview.get(q.set + ":" + q.number); return q.selected !== item.correctAnswer; })
+        .map(q => { const copy = {...q}; delete copy.selected; return copy; });
+      renderQuiz();
+      quizHost.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      stopTimer();
+      retryButton.hidden = true;
+      quizHost.innerHTML = "";
+      resultsPanel.hidden = true;
+      submitted = false;
+      testStartedAt = testMode ? Date.now() : 0;
+      retakeButton.hidden = true;
+      submitButton.disabled = activeQuestions.length === 0;
+      activeQuestions.forEach((q, index) => {
+        const card = document.createElement("article");
+        card.className = "question";
+        card.dataset.index = String(index);
+        const meta = document.createElement("p");
+        meta.className = "q-meta";
+        meta.textContent = "Set " + q.set + " · Question " + q.number;
+        const heading = document.createElement("h3");
+        heading.textContent = (index + 1) + ". " + q.text;
+        const answers = document.createElement("div");
+        answers.className = "answers";
+        q.options.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer";
+          button.dataset.choice = "abcd"[optionIndex];
+          button.textContent = String.fromCharCode(65 + optionIndex) + ". " + option;
+          button.addEventListener("click", () => {
+            if (submitted) return;
+            answers.querySelectorAll(".answer").forEach((item) => item.classList.remove("selected"));
+            button.classList.add("selected");
+            q.selected = button.dataset.choice;
+            updateProgress();
+          });
+          answers.appendChild(button);
+        });
+        card.append(meta, heading, answers);
+        quizHost.appendChild(card);
+      });
+      updateProgress();
+      startTestButton.disabled = false;
+      if (testMode) startTimer();
+    }
+
+    function updateProgress() {
+      const attempted = activeQuestions.filter(q => q.selected).length;
+      progressDisplay.textContent = attempted + " / " + activeQuestions.length + " attempted";
+      quizStatus.textContent = activeQuestions.length + " questions loaded";
+    }
+
+    function redirectToStudentAuth() {
+      const accountSection = document.getElementById("student-account");
+      showAuthMessage("Please continue with Google sign-in before starting your test.", "error");
+      accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function enterTestMode() {
+      if (testMode) return;
+      if (!studentSession) {
+        redirectToStudentAuth();
+        return;
+      }
+      if (!userSelectedQuizSet) {
+        showAuthMessage("Choose one of the four question sets before starting.", "error");
+        return;
+      }
+      loadSelectedSet();
+      if (activeQuestions.length !== 100) {
+        showAuthMessage("This set does not contain exactly 100 valid questions. The test cannot start until the question bank is corrected.", "error");
+        return;
+      }
+      testMode = true;
+      document.querySelector('.quiz-panel').classList.add('quiz-started');
+      lockTestSettings(true);
+      renderQuiz();
+      document.body.classList.add("test-mode");
+      window.scrollTo(0, 0);
+      try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (error) { /* Immersive layout remains available if fullscreen is blocked. */ }
+    }
+
+    function requestExitTest() {
+      if (!testMode) return;
+      if (submitted) { leaveTestMode(); return; }
+      if (typeof exitDialog.showModal === "function") exitDialog.showModal();
+      else if (window.confirm("Do you want to leave the test? Your current answers will be lost.")) leaveTestMode();
+    }
+
+    async function leaveTestMode() {
+      testMode = false;
+      lockTestSettings(false);
+      stopTimer();
+      exitDialog.close();
+      if (!submitted) {
+        activeQuestions.forEach(q => { delete q.selected; });
+        renderQuiz();
+        document.querySelector('.quiz-panel').classList.remove('quiz-started');
+      }
+      document.body.classList.remove("test-mode");
+      if (document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (error) { /* Ignore browser fullscreen exit errors. */ } }
+      document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function submitQuiz() {
+      if (submitted || !studentSession || !activeQuestions.length) return;
+      if (retryMode) { checkRetry(); return; }
+      submitted = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "Saving result…";
+      try {
+        const durationSeconds = testStartedAt ? Math.max(0, Math.round((Date.now() - testStartedAt) / 1000)) : 0;
+        const data = await apiRequest("/api/quiz/submit", {
+          method: "POST",
+          body: JSON.stringify({ set: setPicker.value, durationSeconds, negative: document.getElementById("quiz-negative").checked, answers: activeQuestions.map(q => ({ set: q.set, number: q.number, choice: q.selected || null })) })
+        });
+        const review = new Map(data.review.map(item => [item.set + ":" + item.number, item]));
+        activeQuestions.forEach((q, index) => {
+          const card = quizHost.children[index];
+          const item = review.get(q.set + ":" + q.number);
+          if (item) markCard(card, item, item.selected);
+        });
+        lastReview = review;
+        stopTimer();
+        const result = data.attempt;
+        resultsPanel.innerHTML = '<h3>Quiz results · Saved to your account</h3><div class="result-grid">' +
+          '<div class="result-item"><strong>' + result.total + '</strong><span>Total questions</span></div>' +
+          '<div class="result-item"><strong>' + result.attempted + '</strong><span>Attempted</span></div>' +
+          '<div class="result-item"><strong>' + result.correct + '</strong><span>Correct</span></div>' +
+          '<div class="result-item"><strong>' + result.wrong + '</strong><span>Wrong</span></div>' +
+          '<div class="result-item"><strong>' + Number(result.percentage).toFixed(1) + '%</strong><span>Percentage</span></div></div>' +
+          '<p style="margin:12px 0 0;color:var(--muted)">Unanswered: ' + result.unanswered + (result.negative ? ' · Score after negative marking: ' + result.score : '') + ' · Your result is now stored securely.</p>';
+        resultsPanel.hidden = false;
+        retakeButton.hidden = false;
+        retryButton.hidden = result.correct === result.total;
+        quizStatus.textContent = "Submission saved successfully.";
+        progressDisplay.textContent = result.correct + " correct / " + result.total;
+        await loadStudentResults();
+      } catch (error) {
+        submitted = false;
+        showAuthMessage(error.message, "error");
+        quizStatus.textContent = error.message;
+      } finally {
+        submitButton.textContent = "Submit answers";
+        submitButton.disabled = submitted || !studentSession;
+      }
+    }
+    function retakeQuiz() {
+      if (retryMode) { loadSelectedSet(); renderQuiz(); return; }
+      activeQuestions.forEach(q => { delete q.selected; });
+      renderQuiz();
+      submitButton.disabled = activeQuestions.length === 0;
+    }
+
+    function loadSelectedSet() {
+      const selected = setPicker.value;
+      if (!testMode) {
+        document.querySelector('.quiz-panel').classList.remove('quiz-started');
+        submitted = false;
+        submitButton.disabled = true;
+        retakeButton.hidden = true;
+        retryButton.hidden = true;
+      }
+      retryMode = false;
+      activeQuestions = questionBank.filter(q => String(q.set) === selected).map(q => ({...q}));
+      activeQuestions.forEach(q => { delete q.selected; });
+      quizHost.replaceChildren();
+      resultsPanel.hidden = true;
+      quizStatus.textContent = activeQuestions.length
+        ? "Set " + selected + " selected · " + activeQuestions.length + " questions ready. Tap Take test to begin."
+        : "No valid questions were found in Set " + selected + ".";
+      progressDisplay.textContent = "Set " + selected + " selected";
+    }
+
+    async function initializeQuestionBank() {
+      try {
+        const session = await apiRequest("/api/me");
+        if (!session.authenticated) {
+          setStudentSession(null);
+          questionBank = []; activeQuestions = [];
+          quizStatus.textContent = "Sign in above to access the question bank.";
+          quizHost.innerHTML = '<p class="feedback">Create a student account or sign in to load the MCQ sets and save your marks.</p>';
+          setPicker.disabled = false;
+          document.getElementById("load-quiz").disabled = true;
+          startTestButton.disabled = false; submitButton.disabled = true;
+          return;
+        }
+        setStudentSession(session.student);
+        const bank = await apiRequest("/api/quiz/questions?set=all");
+        if (!Array.isArray(bank.questions)) throw new Error("The question bank has an invalid format.");
+        questionBank = bank.questions.filter(q => q && Number.isInteger(Number(q.set)) && typeof q.text === "string" && Array.isArray(q.options) && q.options.length === 4 && q.options.every(option => String(option).trim()));
+        const counts = [1,2,3,4].map(n => questionBank.filter(q => Number(q.set) === n).length);
+        const total = counts.reduce((a,b) => a+b,0);
+        const exactSets = [1,2,3,4].every(n => {
+          const rows = questionBank.filter(q => Number(q.set) === n);
+          return rows.length === 100 && rows.every(q => Number.isInteger(Number(q.number)) && Number(q.number) >= 1 && Number(q.number) <= 100) && new Set(rows.map(q => Number(q.number))).size === 100;
+        });
+        if (!exactSets || total !== bank.questions.length || total !== 400) throw new Error("The saved question bank must contain exactly 100 valid questions in each of the four sets. Please contact EducationHub.");
+        quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";
+        setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
+        setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions";
+        setPicker.options[2].textContent = "Set 3 · " + counts[2] + " questions";
+        setPicker.options[3].textContent = "Set 4 · " + counts[3] + " questions";
+        setPicker.disabled = false; document.getElementById("load-quiz").disabled = false;
+        startTestButton.disabled = false;
+        quizHost.replaceChildren();
+        quizStatus.textContent = "400 questions ready · Select one of the four sets, then tap Take test.";
+        progressDisplay.textContent = "No set selected";
+      } catch (error) {
+        quizStatus.textContent = "Question bank unavailable: " + error.message;
+        quizHost.innerHTML = '<p class="feedback">Could not load the secure question bank. Please refresh and sign in again.</p>';
+        submitButton.disabled = true;
+      }
+    }
+    async function apiRequest(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const response = await fetch(path, { ...options, headers, credentials: "same-origin", cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The request could not be completed.");
+      return data;
+    }
+    function showAuthMessage(message, type = "") {
+      const target = document.getElementById("auth-message");
+      target.textContent = message; target.className = "auth-message" + (type ? " " + type : "");
+    }
+    function setStudentSession(student) {
+      studentSession = student || null;
+      const headerAuthLink = document.getElementById("header-auth-link");
+      if (headerAuthLink) {
+        headerAuthLink.textContent = studentSession ? "My account" : "Sign in";
+        headerAuthLink.setAttribute("aria-label", studentSession ? "Open your student account" : "Sign in to your student account");
+      }
+      document.getElementById("auth-forms").hidden = !!studentSession;
+      document.getElementById("student-session").hidden = !studentSession;
+      if (studentSession) {
+        document.getElementById("student-name").textContent = studentSession.displayName;
+        document.getElementById("student-email").textContent = studentSession.email;
+        showAuthMessage("Signed in. Your submitted test marks are saved privately to your account.", "success");
+        loadStudentResults();
+      } else {
+        document.getElementById("student-name").textContent = "";
+        document.getElementById("student-email").textContent = "";
+        document.getElementById("my-results").textContent = "Sign in to view your saved test results.";
+      }
+    }
+    async function loadStudentResults() {
+      if (!studentSession) return;
+      const host = document.getElementById("my-results");
+      try {
+        const data = await apiRequest("/api/my-attempts"); host.replaceChildren();
+        if (!data.attempts.length) { const empty = document.createElement("p"); empty.className = "auth-help"; empty.textContent = "No submitted tests yet. Your results will appear here."; host.appendChild(empty); return; }
+        data.attempts.forEach(attempt => {
+          const item = document.createElement("div"); item.className = "my-result";
+          const details = document.createElement("div"); const title = document.createElement("strong");
+          title.textContent = attempt.questionSet === "all" ? "All question sets" : "Set " + attempt.questionSet;
+          const date = document.createElement("p"); date.textContent = new Date(attempt.submittedAt).toLocaleString(); details.append(title,date);
+          const mark = document.createElement("span"); mark.className = "result-mark";
+          mark.textContent = attempt.correct + " / " + attempt.total + " · " + Number(attempt.percentage).toFixed(1) + "%";
+          item.append(details,mark); host.appendChild(item);
+        });
+      } catch (error) { host.textContent = "Could not load your saved results. Please refresh."; }
+    }
+    async function initializeGoogleSignIn() {
+      const host = document.getElementById("google-signin-button");
+      const help = document.getElementById("google-signin-help");
+      try {
+        const config = await apiRequest("/api/auth/google/config");
+        if (!config.clientId) { help.textContent = "Google sign-in is not configured yet. Please contact the EducationHub administrator."; return; }
+        const loadGoogle = () => {
+          if (!window.google?.accounts?.id) { setTimeout(loadGoogle, 150); return; }
+          window.google.accounts.id.initialize({
+            client_id: config.clientId,
+            callback: async response => {
+              const button = host.querySelector("div") || host;
+              button.setAttribute("aria-busy", "true");
+              try {
+                const data = await apiRequest("/api/auth/google", {method:"POST",body:JSON.stringify({credential:response.credential})});
+                if (data.role === "admin") { window.location.assign("/admin"); return; }
+                setStudentSession(data.student); await initializeQuestionBank();
+              } catch (error) { showAuthMessage(error.message,"error"); }
+              finally { button.removeAttribute("aria-busy"); }
+            },
+            auto_select: false,
+            cancel_on_tap_outside: true
+          });
+          window.google.accounts.id.renderButton(host, {theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:280,logo_alignment:"left"});
+          help.textContent = "Your Google email will be used for your student account.";
+        };
+        loadGoogle();
+      } catch (error) { help.textContent = "Google sign-in is temporarily unavailable. Please try again later."; }
+    }
+    initializeGoogleSignIn();
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      try { await apiRequest("/api/logout", {method:"POST",body:"{}"}); } catch (error) {}
+      setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();
+      document.querySelector('.quiz-panel').classList.remove('quiz-started');
+      quizHost.innerHTML = '<p class="feedback">Sign in above to access the MCQ question bank.</p>';
+      setPicker.disabled = false; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = false; submitButton.disabled = true;
+      quizStatus.textContent = "Signed out."; showAuthMessage("You have safely signed out.","success");
+    });
+
+    document.getElementById("load-quiz").addEventListener("click", loadSelectedSet);
+    startTestButton.addEventListener("click", enterTestMode);
+    exitTestButton.addEventListener("click", requestExitTest);
+    document.getElementById("stay-test").addEventListener("click", () => exitDialog.close());
+    document.getElementById("confirm-exit-test").addEventListener("click", leaveTestMode);
+    window.addEventListener("beforeunload", (event) => {
+      if (testMode && !submitted) { event.preventDefault(); event.returnValue = ""; }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (testMode && !document.fullscreenElement) document.body.classList.add("test-mode");
+    });
+    const submitDialog = document.getElementById("submit-dialog");
+    submitButton.addEventListener("click", () => {
+      const left = activeQuestions.filter(q => !q.selected).length;
+      if (!left || typeof submitDialog.showModal !== "function") { submitQuiz(); return; }
+      document.getElementById("submit-dialog-text").textContent = "Unanswered questions: " + left;
+      submitDialog.showModal();
+    });
+    document.getElementById("keep-answering").addEventListener("click", () => submitDialog.close());
+    document.getElementById("confirm-submit").addEventListener("click", () => { submitDialog.close(); submitQuiz(); });
+    retakeButton.addEventListener("click", retakeQuiz);
+    retryButton.addEventListener("click", retryWrong);
+    let userSelectedQuizSet = false;
+    function syncSetChoiceButtons() {
+      document.querySelectorAll("[data-quiz-set]").forEach(button => {
+        const selected = userSelectedQuizSet && button.dataset.quizSet === setPicker.value;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      document.querySelector(".quiz-panel")?.classList.toggle("has-selected-set", userSelectedQuizSet);
+    }
+    document.querySelectorAll("[data-quiz-set]").forEach(button => {
+      button.addEventListener("click", () => {
+        userSelectedQuizSet = true;
+        setPicker.value = button.dataset.quizSet;
+        syncSetChoiceButtons();
+        if (questionBank.length) loadSelectedSet();
+      });
+    });
+    setPicker.addEventListener("change", () => {
+      userSelectedQuizSet = true;
+      syncSetChoiceButtons();
+      if (questionBank.length) loadSelectedSet();
+    });
+    syncSetChoiceButtons();
+    setPicker.disabled = false;
+    document.getElementById("load-quiz").disabled = true;
+    initializeQuestionBank();
+
+    // App-style navigation: show one focused page at a time instead of a long scrolling homepage.
+    const pageViews = [...document.querySelectorAll(".page-view[data-page]")];
+    const pageLinks = [...document.querySelectorAll("[data-page-target]")];
+    const primaryNav = document.querySelector(".nav-links");
+    const primaryNavLinks = [...document.querySelectorAll(".nav-links a[data-page-target]:not(.nav-auth)")];
+    const navIndicator = primaryNav?.querySelector(".nav-indicator");
+    function moveNavIndicator(pageName) {
+      if (!primaryNav || !navIndicator) return;
+      const activeLink = primaryNavLinks.find(link => link.dataset.pageTarget === pageName);
+      if (!activeLink) { navIndicator.style.opacity = "0"; return; }
+      navIndicator.style.width = activeLink.offsetWidth + "px";
+      navIndicator.style.height = activeLink.offsetHeight + "px";
+      navIndicator.style.transform = "translate3d(" + activeLink.offsetLeft + "px," + activeLink.offsetTop + "px,0)";
+      navIndicator.style.opacity = "1";
+    }
+    function showPage(pageName, updateHistory = true) {
+      const target = pageViews.find(view => view.dataset.page === pageName);
+      if (!target) return;
+      pageViews.forEach(view => {
+        const active = view === target;
+        view.classList.toggle("is-active", active);
+        view.setAttribute("aria-hidden", String(!active));
+      });
+      pageLinks.forEach(link => {
+        const active = link.dataset.pageTarget === pageName;
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      moveNavIndicator(pageName);
+      if (updateHistory && location.hash !== "#" + pageName) history.pushState({ page: pageName }, "", "#" + pageName);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    pageLinks.forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      showPage(link.dataset.pageTarget);
+      if (link.id === "header-auth-link" && !studentSession) {
+        document.getElementById("student-account")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }));
+    window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));
+    const initialPage = location.hash.slice(1);
+    showPage(pageViews.some(view => view.dataset.page === initialPage) ? initialPage : "home", false);
+    window.addEventListener("resize", () => moveNavIndicator(location.hash.slice(1) || "home"));
+
+    // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
+    // name-3.pdf and so on get their own buttons automatically.
+    const isMissing = async (url) => !(await fetch(url, { method: "HEAD", cache: "no-store" })).ok;
+
+    document.querySelectorAll("a.pdf-button").forEach(async (link) => {
+      try {
+        const url = link.getAttribute("href");
+        if (await isMissing(url)) {
+          link.removeAttribute("href");
+          link.classList.add("unavailable");
+          link.setAttribute("aria-disabled", "true");
+          link.textContent = "Coming soon";
+          return;
+        }
+        const group = document.createElement("div");
+        group.className = "parts";
+        link.before(group);
+        group.append(link);
+        for (let part = 2; part <= 10; part += 1) {
+          const partUrl = url.replace(".pdf", `-${part}.pdf`);
+          const response = await fetch(partUrl, { method: "HEAD" });
+          if (!response.ok) break;
+          const extra = link.cloneNode();
+          extra.href = partUrl;
+          extra.textContent = `Part ${part}`;
+          link.textContent = "Part 1";
+          group.append(extra);
+        }
+      } catch (error) {
+        // Offline or blocked: leave the link as it is.
+      }
+    });
+  </script>
+</body>
+</html>

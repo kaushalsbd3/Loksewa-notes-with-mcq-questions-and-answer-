@@ -289,15 +289,19 @@ export default {
     let path = url.pathname;
     try { path = decodeURIComponent(path); } catch {}
     const rawBase = "https://raw.githubusercontent.com/kaushalsbd3/Loksewa-notes-with-mcq-questions-and-answer-/main/";
+    // Phase 8 staged cutover: preserve the former homepage at /old/ and
+    // serve the redesign from the committed static-asset bundle.
     if (path === "/" || path === "/index.html") {
-      // Serve the latest committed EducationHub homepage from the repository.
-      const page = await fetch(rawBase + "index.html", { method: request.method });
-      if (!page.ok) return new Response("EducationHub homepage is temporarily unavailable.", { status: 503, headers: { "cache-control": "no-store" } });
-      const headers = new Headers(page.headers);
-      headers.set("content-type", "text/html; charset=utf-8");
-      headers.set("cache-control", "no-store");
-      headers.set("x-content-type-options", "nosniff");
-      return new Response(page.body, { status: page.status, headers });
+      return Response.redirect(new URL("/redesign/", url).toString(), 302);
+    }
+    if (path === "/old") {
+      return Response.redirect(new URL("/old/", url).toString(), 308);
+    }
+    if (path === "/redesign") {
+      return Response.redirect(new URL("/redesign/", url).toString(), 308);
+    }
+    if (path.startsWith("/old/") || path.startsWith("/redesign/") || path === "/data/content.json") {
+      return env.ASSETS.fetch(request);
     }
     if (path === "/level7-civil.html") {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { "allow": "GET, HEAD" } });

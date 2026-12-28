@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "subjects": {
+    "structural-engineering": [
+      {
+        "id": "se-q-01",
+        "question": "Which structural element primarily resists transverse loads through bending?",
+        "answer": "Beam",
+        "options": [
+          "Column",
+          "Beam",
+          "Tie",
+          "Strut"
+        ],
+        "correctAnswer": "Beam",
+        "explanation": "A beam primarily carries loads transverse to its longitudinal axis and develops bending moment and shear."
+      },
+      {
+        "id": "se-q-02",
+        "question": "Which load is generally considered permanent during the service life of a building?",
+        "answer": "Dead load",
+        "options": [
+          "Live load",
+          "Wind load",
+          "Dead load",
+          "Impact load"
+        ],
+        "correctAnswer": "Dead load",
+        "explanation": "Dead load includes the self-weight of structural members and fixed components."
+      },
+      {
+        "id": "se-q-03",
+        "question": "The internal force that acts perpendicular to a cross-section is called:",
+        "answer": "Axial force",
+        "options": [
+          "Bending moment",
+          "Torsion",
+          "Axial force",
+          "Shear force"
+        ],
+        "correctAnswer": "Axial force",
+        "explanation": "Axial force acts normal to the cross-section; shear force acts parallel to it."
+      },
+      {
+        "id": "se-q-04",
+        "question": "For a simply supported beam with a central point load P and span L, the maximum bending moment is:",
+        "answer": "PL/4",
+        "options": [
+          "PL/2",
+          "PL/4",
+          "PL/8",
+          "PL"
+        ],
+        "correctAnswer": "PL/4",
+        "explanation": "The maximum moment occurs at midspan and equals (P/2)(L/2) = PL/4."
+      },
+      {
+        "id": "se-q-05",
+        "question": "Which condition describes the ability of a structure to maintain equilibrium under applied loads?",
+        "answer": "Stability",
+        "options": [
+          "Durability",
+          "Stability",
+          "Workability",
+          "Ductility"
+        ],
+        "correctAnswer": "Stability",
+        "explanation": "Stability is the ability to maintain equilibrium and resist collapse or excessive movement under loading."
+      }
+    ],
+    "grade-11-engineering-surveying": [],
+    "grade-11-applied-mechanics": [],
+    "grade-11-geo-technical-engineering": [],
+    "grade-11-estimating-costing-supervision": [],
+    "grade-12-mechanics-of-structure": [],
+    "grade-12-fluid-mechanics": [],
+    "grade-12-rcc-structure": [],
+    "grade-12-construction-management": [],
+    "grade-11-civil-engineering-curriculum-grade-9-12-": [],
+    "federal-general-awareness-general-ability": [],
+    "federal-general-technical-subject": [],
+    "loksewa-resource-general-awareness-current-affairs": [],
+    "loksewa-resource-public-management-governance": [],
+    "loksewa-resource-engineering-mechanics": [],
+    "loksewa-resource-strength-of-materials": [],
+    "loksewa-resource-engineering-drawing": [],
+    "loksewa-resource-surveying": [],
+    "loksewa-resource-building-materials": [],
+    "loksewa-resource-construction-technology": [],
+    "loksewa-resource-structural-analysis": [],
+    "loksewa-resource-reinforced-concrete-design": [],
+    "loksewa-resource-steel-structure-design": [],
+    "loksewa-resource-soil-mechanics": [],
+    "loksewa-resource-foundation-engineering": [],
+    "loksewa-resource-fluid-mechanics-hydraulics": [],
+    "loksewa-resource-engineering-hydrology": [],
+    "loksewa-resource-irrigation-engineering": [],
+    "loksewa-resource-water-supply-engineering": [],
+    "loksewa-resource-wastewater-sanitation": [],
+    "loksewa-resource-environmental-engineering": [],
+    "loksewa-resource-highway-engineering": [],
+    "loksewa-resource-transportation-engineering": [],
+    "loksewa-resource-estimating-costing": [],
+    "loksewa-resource-contracts-procurement": [],
+    "loksewa-resource-construction-project-management": []
+  }
+}

@@ -14,9 +14,9 @@
     84
   ],
   "publishedCount": 400,
-  "set2Note": "Set 2 Q59 is withheld because the uploaded DOCX only contains option (c) and does not provide the other three options.",
-  "set3Note": "Set 3 Q35 is withheld because the uploaded DOCX does not provide readable answer options. Q51's matching table is preserved as one question.",
-  "set4Note": "Set 4 has 84 unique questions; Q45 is withheld because its source extraction is incomplete, and Q77 is omitted because it duplicates Set 3 Q68. Q4 is preserved with its four legible options and printed answer (b).",
+  "set2Note": "The scanned source Q59 was incomplete; a new CDC-aligned question fills Q59 in the published bank.",
+  "set3Note": "The scanned source Q35 had unreadable options; a new CDC-aligned question fills Q35 in the published bank.",
+  "set4Note": "All 84 unique questions in the prior published Set 4 bank are retained; 16 new CDC-aligned questions bring the set to 100.",
   "generatedAt": "2026-12-28T00:00:00.000Z",
   "incompleteCount": 4,
   "incompleteSamples": [
@@ -45,9 +45,9 @@
   "additionalQuestionCount": 45,
   "additionalQuestionSource": "data/mcq-additional-questions.json",
   "notes": [
-    "All 355 questions from the previous published bank are retained unchanged.",
-    "45 new questions complete four sets of exactly 100 questions each.",
-    "Set 2 Q59 and Set 3 Q35 fill missing number slots; Set 1 receives Q74-Q100; Set 4 receives Q87-Q102.",
-    "New questions are aligned with the CDC Secondary Level Curriculum 2078 Grade 11-12 Civil Engineering disciplinary subjects."
+    "All 355 questions in the previous published bank are retained unchanged.",
+    "45 new CDC-aligned questions complete four sets of exactly 100 questions each.",
+    "Set 2 Q59 and Set 3 Q35 fill previously missing slots; Set 1 receives Q74-Q100; Set 4 receives Q87-Q102.",
+    "New questions align with the CDC Secondary Level Curriculum 2078 Grade 11-12 Civil Engineering disciplinary subjects."
   ]
 }

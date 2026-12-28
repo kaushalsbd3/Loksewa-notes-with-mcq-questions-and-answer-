@@ -492,6 +492,10 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+    @media (max-width: 720px) {
+      .site-header .nav-links { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; gap: 7px; white-space: nowrap; scrollbar-width: none; }
+      .site-header .nav-links::-webkit-scrollbar { display: none; }
+    }
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>

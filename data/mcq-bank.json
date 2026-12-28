@@ -1,11 +1,11 @@
 {
   "source": "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
-  "generatedAt": "2026-12-28T03:01:33.258Z",
+  "generatedAt": "2026-12-28T03:02:18.889Z",
   "setCounts": [
     73,
     99,
     99,
-    85
+    84
   ],
   "questions": [
     {
@@ -4157,18 +4157,6 @@
         "massive foundations",
         "abutments",
         "All options are correct"
-      ],
-      "answer": "d"
-    },
-    {
-      "set": 4,
-      "number": 77,
-      "text": "Water cement ratio is generally expressed in volume of water required per",
-      "options": [
-        "10 kg",
-        "20 kg",
-        "30 kg",
-        "50 kg"
       ],
       "answer": "d"
     },

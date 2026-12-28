@@ -5,7 +5,7 @@
     73,
     99,
     99,
-    85
+    84
   ],
   "sourceSetCounts": [
     73,
@@ -13,11 +13,11 @@
     99,
     84
   ],
-  "publishedCount": 356,
+  "publishedCount": 355,
   "set2Note": "Set 2 Q59 is withheld because the uploaded DOCX only contains option (c) and does not provide the other three options.",
   "set3Note": "Set 3 Q35 is withheld because the uploaded DOCX does not provide readable answer options. Q51's matching table is preserved as one question.",
-  "set4Note": "Set 4 has 85 questions; Q45 is withheld because its source extraction is incomplete. Q4 is preserved with its four legible options and printed answer (b).",
-  "generatedAt": "2026-12-28T03:01:33.258Z",
+  "set4Note": "Set 4 has 84 unique questions; Q45 is withheld because its source extraction is incomplete, and Q77 is omitted because it duplicates Set 3 Q68. Q4 is preserved with its four legible options and printed answer (b).",
+  "generatedAt": "2026-12-28T03:02:18.889Z",
   "incompleteCount": 4,
   "incompleteSamples": [
     {

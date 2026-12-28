@@ -60,15 +60,20 @@ function parseQuestionBank(rawText) {
 (async () => {
   if (!fs.existsSync(source)) throw new Error("Source DOCX not found: " + source);
   const result = await mammoth.extractRawText({ path: source });
-  fs.writeFileSync(path.join(outDir, "mcq-extract-debug.txt"), result.value);
   const parsedResult = parseQuestionBank(result.value);
   const questions = parsedResult.questions;
   const sourceCounts = [1, 2, 3, 4].map(set => questions.filter(q => q.set === set).length);
-  const publishedQuestions = questions.filter(q => q.set === 1).sort((a, b) => a.number - b.number);
-  const counts = [publishedQuestions.length, 0, 0, 0];
+  const publishedQuestions = questions.filter(q => q.set === 1 || q.set === 2).sort((a, b) => a.set - b.set || a.number - b.number);
+  const set1Questions = publishedQuestions.filter(q => q.set === 1);
+  const set2Questions = publishedQuestions.filter(q => q.set === 2);
+  const counts = [set1Questions.length, set2Questions.length, 0, 0];
   const expectedSet1Numbers = Array.from({ length: 73 }, (_, i) => i + 1);
-  if (publishedQuestions.length !== 73 || publishedQuestions.some((q, i) => q.number !== expectedSet1Numbers[i])) {
+  const expectedSet2Numbers = Array.from({ length: 100 }, (_, i) => i + 1).filter(n => n !== 59);
+  if (set1Questions.length !== 73 || set1Questions.some((q, i) => q.number !== expectedSet1Numbers[i])) {
     throw new Error("Set 1 must contain the complete sequence Q1–Q73 before publishing.");
+  }
+  if (set2Questions.length !== 99 || set2Questions.some((q, i) => q.number !== expectedSet2Numbers[i])) {
+    throw new Error("Set 2 must contain all 99 complete source questions, preserving original numbering and the unclear Q59 gap.");
   }
   const report = {
     source: "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx",
@@ -76,6 +81,7 @@ function parseQuestionBank(rawText) {
     setCounts: counts,
     sourceSetCounts: sourceCounts,
     publishedCount: publishedQuestions.length,
+    set2Note: "Set 2 Q59 is withheld because the uploaded DOCX only contains option (c) and does not provide the other three options.",
     generatedAt: new Date().toISOString(),
     incompleteCount: parsedResult.incomplete.length,
     incompleteSamples: parsedResult.incomplete.slice(0, 20),
@@ -94,6 +100,6 @@ function parseQuestionBank(rawText) {
 
   console.log(JSON.stringify(report, null, 2));
 
-  console.log("Published Set 1: " + publishedQuestions.length + " questions. Source parse counts: " + sourceCounts.join(" / "));
+  console.log("Published Sets 1 and 2: " + publishedQuestions.length + " questions. Source parse counts: " + sourceCounts.join(" / "));
   console.log("Incomplete records outside the initial Set 1 release: " + parsedResult.incomplete.length);
 })();

@@ -3,3 +3,11 @@ README.md
 wrangler.toml
 .assetsignore
 .gitignore
+
+# Source files and answer keys: never publish
+pdfs/notes/*.docx
+data/
+scripts/
+worker.js
+.github/
+.git/

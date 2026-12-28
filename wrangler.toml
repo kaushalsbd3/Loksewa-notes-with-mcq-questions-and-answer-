@@ -12,4 +12,5 @@ ADMIN_EMAIL = "Kaushalsbd3@gmail.com"
 
 [assets]
 directory = "."
+binding = "ASSETS"
 run_worker_first = ["/", "/index.html", "/api/*", "/data/mcq-bank.json", "/worker.js", "/wrangler.toml", "/README.md", "/.gitignore", "/.git/*", "/.github/*", "/admin", "/admin/*"]

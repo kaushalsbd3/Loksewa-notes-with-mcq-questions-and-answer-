@@ -487,18 +487,18 @@
         <div>
           <p class="eyebrow dark">Civil Engineering · Loksewa</p>
           <h2 id="practice-title">MCQ Practice</h2>
-          <p>Practice the complete collection of 359 questions from Sets 1–4. No timer. Your answers are checked only after submission.</p>
+          <p>Start with Set 1. More sets will appear here as their source questions are extracted and verified. No timer. Your answers are checked only after submission.</p>
         </div>
       </div>
       <div class="quiz-panel">
         <div class="quiz-toolbar">
           <label for="quiz-set">Question set</label>
           <select id="quiz-set">
-            <option value="all">All sets · 359 questions</option>
-            <option value="1">Set 1 · 73 questions</option>
-            <option value="2">Set 2 · 100 questions</option>
-            <option value="3">Set 3 · 100 questions</option>
-            <option value="4">Set 4 · 86 questions</option>
+            <option value="1">Set 1</option>
+            <option value="all">All available sets</option>
+            <option value="2">Set 2</option>
+            <option value="3">Set 3</option>
+            <option value="4">Set 4</option>
           </select>
           <button class="button" id="load-quiz" type="button">Load questions</button>
         </div>
@@ -746,23 +746,29 @@
 
     async function initializeQuestionBank() {
       try {
-        quizStatus.textContent = "Reading the original 359-question document…";
-        await loadMammoth();
-        const response = await fetch(sourceDocx);
-        if (!response.ok) throw new Error("The MCQ source document could not be downloaded (" + response.status + ").");
-        const buffer = await response.arrayBuffer();
-        const result = await window.mammoth.extractRawText({arrayBuffer: buffer});
-        questionBank = parseQuestionBank(result.value);
-        const counts = [1,2,3,4].map(n => questionBank.filter(q => q.set === n).length);
+        quizStatus.textContent = "Loading the question bank…";
+        const response = await fetch("data/mcq-bank.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("The static question bank is not published yet (" + response.status + ").");
+        const bank = await response.json();
+        if (!Array.isArray(bank.questions)) throw new Error("The question bank file has an invalid format.");
+        questionBank = bank.questions.filter(q =>
+          q && Number.isInteger(Number(q.set)) &&
+          typeof q.text === "string" && Array.isArray(q.options) &&
+          q.options.length === 4 && q.options.every(option => String(option).trim()) &&
+          /^[a-d]$/i.test(q.answer)
+        );
+        const counts = [1,2,3,4].map(n => questionBank.filter(q => Number(q.set) === n).length);
         const parsedTotal = counts.reduce((a,b) => a+b,0);
-        if (parsedTotal === 0) throw new Error("The document was downloaded, but no complete question-and-answer records were recognized. Check the Word document's layout and headings.");
-        quizStatus.textContent = parsedTotal + " questions loaded · Set counts: " + counts.join(" / ");
-        setPicker.options[0].textContent = "All sets · " + parsedTotal + " questions";
-        [1,2,3,4].forEach((n,i) => { setPicker.options[n].textContent = "Set " + n + " · " + counts[i] + " questions"; });
+        if (counts[0] === 0) throw new Error("No complete Set 1 questions were found in the generated bank.");
+        quizStatus.textContent = parsedTotal + " verified question records loaded · Set counts: " + counts.join(" / ");
+        setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
+        setPicker.options[1].textContent = "All available sets · " + parsedTotal + " questions";
+        [2,3,4].forEach(n => { setPicker.options[n+1].textContent = "Set " + n + " · " + counts[n-1] + " questions"; });
+        setPicker.value = "1";
         loadSelectedSet();
       } catch (error) {
-        quizStatus.textContent = "Could not load the question bank: " + error.message;
-        quizHost.innerHTML = '<p class="feedback">The original question document remains available using the link below. No questions have been fabricated.</p>';
+        quizStatus.textContent = "Question bank unavailable: " + error.message;
+        quizHost.innerHTML = '<p class="feedback">The question bank could not be loaded. Please refresh after the source document has been processed. The original DOCX remains available below.</p>';
         submitButton.disabled = true;
       }
     }

@@ -103,7 +103,7 @@ async function requireAdmin(request, env) {
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
-  if (path === "/api/health" && request.method === "GET") return json({ ok: true, service: "EducationHub MCQ API", database: "connected" });
+  if (path === "/api/health" && request.method === "GET") { const check = await env.DB.prepare("SELECT 1 AS ok").first(); const bank = await env.DB.prepare("SELECT COUNT(*) AS total FROM quiz_questions").first(); return json({ ok: !!check?.ok, service: "EducationHub MCQ API", database: !!check?.ok, questionCount: bank?.total || 0 }); }
   if (path === "/api/me" && request.method === "GET") {
     const student = await getStudent(request, env);
     return json({ authenticated: !!student, student: student ? { id: student.id, email: student.email, displayName: student.display_name } : null });
@@ -230,7 +230,7 @@ export default {
     let path = url.pathname;
     try { path = decodeURIComponent(path); } catch {}
     if (path === "/" || path === "/index.html") return new Response(INDEX_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
-    if (path === "/data/mcq-bank.json") return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});
+    if (["/data/mcq-bank.json","/worker.js","/wrangler.toml","/README.md","/.gitignore"].includes(path) || path.startsWith("/.git/") || path.startsWith("/.github/")) return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});
     if (path.startsWith("/api/")) {
       try { return await handleApi(request,env); }
       catch (error) { return json({error:"The request could not be completed. Please try again."},500); }

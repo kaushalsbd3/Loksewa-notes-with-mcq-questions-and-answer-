@@ -38,3 +38,5 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+# Set 4 extraction validation run

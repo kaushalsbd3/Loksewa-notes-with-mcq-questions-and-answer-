@@ -11,6 +11,7 @@ function parseQuestionBank(rawText) {
   const headers = [...normalized.matchAll(/Set\s+([1-4])\s*[—–-]\s*Questions\s+\d+\s+to\s+\d+/gi)];
   const parsed = [];
   const incomplete = [];
+  const rawBlocks = [];
 
   for (let h = 0; h < headers.length; h++) {
     const setNo = Number(headers[h][1]);
@@ -22,6 +23,7 @@ function parseQuestionBank(rawText) {
     for (const block of questionBlocks) {
       const number = Number(block[1]);
       const body = block[2].trim();
+      rawBlocks.push({ set: setNo, number, body });
       const answerMatch = body.match(/Ans(?:wer)?\.?\s*\(?([a-d])\)?/i);
       const answer = answerMatch ? answerMatch[1].toLowerCase() : "";
       const beforeAnswer = answerMatch ? body.slice(0, answerMatch.index) : body;
@@ -54,7 +56,7 @@ function parseQuestionBank(rawText) {
     }
   }
 
-  return { questions: parsed, incomplete };
+  return { questions: parsed, incomplete, rawBlocks };
 }
 
 (async () => {
@@ -85,6 +87,7 @@ function parseQuestionBank(rawText) {
     generatedAt: new Date().toISOString(),
     incompleteCount: parsedResult.incomplete.length,
     incompleteSamples: parsedResult.incomplete.slice(0, 20),
+    set3RawBlocks: parsedResult.rawBlocks.filter(q => q.set === 3),
     warnings: result.messages.map(m => ({ type: m.type, message: m.message }))
   };
 

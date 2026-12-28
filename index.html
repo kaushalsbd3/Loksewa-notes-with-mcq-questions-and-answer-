@@ -1126,7 +1126,7 @@
       try { await apiRequest("/api/logout", {method:"POST",body:"{}"}); } catch (error) {}
       setStudentSession(null); questionBank = []; activeQuestions = []; renderQuiz();
       quizHost.innerHTML = '<p class="feedback">Sign in above to access the MCQ question bank.</p>';
-      setPicker.disabled = true; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = true; submitButton.disabled = true;
+      setPicker.disabled = true; document.getElementById("load-quiz").disabled = true; startTestButton.disabled = false; submitButton.disabled = true;
       quizStatus.textContent = "Signed out."; showAuthMessage("You have safely signed out.","success");
     });
 

@@ -20,7 +20,7 @@ async function load(){
   const r=await fetch("/api/assignments?class="+cls+"&roll="+roll,{cache:"no-store"}), d=await r.json();
   $("list").replaceChildren();
   if(!r.ok){$("status").textContent=d.error;return;}
-  if(!d.assignments.length)add($("list"),"p","No assignments yet.");
+  if(!d.assignments.length)add($("list"),"p","Assignments coming soon.");
   for(const a of d.assignments){
     const c=add($("list"),"div",null,"card");
     add(c,"h2",a.title);add(c,"p",(a.closed?"Closed · was due ":"Due ")+when(a.dueAt),"muted");

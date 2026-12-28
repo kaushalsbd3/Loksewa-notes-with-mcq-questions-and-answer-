@@ -112,6 +112,14 @@ async function requireAdmin(request, env) {
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
+  if (path === "/api/admin/diagnostic" && request.method === "GET") {
+    const parts = String(env.ADMIN_CREDENTIALS || "").split(".");
+    let saltBytes = 0;
+    try { saltBytes = parts[0] ? unb64url(parts[0]).length : 0; } catch {}
+    const schema = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('admin_sessions','admin_login_attempts') ORDER BY name").all();
+    const dbCheck = await env.DB.prepare("SELECT 1 AS ok").first();
+    return json({credentialBindingPresent:!!env.ADMIN_CREDENTIALS, credentialFormatValid:parts.length===2, saltBytes, hashLength:parts[1]?.length||0, databaseConnected:!!dbCheck?.ok, adminTables:(schema.results||[]).map(x=>x.name)});
+  }
   if (path === "/api/health" && request.method === "GET") { const check = await env.DB.prepare("SELECT 1 AS ok").first(); const bank = await env.DB.prepare("SELECT COUNT(*) AS total FROM quiz_questions").first(); return json({ ok: !!check?.ok, service: "EducationHub MCQ API", database: !!check?.ok, questionCount: bank?.total || 0 }); }
   if (path === "/api/me" && request.method === "GET") {
     const student = await getStudent(request, env);

@@ -107,6 +107,8 @@ function parseQuestionBank(rawText) {
     generatedAt: new Date().toISOString(),
     incompleteCount: parsedResult.incomplete.length,
     incompleteSamples: parsedResult.incomplete.slice(0, 20),
+    set4SourceNumbers: parsedResult.rawBlocks.filter(q => q.set === 4).map(q => q.number),
+    set4Incomplete: parsedResult.incomplete.filter(q => q.set === 4),
     warnings: result.messages.map(m => ({ type: m.type, message: m.message }))
   };
 

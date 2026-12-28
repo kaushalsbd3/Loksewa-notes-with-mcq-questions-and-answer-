@@ -1,0 +1,39 @@
+name: Build static MCQ question bank
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx"
+      - "scripts/build-mcq-bank.cjs"
+      - ".github/workflows/build-mcq-bank.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install DOCX reader
+        run: npm install --no-save mammoth@1.9.0
+      - name: Extract questions from the uploaded DOCX
+        run: node scripts/build-mcq-bank.cjs
+      - name: Commit generated question bank
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mcq-bank.json data/mcq-build-report.json
+          if git diff --cached --quiet; then
+            echo "Question bank is already up to date."
+          else
+            git commit -m "Build static MCQ question bank from source DOCX"
+            git push
+          fi

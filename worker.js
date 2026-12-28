@@ -250,7 +250,7 @@ async function handleApi(request, env) {
       if ((recent?.total || 0) >= 5) return json({error:"Too many sign-in attempts. Please wait 15 minutes and try again."},429);
       stage = "credential verification";
       const expected = String(env.ADMIN_PASSWORD || "");
-      if (expected.length < 12) return json({error:"Administrator password is not set up. Add an ADMIN_PASSWORD secret of at least 12 characters in Cloudflare."},503);
+      if (expected.length < 8) return json({error:"Administrator password is not set up. Add an ADMIN_PASSWORD secret of at least 8 characters in Cloudflare."},503);
       if (username !== "admin" || (await sha256(password)) !== (await sha256(expected))) {
         await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(ipHash).run();
         return json({error:"Username or password is incorrect."},401);

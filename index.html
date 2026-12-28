@@ -860,6 +860,14 @@
         <div id="quiz-results" class="quiz-results" aria-live="polite" hidden></div>
         <p class="quiz-source">Question text and printed answer keys are loaded from the original MCQ collection. Questions that cannot be parsed cleanly are not silently rewritten.</p>
       </div>
+      <dialog class="exit-dialog" id="submit-dialog" aria-labelledby="submit-dialog-title">
+        <h3 id="submit-dialog-title">Submit with unanswered questions?</h3>
+        <p id="submit-dialog-text"></p>
+        <div class="exit-dialog-actions">
+          <button class="stay-button" id="keep-answering" type="button">Keep answering</button>
+          <button class="text-button" id="confirm-submit" type="button">Submit anyway</button>
+        </div>
+      </dialog>
       <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-dialog-title">
         <h3 id="exit-dialog-title">Do you want to leave the test?</h3>
         <p>Your current answers will be lost if you leave before submitting.</p>
@@ -1079,6 +1087,7 @@
 
     function requestExitTest() {
       if (!testMode) return;
+      if (submitted) { leaveTestMode(); return; }
       if (typeof exitDialog.showModal === "function") exitDialog.showModal();
       else if (window.confirm("Do you want to leave the test? Your current answers will be lost.")) leaveTestMode();
     }
@@ -1173,7 +1182,7 @@
         questionBank = bank.questions.filter(q => q && Number.isInteger(Number(q.set)) && typeof q.text === "string" && Array.isArray(q.options) && q.options.length === 4 && q.options.every(option => String(option).trim()));
         const counts = [1,2,3,4].map(n => questionBank.filter(q => Number(q.set) === n).length);
         const total = counts.reduce((a,b) => a+b,0);
-        if (total !== 355) throw new Error("The saved question bank is incomplete. Please contact EducationHub.");
+        if (!total || total !== bank.questions.length) throw new Error("The saved question bank is incomplete. Please contact EducationHub.");
         quizStatus.textContent = total + " verified questions loaded · " + counts.join(" / ") + " by set";
         setPicker.options[0].textContent = "Set 1 · " + counts[0] + " questions";
         setPicker.options[1].textContent = "Set 2 · " + counts[1] + " questions (Q59 omitted)";
@@ -1270,7 +1279,15 @@
     document.addEventListener("fullscreenchange", () => {
       if (testMode && !document.fullscreenElement) document.body.classList.add("test-mode");
     });
-    submitButton.addEventListener("click", submitQuiz);
+    const submitDialog = document.getElementById("submit-dialog");
+    submitButton.addEventListener("click", () => {
+      const left = activeQuestions.filter(q => !q.selected).length;
+      if (!left || typeof submitDialog.showModal !== "function") { submitQuiz(); return; }
+      document.getElementById("submit-dialog-text").textContent = "Unanswered questions: " + left;
+      submitDialog.showModal();
+    });
+    document.getElementById("keep-answering").addEventListener("click", () => submitDialog.close());
+    document.getElementById("confirm-submit").addEventListener("click", () => { submitDialog.close(); submitQuiz(); });
     retakeButton.addEventListener("click", retakeQuiz);
     setPicker.addEventListener("change", () => {
       if (questionBank.length) loadSelectedSet();

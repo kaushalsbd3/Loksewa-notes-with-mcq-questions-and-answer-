@@ -185,7 +185,7 @@ async function handleApi(request, env) {
     if (!student) return json({error:"Please sign in to access the question bank."},401);
     const set = url.searchParams.get("set") || "all";
     let result;
-    const fields = "SELECT set_no AS set,question_no AS number,question_text AS text,option_a AS optionA,option_b AS optionB,option_c AS optionC,option_d AS optionD FROM quiz_questions";
+    const fields = "SELECT set_no AS [set],question_no AS number,question_text AS text,option_a AS optionA,option_b AS optionB,option_c AS optionC,option_d AS optionD FROM quiz_questions";
     if (set === "all") result = await env.DB.prepare(fields + " ORDER BY set_no,question_no").all();
     else if (/^[1-4]$/.test(set)) result = await env.DB.prepare(fields + " WHERE set_no=? ORDER BY question_no").bind(Number(set)).all();
     else return json({error:"Invalid question set."},400);
@@ -199,7 +199,7 @@ async function handleApi(request, env) {
     const data = await bodyJson(request);
     const set = data.set === "all" ? "all" : String(data.set);
     if (set !== "all" && !/^[1-4]$/.test(set)) return json({error:"Invalid question set."},400);
-    if (!Array.isArray(data.answers) || data.answers.length > 355) return json({error:"Invalid answer submission."},400);
+    if (!Array.isArray(data.answers) || data.answers.length > 2000) return json({error:"Invalid answer submission."},400);
     const rows = set === "all"
       ? await env.DB.prepare("SELECT set_no,question_no,correct_answer FROM quiz_questions ORDER BY set_no,question_no").all()
       : await env.DB.prepare("SELECT set_no,question_no,correct_answer FROM quiz_questions WHERE set_no=? ORDER BY question_no").bind(Number(set)).all();

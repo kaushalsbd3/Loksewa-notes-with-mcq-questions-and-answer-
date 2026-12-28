@@ -109,6 +109,7 @@ function parseQuestionBank(rawText) {
     incompleteSamples: parsedResult.incomplete.slice(0, 20),
     set4SourceNumbers: parsedResult.rawBlocks.filter(q => q.set === 4).map(q => q.number),
     set4Incomplete: parsedResult.incomplete.filter(q => q.set === 4),
+    set4Debug: parsedResult.rawBlocks.filter(q => q.set === 4 && [4,45].includes(q.number)).map(q => ({number:q.number,body:q.body,answerMatch:q.body.match(/Ans(?:wer)?\\.?\\s*\\(?([a-d])\\)?/i)?.[0] || null,optionMarkers:[...q.body.matchAll(/\\(([a-d])\\)\\s*/gi)].map(m=>m[1])})),
     warnings: result.messages.map(m => ({ type: m.type, message: m.message }))
   };
 

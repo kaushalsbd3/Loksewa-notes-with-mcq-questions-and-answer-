@@ -284,6 +284,13 @@
     .brand { gap: 12px; font-size: 16px; letter-spacing: -.025em; }
     .brand-mark { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(145deg,#3157d5,#172d68); box-shadow: 0 7px 18px rgb(49 87 213 / 22%); }
     .nav-links { gap: 28px; }
+    .nav-links { position: relative; isolation: isolate; }
+    .nav-links .nav-indicator { position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; border-radius: 10px; background: linear-gradient(135deg,#3157d5,#2446b8); box-shadow: 0 6px 16px rgb(49 87 213 / 23%); opacity: 0; pointer-events: none; transform: translate3d(0,0,0); transition: transform .42s cubic-bezier(.2,.8,.2,1), width .32s ease, height .32s ease, opacity .18s ease; }
+    .nav-links a[data-page-target]:not(.nav-auth) { position: relative; z-index: 1; display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 9px 13px; border-radius: 10px; transition: color .22s ease, background .22s ease; }
+    .nav-links a[data-page-target]:not(.nav-auth)[aria-current="page"] { color: #fff; }
+    .nav-links .nav-cta { background: transparent; color: var(--muted); box-shadow: none; }
+    .nav-links .nav-cta:hover { background: #edf2ff; color: #2446b8; }
+    @media (prefers-reduced-motion: reduce) { .nav-links .nav-indicator { transition: none; } .nav-links a[data-page-target]:not(.nav-auth) { transition: none; } }
     .nav-links a { font-size: 14px; }
     .nav-links .nav-cta { padding: 10px 17px; border-radius: 11px; box-shadow: 0 5px 14px rgb(49 87 213 / 18%); }
     .nav-links .nav-auth { padding: 9px 15px; border: 1px solid #3157d5; border-radius: 11px; background: #fff; color: #2446b8; font-weight: 800; white-space: nowrap; }
@@ -405,7 +412,8 @@
     @media (max-width: 720px) {
       .wrap { width: min(100% - 28px, 560px); }
       .nav-row { min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
-      .nav-links { width: 100%; justify-content: space-between; gap: 10px; }
+      .nav-links { position: relative; width: 100%; justify-content: space-between; gap: 4px; }
+      .nav-links a[data-page-target]:not(.nav-auth) { padding: 8px 9px; min-height: 38px; }
       .nav-links a { font-size: 13px; }
       .nav-links .nav-cta { padding: 6px 10px; }
       .hero { padding: 54px 0; }
@@ -440,6 +448,7 @@
         <span>EducationHub</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#home" data-page-target="home" aria-current="page">Home</a>
         <a href="#about" data-page-target="about">About</a>
         <a href="#notes" data-page-target="notes">Study notes</a>
@@ -1258,6 +1267,18 @@
     // App-style navigation: show one focused page at a time instead of a long scrolling homepage.
     const pageViews = [...document.querySelectorAll(".page-view[data-page]")];
     const pageLinks = [...document.querySelectorAll("[data-page-target]")];
+    const primaryNav = document.querySelector(".nav-links");
+    const primaryNavLinks = [...document.querySelectorAll(".nav-links a[data-page-target]:not(.nav-auth)")];
+    const navIndicator = primaryNav?.querySelector(".nav-indicator");
+    function moveNavIndicator(pageName) {
+      if (!primaryNav || !navIndicator) return;
+      const activeLink = primaryNavLinks.find(link => link.dataset.pageTarget === pageName);
+      if (!activeLink) { navIndicator.style.opacity = "0"; return; }
+      navIndicator.style.width = activeLink.offsetWidth + "px";
+      navIndicator.style.height = activeLink.offsetHeight + "px";
+      navIndicator.style.transform = "translate3d(" + activeLink.offsetLeft + "px," + activeLink.offsetTop + "px,0)";
+      navIndicator.style.opacity = "1";
+    }
     function showPage(pageName, updateHistory = true) {
       const target = pageViews.find(view => view.dataset.page === pageName);
       if (!target) return;
@@ -1271,6 +1292,7 @@
         if (active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
+      moveNavIndicator(pageName);
       if (updateHistory && location.hash !== "#" + pageName) history.pushState({ page: pageName }, "", "#" + pageName);
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -1285,6 +1307,7 @@
     window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));
     const initialPage = location.hash.slice(1);
     showPage(pageViews.some(view => view.dataset.page === initialPage) ? initialPage : "home", false);
+    window.addEventListener("resize", () => moveNavIndicator(location.hash.slice(1) || "home"));
 
     // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
     // name-3.pdf and so on get their own buttons automatically.

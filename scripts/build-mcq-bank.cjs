@@ -88,6 +88,7 @@ function parseQuestionBank(rawText) {
     set4Questions.push({set:4,number:4,text:"The term frog means",options:["an apparatus to lift the stone","a depression on a face of brick","vertical joint in a brick work","soaking brick in water"],answer:"b"});
     set4Questions.sort((a,b)=>a.number-b.number);
   }
+  // Supplemental questions fill source gaps and extend each published set to Q1–Q100.
   const supplementPath = path.join(outDir, "mcq-additional-questions.json");
   const supplement = fs.existsSync(supplementPath) ? JSON.parse(fs.readFileSync(supplementPath, "utf8")) : { questions: [] };
   const bySet = { 1: set1Questions, 2: set2Questions, 3: set3Questions, 4: set4Questions };

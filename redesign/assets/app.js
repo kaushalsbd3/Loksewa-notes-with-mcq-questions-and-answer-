@@ -41,7 +41,7 @@
    const r=await fetch("./data/content.json",{cache:"no-cache"});if(!r.ok)throw new Error("Curriculum data unavailable");
    const d=await r.json();subjects=d.subjects||[];
    $("#stat-subjects").textContent=String(subjects.length);
-   renderGrade("11");renderLoksewa("federal");const syncHash=()=>{const g=location.hash==="#grade12"?"12":"11";$(".grade-tab").forEach(x=>{x.classList.toggle("selected",x.dataset.grade===g);x.setAttribute("aria-selected",String(x.dataset.grade===g));});renderGrade(g);};window.addEventListener("hashchange",syncHash);syncHash();
+   renderGrade("11");renderLoksewa("federal");const syncHash=()=>{const g=location.hash==="#grade12"?"12":"11";$(".grade-tab[data-grade]").forEach(x=>{x.classList.toggle("selected",x.dataset.grade===g);x.setAttribute("aria-selected",String(x.dataset.grade===g));});renderGrade(g);};window.addEventListener("hashchange",syncHash);syncHash();
   }catch(e){$("#grade-subjects").replaceChildren(el("div","loading-card","We couldn't load the curriculum. Please refresh the page."));$("#loksewa-subjects").replaceChildren(el("div","loading-card","Preparation resources are temporarily unavailable."));}
  }
  document.addEventListener("DOMContentLoaded",init);

@@ -319,8 +319,8 @@ body { line-height: 1.65; }
     .topic-list > .topic-accordion,
     .study-tools > .study-tool-card) {
   --eh-card-accent: var(--eh-accent-cyan);
-  border: 1.5px solid var(--eh-card-accent) !important;
-  border-top: 4px solid var(--eh-card-accent) !important;
+  border: 2px solid var(--eh-card-accent) !important;
+  border-top: 5px solid var(--eh-card-accent) !important;
   box-shadow: 0 5px 16px rgba(19, 52, 78, .07),
               0 0 0 1px rgba(19, 52, 78, .025);
   transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
@@ -350,7 +350,7 @@ body { line-height: 1.65; }
   border-color: var(--eh-card-accent) !important;
   border-top-color: var(--eh-card-accent) !important;
   box-shadow: 0 8px 22px rgba(19, 52, 78, .12),
-              0 0 0 1px var(--eh-card-accent);
+              0 0 0 1.5px var(--eh-card-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

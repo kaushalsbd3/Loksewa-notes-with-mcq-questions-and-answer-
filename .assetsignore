@@ -12,6 +12,7 @@ node_modules/
 redesign/
 *.sql
 *.md
+/pdfs/notes/*.docx
 # Preserve the existing private-data exclusions and explicitly public study data.
 /data/*
 !/data/flashcards.json

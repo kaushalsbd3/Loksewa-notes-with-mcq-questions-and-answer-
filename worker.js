@@ -392,6 +392,19 @@ export default {
       if (!pdf.ok) return new Response("PDF not found.", {status:404});
       return new Response(pdf.body, {status:pdf.status,headers:{"content-type":"application/pdf","content-disposition":"inline","cache-control":"public, max-age=300","x-content-type-options":"nosniff"}});
     }
+    // Isolated redesign preview: only the redesign branch exposes these paths.
+    if (path === "/redesign" || path === "/redesign/") path = "/redesign/index.html";
+    if (path.startsWith("/redesign/")) {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { "allow": "GET, HEAD" } });
+      const page = await asset(path, request.method);
+      if (!page.ok) return new Response("Redesign resource not found.", { status: 404, headers: { "cache-control": "no-store" } });
+      const headers = new Headers(page.headers);
+      if (path.endsWith(".html")) headers.set("cache-control", "no-store");
+      else headers.set("cache-control", "public, max-age=300");
+      headers.set("x-content-type-options", "nosniff");
+      headers.set("referrer-policy", "same-origin");
+      return new Response(page.body, { status: page.status, statusText: page.statusText, headers });
+    }
     const blockedExact = ["/worker.js","/wrangler.toml","/features.js","/features.sql","/assignments.js","/assignments.sql","/README.md","/.gitignore","/.assetsignore"];
     const blockedPrefix = ["/data/","/scripts/","/.git/","/.github/"];
     if (blockedExact.includes(path) || blockedPrefix.some(prefix => path.startsWith(prefix))) return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});

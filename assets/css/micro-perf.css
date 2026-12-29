@@ -70,7 +70,9 @@ button, a, .card, .path, .row-card, .set-choice, .result-link {
 .card:not(.plan) > * {
   position: relative;
   z-index: 1;
+  max-width: 72%;
 }
+.card:not(.plan) > .card-foot { max-width: 76%; }
 :root[data-theme="dark"] .card:not(.plan)::before { opacity: 0; }
 :root[data-theme="dark"] .card:not(.plan)::after {
   opacity: var(--card-illustration-dark-opacity);
@@ -87,8 +89,8 @@ button, a, .card, .path, .row-card, .set-choice, .result-link {
     --card-illustration-dark-opacity: .16;
     --card-illustration-size: 56%;
   }
-  .card:not(.plan) > :not(.card-foot) {
-    max-width: 70%;
+   .card:not(.plan) > :not(.card-foot) {
+    max-width: 68%;
   }
   .card:not(.plan) > .card-foot { max-width: 72%; }
 }

@@ -1,0 +1,1046 @@
+{
+ "subjects": [
+  {
+   "slug": "grade-11-engineering-surveying",
+   "title": "Engineering Surveying",
+   "level": "Grade 11",
+   "description": "Plane table, theodolite, contouring, tacheometry and curves.",
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Plane Table Surveying",
+     "summary": "Graphical field surveying method where plotting and observation are done simultaneously on a drawing board mounted on a tripod.",
+     "points": [
+      "Accessories: alidade, plumbing fork, spirit level, trough compass",
+      "Methods: radiation, intersection, traversing, resection",
+      "Two-point and three-point problem solutions",
+      "Sources of error and precautions in field work"
+     ],
+     "formula": "",
+     "exam": "Compare radiation and intersection methods and state when each is used."
+    },
+    {
+     "code": "1.2",
+     "title": "Theodolite & Traversing",
+     "summary": "Precision angular measurement instrument for horizontal and vertical angles, used to establish closed and open control traverses.",
+     "points": [
+      "Temporary adjustments: centering, levelling, focusing",
+      "Horizontal angle measurement by repetition and reiteration",
+      "Latitude (L cos θ) and departure (L sin θ) computations",
+      "Closing error adjustment by Bowditch and Transit rules"
+     ],
+     "formula": "Latitude = L·cos(θ); Departure = L·sin(θ); e = √((ΣL)² + (ΣD)²)",
+     "exam": "Compute the closing error and correct a closed traverse using Bowditch's rule."
+    },
+    {
+     "code": "1.3",
+     "title": "Contouring",
+     "summary": "Representing three-dimensional terrain relief on a two-dimensional map using lines connecting points of equal elevation.",
+     "points": [
+      "Contour interval and horizontal equivalent",
+      "Characteristics of contour lines (ridges, valleys, steep slopes, cliffs)",
+      "Direct and indirect methods of contouring",
+      "Interpolation and engineering uses (earthwork, reservoir capacity, alignment)"
+     ],
+     "formula": "",
+     "exam": "List five key characteristics of contour lines and explain how to identify a ridge vs. a valley."
+    },
+    {
+     "code": "1.4",
+     "title": "Tacheometry",
+     "summary": "Rapid optical surveying method to determine horizontal distance and elevation without chaining, ideal for rough and hilly terrain.",
+     "points": [
+      "Stadia principle and multiplying/additive constants (K, C)",
+      "Horizontal and inclined line-of-sight formulae",
+      "Tangential method and substense bar",
+      "Field booking and reduction of stadia notes"
+     ],
+     "formula": "D = K·s·cos²(θ) + C·cos(θ); V = (K·s/2)·sin(2θ) + C·sin(θ)",
+     "exam": "Calculate horizontal distance and RL of a staff station for an inclined stadia reading."
+    },
+    {
+     "code": "1.5",
+     "title": "Trigonometric Levelling",
+     "summary": "Indirect levelling method that computes elevation differences from measured vertical angles and horizontal or slope distances.",
+     "points": [
+      "Accessible base case (distance measurable directly)",
+      "Inaccessible base case using two instrument stations in the same or different vertical planes",
+      "Curvature and refraction corrections for long sights",
+      "Axis signal correction"
+     ],
+     "formula": "h = D·tan(α) + HI − r; (c + r) ≈ 0.06735·D² (m, D in km)",
+     "exam": "Derive the elevation formula for an inaccessible station observed from two points in the same plane."
+    },
+    {
+     "code": "1.6",
+     "title": "Horizontal Curves",
+     "summary": "Circular and transition curves used to connect intersecting straights safely in road, rail, and canal alignments.",
+     "points": [
+      "Elements of a simple circular curve: tangent length, length of curve, long chord, apex distance, mid-ordinate",
+      "Setting out by offsets from chord, deflection angles (Rankine's method), and total station",
+      "Compound, reverse, and transition curves",
+      "Degree of curve and radius relationship"
+     ],
+     "formula": "T = R·tan(Δ/2); L = πRΔ/180°; E = R(sec(Δ/2) − 1)",
+     "exam": "Calculate tangent length, curve length, and chainages of PC and PT for a given R and Δ."
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-applied-mechanics",
+   "title": "Applied Mechanics",
+   "level": "Grade 11",
+   "description": "Forces, friction, centre of gravity and structural analysis.",
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Force Systems & Equilibrium",
+     "summary": "Fundamentals of coplanar, concurrent, parallel, and general force systems acting on rigid bodies in static equilibrium.",
+     "points": [
+      "Scalar vs vector quantities, resolution and composition of forces",
+      "Parallelogram, triangle, and polygon law of forces",
+      "Lami's theorem for three concurrent coplanar forces",
+      "Free-body diagrams (FBD) and equilibrium equations"
+     ],
+     "formula": "ΣFx = 0; ΣFy = 0; ΣM = 0; F₁/sin(α) = F₂/sin(β) = F₃/sin(γ)",
+     "exam": "Draw a free-body diagram and find support reactions of a simply supported beam."
+    },
+    {
+     "code": "2.2",
+     "title": "Friction",
+     "summary": "Tangential resisting force developed at the contact surface between two bodies opposing relative motion or its tendency.",
+     "points": [
+      "Static, limiting, and kinetic friction; laws of Coulomb friction",
+      "Coefficient of friction (μ), angle of friction (φ), and angle of repose",
+      "Equilibrium on horizontal and inclined planes",
+      "Ladder friction and wedge problems"
+     ],
+     "formula": "F_max = μ·N; tan(φ) = μ",
+     "exam": "Determine the minimum force required to move a block up a rough inclined plane."
+    },
+    {
+     "code": "2.3",
+     "title": "Centre of Gravity & Centroid",
+     "summary": "Geometric and mass centers of lines, plane areas, composite shapes, and solid bodies used in structural calculations.",
+     "points": [
+      "Centroid of rectangles, triangles, semicircles, and quarter circles",
+      "First moment of area and method of composite sections",
+      "Negative areas (holes and cutouts)",
+      "Symmetry axes and practical applications"
+     ],
+     "formula": "x̄ = Σ(Aᵢxᵢ) / ΣAᵢ; ȳ = Σ(Aᵢyᵢ) / ΣAᵢ",
+     "exam": "Locate the centroid of a T-section or L-section from its bottom edge."
+    },
+    {
+     "code": "2.4",
+     "title": "Moment of Inertia",
+     "summary": "Second moment of area measuring a cross-section's geometric resistance to bending and deflection.",
+     "points": [
+      "Rectangular, triangular, circular, and hollow sections",
+      "Parallel-axis theorem and perpendicular-axis theorem",
+      "Radius of gyration and section modulus",
+      "Applications in beam bending and column buckling"
+     ],
+     "formula": "I_rect = bd³/12; I_tri = bh³/36; I = I_g + A·d²; k = √(I/A)",
+     "exam": "Compute Ixx and radius of gyration of an I-section about its neutral axis."
+    },
+    {
+     "code": "2.5",
+     "title": "Simple Trusses & Support Reactions",
+     "summary": "Pin-jointed triangulated frames carrying axial tension or compression under nodal loading.",
+     "points": [
+      "Perfect, deficient, and redundant frames (m = 2j − 3)",
+      "Support types: roller, hinge, and fixed",
+      "Method of joints for all member forces",
+      "Method of sections for targeted member forces"
+     ],
+     "formula": "m = 2j − 3 (plane truss static determinacy)",
+     "exam": "Classify a truss for determinacy and find axial forces in its chord members."
+    },
+    {
+     "code": "2.6",
+     "title": "Simple Lifting Machines & Kinematics",
+     "summary": "Basic mechanical advantage concepts and planar motion of particles and rigid bodies.",
+     "points": [
+      "Mechanical advantage (MA), velocity ratio (VR), and efficiency (η)",
+      "Law of a machine and maximum efficiency condition",
+      "Rectilinear motion, projectiles, and Newton's laws",
+      "Work-energy and impulse-momentum basics"
+     ],
+     "formula": "MA = W/P; η = (MA / VR) × 100%",
+     "exam": "Find the effort needed to lift a load given machine law P = mW + C and VR."
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-geo-technical-engineering",
+   "title": "Geotechnical Engineering",
+   "level": "Grade 11",
+   "description": "Soil properties, permeability, shear strength and foundations.",
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Origin & Phase Relationships of Soil",
+     "summary": "Soil formation through weathering and transport, plus three-phase volume-mass diagrams (solids, water, air).",
+     "points": [
+      "Residual vs transported soils (alluvial, aeolian, glacial, colluvial)",
+      "Void ratio, porosity, degree of saturation, water content, unit weights",
+      "Specific gravity of soil solids by pycnometer",
+      "Interrelationships among index parameters"
+     ],
+     "formula": "S·e = w·G; γ_d = γ / (1 + w); n = e / (1 + e)",
+     "exam": "Given γ, w, and G, derive e, n, S, and dry unit weight γ_d."
+    },
+    {
+     "code": "3.2",
+     "title": "Soil Classification & Index Properties",
+     "summary": "Laboratory tests to identify soil grain distribution, consistency, and engineering behavior.",
+     "points": [
+      "Sieve analysis and hydrometer test; Cu and Cc",
+      "Atterberg limits: liquid limit, plastic limit, shrinkage limit",
+      "Plasticity index (PI) and consistency index",
+      "USCS and Indian/IS soil classification charts"
+     ],
+     "formula": "Cu = D₆₀/D₁₀; Cc = D₃₀²/(D₁₀·D₆₀); PI = LL − PL",
+     "exam": "Classify a soil sample using sieve grading and Casagrande plasticity chart."
+    },
+    {
+     "code": "3.3",
+     "title": "Permeability & Seepage",
+     "summary": "Flow of water through interconnected soil pores and its effects on slopes, excavations, and earth dams.",
+     "points": [
+      "Darcy's law and coefficient of permeability (k)",
+      "Constant-head (coarse soils) and falling-head (fine soils) tests",
+      "Factors affecting permeability and stratified soil equivalent k",
+      "Quick sand condition and critical hydraulic gradient"
+     ],
+     "formula": "q = k·i·A; i_c = (G − 1) / (1 + e)",
+     "exam": "Compute equivalent horizontal and vertical permeability of a layered soil deposit."
+    },
+    {
+     "code": "3.4",
+     "title": "Compaction",
+     "summary": "Mechanical densification of soil by expelling air to raise strength and reduce settlement and permeability.",
+     "points": [
+      "Standard and Modified Proctor compaction tests",
+      "Optimum moisture content (OMC) and maximum dry density (MDD)",
+      "Zero air voids (ZAV) line",
+      "Field compaction equipment (sheepfoot, vibratory, pneumatic) and control"
+     ],
+     "formula": "γ_zav = (G·γ_w) / (1 + w·G)",
+     "exam": "Explain how compaction affects shear strength, permeability, and compressibility."
+    },
+    {
+     "code": "3.5",
+     "title": "Shear Strength of Soil",
+     "summary": "Maximum resistance soil can mobilize against sliding along a failure plane.",
+     "points": [
+      "Mohr-Coulomb failure criterion (c, φ)",
+      "Direct shear test, unconfined compression (UC) test, and triaxial test",
+      "Drainage conditions: UU, CU, CD",
+      "Slope stability basics in Nepal's hilly terrain"
+     ],
+     "formula": "τ = c + σ'·tan(φ)",
+     "exam": "Calculate shear strength on a plane given cohesion c, angle φ, and effective stress σ'."
+    },
+    {
+     "code": "3.6",
+     "title": "Foundations & Site Investigation",
+     "summary": "Transferring structural loads safely to soil or rock without bearing failure or excessive settlement.",
+     "points": [
+      "Shallow foundations: isolated, combined, strip, and raft footings",
+      "Deep foundations: pile and pier foundations",
+      "Bearing capacity concepts (Terzaghi) and factor of safety",
+      "Trial pits, boreholes, and Standard Penetration Test (SPT)"
+     ],
+     "formula": "q_u = c·N_c + γ·D_f·N_q + 0.5·γ·B·N_γ (strip footing)",
+     "exam": "Select a suitable foundation type for loose sandy soil vs. stiff clay under heavy column load."
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-estimating-costing-supervision",
+   "title": "Estimating, Costing & Supervision",
+   "level": "Grade 11",
+   "description": "Earthwork, valuation, specifications and estimates.",
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Types & Methods of Estimation",
+     "summary": "Preparing systematic approximate and detailed cost forecasts before tendering and construction.",
+     "points": [
+      "Preliminary/approximate estimates: plinth area, cubic content, unit base",
+      "Detailed estimate, revised estimate, supplementary estimate",
+      "Long wall–short wall (out-to-out / in-to-in) method",
+      "Centre-line method and deductions for openings"
+     ],
+     "formula": "",
+     "exam": "Calculate earthwork and brickwork quantities for a single-room building using the centre-line method."
+    },
+    {
+     "code": "4.2",
+     "title": "Earthwork & Road Quantities",
+     "summary": "Computing cut and fill volumes for roads, canals, embankments, and site grading.",
+     "points": [
+      "Cross-section area formulas for level and side-hill ground",
+      "Mid-sectional area, mean sectional area, trapezoidal, and prismoidal rules",
+      "Lead and lift definitions and shrinkage/swelling factors",
+      "Mass-haul diagram overview"
+     ],
+     "formula": "V_prism = (L/6)(A₁ + 4A_m + A₂)",
+     "exam": "Compare trapezoidal and prismoidal rules for earthwork volume computation."
+    },
+    {
+     "code": "4.3",
+     "title": "Rate Analysis & Nepal Norms",
+     "summary": "Determining the unit cost of each item of work from materials, labor, equipment, overheads, and profit.",
+     "points": [
+      "Government of Nepal / DUDBC norms and district rate sheets",
+      "Dry volume factor for concrete (≈ 1.54) and mortar (≈ 1.25–1.33)",
+      "Brick count per m³ of brickwork (≈ 500–530 bricks depending on size)",
+      "Contractor overhead, profit, and VAT allowances"
+     ],
+     "formula": "",
+     "exam": "Prepare a rate analysis for 1 m³ of M20 (1:1.5:3) reinforced cement concrete."
+    },
+    {
+     "code": "4.4",
+     "title": "Specifications & BOQ",
+     "summary": "Technical descriptions of material quality and workmanship paired with the Bill of Quantities for tendering.",
+     "points": [
+      "General specifications vs detailed specifications",
+      "Standard units of measurement (m³, m², m, kg, nos., LS)",
+      "BOQ format: item no., description, unit, quantity, rate, amount",
+      "Measurement book (MB) recording rules"
+     ],
+     "formula": "",
+     "exam": "Write a detailed specification for first-class brick masonry in 1:4 cement mortar."
+    },
+    {
+     "code": "4.5",
+     "title": "Valuation & Supervision",
+     "summary": "Estimating fair market value of properties and overseeing construction quality on site.",
+     "points": [
+      "Cost vs price vs value; scrap value, salvage value, depreciation",
+      "Straight-line and sinking fund methods of depreciation",
+      "Role of site supervisor: checklists, curing, slump test, bar bending checks",
+      "Daily site diary, safety compliance, and progress reporting"
+     ],
+     "formula": "S = (i·C) / ((1 + i)ⁿ − 1) (annual sinking fund)",
+     "exam": "Distinguish between depreciation and obsolescence and compute book value after 10 years."
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-mechanics-of-structure",
+   "title": "Mechanics of Structure",
+   "level": "Grade 12",
+   "description": "Loads, supports, shear force, bending moment and trusses.",
+   "topics": [
+    {
+     "code": "5.1",
+     "title": "Shear Force & Bending Moment Diagrams",
+     "summary": "Computing and plotting internal shear force (SF) and bending moment (BM) variations along determinate beams.",
+     "points": [
+      "Sign conventions for SF and BM",
+      "Point load, UDL, UVL, and applied moment cases",
+      "Point of contraflexure where BM changes sign",
+      "Relationship: dV/dx = −w and dM/dx = V"
+     ],
+     "formula": "SS beam + UDL: V_max = wL/2, M_max = wL²/8; Central point load: M_max = PL/4",
+     "exam": "Sketch SFD and BMD for an overhanging beam carrying both point load and UDL."
+    },
+    {
+     "code": "5.2",
+     "title": "Simple Bending & Shear Stress",
+     "summary": "Evaluating normal bending stresses and horizontal/vertical shear stresses across beam cross-sections.",
+     "points": [
+      "Assumptions of pure bending theory (Euler-Bernoulli)",
+      "Flexure formula and section modulus (Z = I/y)",
+      "Shear stress distribution across rectangular, triangular, and I-sections",
+      "Composite/flitched beams and economical cross-sections"
+     ],
+     "formula": "M/I = σ/y = E/R; τ = (V·Q) / (I·b); τ_max(rect) = 1.5·τ_avg",
+     "exam": "Determine maximum bending and shear stress in a loaded rectangular timber beam."
+    },
+    {
+     "code": "5.3",
+     "title": "Deflection of Beams",
+     "summary": "Calculating elastic slope and deflection to satisfy serviceability limits under working loads.",
+     "points": [
+      "Double integration method",
+      "Macaulay's method for discontinuous loading",
+      "Moment-area theorems and conjugate beam overview",
+      "Standard deflection values for cantilever and simply supported beams"
+     ],
+     "formula": "SS + point load: δ_max = PL³/(48EI); SS + UDL: δ_max = 5wL⁴/(384EI)",
+     "exam": "Calculate midspan deflection of a simply supported beam under a central point load."
+    },
+    {
+     "code": "5.4",
+     "title": "Torsion & Columns",
+     "summary": "Designing circular shafts under twisting moments and checking long/short columns against buckling.",
+     "points": [
+      "Torsion formula and polar moment of inertia",
+      "Power transmitted by rotating shafts",
+      "Euler's buckling load and effective length for end conditions",
+      "Slenderness ratio and Rankine's formula"
+     ],
+     "formula": "T/J = τ/r = Gθ/L; P_cr = π²·E·I / L_e²",
+     "exam": "Compare Euler's critical load for pinned-pinned, fixed-fixed, and fixed-free columns."
+    },
+    {
+     "code": "5.5",
+     "title": "Indeterminate Structures & Influence Lines",
+     "summary": "Introductory analysis of continuous beams, fixed beams, and moving loads on bridge girders.",
+     "points": [
+      "Degree of static and kinematic indeterminacy",
+      "Fixed-end moments for common loading",
+      "Influence line diagrams (ILD) for reaction, SF, and BM",
+      "Moment distribution method overview"
+     ],
+     "formula": "Fixed beam + UDL: FEM = ±wL²/12",
+     "exam": "Draw the influence line diagram for shear force and bending moment at a midspan section."
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-fluid-mechanics",
+   "title": "Fluid Mechanics",
+   "level": "Grade 12",
+   "description": "Hydrostatics, pipe flow and open channel flow.",
+   "topics": [
+    {
+     "code": "6.1",
+     "title": "Fluid Properties",
+     "summary": "Fundamental physical properties governing fluid statics and dynamics.",
+     "points": [
+      "Mass density, specific weight, specific volume, specific gravity",
+      "Dynamic and kinematic viscosity; Newton's law of viscosity",
+      "Surface tension, capillarity, vapor pressure, and cavitation",
+      "Compressibility and bulk modulus"
+     ],
+     "formula": "τ = μ·(du/dy); ν = μ/ρ; h_c = 4σ·cos(θ) / (ρ·g·d)",
+     "exam": "Calculate capillary rise of water in a small-diameter glass tube."
+    },
+    {
+     "code": "6.2",
+     "title": "Hydrostatics & Pressure Measurement",
+     "summary": "Forces exerted by fluids at rest on plane and curved submerged surfaces.",
+     "points": [
+      "Pascal's law and hydrostatic pressure variation (p = ρgh)",
+      "Simple U-tube and differential manometers",
+      "Total pressure and centre of pressure on vertical and inclined plates",
+      "Buoyancy, Archimedes' principle, and metacentric height"
+     ],
+     "formula": "F = ρ·g·A·ȳ; h* = I_G·sin²(θ)/(A·ȳ) + ȳ",
+     "exam": "Find total hydrostatic force and centre of pressure on a vertical sluice gate."
+    },
+    {
+     "code": "6.3",
+     "title": "Fluid Kinematics & Bernoulli's Equation",
+     "summary": "Conservation of mass and energy for steady incompressible fluid flow.",
+     "points": [
+      "Continuity equation (A₁V₁ = A₂V₂)",
+      "Types of flow: laminar/turbulent, steady/unsteady, uniform/non-uniform",
+      "Bernoulli's energy equation and HGL / EGL lines",
+      "Venturimeter, orifice meter, and pitot tube applications"
+     ],
+     "formula": "p₁/γ + V₁²/2g + z₁ = p₂/γ + V₂²/2g + z₂",
+     "exam": "Calculate discharge through a horizontal Venturimeter from manometer deflection."
+    },
+    {
+     "code": "6.4",
+     "title": "Flow Through Pipes",
+     "summary": "Head loss calculations and pipe network fundamentals for water supply systems.",
+     "points": [
+      "Reynolds number criterion (Re < 2000 laminar, > 4000 turbulent)",
+      "Darcy-Weisbach friction loss equation",
+      "Minor losses: entrance, exit, bend, valve, sudden expansion/contraction",
+      "Pipes in series and parallel; water hammer basics"
+     ],
+     "formula": "h_f = f·L·V² / (2·g·D); Re = ρ·V·D / μ",
+     "exam": "Find friction head loss in a pipe carrying a given discharge using Darcy-Weisbach."
+    },
+    {
+     "code": "6.5",
+     "title": "Open Channel Flow",
+     "summary": "Gravity-driven flow in canals, drains, and rivers with a free water surface.",
+     "points": [
+      "Geometric elements: wetted perimeter, hydraulic radius (R = A/P)",
+      "Manning's and Chezy's uniform flow equations",
+      "Most economical rectangular and trapezoidal sections",
+      "Specific energy, critical depth, and hydraulic jump"
+     ],
+     "formula": "V = (1/n)·R^(2/3)·S^(1/2); Fr = V / √(g·D)",
+     "exam": "Design the dimensions of the most economical trapezoidal canal section for a given discharge."
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-rcc-structure",
+   "title": "RCC Structure",
+   "level": "Grade 12",
+   "description": "Design of reinforced concrete, steel and timber elements.",
+   "topics": [
+    {
+     "code": "7.1",
+     "title": "Concrete Materials, Grades & Mix Design",
+     "summary": "Properties of cement, aggregates, water, steel reinforcement, and design philosophies.",
+     "points": [
+      "Grades of concrete (M15, M20, M25, M30) and steel (Fe415, Fe500)",
+      "Water-cement ratio, workability (slump test), and curing",
+      "Working Stress Method (WSM) vs Limit State Method (LSM)",
+      "Partial safety factors for materials and loads (IS 456 / NBC)"
+     ],
+     "formula": "f_ck = characteristic 28-day cube strength; γ_c = 1.5, γ_s = 1.15 (LSM)",
+     "exam": "Differentiate between Working Stress Method and Limit State Method."
+    },
+    {
+     "code": "7.2",
+     "title": "Design of Singly & Doubly Reinforced Beams",
+     "summary": "Flexural analysis and reinforcement proportioning for rectangular and flanged RCC beams.",
+     "points": [
+      "Stress block parameters under LSM",
+      "Balanced, under-reinforced, and over-reinforced sections",
+      "Limiting moment of resistance (M_u,lim)",
+      "Doubly reinforced beams when depth is restricted and bar detailing"
+     ],
+     "formula": "M_u,lim = 0.138·f_ck·b·d² (Fe415); 0.133·f_ck·b·d² (Fe500)",
+     "exam": "Determine whether a given beam section is under-reinforced or over-reinforced and find M_u."
+    },
+    {
+     "code": "7.3",
+     "title": "Shear, Bond & Development Length",
+     "summary": "Preventing diagonal tension failure and ensuring safe stress transfer between steel and concrete.",
+     "points": [
+      "Nominal shear stress (τ_v) and design shear strength of concrete (τ_c)",
+      "Vertical stirrups, bent-up bars, and minimum shear reinforcement",
+      "Anchorage bond stress and development length (L_d)",
+      "Lap splicing and curtailment rules"
+     ],
+     "formula": "τ_v = V_u / (b·d); L_d = (φ·σ_s) / (4·τ_bd)",
+     "exam": "Compute required spacing of 2-legged 8 mm stirrups for a given factored shear force."
+    },
+    {
+     "code": "7.4",
+     "title": "One-Way & Two-Way Slabs",
+     "summary": "Flexural design, deflection check, and reinforcement detailing of floor and roof slabs.",
+     "points": [
+      "Classification by aspect ratio: l_y / l_x > 2 (one-way) vs ≤ 2 (two-way)",
+      "Effective span, minimum thickness (l/d ratio), and nominal cover",
+      "Main steel, distribution steel, and torsion reinforcement at corners",
+      "Restrained vs simply supported slab moments"
+     ],
+     "formula": "",
+     "exam": "Design thickness and main reinforcement for a one-way simply supported roof slab."
+    },
+    {
+     "code": "7.5",
+     "title": "Columns, Footings, Steel & Timber Basics",
+     "summary": "Design fundamentals of axial compression members, isolated footings, and basic steel/timber elements.",
+     "points": [
+      "Short vs slender columns; minimum eccentricity and ties/spiral reinforcement",
+      "Isolated square/rectangular footing: area, one-way & two-way punching shear",
+      "Steel tension/compression members and bolted/welded connections",
+      "Nepal's seismic ductile detailing rules (NBC 105 / NBC 205)"
+     ],
+     "formula": "P_u = 0.4·f_ck·A_c + 0.67·f_y·A_sc (short axially loaded column)",
+     "exam": "Check punching shear and compute footing area for an axially loaded RCC column."
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-construction-management",
+   "title": "Construction Management",
+   "level": "Grade 12",
+   "description": "Planning, CPM and PERT, contracts, quality and safety.",
+   "topics": [
+    {
+     "code": "8.1",
+     "title": "Project Lifecycle & Organization",
+     "summary": "Stages of a civil engineering project from feasibility to commissioning and team roles.",
+     "points": [
+      "Conception, planning, design, tendering, execution, handover, and O&M",
+      "Line, functional, and matrix organization structures",
+      "Roles of client, consultant, contractor, and site engineer",
+      "Resource planning: 5 Ms (Men, Materials, Machines, Money, Methods)"
+     ],
+     "formula": "",
+     "exam": "Draw a typical project lifecycle diagram and list deliverables at each phase."
+    },
+    {
+     "code": "8.2",
+     "title": "Planning & Scheduling (Bar Chart, CPM & PERT)",
+     "summary": "Tools for sequencing activities, identifying critical paths, and tracking schedule performance.",
+     "points": [
+      "Gantt / bar charts and milestone tracking",
+      "Network diagramming (AOA/AON), EST, EFT, LST, LFT, total and free float",
+      "Critical Path Method (CPM) vs PERT (three time estimates)",
+      "Time-cost trade-off and crashing"
+     ],
+     "formula": "t_e = (t_o + 4·t_m + t_p) / 6; σ = (t_p − t_o) / 6",
+     "exam": "Find the critical path, project duration, and float for a 6-activity network."
+    },
+    {
+     "code": "8.3",
+     "title": "Contracts, Tendering & Procurement",
+     "summary": "Legal agreements and transparent bidding processes for public and private construction works.",
+     "points": [
+      "Contract types: item-rate, lump-sum, percentage-rate, turnkey, EPC",
+      "Public Procurement Act/Regulations overview in Nepal",
+      "Tender notices, bid security, performance bond, retention money",
+      "Variation orders, liquidated damages, and dispute resolution"
+     ],
+     "formula": "",
+     "exam": "Compare lump-sum and item-rate contracts and state when each is appropriate."
+    },
+    {
+     "code": "8.4",
+     "title": "Quality Control, Safety & Equipment Management",
+     "summary": "Ensuring compliance with specifications while protecting worker safety and optimizing machinery.",
+     "points": [
+      "Quality assurance (QA) vs quality control (QC); sampling and testing plans",
+      "Occupational health and safety (PPE, scaffolding, excavation safety, signage)",
+      "Site layout planning, material storage, and inventory (ABC / EOQ)",
+      "Equipment selection, depreciation, and owning/operating costs"
+     ],
+     "formula": "",
+     "exam": "List essential safety controls required for deep trench excavation in an urban site."
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-applied-mechanics-exam-paper",
+   "title": "Applied Mechanics",
+   "level": "Grade 11 — Exam Paper",
+   "description": "First terminal examination · 50 marks · 2 hours.",
+   "topics": [
+    {
+     "code": "EXAM-1",
+     "title": "First Terminal Exam Pattern — Applied Mechanics",
+     "summary": "Structure of the Grade 11 Applied Mechanics First Terminal Examination (50 marks, 2 hours).",
+     "points": [
+      "Full Marks: 50 | Duration: 2 hours",
+      "Covers coplanar forces, equilibrium, friction, centroid, and moments",
+      "Practice drawing clean free-body diagrams with units",
+      "Show full step-by-step substitution before stating the final answer"
+     ],
+     "formula": "",
+     "exam": "Download the question paper from Grade 11–12, Question papers, and attempt it under a 2-hour timer."
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-civil-engineering-curriculum-grade-9-12-",
+   "title": "Civil Engineering curriculum (Grade 9–12)",
+   "level": "Grade 11",
+   "description": "Curriculum Development Centre, 2078.",
+   "topics": [
+    {
+     "code": "CDC-2078",
+     "title": "CDC Secondary Civil Engineering Framework (2078 BS)",
+     "summary": "Curriculum Development Centre (Sanothimi, Bhaktapur) technical and vocational stream framework covering Grades 9–12.",
+     "points": [
+      "Core Grade 11 technical subjects: Engineering Surveying, Applied Mechanics, Geo-Technical Engineering, Estimating, Costing & Supervision",
+      "Core Grade 12 technical subjects: Mechanics of Structure, Fluid Mechanics, RCC Structure, Construction Management",
+      "Combination of theory examinations and practical/laboratory evaluations",
+      "Designed to build foundational mid-level civil technician competencies in Nepal"
+     ],
+     "formula": "",
+     "exam": "Review all four technical subjects for your current grade and mark completed topics in EducationHub."
+    }
+   ]
+  },
+  {
+   "slug": "pradesh-loksewa-overview",
+   "title": "Provincial Loksewa (Pradesh PSC) Guide",
+   "level": "Provincial Loksewa (Pradesh PSC)",
+   "description": "Constitution of Nepal Article 244 framework, all 7 Province Public Service Commission official portals, civil engineering levels (4, 5, 7), and federal vs. provincial exam comparison.",
+   "topics": [
+    {
+     "code": "PR-01",
+     "title": "Constitutional Basis (Article 244)",
+     "summary": "Under Part 23, Article 244 of the Constitution of Nepal 2072, each of the seven provinces has an independent Province Public Service Commission (Pradesh Loksewa Aayog).",
+     "points": [
+      "Conducts merit-based recruitment for provincial civil service, provincial police/other services, and local government services",
+      "Covers both technical (Civil Engineering) and non-technical posts across Levels 4, 5, 7, 8, and 9",
+      "Operates under federal framework standards plus province-specific Civil Service Acts and Regulations",
+      "Always verify the latest vacancy notice and approved syllabus on the respective province's official portal"
+     ],
+     "formula": "",
+     "exam": "Explain the jurisdiction difference between Federal PSC (Article 242–243) and Pradesh PSC (Article 244)."
+    },
+    {
+     "code": "PR-02",
+     "title": "Koshi, Madhesh & Bagmati PSC Portals",
+     "summary": "Official commission portals, capitals, and regional coverage for Eastern and Central provinces.",
+     "points": [
+      "Koshi Province (Biratnagar, 14 districts): https://psc.koshi.gov.np/",
+      "Madhesh Province (Janakpurdham, 8 districts): https://ppsc.madhesh.gov.np/",
+      "Bagmati Province (Hetauda, 13 districts): https://spsc.bagamati.gov.np/",
+      "Check each portal for syllabus PDFs, online application systems, admit cards, and written exam results"
+     ],
+     "formula": "",
+     "exam": "Identify which districts fall under Madhesh and Bagmati provinces for provincial GK preparation."
+    },
+    {
+     "code": "PR-03",
+     "title": "Gandaki, Lumbini, Karnali & Sudurpashchim PSC Portals",
+     "summary": "Official commission portals, capitals, and regional coverage for Western and Far-Western provinces.",
+     "points": [
+      "Gandaki Province (Pokhara, 11 districts): https://ppsc.gandaki.gov.np/",
+      "Lumbini Province (Butwal / Deukhuri, 12 districts): https://ppsc.lumbini.gov.np/",
+      "Karnali Province (Birendranagar, Surkhet, 10 districts): https://ppsc.karnali.gov.np/",
+      "Sudurpashchim Province (Dhangadhi, Kailali, 9 districts): https://psc.sudurpashchim.gov.np/"
+     ],
+     "formula": "",
+     "exam": "Bookmark your target province's official portal and review its most recent Civil Engineering syllabus."
+    },
+    {
+     "code": "PR-04",
+     "title": "Federal vs. Provincial Loksewa Exam Strategy",
+     "summary": "Key similarities and differences when preparing simultaneously for Federal PSC and Pradesh PSC Civil Engineering exams.",
+     "points": [
+      "Core technical civil engineering (Surveying, Materials, Soil, Hydraulics, RCC, Highways, Estimating) overlaps heavily",
+      "Provincial GK adds province-specific geography, rivers, protected areas, periodic plans, provincial budget, and local governance",
+      "Exam format varies by province and level (Assistant Level 4/5 often uses MCQ + practical/written; Officer Level 7 uses objective + descriptive)",
+      "Negative marking (typically 20% for wrong MCQs) is standard—verify the exact instructions on each admit card and syllabus"
+     ],
+     "formula": "",
+     "exam": "List three province-specific GK topics you must add on top of Federal PSC preparation."
+    }
+   ]
+  },
+  {
+   "slug": "pradesh-sub-engineer-level-5",
+   "title": "Sub-Engineer (Level 5) Civil Core",
+   "level": "Provincial Loksewa (Pradesh PSC)",
+   "description": "Core syllabus reading guide for Provincial and Local Government Assistant Level 5 (Sub-Engineer / Overseer) Civil Engineering examinations.",
+   "topics": [
+    {
+     "code": "L5-01",
+     "title": "General Knowledge, Provincial Affairs & Public Management",
+     "summary": "Common administrative, constitutional, and provincial-level awareness topics tested across Pradesh PSC Level 5 technical exams.",
+     "points": [
+      "Nepal's constitution: federalism, provincial/local powers (Schedules 6, 8, 9)",
+      "Target province's geography, districts, demographics, rivers, heritage, and periodic plan",
+      "Local Government Operation Act 2074 & provincial civil service code of conduct",
+      "Good governance, citizen charter, public accountability, and digital service delivery"
+     ],
+     "formula": "",
+     "exam": "Name the exclusive powers of local levels under Schedule 8 related to civil infrastructure."
+    },
+    {
+     "code": "L5-02",
+     "title": "Surveying & Levelling for Site Works",
+     "summary": "Field surveying fundamentals heavily tested in Sub-Engineer objective and subjective papers.",
+     "points": [
+      "Chain, compass, plane table, and levelling operations",
+      "HI method vs Rise-and-Fall method with arithmetic checks",
+      "Contouring, longitudinal/cross sections, and setting out building foundations",
+      "Total station and GPS basics for rural roads and water supply"
+     ],
+     "formula": "ΣBS − ΣFS = ΣRise − ΣFall = Last RL − First RL",
+     "exam": "Perform arithmetic checks on a level book and compute reduced levels."
+    },
+    {
+     "code": "L5-03",
+     "title": "Building Materials & Construction Practice",
+     "summary": "Properties, testing, and field workmanship of materials used in Nepal's buildings and infrastructure.",
+     "points": [
+      "Brick, stone, cement, lime, aggregates, sand, timber, reinforcement steel, and bitumen",
+      "Slump test, cube test, soundness, initial/final setting times of cement",
+      "Masonry bonds (English, Flemish), plastering, damp-proof course (DPC), roofing, and formwork",
+      "Earthquake-resistant masonry features (lintel, sill, gable, and roof bands)"
+     ],
+     "formula": "",
+     "exam": "State initial and final setting times of OPC cement and standard brick dimensions in Nepal."
+    },
+    {
+     "code": "L5-04",
+     "title": "Estimating, Costing, Valuation & Site Supervision",
+     "summary": "Everyday duties of municipal and provincial Sub-Engineers: quantity take-offs, billing, and site verification.",
+     "points": [
+      "Approximate and detailed estimating; centre-line and long/short wall methods",
+      "Measurement book (MB), running account (RA) bills, muster rolls, and BOQ",
+      "Rate analysis using government norms and district rates",
+      "Public procurement thresholds for direct purchase, sealed quotation, and bidding"
+     ],
+     "formula": "",
+     "exam": "Calculate cement bags, sand, and aggregate needed for 10 m³ of M15 (1:2:4) concrete."
+    },
+    {
+     "code": "L5-05",
+     "title": "Hydraulics, Water Supply, Sanitation & Irrigation",
+     "summary": "Core water infrastructure topics relevant to local governments and provincial ministries.",
+     "points": [
+      "Per capita water demand, pipe sizing, storage reservoir capacity, and rural gravity-flow schemes",
+      "Water quality parameters, chlorination, slow/rapid sand filtration, septic tanks & soak pits",
+      "Canal lining, duty–delta–base period relationship, and micro-irrigation",
+      "Drainage, culverts, and rainwater harvesting"
+     ],
+     "formula": "Δ = 8.64·B / D (m, B in days, D in ha/cumec)",
+     "exam": "Compute irrigation delta given duty D and crop base period B."
+    },
+    {
+     "code": "L5-06",
+     "title": "Rural & Hill Roads, Drainage & Maintenance",
+     "summary": "High-frequency transportation topics for provincial infrastructure development offices.",
+     "points": [
+      "Road classification (Nepal Road Standards), camber, gradient, super-elevation, sight distance",
+      "Subgrade, sub-base, base, and wearing courses (WBM, DBM, premix carpet)",
+      "Roadside drains, catch pits, breast/retaining walls, gabion walls, and bioengineering",
+      "Routine, recurrent, periodic, and emergency road maintenance"
+     ],
+     "formula": "e + f = V² / (127·R)",
+     "exam": "Compare flexible and rigid pavements and explain why gabion walls are common in Nepal's hills."
+    }
+   ]
+  },
+  {
+   "slug": "pradesh-engineer-level-7",
+   "title": "Provincial Civil Engineer (Level 7)",
+   "level": "Provincial Loksewa (Pradesh PSC)",
+   "description": "Officer Level 7 Civil Engineering preparation guide tailored for Provincial Infrastructure Ministries, Drinking Water/Irrigation Directorates, and Municipal Engineering posts.",
+   "topics": [
+    {
+     "code": "PL7-01",
+     "title": "Provincial Infrastructure Governance & Procurement",
+     "summary": "Legal, policy, and administrative competencies specific to provincial and local engineering officers.",
+     "points": [
+      "Public Procurement Act 2063 & Regulations and provincial procurement amendments",
+      "Environmental screening: Brief Environmental Study (BES), IEE, and EIA triggers",
+      "Provincial periodic development plans, Medium-Term Expenditure Framework (MTEF), and budgeting",
+      "Nepal Engineering Council Act 2055, professional ethics, and NBC compliance at municipalities"
+     ],
+     "formula": "",
+     "exam": "Distinguish between the approval authorities for BES, IEE, and EIA in Nepal."
+    },
+    {
+     "code": "PL7-02",
+     "title": "Building Bylaws, Seismic Safety & Design",
+     "summary": "Mandatory rules of thumb and seismic design principles applied during municipal building permit checks.",
+     "points": [
+      "NBC 105 (Seismic Design of Buildings) and NBC 205 (Mandatory Rules of Thumb)",
+      "Soil bearing capacity, footing selection, soft-storey prevention, and ductile detailing",
+      "Structural rehabilitation, retrofitting, and post-earthquake damage assessment",
+      "School, health-post, and public building accessibility and fire safety standards"
+     ],
+     "formula": "",
+     "exam": "List key NBC 205 mandatory rules for low-rise RCC frame buildings in Nepal."
+    },
+    {
+     "code": "PL7-03",
+     "title": "Integrated Technical Preparation (Mapped to Federal Level 7)",
+     "summary": "Most provincial Level 7 engineering syllabi closely mirror the Federal PSC General Civil technical subjects.",
+     "points": [
+      "Use EducationHub's 216 Level 7 lessons for complete technical depth",
+      "Focus strongly on Surveying, Construction Management, Geotech, RCC, Water Supply, Irrigation, and Highways",
+      "Practise with the 400 MCQs, using the timer and 20% negative marking",
+      "Cross-check every vacancy's exact mark distribution on the province PSC website"
+     ],
+     "formula": "",
+     "exam": "Compare the mark weights of Paper I and Paper II in your target province against Federal Level 7."
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "slug": "structural-engineering",
+   "title": "Structural Engineering basics",
+   "group": "Start here"
+  },
+  {
+   "slug": "grade-11-engineering-surveying",
+   "title": "Engineering Surveying",
+   "group": "Grade 11"
+  },
+  {
+   "slug": "grade-11-applied-mechanics",
+   "title": "Applied Mechanics",
+   "group": "Grade 11"
+  },
+  {
+   "slug": "grade-11-geo-technical-engineering",
+   "title": "Geotechnical Engineering",
+   "group": "Grade 11"
+  },
+  {
+   "slug": "grade-11-estimating-costing-supervision",
+   "title": "Estimating, Costing & Supervision",
+   "group": "Grade 11"
+  },
+  {
+   "slug": "grade-12-mechanics-of-structure",
+   "title": "Mechanics of Structure",
+   "group": "Grade 12"
+  },
+  {
+   "slug": "grade-12-fluid-mechanics",
+   "title": "Fluid Mechanics",
+   "group": "Grade 12"
+  },
+  {
+   "slug": "grade-12-rcc-structure",
+   "title": "RCC Structure",
+   "group": "Grade 12"
+  },
+  {
+   "slug": "grade-12-construction-management",
+   "title": "Construction Management",
+   "group": "Grade 12"
+  },
+  {
+   "slug": "federal-general-awareness-general-ability",
+   "title": "General Awareness & General Ability",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "federal-general-technical-subject",
+   "title": "General Technical Subject",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "federal-paper-two-technical",
+   "title": "Paper II · Descriptive Technical Subject",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-general-awareness-current-affairs",
+   "title": "General Awareness & Current Affairs",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-public-management-governance",
+   "title": "Public Management & Governance",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-engineering-mechanics",
+   "title": "Engineering Mechanics",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-strength-of-materials",
+   "title": "Strength of Materials",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-engineering-drawing",
+   "title": "Engineering Drawing",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-surveying",
+   "title": "Surveying",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-building-materials",
+   "title": "Building Materials",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-construction-technology",
+   "title": "Construction Technology",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-structural-analysis",
+   "title": "Structural Analysis",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-reinforced-concrete-design",
+   "title": "Reinforced Concrete Design",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-steel-structure-design",
+   "title": "Steel Structure Design",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-soil-mechanics",
+   "title": "Soil Mechanics",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-foundation-engineering",
+   "title": "Foundation Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-fluid-mechanics-hydraulics",
+   "title": "Fluid Mechanics & Hydraulics",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-engineering-hydrology",
+   "title": "Engineering Hydrology",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-irrigation-engineering",
+   "title": "Irrigation Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-water-supply-engineering",
+   "title": "Water Supply Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-wastewater-sanitation",
+   "title": "Wastewater & Sanitation",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-environmental-engineering",
+   "title": "Environmental Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-highway-engineering",
+   "title": "Highway Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-transportation-engineering",
+   "title": "Transportation Engineering",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-estimating-costing",
+   "title": "Estimating & Costing",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-contracts-procurement",
+   "title": "Contracts & Procurement",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "loksewa-resource-construction-project-management",
+   "title": "Construction Project Management",
+   "group": "7th Level Loksewa"
+  },
+  {
+   "slug": "pradesh-loksewa-overview",
+   "title": "Provincial Loksewa (Pradesh PSC) Guide",
+   "group": "Provincial Loksewa"
+  },
+  {
+   "slug": "pradesh-sub-engineer-level-5",
+   "title": "Sub-Engineer (Level 5) Civil Core",
+   "group": "Provincial Loksewa"
+  },
+  {
+   "slug": "pradesh-engineer-level-7",
+   "title": "Provincial Civil Engineer (Level 7)",
+   "group": "Provincial Loksewa"
+  }
+ ]
+}

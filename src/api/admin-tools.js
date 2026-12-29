@@ -1,11 +1,14 @@
 // Notices, extra quiz questions, explanations and marks downloads.
+import { json, sameOrigin } from "../lib/http.js";
+import { requireAdmin } from "../lib/session.js";
+
 function csv(name, rows) {
   const cell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   return new Response("\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n"), { headers: {
     "content-type": "text/csv; charset=utf-8", "content-disposition": "attachment; filename=" + name, "cache-control": "no-store" } });
 }
 
-export async function handleFeatures(request, env, url, { json, sameOrigin, requireAdmin }) {
+export async function handleAdminTools(request, env, url) {
   const path = url.pathname, method = request.method;
   if (path === "/api/notices" && method === "GET") {
     const r = await env.DB.prepare("SELECT id,message,created_at AS createdAt FROM notices ORDER BY id DESC LIMIT 20").all();

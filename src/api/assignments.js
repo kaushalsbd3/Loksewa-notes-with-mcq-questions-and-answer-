@@ -1,21 +1,17 @@
 // Class assignments. Records live in D1, PDF files in the FILES key-value store.
+import { json, sameOrigin } from "../lib/http.js";
+import { sha256 } from "../lib/crypto.js";
+import { requireAdmin } from "../lib/session.js";
+import { MAX_PDF_BYTES, readPdf, sendPdf } from "../lib/pdf.js";
+
 export const CLASS_SIZES = { "11": 10, "12": 5 };
-const MAX_BYTES = 10 * 1024 * 1024;
 
 const validRoll = (cls, roll) => Number.isInteger(roll) && roll >= 1 && roll <= (CLASS_SIZES[cls] || 0);
-
-async function readPdf(file) {
-  if (!file || typeof file === "string" || !file.size) return { error: "Choose a PDF file." };
-  if (file.size > MAX_BYTES) return { error: "The PDF must be 10 MB or smaller." };
-  const bytes = await file.arrayBuffer();
-  if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") return { error: "Only PDF files can be uploaded." };
-  return { bytes, name: String(file.name || "file.pdf").replace(/[^\p{L}\p{M}\p{N} ._-]/gu, "").slice(-100) || "file.pdf" };
-}
 
 const newPin = () => String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
 
 // Returns null when the PIN is right, otherwise an error response. Wrong tries are limited.
-async function checkPin(env, request, cls, roll, pin, { json, sha256 }) {
+async function checkPin(env, request, cls, roll, pin) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const keys = [[await sha256("pin|" + ip + "|" + cls + "|" + roll), 5], [await sha256("pin-ip|" + ip), 60], [await sha256("pin-roll|" + cls + "|" + roll), 30]];
   for (const [key, limit] of keys) {
@@ -28,19 +24,7 @@ async function checkPin(env, request, cls, roll, pin, { json, sha256 }) {
   return json({ error: "Wrong PIN. Ask your teacher for your PIN." }, 401);
 }
 
-async function sendPdf(env, key, name, json) {
-  const bytes = key ? await env.FILES.get(key, "arrayBuffer") : null;
-  if (!bytes) return json({ error: "File not found." }, 404);
-  return new Response(bytes, { headers: {
-    "content-type": "application/pdf",
-    "content-disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(name),
-    "cache-control": "no-store", "x-content-type-options": "nosniff"
-  }});
-}
-
-// helpers: json, sameOrigin, requireAdmin, sha256 come from worker.js
-export async function handleAssignments(request, env, url, helpers) {
-  const { json, sameOrigin, requireAdmin, sha256 } = helpers;
+export async function handleAssignments(request, env, url) {
   const path = url.pathname, method = request.method;
   if (method !== "GET" && !sameOrigin(request)) return json({ error: "Cross-origin request rejected." }, 403);
 
@@ -48,7 +32,7 @@ export async function handleAssignments(request, env, url, helpers) {
     const data = await request.json().catch(() => ({}));
     const cls = String(data.class), roll = Number(data.roll);
     if (!validRoll(cls, roll)) return json({ error: "Choose your class and roll number." }, 400);
-    const wrong = await checkPin(env, request, cls, roll, data.pin, helpers);
+    const wrong = await checkPin(env, request, cls, roll, data.pin);
     if (wrong) return wrong;
     const list = await env.DB.prepare("SELECT id,title,instructions,due_at AS dueAt,question_name AS questionName FROM assignments WHERE class=? ORDER BY due_at DESC").bind(cls).all();
     const mine = await env.DB.prepare("SELECT s.assignment_id AS assignmentId,s.file_name AS fileName,s.submitted_at AS submittedAt,s.marks,s.feedback FROM submissions s JOIN assignments a ON a.id=s.assignment_id WHERE a.class=? AND s.roll=? ORDER BY s.id").bind(cls, roll).all();
@@ -58,11 +42,11 @@ export async function handleAssignments(request, env, url, helpers) {
 
   if (path === "/api/assignments/question" && method === "GET") {
     const row = await env.DB.prepare("SELECT question_key,question_name FROM assignments WHERE id=?").bind(url.searchParams.get("id")).first();
-    return sendPdf(env, row?.question_key, row?.question_name, json);
+    return sendPdf(env, row?.question_key, row?.question_name);
   }
 
   if (path === "/api/assignments/submit" && method === "POST") {
-    if (Number(request.headers.get("content-length")) > MAX_BYTES + 100000) return json({ error: "The PDF must be 10 MB or smaller." }, 413);
+    if (Number(request.headers.get("content-length")) > MAX_PDF_BYTES + 100000) return json({ error: "The PDF must be 10 MB or smaller." }, 413);
     const limitKey = await sha256("upload|" + (request.headers.get("CF-Connecting-IP") || "unknown"));
     const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>datetime('now','-15 minutes')").bind(limitKey).first();
     // A whole class may share one school connection, so this is generous.
@@ -71,7 +55,7 @@ export async function handleAssignments(request, env, url, helpers) {
     const assignment = await env.DB.prepare("SELECT id,class,due_at FROM assignments WHERE id=?").bind(String(form.get("id"))).first();
     const roll = Number(form.get("roll"));
     if (!assignment || !validRoll(assignment.class, roll)) return json({ error: "Assignment or roll number not found." }, 400);
-    const wrong = await checkPin(env, request, assignment.class, roll, form.get("pin"), helpers);
+    const wrong = await checkPin(env, request, assignment.class, roll, form.get("pin"));
     if (wrong) return wrong;
     if (Date.now() > Date.parse(assignment.due_at)) return json({ error: "The due date has passed." }, 403);
     const pdf = await readPdf(form.get("file"));
@@ -139,7 +123,7 @@ export async function handleAssignments(request, env, url, helpers) {
     }
     if (path === "/api/admin/assignments/file" && method === "GET") {
       const row = await env.DB.prepare("SELECT s.file_key,s.file_name,s.roll,a.class FROM submissions s JOIN assignments a ON a.id=s.assignment_id WHERE s.id=?").bind(url.searchParams.get("id")).first();
-      return sendPdf(env, row?.file_key, row ? "class" + row.class + "-roll" + row.roll + "-" + row.file_name : "", json);
+      return sendPdf(env, row?.file_key, row ? "class" + row.class + "-roll" + row.roll + "-" + row.file_name : "");
     }
     if (path === "/api/admin/assignments/mark" && method === "POST") {
       const data = await request.json().catch(() => ({}));

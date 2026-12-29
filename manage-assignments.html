@@ -2,248 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2a66">
+  <title>Manage class work | EducationHub</title>
+  <meta name="description" content="Teacher tools for assignments, homework, notices and questions.">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#14264d">
-  <title>Manage Assignments | EducationHub Admin</title>
-  <style>
-    :root{color-scheme:light;--ink:#172b4d;--muted:#64748b;--blue:#2458c6;--blue-dark:#19469f;--line:#e2e8f0;--bg:#f5f7fb;--paper:#fff}
-    *{box-sizing:border-box}
-    body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-    main{width:min(860px,calc(100% - 32px));margin:24px auto 56px}
-    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-    .eyebrow{margin:0 0 4px;color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-    h1{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.04em}
-    h2{margin:0 0 12px;font-size:19px}
-    .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 4px 16px rgba(20,38,77,.035)}
-    summary{cursor:pointer;font-weight:800;color:var(--ink)}
-    select,input,textarea,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;max-width:100%;background:#fff;color:var(--ink)}
-    .full{display:block;width:100%;margin:8px 0}
-    button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border-radius:10px;background:var(--blue);color:#fff;border:0;font-weight:750;font-size:13px;cursor:pointer;text-decoration:none}
-    button:hover,.btn:hover{background:var(--blue-dark)}
-    button:disabled{opacity:.6;cursor:not-allowed}
-    .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .btn.ghost:hover{background:#edf3ff;color:var(--blue)}
-    .danger{background:#b91c1c}
-    .danger:hover{background:#991b1b}
-    a{color:var(--blue)}
-    .muted{color:var(--muted);font-size:13px}
-    .row{border-top:1px solid var(--line);padding:12px 0}
-    .status{padding:11px 14px;border-radius:10px;background:#edf3ff;color:#1e3a8a;font-size:13px;font-weight:650}
-    .status:empty{display:none}
-    .status.error{background:#fff0ef;color:#991b1b}
-    .dl-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-  </style>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script>
+    // Runs before the first paint so the chosen theme never flashes.
+    (root => {
+      let theme = null;
+      try { theme = localStorage.getItem("eh-theme"); } catch {}
+      root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.classList.add("js");
+    })(document.documentElement);
+  </script>
+  <link rel="modulepreload" href="/assets/js/lib/dom.js">
+  <link rel="modulepreload" href="/assets/js/lib/api.js">
+  <script type="module" src="/assets/js/pages/manage.js"></script>
 </head>
 <body>
-  <main>
-    <div class="topbar">
-      <div>
-        <p class="eyebrow">EducationHub · Administrator Tools</p>
-        <h1>Manage Assignments &amp; Portal</h1>
-      </div>
-      <div class="nav-actions">
-        <a class="btn ghost" href="/admin">← Admin Results</a>
-        <a class="btn ghost" href="/assignments">View Student Portal</a>
-      </div>
+  <header class="admin-bar"><div class="wrap"><a class="brand" href="/" aria-label="EducationHub home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M16 8.2C12.1 5.9 7.8 5.8 4.5 7.2v17c3.8-1.5 7.8-1.3 11.5 1.1 3.7-2.4 7.7-2.6 11.5-1.1v-17C24.2 5.8 19.9 5.9 16 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 8.5v16.6M8 11.2c2-.3 4-.1 5.8.8M24 11.2c-2-.3-4-.1-5.8.8M8 15c2-.3 4-.1 5.8.8M24 15c-2-.3-4-.1-5.8.8" stroke="#ffb31a" stroke-width="1.5" stroke-linecap="round"/></svg></span>EducationHub</a><a class="text-link" href="/admin">Student results</a></div></header>
+  <main class="wrap section" id="main" style="padding-top:34px">
+    <div class="section-head"><h1 style="font-size:clamp(1.9rem,4vw,2.7rem)">Manage class work</h1></div>
+    <p class="message" id="status" role="status">Loading administrator tools…</p>
+    <div class="list" id="tools" hidden style="margin-top:20px">
+      <details class="fold" open><summary>New assignment</summary><div class="fold-body"><form class="form-grid" id="new-assignment">
+        <div class="field"><label for="a-class">Class</label><select class="input" id="a-class" name="class"><option value="11">11</option><option value="12">12</option></select></div><div class="field"><label for="a-due">Due date and time</label><input class="input" id="a-due" name="due" type="datetime-local" required></div>
+        <div class="field full"><label for="a-title">Title</label><input class="input" id="a-title" name="title" maxlength="120" required></div><div class="field full"><label for="a-text">Instructions</label><textarea class="input" id="a-text" name="instructions" maxlength="3000"></textarea></div>
+        <div class="field full"><label for="a-file">Question file (PDF, optional)</label><input class="input" id="a-file" name="file" type="file" accept="application/pdf"></div>
+        <button class="button">Publish assignment</button></form></div></details>
+      <details class="fold"><summary>New homework</summary><div class="fold-body"><p class="muted">Homework is shown to the whole class and is not submitted online.</p><form class="form-grid" id="new-homework">
+        <div class="field"><label for="h-class">Class</label><select class="input" id="h-class" name="class"><option value="11">11</option><option value="12">12</option></select></div><div class="field"><label for="h-due">Due date and time</label><input class="input" id="h-due" name="due" type="datetime-local" required></div>
+        <div class="field"><label for="h-subject">Subject</label><input class="input" id="h-subject" name="subject" maxlength="80" list="subjects" required></div><div class="field"><label for="h-title">Title</label><input class="input" id="h-title" name="title" maxlength="120" required></div>
+        <div class="field full"><label for="h-text">Details</label><textarea class="input" id="h-text" name="details" maxlength="3000"></textarea></div><div class="field full"><label for="h-file">Worksheet (PDF, optional)</label><input class="input" id="h-file" name="file" type="file" accept="application/pdf"></div>
+        <button class="button">Publish homework</button><datalist id="subjects"></datalist></form></div></details>
+      <h2 style="margin-top:22px">Published assignments</h2><div class="list" id="assignment-list"></div>
+      <h2 style="margin-top:22px">Published homework</h2><div class="list" id="homework-list"></div>
+      <h2 style="margin-top:22px">Class tools</h2>
+      <details class="fold"><summary>Student PINs</summary><div class="fold-body"><p class="muted">Give each student only their own PIN.</p><div id="pins"></div></div></details>
+      <details class="fold"><summary>Notice board</summary><div class="fold-body"><form id="new-notice" class="form-grid"><div class="field full"><label for="notice">Notice for students</label><textarea class="input" id="notice" name="message" maxlength="1000" required></textarea></div><button class="button">Post notice</button></form><div id="notices"></div></div></details>
+      <details class="fold"><summary>Add a quiz question</summary><div class="fold-body"><form class="form-grid" id="new-question">
+        <div class="field"><label for="q-set">Set</label><select class="input" id="q-set" name="set"><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option></select></div><div class="field"><label for="q-answer">Correct answer</label><select class="input" id="q-answer" name="answer"><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></div>
+        <div class="field full"><label for="q-text">Question</label><textarea class="input" id="q-text" name="text" required></textarea></div><div class="field"><label for="q-a">Option A</label><input class="input" id="q-a" name="a" required></div><div class="field"><label for="q-b">Option B</label><input class="input" id="q-b" name="b" required></div><div class="field"><label for="q-c">Option C</label><input class="input" id="q-c" name="c" required></div><div class="field"><label for="q-d">Option D</label><input class="input" id="q-d" name="d" required></div>
+        <button class="button">Add question</button></form></div></details>
+      <details class="fold"><summary>Add an explanation</summary><div class="fold-body"><form class="form-grid" id="new-explanation">
+        <div class="field"><label for="e-set">Set</label><select class="input" id="e-set" name="set"><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option></select></div><div class="field"><label for="e-number">Question number</label><input class="input" id="e-number" name="number" type="number" min="1" required></div>
+        <div class="field full"><label for="e-text">Explanation (leave empty to remove)</label><textarea class="input" id="e-text" name="explanation" maxlength="2000"></textarea></div>
+        <button class="button">Save explanation</button></form></div></details>
+      <div class="card"><h3>Downloads</h3><div class="actions"><a class="button quiet small" href="/api/admin/all-marks.csv">All student marks (combined CSV)</a><a class="button quiet small" href="/api/admin/marks.csv">Assignment marks sheet</a><a class="button quiet small" href="/api/admin/quiz.csv">Quiz results sheet</a></div></div>
     </div>
-
-    <form id="new" class="card" hidden>
-      <h2>Publish new assignment</h2>
-      <label>Class <select name="class"><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
-      <input class="full" name="title" placeholder="Assignment title" maxlength="120" required>
-      <textarea class="full" name="instructions" placeholder="Instructions for students" rows="4"></textarea>
-      <label>Due date and time <input class="full" name="due" type="datetime-local" required></label>
-      <label>Question file (PDF, optional, max 10 MB) <input class="full" name="file" type="file" accept="application/pdf"></label>
-      <button>Publish assignment</button>
-    </form>
-
-    <p id="status" class="status" role="status" aria-live="polite">Loading administrator tools…</p>
-    <div id="list"></div>
-
-    <div id="tools" hidden>
-      <details class="card"><summary>Student PINs</summary><p class="muted">Give each student only their own PIN.</p><div id="pins"></div></details>
-      <details class="card"><summary>Notice board</summary><textarea class="full" id="notice" rows="3" maxlength="1000" placeholder="Write a notice for students"></textarea><button id="post" type="button">Post notice</button><div id="notices"></div></details>
-      <details class="card"><summary>Add a quiz question</summary><form id="question">
-        <label>Set <select name="set"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-        <textarea class="full" name="text" placeholder="Question" required></textarea>
-        <input class="full" name="a" placeholder="Option A" required>
-        <input class="full" name="b" placeholder="Option B" required>
-        <input class="full" name="c" placeholder="Option C" required>
-        <input class="full" name="d" placeholder="Option D" required>
-        <label>Correct answer <select name="answer"><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></label>
-        <button>Add question</button>
-      </form></details>
-      <details class="card"><summary>Add an explanation</summary><form id="explain">
-        <label>Set <select name="set"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-        <label>Question number <input name="number" type="number" min="1" required></label>
-        <textarea class="full" name="explanation" rows="3" placeholder="Explanation (leave empty to remove)"></textarea>
-        <button>Save explanation</button>
-      </form></details>
-      <div class="card">
-        <strong>Download reports (CSV)</strong>
-        <div class="dl-links">
-          <a class="btn ghost" href="/api/admin/all-marks.csv">All student marks</a>
-          <a class="btn ghost" href="/api/admin/marks.csv">Assignment marks</a>
-          <a class="btn ghost" href="/api/admin/quiz.csv">Quiz results</a>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      const $ = (id) => document.getElementById(id);
-      function setStatus(text, isError = false) {
-        const el = $("status");
-        el.textContent = text || "";
-        el.className = "status" + (isError ? " error" : "");
-      }
-      function add(parent, tag, text, cls) {
-        const e = document.createElement(tag);
-        if (text != null) e.textContent = text;
-        if (cls) e.className = cls;
-        parent.append(e);
-        return e;
-      }
-      async function load() {
-        try {
-          const r = await fetch("/api/admin/assignments", { cache: "no-store" });
-          const d = await r.json().catch(() => ({ error: "Unreadable server response." }));
-          if (!r.ok) {
-            setStatus((d.error || "Administrator sign-in required.") + " Please sign in with Google on /admin first.", true);
-            return;
-          }
-          setStatus("");
-          $("new").hidden = false;
-          $("tools").hidden = false;
-          $("pins").replaceChildren();
-          for (const p of d.pins) {
-            const row = add($("pins"), "div", null, "row");
-            add(row, "span", "Grade " + p.class + " · Roll " + p.roll + " · PIN " + p.pin + " ");
-            const b = add(row, "button", "New PIN");
-            b.type = "button";
-            b.onclick = async () => { if (confirm("Replace this PIN?")) { if (await send("/api/admin/assignments/pin", { class: p.class, roll: p.roll })) load(); } };
-          }
-          notices();
-          $("list").replaceChildren();
-          for (const a of d.assignments) {
-            const c = add($("list"), "details", null, "card");
-            const latest = new Map(d.submissions.filter((s) => s.assignmentId === a.id).map((s) => [s.roll, s]));
-            add(c, "summary", "Grade " + a.class + " · " + a.title + " (" + latest.size + "/" + d.classSizes[a.class] + " submitted)");
-            add(c, "p", "Due " + new Date(a.dueAt).toLocaleString(), "muted");
-            const box = add(c, "details");
-            add(box, "summary", "Edit or delete");
-            const title = add(box, "input", null, "full"); title.value = a.title; title.maxLength = 120;
-            const text = add(box, "textarea", null, "full"); text.value = a.instructions || "";
-            const due = add(box, "input", null, "full"); due.type = "datetime-local";
-            const t = new Date(a.dueAt);
-            due.value = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-            add(box, "button", "Save changes").onclick = async () => {
-              if (!due.value) { alert("Choose a due date."); return; }
-              if (await send("/api/admin/assignments/edit", { id: a.id, title: title.value, instructions: text.value, dueAt: new Date(due.value).toISOString() })) load();
-            };
-            add(box, "span", " ");
-            const del = add(box, "button", "Delete assignment", "danger");
-            del.onclick = async () => {
-              if (confirm("Delete this assignment and all its uploads and marks? This cannot be undone.") && await send("/api/admin/assignments/delete", { id: a.id })) load();
-            };
-            for (let roll = 1; roll <= d.classSizes[a.class]; roll++) {
-              const row = add(c, "div", null, "row"), s = latest.get(roll);
-              add(row, "strong", "Roll " + roll + (s ? "" : " · not submitted"));
-              if (!s) continue;
-              add(row, "div", new Date(s.submittedAt).toLocaleString(), "muted");
-              const link = add(row, "a", "Download PDF (" + s.fileName + ")");
-              link.href = "/api/admin/assignments/file?id=" + encodeURIComponent(s.id);
-              const marks = add(row, "input", null, "full"); marks.placeholder = "Marks"; marks.value = s.marks || ""; marks.maxLength = 20;
-              const note = add(row, "textarea", null, "full"); note.placeholder = "Feedback"; note.value = s.feedback || "";
-              for (const old of d.submissions.filter((x) => x.assignmentId === a.id && x.roll === roll && x.id !== s.id)) {
-                const l = add(row, "a", "Earlier upload: " + new Date(old.submittedAt).toLocaleString(), "full");
-                l.href = "/api/admin/assignments/file?id=" + encodeURIComponent(old.id);
-              }
-              const b = add(row, "button", "Save marks");
-              b.onclick = async () => {
-                b.disabled = true;
-                try {
-                  const res = await fetch("/api/admin/assignments/mark", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: s.id, marks: marks.value, feedback: note.value }) });
-                  const out = await res.json().catch(() => ({}));
-                  if (!res.ok) throw new Error(out.error || "Could not save");
-                  b.textContent = "Saved ✓";
-                } catch (error) {
-                  b.textContent = "Retry save";
-                  setStatus(error.message || "Could not save marks.", true);
-                } finally {
-                  b.disabled = false;
-                }
-              };
-            }
-          }
-        } catch (error) {
-          setStatus("Could not load administrator tools. Check your connection and sign in again.", true);
-        }
-      }
-      async function send(path, body) {
-        try {
-          const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-          const d = await r.json().catch(() => ({ error: "The server returned an unreadable response." }));
-          if (!r.ok) { alert(d.error || "Request failed."); return null; }
-          return d;
-        } catch (error) {
-          alert("Could not reach EducationHub. Check your connection and try again.");
-          return null;
-        }
-      }
-      async function notices() {
-        try {
-          const r = await fetch("/api/notices", { cache: "no-store" });
-          const d = await r.json();
-          if (!r.ok) throw new Error("Notice list unavailable.");
-          $("notices").replaceChildren();
-          for (const n of d.notices || []) {
-            const row = add($("notices"), "div", null, "row");
-            add(row, "p", n.message);
-            const del = add(row, "button", "Delete", "danger");
-            del.type = "button";
-            del.onclick = async () => { if (confirm("Delete this notice?") && await send("/api/admin/notices/delete", { id: n.id })) notices(); };
-          }
-        } catch (error) {
-          add($("notices"), "p", "Could not load notices. Refresh the page to try again.", "muted");
-        }
-      }
-      $("post").onclick = async () => { if (await send("/api/admin/notices", { message: $("notice").value })) { $("notice").value = ""; notices(); } };
-      $("question").onsubmit = async (e) => {
-        e.preventDefault();
-        const f = new FormData(e.target);
-        const d = await send("/api/admin/questions", { set: f.get("set"), text: f.get("text"), options: ["a", "b", "c", "d"].map((k) => f.get(k)), answer: f.get("answer") });
-        if (d) { alert("Added as Set " + f.get("set") + " question " + d.number + "."); e.target.reset(); }
-      };
-      $("explain").onsubmit = async (e) => {
-        e.preventDefault();
-        const f = new FormData(e.target);
-        const d = await send("/api/admin/explanations", { set: f.get("set"), number: f.get("number"), explanation: f.get("explanation") });
-        if (d) { alert("Saved for: " + d.question); e.target.reset(); }
-      };
-      $("new").onsubmit = async (e) => {
-        e.preventDefault();
-        const form = e.target, b = form.querySelector("button");
-        b.disabled = true;
-        try {
-          const f = new FormData(form), due = new Date(f.get("due"));
-          if (Number.isNaN(due.getTime())) throw new Error("Choose a valid due date and time.");
-          f.append("dueAt", due.toISOString());
-          const r = await fetch("/api/admin/assignments", { method: "POST", body: f });
-          const d = await r.json().catch(() => ({ error: "The server returned an unreadable response." }));
-          if (!r.ok) throw new Error(d.error || "Could not publish the assignment.");
-          setStatus("Assignment published.");
-          form.reset();
-          await load();
-        } catch (error) {
-          setStatus(error.message || "Could not publish the assignment. Check your connection.", true);
-        } finally {
-          b.disabled = false;
-        }
-      };
-      load();
-    </script>
   </main>
 </body>
 </html>

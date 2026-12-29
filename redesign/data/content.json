@@ -38,7 +38,7 @@
         {
           "code": "1.2",
           "title": "Theodolite & Traversing",
-          "notes": "Precision angular measurement instrument for horizontal and vertical angles, used to establish closed and open control traverses.\n\nKey study points:\n• Temporary adjustments: centering, levelling, focusing\n• Horizontal angle measurement by repetition and reiteration\n• Latitude (L cos θ) and departure (L sin θ) computations\n• Closing error adjustment by Bowditch and Transit rules\n\nFormula / technical reminder: Latitude = L·cos(θ); Departure = L·sin(θ); e = √(ΣL² + ΣD²)\n\nSelf-check: Compute the closing error and correct a closed traverse using Bowditch's rule.",
+          "notes": "Precision angular measurement instrument for horizontal and vertical angles, used to establish closed and open control traverses.\n\nKey study points:\n• Temporary adjustments: centering, levelling, focusing\n• Horizontal angle measurement by repetition and reiteration\n• Latitude (L cos θ) and departure (L sin θ) computations\n• Closing error adjustment by Bowditch and Transit rules\n\nFormula / technical reminder: Latitude = L·cos(θ); Departure = L·sin(θ); e = √((ΣL)² + (ΣD)²)\n\nSelf-check: Compute the closing error and correct a closed traverse using Bowditch's rule.",
           "summary": "Precision angular measurement instrument for horizontal and vertical angles, used to establish closed and open control traverses.",
           "points": [
             "Temporary adjustments: centering, levelling, focusing",
@@ -46,7 +46,7 @@
             "Latitude (L cos θ) and departure (L sin θ) computations",
             "Closing error adjustment by Bowditch and Transit rules"
           ],
-          "formula": "Latitude = L·cos(θ); Departure = L·sin(θ); e = √(ΣL² + ΣD²)",
+          "formula": "Latitude = L·cos(θ); Departure = L·sin(θ); e = √((ΣL)² + (ΣD)²)",
           "exam": "Compute the closing error and correct a closed traverse using Bowditch's rule."
         },
         {
@@ -204,7 +204,7 @@
     },
     {
       "slug": "grade-11-geo-technical-engineering",
-      "name": "Geo-Technical Engineering",
+      "name": "Geotechnical Engineering",
       "description": "Soil properties, permeability, shear strength and foundations.",
       "topics": [
         {
@@ -684,7 +684,7 @@
         {
           "code": "EXAM-1",
           "title": "First Terminal Exam Pattern — Applied Mechanics",
-          "notes": "Structure of the Grade 11 Applied Mechanics First Terminal Examination (50 marks, 2 hours).\n\nKey study points:\n• Full Marks: 50 | Duration: 2 hours\n• Covers coplanar forces, equilibrium, friction, centroid, and moments\n• Practice drawing clean free-body diagrams with units\n• Show full step-by-step substitution before stating the final answer\n\nSelf-check: Download the PDF question paper from the Grade 11–12 library and attempt it under a 2-hour timer.",
+          "notes": "Structure of the Grade 11 Applied Mechanics First Terminal Examination (50 marks, 2 hours).\n\nKey study points:\n• Full Marks: 50 | Duration: 2 hours\n• Covers coplanar forces, equilibrium, friction, centroid, and moments\n• Practice drawing clean free-body diagrams with units\n• Show full step-by-step substitution before stating the final answer\n\nSelf-check: Download the question paper from Grade 11–12, Question papers, and attempt it under a 2-hour timer.",
           "summary": "Structure of the Grade 11 Applied Mechanics First Terminal Examination (50 marks, 2 hours).",
           "points": [
             "Full Marks: 50 | Duration: 2 hours",
@@ -693,7 +693,7 @@
             "Show full step-by-step substitution before stating the final answer"
           ],
           "formula": "",
-          "exam": "Download the PDF question paper from the Grade 11–12 library and attempt it under a 2-hour timer."
+          "exam": "Download the question paper from Grade 11–12, Question papers, and attempt it under a 2-hour timer."
         }
       ],
       "level": "Grade 11 — Exam Paper",
@@ -9553,12 +9553,12 @@
         {
           "code": "PL7-03",
           "title": "Integrated Technical Preparation (Mapped to Federal Level 7)",
-          "notes": "Most provincial Level 7 engineering syllabi closely mirror the Federal PSC General Civil technical subjects.\n\nKey study points:\n• Use EducationHub's 216 clickable lessons in Level 7 Topic Studio for complete technical depth\n• Focus strongly on Surveying, Construction Management, Geotech, RCC, Water Supply, Irrigation, and Highways\n• Practice 400 verified MCQs under 90-minute timer with −20% negative marking\n• Cross-check every vacancy's exact mark distribution on the province PSC website\n\nSelf-check: Compare the mark weights of Paper I and Paper II in your target province against Federal Level 7.",
+          "notes": "Most provincial Level 7 engineering syllabi closely mirror the Federal PSC General Civil technical subjects.\n\nKey study points:\n• Use EducationHub's 216 Level 7 lessons for complete technical depth\n• Focus strongly on Surveying, Construction Management, Geotech, RCC, Water Supply, Irrigation, and Highways\n• Practise with the 400 MCQs, using the timer and 20% negative marking\n• Cross-check every vacancy's exact mark distribution on the province PSC website\n\nSelf-check: Compare the mark weights of Paper I and Paper II in your target province against Federal Level 7.",
           "summary": "Most provincial Level 7 engineering syllabi closely mirror the Federal PSC General Civil technical subjects.",
           "points": [
-            "Use EducationHub's 216 clickable lessons in Level 7 Topic Studio for complete technical depth",
+            "Use EducationHub's 216 Level 7 lessons for complete technical depth",
             "Focus strongly on Surveying, Construction Management, Geotech, RCC, Water Supply, Irrigation, and Highways",
-            "Practice 400 verified MCQs under 90-minute timer with −20% negative marking",
+            "Practise with the 400 MCQs, using the timer and 20% negative marking",
             "Cross-check every vacancy's exact mark distribution on the province PSC website"
           ],
           "formula": "",

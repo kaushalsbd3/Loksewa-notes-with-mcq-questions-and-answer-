@@ -1,0 +1,62 @@
+/* Design tokens: fonts, colour, spacing and motion. Both themes are defined here.
+   Overpass sits high in its line box and its middle dot has no spacing, so the
+   metrics are adjusted and the dot is left to the system font. */
+@font-face { font-family: "Overpass"; src: url("../fonts/overpass.woff2") format("woff2"); font-weight: 100 900; font-display: swap; ascent-override: 93%; descent-override: 33%; unicode-range: U+0000-00B6, U+00B8-FFFF; }
+@font-face { font-family: "Overpass Mono"; src: url("../fonts/overpass-mono.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --font: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Overpass Mono", ui-monospace, Consolas, monospace;
+
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --sunken: #eaf0f8;
+  --ink: #0e1e3a;
+  --muted: #4d5f7c;
+  --line: #d6e0ed;
+  --brand: #1d4fd7;
+  --brand-strong: #173fae;
+  --brand-soft: #e4ecfd;
+  --on-brand: #ffffff;
+  --accent: #ffb31a;
+  --accent-ink: #2b1c00;
+  --ok: #11694a;
+  --ok-soft: #e1f4ea;
+  --warn: #7c4a00;
+  --warn-soft: #fff1d1;
+  --bad: #a42d22;
+  --bad-soft: #fdeae7;
+  --blueprint: #0c2a66;
+  --blueprint-deep: #081d49;
+
+  --radius: 16px;
+  --radius-s: 10px;
+  --shadow: 0 1px 2px rgb(14 30 58 / 5%), 0 10px 30px rgb(14 30 58 / 6%);
+  --shadow-lift: 0 2px 4px rgb(14 30 58 / 6%), 0 18px 44px rgb(14 30 58 / 13%);
+  --ease: cubic-bezier(.2, .75, .2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #091325;
+  --surface: #101f3a;
+  --sunken: #0c1930;
+  --ink: #e7eefb;
+  --muted: #a3b5d2;
+  --line: #233859;
+  --brand: #8db0ff;
+  --brand-strong: #b0c8ff;
+  --brand-soft: #182e58;
+  --on-brand: #08183a;
+  --ok: #7fdcb2;
+  --ok-soft: #10362c;
+  --warn: #ffd07a;
+  --warn-soft: #3a2c0e;
+  --bad: #ffaaa0;
+  --bad-soft: #43201f;
+  --blueprint: #0b2150;
+  --blueprint-deep: #071533;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-lift: 0 18px 44px rgb(0 0 0 / 45%);
+}

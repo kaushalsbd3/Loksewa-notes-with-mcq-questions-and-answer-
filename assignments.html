@@ -2,328 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#14264d">
-  <meta name="description" content="View classroom notices and submit Grade 11 and Grade 12 Civil Engineering PDF assignments on EducationHub.">
-  <title>Assignments Portal | EducationHub</title>
-  <style>
-    :root{color-scheme:light;--ink:#172b4d;--muted:#61718b;--blue:#2458c6;--blue-dark:#19469f;--navy:#14264d;--mint:#e7f6ef;--mint-ink:#166534;--warn:#fff3ed;--warn-ink:#9a3412;--line:#e2e8f0;--paper:#fff;--bg:#f5f7fb;--shadow:0 12px 34px rgba(20,38,77,.07)}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    a{color:var(--blue);text-underline-offset:3px}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-    .wrap{width:min(920px,calc(100% - 32px));margin-inline:auto}
-    .toprow{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
-    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;letter-spacing:-.03em}
-    .brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:linear-gradient(145deg,#2458c6,#14264d);color:#fff;font-size:13px;font-weight:900}
-    .nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700}
-    .nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px}
-    .nav a:hover,.nav a[aria-current="page"]{color:var(--blue);background:#edf3ff}
-    .hero{padding:36px 0 28px;background:radial-gradient(circle at 86% 12%,rgba(89,121,225,.28),transparent 30%),linear-gradient(120deg,#14264d,#2446a6);color:#fff}
-    .eyebrow{margin:0 0 6px;color:#a9f0d1;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-    .hero h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,40px);line-height:1.12;letter-spacing:-.04em}
-    .hero p{margin:0;color:#dce6ff;max-width:660px;font-size:15px}
-    .hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-    .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700}
-    main{padding:24px 0 56px}
-    .google-chip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:12px 16px;border:1px solid #d5e1fb;border-radius:13px;background:#edf3ff;color:#1e3a8a;font-size:13px}
-    .google-chip a{font-weight:800;white-space:nowrap}
-    .section-label{margin:20px 0 10px;font-size:12px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-    .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 16px rgba(20,38,77,.035)}
-    .notice-card{border-left:4px solid var(--blue);background:#f9fbff}
-    .notice-card strong{display:inline-block;margin-bottom:4px;color:var(--blue);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-    .lookup-grid{display:grid;grid-template-columns:130px 130px 1fr auto;gap:12px;align-items:end}
-    .field{display:grid;gap:5px}
-    .field label{font-size:12px;font-weight:800;color:#33466e}
-    select,input[type="password"],input[type="text"]{font:inherit;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);width:100%}
-    select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
-    .pin-wrap{display:flex;gap:6px}
-    .pin-toggle{min-height:44px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:var(--muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:750;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
-    .btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
-    .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-    .btn.secondary{background:#edf3ff;color:var(--blue);border:1px solid #cddcfa}
-    .btn.secondary:hover{background:#dfeafd}
-    .status-msg{margin:12px 0;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:650;background:#edf3ff;color:#1e3a8a}
-    .status-msg.error{background:#fff0ef;color:#991b1b;border:1px solid #f6c7c3}
-    .status-msg.success{background:var(--mint);color:var(--mint-ink);border:1px solid #b8e4c9}
-    .status-msg:empty{display:none}
-    .assignment-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-    .assignment-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
-    .badges{display:flex;gap:7px;flex-wrap:wrap}
-    .badge{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-    .badge.open{background:#edf3ff;color:var(--blue)}
-    .badge.closed{background:#f1f5f9;color:#475569}
-    .badge.submitted{background:var(--mint);color:var(--mint-ink)}
-    .badge.graded{background:#fef3c7;color:#92400e}
-    .muted{color:var(--muted);font-size:13px;margin:4px 0 0}
-    .pre{white-space:pre-wrap;margin:12px 0;color:#334155}
-    .marks-box{margin:12px 0;padding:12px 14px;border-radius:11px;background:#f8fafc;border:1px solid var(--line)}
-    .upload-box{margin-top:14px;padding:14px;border:1.5px dashed #b9c9e8;border-radius:12px;background:#f8faff;display:grid;gap:10px}
-    .upload-box input[type="file"]{width:100%;font:inherit;font-size:13px}
-    .upload-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .file-meta{color:var(--muted);font-size:12px}
-    .footer{padding:20px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
-    @media(max-width:680px){.lookup-grid{grid-template-columns:1fr 1fr}.lookup-grid .pin-field,.lookup-grid .submit-field{grid-column:1 / -1}.lookup-grid .btn{width:100%}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2a66">
+  <title>Assignments | EducationHub</title>
+  <meta name="description" content="Submit Grade 11 and 12 assignments as PDFs, read your marks and feedback, and see homework for your class.">
+  <link rel="canonical" href="https://kaushalsubedi.com.np/assignments">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script>
+    // Runs before the first paint so the chosen theme never flashes.
+    (root => {
+      let theme = null;
+      try { theme = localStorage.getItem("eh-theme"); } catch {}
+      root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.classList.add("js");
+    })(document.documentElement);
+  </script>
+  <link rel="modulepreload" href="/assets/js/site.js">
+  <link rel="modulepreload" href="/assets/js/session.js">
+  <link rel="modulepreload" href="/assets/js/lib/dom.js">
+  <link rel="modulepreload" href="/assets/js/lib/api.js">
+  <script type="module" src="/assets/js/pages/assignments.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap toprow">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EH</span><span>EducationHub</span></a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="/">Home</a>
-        <a href="/redesign/">Subjects</a>
-        <a href="/level7-civil.html">Topic Studio</a>
-        <a href="/#practice">MCQs</a>
-        <a href="/assignments" aria-current="page">Assignments</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="/#home" aria-label="EducationHub home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M16 8.2C12.1 5.9 7.8 5.8 4.5 7.2v17c3.8-1.5 7.8-1.3 11.5 1.1 3.7-2.4 7.7-2.6 11.5-1.1v-17C24.2 5.8 19.9 5.9 16 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 8.5v16.6M8 11.2c2-.3 4-.1 5.8.8M24 11.2c-2-.3-4-.1-5.8.8M8 15c2-.3 4-.1 5.8.8M24 15c-2-.3-4-.1-5.8.8" stroke="#ffb31a" stroke-width="1.5" stroke-linecap="round"/></svg></span>EducationHub</a>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/#home">Home</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link" href="/#notes">Study Notes</a>
+        <a class="nav-link" href="/#loksewa">7th Level Loksewa</a>
+        <a class="nav-link" href="/#grade-11-12">Grade 11–12</a>
+        <a class="nav-link" href="/assignments">Assignments</a>
+        <a class="nav-link" href="/#practice">Practice MCQs</a>
       </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Classroom Portal · Grade 11 &amp; 12 Civil Engineering</p>
-      <h1>Student Assignments</h1>
-      <p>Check class notices, download assignment question sheets, upload your PDF submissions before the deadline, and review teacher marks and feedback.</p>
-      <div class="hero-badges">
-        <span class="pill">PDF only · Max 10 MB</span>
-        <span class="pill">Private roll-based submission</span>
-        <span class="pill">Instant submission receipt</span>
+      <div class="nav-tools">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch between light and dark theme"><svg class="icon sun" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon moon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></button>
+        <a class="account-link" id="account-link" href="/#account">Sign in</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
       </div>
     </div>
-  </section>
-
-  <main class="wrap">
-    <div class="google-chip" id="google-status-bar" hidden>
-      <span id="google-status-text"></span>
-      <a href="/#practice">Go to MCQ Practice →</a>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap page-head"><div class="section-head"><h1>Assignments</h1><p>Submit your work, read your marks and feedback, and see the homework for your class.</p></div></div>
+    <div class="wrap section" style="padding-top:0">
+      <div class="list" id="notices" style="margin-bottom:24px"></div>
+      <div class="tabs" id="class-tabs" role="tablist" aria-label="Class work"><button class="tab" type="button" role="tab" id="tab-assignments" aria-controls="panel-assignments" aria-selected="true">My assignments</button><button class="tab" type="button" role="tab" id="tab-homework" aria-controls="panel-homework" aria-selected="false" tabindex="-1">Homework</button></div>
+      <section class="tab-panel" id="panel-assignments" role="tabpanel" aria-labelledby="tab-assignments">
+        <p class="muted" style="margin-bottom:18px">Enter your class, roll number and PIN to open your work.</p>
+        <form class="pin-form" id="pin-form">
+          <div class="field"><label for="class">Class</label><select class="input" id="class"><option value="11">11</option><option value="12">12</option></select></div>
+          <div class="field"><label for="roll">Roll number</label><select class="input" id="roll"></select></div>
+          <div class="field"><label for="pin">6-digit PIN</label><div class="pin-entry"><input class="input" id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required><button class="pin-toggle" id="pin-toggle" type="button" aria-pressed="false" aria-label="Show PIN">Show</button></div></div>
+          <button class="button" type="submit">Show my work</button>
+        </form>
+        <p class="small muted" style="margin:10px 2px 20px">Forgotten your PIN? Ask your teacher.</p>
+        <p class="message" id="status" role="status"></p>
+        <div class="list" id="assignment-list" style="margin-top:18px"></div>
+      </section>
+      <section class="tab-panel" id="panel-homework" role="tabpanel" aria-labelledby="tab-homework" hidden>
+        <p class="muted" style="margin-bottom:18px">Homework is listed for the whole class, so no PIN is needed.</p>
+        <div class="tabs" role="group" aria-label="Choose a class" style="width:fit-content"><button class="tab" type="button" data-class="11" aria-pressed="true">Class 11</button><button class="tab" type="button" data-class="12" aria-pressed="false">Class 12</button></div>
+        <div class="list" id="homework-list" aria-live="polite"></div>
+      </section>
     </div>
-
-    <div id="notices-section" hidden>
-      <p class="section-label">Class Notices</p>
-      <div id="notices"></div>
-    </div>
-
-    <p class="section-label">Open Your Assignments</p>
-    <div class="card">
-      <form id="lookup-form" class="lookup-grid">
-        <div class="field">
-          <label for="cls">Class</label>
-          <select id="cls"><option value="11">Grade 11</option><option value="12">Grade 12</option></select>
-        </div>
-        <div class="field">
-          <label for="roll">Roll number</label>
-          <select id="roll"></select>
-        </div>
-        <div class="field pin-field">
-          <label for="pin">Student PIN (from teacher)</label>
-          <div class="pin-wrap">
-            <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" autocomplete="off">
-            <button type="button" class="pin-toggle" id="toggle-pin" aria-label="Show or hide PIN">Show</button>
-          </div>
-        </div>
-        <div class="submit-field">
-          <button type="submit" class="btn" id="show">View assignments</button>
-        </div>
-      </form>
-      <p class="muted" style="margin-top:10px">For MCQ practice tests, sign in with your Google account on the <a href="/#practice">Practice MCQs</a> page.</p>
-    </div>
-
-    <p id="status" class="status-msg" role="status" aria-live="polite"></p>
-    <div id="list"></div>
   </main>
-
-  <footer class="footer">EducationHub · Knowledge Makes the Difference.</footer>
-
-  <script>
-    const sizes = { "11": 10, "12": 5 };
-    const MAX_BYTES = 10 * 1024 * 1024;
-    const $ = (id) => document.getElementById(id);
-
-    function setStatus(msg, type = "") {
-      const el = $("status");
-      el.textContent = msg || "";
-      el.className = "status-msg" + (type ? " " + type : "");
-    }
-
-    function rolls() {
-      $("roll").replaceChildren(...Array.from({ length: sizes[$("cls").value] }, (_, i) => new Option("Roll " + (i + 1), i + 1)));
-      $("list").replaceChildren();
-    }
-
-    const clear = () => {
-      $("list").replaceChildren();
-      $("pin").value = "";
-      setStatus("");
-    };
-
-    $("cls").onchange = () => { rolls(); clear(); };
-    $("roll").onchange = clear;
-    $("toggle-pin").onclick = () => {
-      const p = $("pin");
-      const show = p.type === "password";
-      p.type = show ? "text" : "password";
-      $("toggle-pin").textContent = show ? "Hide" : "Show";
-    };
-    rolls();
-
-    function add(parent, tag, text, cls) {
-      const e = document.createElement(tag);
-      if (text != null) e.textContent = text;
-      if (cls) e.className = cls;
-      parent.append(e);
-      return e;
-    }
-
-    const when = (v) => new Date(v).toLocaleString();
-    const formatSize = (bytes) => bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + " KB" : (bytes / (1024 * 1024)).toFixed(2) + " MB";
-
-    async function load() {
-      const cls = $("cls").value;
-      const roll = $("roll").value;
-      const pin = $("pin").value.trim();
-      if (!pin) {
-        setStatus("Enter your 6-digit student PIN to view your assignments.", "error");
-        $("pin").focus();
-        return;
-      }
-      const btn = $("show");
-      btn.disabled = true;
-      setStatus("Loading assignments for Grade " + cls + ", Roll " + roll + "…");
-      try {
-        const r = await fetch("/api/assignments/mine", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ class: cls, roll, pin })
-        });
-        const d = await r.json().catch(() => ({ error: "Unexpected response from server." }));
-        $("list").replaceChildren();
-        if (!r.ok) {
-          setStatus(d.error || "Could not load assignments.", "error");
-          return;
-        }
-        if (!d.assignments.length) {
-          const empty = add($("list"), "div", null, "card");
-          add(empty, "p", "No assignments have been published for Grade " + cls + " yet.", "muted");
-          setStatus("Grade " + cls + ", Roll " + roll + " verified.", "success");
-          return;
-        }
-        for (const a of d.assignments) {
-          const c = add($("list"), "article", null, "card");
-          const head = add(c, "div", null, "assignment-head");
-          const titleBox = add(head, "div");
-          add(titleBox, "h2", a.title);
-          add(titleBox, "p", (a.closed ? "Closed · was due " : "Due ") + when(a.dueAt), "muted");
-
-          const badges = add(head, "div", null, "badges");
-          const s = a.submission;
-          add(badges, "span", a.closed ? "Closed" : "Open", "badge " + (a.closed ? "closed" : "open"));
-          if (s) add(badges, "span", "Submitted", "badge submitted");
-          if (s && (s.marks || s.feedback)) add(badges, "span", "Graded", "badge graded");
-
-          if (a.instructions) add(c, "p", a.instructions, "pre");
-          if (a.questionName) {
-            const l = add(c, "a", "Download question PDF (" + a.questionName + ")", "btn secondary");
-            l.href = "/api/assignments/question?id=" + encodeURIComponent(a.id);
-            l.style.marginTop = "6px";
-          }
-
-          const subInfo = add(c, "div", null, "marks-box");
-          add(subInfo, "strong", s ? "Latest submission" : "Submission status");
-          add(subInfo, "p", s ? s.fileName + " · uploaded " + when(s.submittedAt) : "Not submitted yet.", "muted");
-          if (s && (s.marks || s.feedback)) {
-            add(subInfo, "p", "Marks: " + (s.marks || "Pending") + (s.feedback ? "\nFeedback: " + s.feedback : ""), "pre");
-          }
-
-          if (a.closed) continue;
-
-          const box = add(c, "div", null, "upload-box");
-          const input = add(box, "input");
-          input.type = "file";
-          input.accept = "application/pdf,.pdf";
-          input.setAttribute("aria-label", "Choose PDF for " + a.title);
-
-          const actions = add(box, "div", null, "upload-actions");
-          const meta = add(actions, "span", "Select a PDF file (max 10 MB).", "file-meta");
-          const b = add(actions, "button", s ? "Replace PDF submission" : "Upload PDF", "btn");
-
-          input.onchange = () => {
-            const file = input.files[0];
-            if (!file) { meta.textContent = "Select a PDF file (max 10 MB)."; return; }
-            if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-              meta.textContent = "Only PDF files are accepted.";
-              return;
-            }
-            if (file.size > MAX_BYTES) {
-              meta.textContent = "File is too large (" + formatSize(file.size) + "). Maximum is 10 MB.";
-              return;
-            }
-            meta.textContent = "Ready: " + file.name + " (" + formatSize(file.size) + ")";
-          };
-
-          b.onclick = async () => {
-            const file = input.files[0];
-            if (!file) { setStatus("Choose a PDF file before uploading.", "error"); input.focus(); return; }
-            if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-              setStatus("Only PDF files can be uploaded.", "error"); return;
-            }
-            if (file.size > MAX_BYTES) { setStatus("The PDF must be 10 MB or smaller.", "error"); return; }
-            if (!confirm("Upload \"" + file.name + "\" as Grade " + cls + ", Roll " + roll + "?")) return;
-            b.disabled = true;
-            b.textContent = "Uploading…";
-            const f = new FormData();
-            f.append("id", a.id);
-            f.append("roll", roll);
-            f.append("pin", pin);
-            f.append("file", file);
-            try {
-              const res = await fetch("/api/assignments/submit", { method: "POST", body: f });
-              const out = await res.json().catch(() => ({ error: "Upload failed." }));
-              if (!res.ok) throw new Error(out.error || "Upload failed.");
-              setStatus("Uploaded \"" + file.name + "\" successfully for Grade " + cls + ", Roll " + roll + ".", "success");
-              await load();
-            } catch (e) {
-              setStatus(e.message || "Upload failed. Check your connection and try again.", "error");
-              b.disabled = false;
-              b.textContent = s ? "Replace PDF submission" : "Upload PDF";
-            }
-          };
-        }
-        setStatus("Showing " + d.assignments.length + " assignment(s) for Grade " + cls + ", Roll " + roll + ".", "success");
-      } catch (error) {
-        setStatus("Could not reach EducationHub. Check your internet connection and try again.", "error");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    $("lookup-form").onsubmit = (e) => { e.preventDefault(); load(); };
-
-    fetch("/api/notices", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        const list = d.notices || [];
-        if (!list.length) return;
-        $("notices-section").hidden = false;
-        for (const n of list) {
-          const c = add($("notices"), "div", null, "card notice-card");
-          add(c, "strong", "Notice");
-          add(c, "p", n.message, "pre");
-          add(c, "p", when(n.createdAt), "muted");
-        }
-      })
-      .catch(() => {});
-
-    fetch("/api/me", { credentials: "same-origin", cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        if (d && d.authenticated && d.student) {
-          $("google-status-bar").hidden = false;
-          $("google-status-text").textContent = "Signed in via Google as " + (d.student.displayName || d.student.email) + " for MCQ practice.";
-        }
-      })
-      .catch(() => {});
-  </script>
+  <footer class="site-footer on-blueprint">
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><strong>EducationHub</strong><p>A simple place to learn and practise.</p><p>Always check the latest official syllabus and notices.</p></div>
+      <nav aria-label="Footer"><ul><li><a href="/#home">Home</a></li><li><a href="/#about">About</a></li><li><a href="/#notes">Study Notes</a></li><li><a href="/#loksewa">7th Level Loksewa</a></li><li><a href="/#grade-11-12">Grade 11–12</a></li><li><a href="/assignments">Assignments</a></li><li><a href="/#practice">Practice MCQs</a></li></ul></nav>
+    </div>
+    <div class="wrap footer-base"><span>Knowledge Makes the Difference.</span><span>Civil Engineering · Nepal</span></div>
+  </footer>
 </body>
 </html>

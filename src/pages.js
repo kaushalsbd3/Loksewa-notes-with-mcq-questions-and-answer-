@@ -1,53 +1,97 @@
 // Serves the HTML pages and the Level 7 lesson data from the deployed static assets.
 const CARD_RIBBON_STYLE = `<style id="educationhub-card-ribbons">
-/* Workflow ribbon design, adapted to the live EducationHub card classes. */
-.wf-card, .subject-card, .card, .path, .row-card, .set-choice, .result-link {
+/* Ribbon accents for verified live card classes only. */
+.card, .path, .row-card, .set-choice, .result-link {
   position: relative;
+  overflow: hidden;
 }
-.wf-card::before, .subject-card::before, .card::before, .path::before,
-.row-card::before, .set-choice::before, .result-link::before {
+.card::before, .path::before, .row-card::before,
+.set-choice::before, .result-link::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--accent, #00e5ff);
-  box-shadow: 0 0 12px var(--accent, #00e5ff), 0 0 4px var(--accent, #00e5ff);
+  background: var(--card-ribbon, #00e5ff);
+  box-shadow: 0 0 12px var(--card-ribbon, #00e5ff), 0 0 4px var(--card-ribbon, #00e5ff);
   z-index: 1;
   pointer-events: none;
 }
-.wf-card > *, .subject-card > *, .card > *, .path > *, .row-card > *,
-.set-choice > *, .result-link > * {
+.card > *, .path > *, .row-card > *, .set-choice > *, .result-link > * {
   position: relative;
   z-index: 2;
 }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 1),
-.paths > .path:nth-child(6n + 1), .list > :is(.row-card, .result-link):nth-child(6n + 1),
-.set-grid > .set-choice:nth-child(6n + 1) { --accent: #00e5ff; }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 2),
-.paths > .path:nth-child(6n + 2), .list > :is(.row-card, .result-link):nth-child(6n + 2),
-.set-grid > .set-choice:nth-child(6n + 2) { --accent: #ff9b5e; }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 3),
-.paths > .path:nth-child(6n + 3), .list > :is(.row-card, .result-link):nth-child(6n + 3),
-.set-grid > .set-choice:nth-child(6n + 3) { --accent: #ffd166; }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 4),
-.paths > .path:nth-child(6n + 4), .list > :is(.row-card, .result-link):nth-child(6n + 4),
-.set-grid > .set-choice:nth-child(6n + 4) { --accent: #b59aff; }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 5),
-.paths > .path:nth-child(6n + 5), .list > :is(.row-card, .result-link):nth-child(6n + 5),
-.set-grid > .set-choice:nth-child(6n + 5) { --accent: #43dfb2; }
-.grid > :is(.wf-card, .subject-card, .card):nth-child(6n + 6),
-.paths > .path:nth-child(6n + 6), .list > :is(.row-card, .result-link):nth-child(6n + 6),
-.set-grid > .set-choice:nth-child(6n + 6) { --accent: #ff86b8; }
-.wf-card.active, .wf-card:hover, .subject-card:hover, .card.lift:hover {
-  border-color: var(--accent, #00e5ff);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 45%), 0 0 12px color-mix(in srgb, var(--accent, #00e5ff) 35%, transparent);
+
+/* Dark-theme palette: six clearly separated accents. */
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 1),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 1),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 1),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 1),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 1) { --card-ribbon: #00e5ff; }
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 2),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 2),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 2),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 2),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 2) { --card-ribbon: #ff9b5e; }
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 3),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 3),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 3),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 3),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 3) { --card-ribbon: #ffd166; }
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 4),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 4),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 4),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 4),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 4) { --card-ribbon: #b59aff; }
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 5),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 5),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 5),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 5),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 5) { --card-ribbon: #43dfb2; }
+:root[data-theme="dark"] .grid > .card:nth-child(6n + 6),
+:root[data-theme="dark"] .paths > .path:nth-child(6n + 6),
+:root[data-theme="dark"] .list > .row-card:nth-child(6n + 6),
+:root[data-theme="dark"] .list > .result-link:nth-child(6n + 6),
+:root[data-theme="dark"] .set-grid > .set-choice:nth-child(6n + 6) { --card-ribbon: #ff86b8; }
+
+/* Deeper palette for light surfaces so yellow and pastel accents remain visible. */
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 1),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 1),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 1),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 1),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 1) { --card-ribbon: #007f99; }
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 2),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 2),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 2),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 2),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 2) { --card-ribbon: #b45309; }
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 3),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 3),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 3),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 3),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 3) { --card-ribbon: #9a6700; }
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 4),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 4),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 4),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 4),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 4) { --card-ribbon: #6941a5; }
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 5),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 5),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 5),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 5),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 5) { --card-ribbon: #087443; }
+:root:not([data-theme="dark"]) .grid > .card:nth-child(6n + 6),
+:root:not([data-theme="dark"]) .paths > .path:nth-child(6n + 6),
+:root:not([data-theme="dark"]) .list > .row-card:nth-child(6n + 6),
+:root:not([data-theme="dark"]) .list > .result-link:nth-child(6n + 6),
+:root:not([data-theme="dark"]) .set-grid > .set-choice:nth-child(6n + 6) { --card-ribbon: #b42362; }
+
+.card.lift:hover, .set-choice:hover {
+  border-color: var(--card-ribbon, var(--brand));
 }
 @media (prefers-reduced-motion: reduce) {
-  .wf-card, .subject-card, .card, .path, .row-card, .set-choice, .result-link {
-    transition: none;
-  }
+  .card, .path, .row-card, .set-choice, .result-link { transition: none; }
 }
 </style>`;
 

@@ -38,7 +38,7 @@
   const actions=document.createElement("div");actions.className="result-actions";const again=document.createElement("button");again.className="btn btn-primary";again.textContent="Choose another set";again.addEventListener("click",()=>{selectedSet=null;$("#selected-set").classList.add("hidden");$$(".set-card").forEach(x=>x.classList.remove("selected"));show("set-panel");});const progress=document.createElement("a");progress.className="btn btn-outline";progress.href="./dashboard.html";progress.textContent="View my progress";actions.append(again,progress);root.append(actions);
  }
  document.addEventListener("DOMContentLoaded",()=>{
-  $("#year").textContent=new Date().getFullYear();googleInit();
+  $("#year").textContent=new Date().getFullYear();fetch("/api/me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{if(d.authenticated)show("set-panel");}).catch(()=>{});googleInit();
   $$(".set-card").forEach(b=>b.addEventListener("click",()=>{selectedSet=Number(b.dataset.set);$$(".set-card").forEach(x=>x.classList.toggle("selected",x===b));$("#selected-title").textContent="Set "+selectedSet+" selected";$("#selected-set").classList.remove("hidden");}));
   $("#start-test").addEventListener("click",start);$("#previous-question").addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});$("#next-question").addEventListener("click",()=>{if(index<questions.length-1){index++;renderQuestion();}});$("#submit-test").addEventListener("click",submit);
   $("#exit-test").addEventListener("click",()=>{if(confirm("Leave this test? Your unsaved answers will be lost.")){active=false;show("set-panel");}});

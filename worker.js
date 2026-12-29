@@ -288,10 +288,11 @@ export default {
     const url = new URL(request.url);
     let path = url.pathname;
     try { path = decodeURIComponent(path); } catch {}
-    const rawBase = "https://raw.githubusercontent.com/kaushalsbd3/Loksewa-notes-with-mcq-questions-and-answer-/main/";
+    // Serve files from the deployed static assets; raw GitHub URLs return 404 for a private repository.
+    const asset = (assetPath, method = request.method) => env.ASSETS.fetch(new Request(new URL(assetPath, url.origin), { method }));
     if (path === "/" || path === "/index.html") {
-      // Serve the latest committed EducationHub homepage from the repository.
-      const page = await fetch(rawBase + "index.html", { method: request.method });
+      // Serve the EducationHub homepage from the current deployment.
+      const page = await asset("/");
       if (!page.ok) return new Response("EducationHub homepage is temporarily unavailable.", { status: 503, headers: { "cache-control": "no-store" } });
       const headers = new Headers(page.headers);
       headers.set("content-type", "text/html; charset=utf-8");
@@ -301,14 +302,14 @@ export default {
     }
     if (path === "/level7-civil.html") {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { "allow": "GET, HEAD" } });
-      const page = await fetch(rawBase + "level7-civil.html", { method: request.method });
+      const page = await asset("/level7-civil");
       if (!page.ok) return new Response("Level 7 study page is temporarily unavailable.", { status: 503, headers: { "cache-control": "no-store" } });
       return new Response(page.body, { status: page.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
     }
     if (path === "/level7-topics.json.gz") {
       if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { "allow": "GET" } });
       const partNames = ["part01.txt","part02.txt","part03.txt","part04.txt","part05.txt","part06.txt","part07.txt","part08.txt","part08b.txt","part09.txt","part10.txt","part11.txt","part13.txt"];
-      const responses = await Promise.all(partNames.map(name => fetch(rawBase + "level7-data-v2/" + name)));
+      const responses = await Promise.all(partNames.map(name => asset("/level7-data-v2/" + name, "GET")));
       if (responses.some(response => !response.ok)) return new Response("Curriculum data is temporarily unavailable.", { status: 503, headers: { "cache-control": "no-store" } });
       const encoded = (await Promise.all(responses.map(response => response.text()))).join("");
       if (encoded.length !== 48620) return new Response("Curriculum data failed its integrity check.", { status: 502, headers: { "cache-control": "no-store" } });
@@ -317,10 +318,10 @@ export default {
       return new Response(bytes, { headers: { "content-type": "application/gzip", "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" } });
     }
     if (path === "/admin" || path === "/admin/") { return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow"}}); }
-    const pageAliases = { "/assignments": "assignments.html", "/assignments/": "assignments.html", "/manage-assignments": "manage-assignments.html", "/manage-assignments/": "manage-assignments.html" };
+    const pageAliases = { "/assignments": "/assignments", "/assignments/": "/assignments", "/manage-assignments": "/manage-assignments", "/manage-assignments/": "/manage-assignments" };
     if (pageAliases[path]) {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
-      const page = await fetch(rawBase + pageAliases[path], { method: request.method });
+      const page = await asset(pageAliases[path]);
       if (!page.ok) return new Response("This page is temporarily unavailable.", {status:503,headers:{"cache-control":"no-store"}});
       const headers = new Headers(page.headers);
       headers.set("content-type", "text/html; charset=utf-8");
@@ -332,7 +333,7 @@ export default {
     }
     if (path === "/pdfs/school/applied-mechanics-first-terminal.pdf") {
       if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405,headers:{"allow":"GET, HEAD"}});
-      const pdf = await fetch(rawBase + "pdfs/school/applied-mechanics-first-terminal.pdf", { method: request.method });
+      const pdf = await asset("/pdfs/school/applied-mechanics-first-terminal.pdf");
       if (!pdf.ok) return new Response("PDF not found.", {status:404});
       return new Response(pdf.body, {status:pdf.status,headers:{"content-type":"application/pdf","content-disposition":"inline","cache-control":"public, max-age=300","x-content-type-options":"nosniff"}});
     }

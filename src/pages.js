@@ -1,4 +1,22 @@
 // Serves the HTML pages and the Level 7 lesson data from the deployed static assets.
+const CARD_RIBBON_STYLE = `<style id="educationhub-card-ribbons">
+.card, .path, .row-card, .set-choice, .result-link { position: relative; }
+.card::before, .path::before, .row-card::before, .set-choice::before, .result-link::before {
+  content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--card-ribbon, #35d9ff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--card-ribbon, #35d9ff) 82%, transparent), 0 0 17px color-mix(in srgb, var(--card-ribbon, #35d9ff) 42%, transparent);
+  pointer-events: none; z-index: 1;
+}
+.grid > .card:nth-child(6n + 1), .paths > .path:nth-child(6n + 1), .list > .row-card:nth-child(6n + 1), .list > .result-link:nth-child(6n + 1), .set-grid > .set-choice:nth-child(6n + 1) { --card-ribbon: #35d9ff; }
+.grid > .card:nth-child(6n + 2), .paths > .path:nth-child(6n + 2), .list > .row-card:nth-child(6n + 2), .list > .result-link:nth-child(6n + 2), .set-grid > .set-choice:nth-child(6n + 2) { --card-ribbon: #ff9b5e; }
+.grid > .card:nth-child(6n + 3), .paths > .path:nth-child(6n + 3), .list > .row-card:nth-child(6n + 3), .list > .result-link:nth-child(6n + 3), .set-grid > .set-choice:nth-child(6n + 3) { --card-ribbon: #ffd166; }
+.grid > .card:nth-child(6n + 4), .paths > .path:nth-child(6n + 4), .list > .row-card:nth-child(6n + 4), .list > .result-link:nth-child(6n + 4), .set-grid > .set-choice:nth-child(6n + 4) { --card-ribbon: #b59aff; }
+.grid > .card:nth-child(6n + 5), .paths > .path:nth-child(6n + 5), .list > .row-card:nth-child(6n + 5), .list > .result-link:nth-child(6n + 5), .set-grid > .set-choice:nth-child(6n + 5) { --card-ribbon: #43dfb2; }
+.grid > .card:nth-child(6n + 6), .paths > .path:nth-child(6n + 6), .list > .row-card:nth-child(6n + 6), .list > .result-link:nth-child(6n + 6), .set-grid > .set-choice:nth-child(6n + 6) { --card-ribbon: #ff86b8; }
+@media (prefers-reduced-motion: reduce) { .card::before, .path::before, .row-card::before, .set-choice::before, .result-link::before { box-shadow: none; } }
+</style>`;
+
 const PAGES = {
   "/": "/", "/index.html": "/",
   "/assignments": "/assignments", "/assignments/": "/assignments",
@@ -34,11 +52,21 @@ async function servePage(request, env, url, assetPath) {
   const headers = new Headers(page.headers);
   headers.set("content-type", "text/html; charset=utf-8");
   headers.set("cache-control", "no-store");
+  let body = page.body;
+  if (request.method === "GET") {
+    const html = await page.text();
+    const closeHead = html.toLowerCase().lastIndexOf("</head>");
+    body = closeHead >= 0
+      ? html.slice(0, closeHead) + CARD_RIBBON_STYLE + html.slice(closeHead)
+      : CARD_RIBBON_STYLE + html;
+    headers.delete("content-length");
+    headers.delete("content-encoding");
+  }
   headers.set("x-content-type-options", "nosniff");
   // Google sign-in needs the page origin, so do not tighten this further.
   headers.set("referrer-policy", "strict-origin-when-cross-origin");
   if (PRIVATE_PAGES.has(assetPath)) headers.set("x-robots-tag", "noindex, nofollow");
-  return new Response(page.body, { status: page.status, headers });
+  return new Response(body, { status: page.status, headers });
 }
 
 async function serveLessons(request, env, url) {

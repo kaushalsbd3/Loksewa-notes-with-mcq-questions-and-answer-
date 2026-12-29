@@ -7,7 +7,8 @@ const PAGES = {
 };
 // Pages that no longer exist, so old links and search results still lead somewhere useful.
 const MOVED = {
-  "/level7-civil": "/#loksewa", "/redesign/about": "/#about", "/redesign/contact": "/#about"
+  "/level7-civil": "/#loksewa", "/redesign/about": "/#about", "/redesign/contact": "/#about",
+  "/redesign/mcqs": "/#practice", "/redesign/dashboard": "/#account"
 };
 // The draft opened a subject with "?slug=". Federal subjects are now part of the Level 7 lessons.
 function movedSubject(slug) {

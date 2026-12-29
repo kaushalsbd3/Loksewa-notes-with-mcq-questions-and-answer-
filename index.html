@@ -89,7 +89,9 @@
       </section>
       <section class="wrap section" id="start">
         <div class="section-head reveal"><h2>Where would you like to start?</h2><p><strong>Our foundation:</strong> The CDC-prescribed Grade 11 and Grade 12 Civil Engineering curriculum.</p></div>
-        <div class="paths">
+        <form class="home-search" id="home-search-form" role="search"><input class="input" id="home-search" type="search" autocomplete="off" placeholder="What do you want to learn today?" aria-label="Search all lessons"><button class="button" type="submit">Search</button></form>
+        <div class="list" id="home-results" aria-live="polite" hidden></div>
+        <div class="paths" id="start-paths">
           <article class="path reveal">
             <h3>I study in Grade 11 or 12</h3>
             <a class="path-link" href="/#grade-11-12"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#book"/></svg></span><span><strong>Grade 11–12</strong><small>Lessons and notes for 8 subjects, question papers and the CDC curriculum</small></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>

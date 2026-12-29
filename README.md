@@ -58,7 +58,7 @@ The header and footer are repeated in `index.html` and `assignments.html`. Chang
 
 | Tab | Address | Inside it |
 |---|---|---|
-| Home | `/` | Where to start, and notices |
+| Home | `/` | Search across every lesson, where to start, and notices |
 | About | `/#about` | The creator and the approach |
 | Study Notes | `/#notes` | General notes with links to matching lessons |
 | 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Books, Provincial |
@@ -66,7 +66,7 @@ The header and footer are repeated in `index.html` and `assignments.html`. Chang
 | Assignments | `/assignments` | My assignments, Homework |
 | Practice MCQs | `/#practice` | Take a test, Solutions, Quick practice |
 
-Older addresses redirect here: see `MOVED` in `assets/js/app.js` and `src/pages.js`. The `redesign` folder is an earlier draft that is kept but not published.
+Older addresses redirect here: see `MOVED` in `assets/js/app.js` and `src/pages.js`. The `redesign` folder holds earlier drafts that are kept but not published.
 
 ## Changing the Grade 11–12 and Provincial lessons
 

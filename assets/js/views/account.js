@@ -38,7 +38,7 @@ const percent = value => Number(value).toFixed(1) + "%";
 
 function resultRow(attempt) {
   return el("div", { class: "result-row" },
-    el("div", {}, el("strong", {}, attempt.questionSet === "all" ? "All question sets" : "Set " + attempt.questionSet), el("p", {}, formatDate(attempt.submittedAt))),
+    el("div", {}, el("strong", {}, attempt.questionSet === "all" ? "All question sets" : "Set " + attempt.questionSet), el("p", {}, `${formatDate(attempt.submittedAt)} · ${attempt.attempted} answered`)),
     el("div", { class: "meter", "aria-hidden": "true" }, el("span", { style: `width:${Math.max(0, Math.min(100, attempt.percentage))}%` })),
     el("b", {}, `${attempt.correct} / ${attempt.total} · ${percent(attempt.percentage)}`));
 }
@@ -53,7 +53,7 @@ async function showResults(host) {
     const scores = attempts.map(attempt => Number(attempt.percentage));
     const stats = [[attempts.length, "Tests submitted"], [percent(Math.max(...scores)), "Best score"], [percent(scores.reduce((a, b) => a + b, 0) / scores.length), "Average score"], [completedCount(), "Lessons completed on this device"]];
     host.replaceChildren(el("div", { class: "stat-grid" }, stats.map(([value, label]) => el("div", {}, el("strong", {}, value), el("span", {}, label)))),
-      el("h2", { style: "font-size:1.4rem;margin-top:30px" }, "Your saved test results"), ...attempts.map(resultRow));
+      el("h2", { style: "font-size:1.4rem;margin-top:30px" }, "My progress"), ...attempts.map(resultRow));
   } catch (error) { host.replaceChildren(el("p", { class: "message bad" }, error.message)); }
 }
 

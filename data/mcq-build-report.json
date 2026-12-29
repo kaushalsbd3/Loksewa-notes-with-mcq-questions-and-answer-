@@ -14,10 +14,10 @@
     84
   ],
   "publishedCount": 400,
-  "set2Note": "The scanned source Q59 is incomplete; a Loksewa Civil Engineer Level 7 technical MCQ fills Q59 in the published bank.",
-  "set3Note": "The scanned source Q35 has unreadable options; a Loksewa Civil Engineer Level 7 technical MCQ fills Q35 in the published bank. Q51's matching table is preserved as one question.",
-  "set4Note": "The 84 unique source questions are retained and 16 Loksewa Civil Engineer Level 7 technical MCQs are added to reach 100.",
-  "generatedAt": "2026-12-28T06:18:25.065Z",
+  "set2Note": "The scanned source Q59 is incomplete; a Loksewa Civil Engineer technical MCQ fills Q59 in the published bank.",
+  "set3Note": "The scanned source Q35 has unreadable options; a Loksewa Civil Engineer technical MCQ fills Q35 in the published bank. Q51's matching table is preserved as one question.",
+  "set4Note": "The 84 unique source questions are retained and 16 Loksewa Civil Engineer technical MCQs are added to reach 100.",
+  "generatedAt": "2026-12-29T17:03:25.817Z",
   "additionalQuestionCount": 45,
   "incompleteCount": 4,
   "incompleteSamples": [
@@ -42,6 +42,5 @@
       "sample": "The intensity of irrigation means(a) percentage of Culturable commanded area to be irrigated annually(b) percentage of gross commanded area to be irrigated annually(c) percentage of the mean of culturable commanded area "
     }
   ],
-  "warnings": [],
-  "supplementSource": "Lok Sewa Aayog Nepal — Civil Engineer, Federal Gazetted Third Class (Officer Level 7), General Civil technical syllabus"
+  "warnings": []
 }

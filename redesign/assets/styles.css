@@ -299,7 +299,9 @@ body { line-height: 1.65; }
 @media(max-width:680px){.inner-main{padding-top:17px;padding-bottom:45px}.study-tool-card{padding:16px}}
 
 
-/* EducationHub colourful learning-card accents — inspired by the supplied reference. */
+
+/* EducationHub — bright individual edge accents inspired by the supplied tab reference.
+   Each card keeps its existing fill, spacing and type; only its edge treatment changes. */
 :root {
   --eh-accent-cyan: #28c7e8;
   --eh-accent-orange: #ff922e;
@@ -308,25 +310,51 @@ body { line-height: 1.65; }
   --eh-accent-green: #27c985;
   --eh-accent-pink: #ed789e;
 }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n + 1) { --eh-card-accent: var(--eh-accent-cyan); }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n + 2) { --eh-card-accent: var(--eh-accent-orange); }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n + 3) { --eh-card-accent: var(--eh-accent-yellow); }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n + 4) { --eh-card-accent: var(--eh-accent-purple); }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n + 5) { --eh-card-accent: var(--eh-accent-green); }
-:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list) > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):nth-child(6n) { --eh-card-accent: var(--eh-accent-pink); }
 
-:is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion) {
-  border: 1px solid color-mix(in srgb, var(--eh-card-accent, var(--eh-accent-cyan)) 48%, #dce6ee);
-  border-top: 3px solid var(--eh-card-accent, var(--eh-accent-cyan));
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--eh-card-accent, var(--eh-accent-cyan)) 9%, transparent);
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+/* Give every card a clearly visible coloured perimeter and a stronger top rule. */
+:is(.path-grid > .path-card,
+    .subject-grid > .subject-card,
+    .loksewa-cards > .lok-card,
+    .set-grid > .set-card,
+    .topic-list > .topic-accordion,
+    .study-tools > .study-tool-card) {
+  --eh-card-accent: var(--eh-accent-cyan);
+  border: 1.5px solid var(--eh-card-accent) !important;
+  border-top: 4px solid var(--eh-card-accent) !important;
+  box-shadow: 0 5px 16px rgba(19, 52, 78, .07),
+              0 0 0 1px rgba(19, 52, 78, .025);
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
 }
-:is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):hover,
-:is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion):focus-visible {
-  border-color: var(--eh-card-accent, var(--eh-accent-cyan));
-  border-top-color: var(--eh-card-accent, var(--eh-accent-cyan));
-  box-shadow: 0 9px 24px color-mix(in srgb, var(--eh-card-accent, var(--eh-accent-cyan)) 17%, transparent);
+
+/* Six-colour sequence restarts in each card collection. */
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n + 1) { --eh-card-accent: #28c7e8; }
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n + 2) { --eh-card-accent: #ff922e; }
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n + 3) { --eh-card-accent: #f2c52d; }
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n + 4) { --eh-card-accent: #b88af5; }
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n + 5) { --eh-card-accent: #27c985; }
+:is(.path-grid,.subject-grid,.loksewa-cards,.set-grid,.topic-list,.study-tools)
+  > :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card):nth-child(6n) { --eh-card-accent: #ed789e; }
+
+/* Keep the bright line visible while hovered or keyboard-focused. */
+:is(.path-grid > .path-card,
+    .subject-grid > .subject-card,
+    .loksewa-cards > .lok-card,
+    .set-grid > .set-card,
+    .topic-list > .topic-accordion,
+    .study-tools > .study-tool-card):is(:hover,:focus-visible,:focus-within) {
+  border-color: var(--eh-card-accent) !important;
+  border-top-color: var(--eh-card-accent) !important;
+  box-shadow: 0 8px 22px rgba(19, 52, 78, .12),
+              0 0 0 1px var(--eh-card-accent);
 }
+
 @media (prefers-reduced-motion: reduce) {
-  :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion) { transition: none; }
+  :is(.path-card,.subject-card,.lok-card,.set-card,.topic-accordion,.study-tool-card) {
+    transition: none;
+  }
 }

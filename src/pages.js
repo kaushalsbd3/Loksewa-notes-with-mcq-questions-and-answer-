@@ -3,7 +3,6 @@ const CARD_RIBBON_STYLE = `<style id="educationhub-card-ribbons">
 /* Ribbon accents for verified live card classes only. */
 .card, .path, .row-card, .set-choice, .result-link {
   position: relative;
-  overflow: hidden;
 }
 .card::before, .path::before, .row-card::before,
 .set-choice::before, .result-link::before {
@@ -13,6 +12,8 @@ const CARD_RIBBON_STYLE = `<style id="educationhub-card-ribbons">
   left: 0;
   right: 0;
   height: 3px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
   background: var(--card-ribbon, #00e5ff);
   box-shadow: 0 0 12px var(--card-ribbon, #00e5ff), 0 0 4px var(--card-ribbon, #00e5ff);
   z-index: 1;

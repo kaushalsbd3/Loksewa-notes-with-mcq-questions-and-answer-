@@ -262,3 +262,21 @@ body { line-height: 1.65; }
     contain-intrinsic-size: auto 520px;
   }
 }
+
+/* Dark mode: flashcards and quiz. Must match the body.page-subject specificity above. */
+@media (prefers-color-scheme: dark) {
+  body.page-subject .eh-flashcard-face { background: #202d41; color: var(--color-ink); border-color: var(--color-topic-note-border); }
+  body.page-subject .eh-flashcard-back { background: var(--color-feedback-correct-bg); }
+  body.page-subject .eh-quiz-option { background: #202d41; color: var(--color-ink); border-color: var(--color-topic-note-border); }
+  body.page-subject .eh-quiz-option.is-correct { background: var(--color-feedback-correct-bg); color: var(--color-feedback-correct-ink); border-color: var(--color-success); }
+  body.page-subject .eh-quiz-option.is-wrong { background: var(--color-feedback-wrong-bg); color: var(--color-feedback-wrong-ink); border-color: #ff8a94; }
+  body.page-subject .eh-quiz-feedback { background: #202d41; color: var(--color-ink); }
+  body.page-subject .eh-quiz-feedback.is-correct { background: var(--color-feedback-correct-bg); color: var(--color-feedback-correct-ink); }
+  body.page-subject .eh-quiz-feedback.is-wrong { background: var(--color-feedback-wrong-bg); color: var(--color-feedback-wrong-ink); }
+  body.page-subject .eh-quiz-result { background: #202d41; color: var(--color-ink); }
+  body.page-subject .eh-quiz-progress { background: var(--color-progress-track); }
+  /* Filled buttons use a light blue in dark mode, so they need dark text. */
+  body.page-subject .eh-practice-tab[aria-selected="true"],
+  body.page-subject .eh-quiz-next:not(:disabled),
+  body.page-subject .eh-quiz-retry { background: var(--color-brand); color: #101522; }
+}

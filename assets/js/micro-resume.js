@@ -67,7 +67,8 @@
     }
     button.dataset.ehLessonId = activeId;
     var marked = state[activeId] === true;
-    button.textContent = marked ? "✓ Read" : "Mark as read";
+    var label = marked ? "✓ Read" : "Mark as read";
+    if (button.textContent !== label) button.textContent = label;
     button.setAttribute("aria-pressed", marked ? "true" : "false");
   }
 

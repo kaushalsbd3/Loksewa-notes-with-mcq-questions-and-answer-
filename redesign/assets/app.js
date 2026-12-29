@@ -18,8 +18,8 @@
   if(!list.length){grid.append(el("div","loading-card","No subjects found for this grade."));return;}
   list.forEach(s=>grid.append(card(s)));
  }
- function renderLoksewa(){
-  const list=subjects.filter(isLoksewa),grid=$("#loksewa-subjects");grid.replaceChildren();
+ function renderLoksewa(kind="federal"){
+  const list=subjects.filter(s=>kind==="all"?isLoksewa(s):kind==="pradesh"?s.slug.startsWith("pradesh-"):isLoksewa(s)&&!s.slug.startsWith("pradesh-")),grid=$("#loksewa-subjects");grid.replaceChildren();
   list.forEach(s=>grid.append(card(s)));
  }
  function search(q){
@@ -35,13 +35,13 @@
   $("#year").textContent=new Date().getFullYear();
   const menu=$("#menu-toggle"),nav=$("#main-nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
   nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}});
-  $$(".grade-tab").forEach(b=>b.addEventListener("click",()=>{$$(".grade-tab").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-selected",String(x===b));});renderGrade(b.dataset.grade);}));
+  $(".grade-tab[data-grade]").forEach(b=>b.addEventListener("click",()=>{$(".grade-tab[data-grade]").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-selected",String(x===b));});renderGrade(b.dataset.grade);}));$(".grade-tab[data-loksewa]").forEach(b=>b.addEventListener("click",()=>{$(".grade-tab[data-loksewa]").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-selected",String(x===b));});renderLoksewa(b.dataset.loksewa);}));
   $("#search-form").addEventListener("submit",e=>{e.preventDefault();search($("#course-search").value);});
   try{
    const r=await fetch("./data/content.json",{cache:"no-cache"});if(!r.ok)throw new Error("Curriculum data unavailable");
    const d=await r.json();subjects=d.subjects||[];
    $("#stat-subjects").textContent=String(subjects.length);
-   renderGrade("11");renderLoksewa();const syncHash=()=>{const g=location.hash==="#grade12"?"12":"11";$(".grade-tab").forEach(x=>{x.classList.toggle("selected",x.dataset.grade===g);x.setAttribute("aria-selected",String(x.dataset.grade===g));});renderGrade(g);};window.addEventListener("hashchange",syncHash);syncHash();
+   renderGrade("11");renderLoksewa("federal");const syncHash=()=>{const g=location.hash==="#grade12"?"12":"11";$(".grade-tab").forEach(x=>{x.classList.toggle("selected",x.dataset.grade===g);x.setAttribute("aria-selected",String(x.dataset.grade===g));});renderGrade(g);};window.addEventListener("hashchange",syncHash);syncHash();
   }catch(e){$("#grade-subjects").replaceChildren(el("div","loading-card","We couldn't load the curriculum. Please refresh the page."));$("#loksewa-subjects").replaceChildren(el("div","loading-card","Preparation resources are temporarily unavailable."));}
  }
  document.addEventListener("DOMContentLoaded",init);

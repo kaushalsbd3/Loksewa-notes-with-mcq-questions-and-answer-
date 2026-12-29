@@ -1,21 +1,15 @@
 // The Level 7 lessons: a list of subjects with search and progress, and a reader for one subject.
 import { $, el } from "../lib/dom.js";
-import { doneIn, isDone, loadLessons, setDone } from "../lib/lessons.js";
+import { doneIn, loadLessons } from "../lib/lessons.js";
+import { countOf, lessonBody, lessonText, lessonTitle, openReader, percent, readingMinutes } from "../components/reader.js";
 
-const WORDS_PER_MINUTE = 180;
 const PAPERS = { "Paper I": "Objective · 100 questions in 90 minutes", "Paper II": "Descriptive · 12 questions in 3 hours" };
 const MIN_SEARCH_LENGTH = 2;
 let subjects = [];
 
-const lessonText = topic => [topic.title, topic.summary, ...topic.points, topic.exam, topic.formula].join(" ");
-const countOf = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
-const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
 const address = (subject, topic) => "/#loksewa/" + subject.slug + (topic ? "/" + topic.code : "");
 
-function toSubject(section) {
-  const words = section.topics.map(lessonText).join(" ").split(/\s+/).length;
-  return { ...section, slug: section.code.toLowerCase(), minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)) };
-}
+const toSubject = section => ({ ...section, slug: section.code.toLowerCase(), minutes: readingMinutes(section.topics) });
 
 /* List of subjects */
 const subjectCard = subject => {
@@ -52,51 +46,16 @@ export function showIndex() {
 }
 
 /* Reader for one subject */
-const lessonId = topic => "lesson-" + topic.code.replace(/\W/g, "-");
-
-const lessonBody = topic => [
-  el("p", {}, topic.summary), el("ul", {}, topic.points.map(point => el("li", {}, point))),
-  topic.formula && el("p", { class: "formula" }, topic.formula),
-  topic.exam && el("p", { class: "self-check" }, el("strong", {}, "Check yourself: "), topic.exam)
-];
-const lessonTitle = topic => el("h2", {}, el("span", { class: "lesson-code" }, topic.code), topic.title);
-
-function renderReader(subject) {
-  const index = subjects.indexOf(subject), total = subject.topics.length;
-  const contents = subject.topics.map(topic => el("button", { type: "button", class: isDone(subject, topic) ? "is-done" : null, onclick: () => document.getElementById(lessonId(topic)).scrollIntoView() }, topic.title));
-  const count = el("span"), bar = el("span");
-  const update = () => { const done = doneIn(subject); count.textContent = `${done} of ${total} lessons completed`; bar.style.width = percent(done, total) + "%"; };
-  const nextTo = (other, label) => other && el("a", { class: "button quiet", href: address(other) }, `${label}: ${other.title}`);
-  update();
-  $("#lesson-reader").replaceChildren(el("div", { class: "wrap reader" },
-    el("nav", { class: "reader-toc no-print", "aria-label": "Lessons in this subject" }, el("h2", {}, "In this subject"), el("ol", {}, contents.map(button => el("li", {}, button)))),
-    el("article", {},
-      el("header", { class: "reader-head" },
-        el("nav", { class: "crumbs no-print", "aria-label": "Breadcrumb" }, el("a", { href: "/#loksewa" }, "7th Level Loksewa"), el("span", { "aria-hidden": "true" }, "/"), el("span", { "aria-current": "page" }, subject.title)),
-        el("h1", {}, subject.title), el("p", { class: "muted" }, `${subject.paper} · ${subject.marks} marks · ${countOf(total, "lesson")} · ${subject.minutes} min read`),
-        subject.description && el("p", {}, subject.description),
-        el("div", { class: "reader-progress no-print" }, el("div", {}, el("div", { class: "progress-line" }, count), el("div", { class: "meter" }, bar)),
-          el("button", { type: "button", class: "button quiet small", onclick: () => window.print() }, "Print or save as PDF"))),
-      subject.topics.map((topic, i) => el("section", { id: lessonId(topic) }, lessonTitle(topic), lessonBody(topic),
-        el("label", { class: "check no-print" }, el("input", { type: "checkbox", checked: isDone(subject, topic), onchange: event => {
-          setDone(subject, topic, event.target.checked);
-          contents[i].classList.toggle("is-done", event.target.checked);
-          update();
-        } }), "I have completed this lesson"))),
-      el("p", { class: "small muted", style: "padding-top:24px" }, "These are supplementary study notes. Always confirm codes, standards and laws against the current official text."),
-      el("div", { class: "reader-foot no-print" }, nextTo(subjects[index - 1], "Previous"), nextTo(subjects[index + 1], "Next")))));
-}
-
 // Opens "i-t5" or "i-t5/5.2". Returns false when the address is not a subject.
 export function openSubject(detail) {
   const [slug, code] = detail.split("/");
-  const subject = subjects.find(item => item.slug === slug);
-  if (!subject) return false;
-  renderReader(subject);
-  document.title = subject.title + " | EducationHub";
-  const topic = subject.topics.find(item => item.code === code);
-  // Waits for the reader to be shown before moving to the lesson.
-  if (topic) requestAnimationFrame(() => document.getElementById(lessonId(topic)).scrollIntoView({ behavior: "instant" }));
+  const index = subjects.findIndex(item => item.slug === slug);
+  if (index < 0) return false;
+  const subject = subjects[index], link = other => other && [other.title, address(other)];
+  openReader($("#lesson-reader"), subject, code, {
+    crumb: ["7th Level Loksewa", "/#loksewa"], about: `${subject.paper} · ${subject.marks} marks`,
+    previous: link(subjects[index - 1]), next: link(subjects[index + 1])
+  });
   return true;
 }
 

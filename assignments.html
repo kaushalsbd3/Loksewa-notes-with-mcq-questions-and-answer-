@@ -7,6 +7,7 @@
   <title>Assignments | EducationHub</title>
   <meta name="description" content="Submit Grade 11 and 12 assignments as PDFs, read your marks and feedback, and see homework for your class.">
   <link rel="canonical" href="https://kaushalsubedi.com.np/assignments">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -59,7 +60,7 @@
         <form class="pin-form" id="pin-form">
           <div class="field"><label for="class">Class</label><select class="input" id="class"><option value="11">11</option><option value="12">12</option></select></div>
           <div class="field"><label for="roll">Roll number</label><select class="input" id="roll"></select></div>
-          <div class="field"><label for="pin">PIN</label><input class="input" id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></div>
+          <div class="field"><label for="pin">6-digit PIN</label><div class="pin-entry"><input class="input" id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required><button class="pin-toggle" id="pin-toggle" type="button" aria-pressed="false" aria-label="Show PIN">Show</button></div></div>
           <button class="button" type="submit">Show my work</button>
         </form>
         <p class="small muted" style="margin:10px 2px 20px">Forgotten your PIN? Ask your teacher.</p>

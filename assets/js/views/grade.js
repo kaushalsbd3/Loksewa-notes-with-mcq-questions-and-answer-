@@ -2,6 +2,7 @@
 import { $ } from "../lib/dom.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
+import { openTopics } from "./topics.js";
 import { SCHOOL_CURRICULUM, SCHOOL_PAPERS, SCHOOL_SUBJECTS } from "../data/library.js";
 
 let openTab;
@@ -13,4 +14,11 @@ export function init(view) {
   openTab = setupPageTabs("grade-11-12", $('[role="tablist"]', view), {});
 }
 
-export const show = detail => openTab(detail);
+// "papers" opens a tab; "grade-11-applied-mechanics" opens that subject's lessons.
+export async function show(detail) {
+  const reading = detail.startsWith("grade-");
+  $("#grade-index").hidden = reading;
+  $("#grade-reader").hidden = !reading;
+  if (reading) await openTopics($("#grade-reader"), detail, { page: "grade-11-12", crumb: ["Grade 11–12", "/#grade-11-12"] });
+  else openTab(detail);
+}

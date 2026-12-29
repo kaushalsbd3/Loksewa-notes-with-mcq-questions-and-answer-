@@ -18,6 +18,7 @@ node_modules/
 # Source documents and answer keys: never publish
 /pdfs/notes/*.docx
 /data/*
-# These two contain open practice cards, not test answer keys.
+# These contain open practice cards and lessons, not test answer keys.
 !/data/flashcards.json
 !/data/quizzes.json
+!/data/study-topics.json

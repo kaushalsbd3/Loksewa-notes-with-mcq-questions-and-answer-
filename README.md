@@ -50,7 +50,7 @@ Sign in at `/admin`, then open **Manage class work** to publish assignments, hom
 | `assets/js/data/library.js` | The list of subjects and PDF files. Add a subject here |
 | `src` | The Cloudflare Worker: `api` (one file per feature) and `lib` (shared code) |
 | `db` | SQL for the database tables |
-| `data` | Question bank, answer keys and practice cards. Answer keys are never published |
+| `data` | Question bank, answer keys, lessons and practice cards. Answer keys are never published |
 
 The header and footer are repeated in `index.html` and `assignments.html`. Change both together.
 
@@ -61,12 +61,16 @@ The header and footer are repeated in `index.html` and `assignments.html`. Chang
 | Home | `/` | Where to start, and notices |
 | About | `/#about` | The creator and the approach |
 | Study Notes | `/#notes` | General notes with links to matching lessons |
-| 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Books |
-| Grade 11–12 | `/#grade-11-12` | Subjects, Question papers, Curriculum |
+| 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Books, Provincial |
+| Grade 11–12 | `/#grade-11-12` | Subjects (with online lessons), Question papers, Curriculum |
 | Assignments | `/assignments` | My assignments, Homework |
 | Practice MCQs | `/#practice` | Take a test, Solutions, Quick practice |
 
 Older addresses redirect here: see `MOVED` in `assets/js/app.js` and `src/pages.js`. The `redesign` folder is an earlier draft that is kept but not published.
+
+## Changing the Grade 11–12 and Provincial lessons
+
+Edit `data/content.json`, then run `node scripts/build-study-topics.cjs`. It writes `data/study-topics.json`, the file the website reads. `content.json` itself holds answer keys, so it is never published. Quick practice cards and quizzes are in `data/flashcards.json` and `data/quizzes.json`.
 
 ## Setting up the database
 

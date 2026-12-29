@@ -7,8 +7,14 @@ const PAGES = {
 };
 // Pages that no longer exist, so old links and search results still lead somewhere useful.
 const MOVED = {
-  "/level7-civil": "/#loksewa", "/redesign/about": "/#about", "/redesign/contact": "/#about", "/redesign/subject": "/#grade-11-12"
+  "/level7-civil": "/#loksewa", "/redesign/about": "/#about", "/redesign/contact": "/#about"
 };
+// The draft opened a subject with "?slug=". Federal subjects are now part of the Level 7 lessons.
+function movedSubject(slug) {
+  if (/^grade-1[12]-[a-z0-9-]+$/.test(slug)) return "/#grade-11-12/" + slug;
+  if (/^pradesh-[a-z0-9-]+$/.test(slug)) return "/#loksewa/" + slug;
+  return /^(federal|loksewa-resource)-/.test(slug) ? "/#loksewa" : "/#grade-11-12";
+}
 const PRIVATE_PAGES = new Set(["/admin", "/manage-assignments"]);
 
 // The lesson file is gzip data stored as base64 text, split into these parts.
@@ -48,7 +54,7 @@ export async function handlePage(request, env, url) {
   if (PAGES[url.pathname]) return servePage(request, env, url, PAGES[url.pathname]);
   if (url.pathname === "/level7-topics.json.gz") return serveLessons(request, env, url);
   const oldPath = url.pathname.replace(/\.html$|\/$/, "");
-  const target = MOVED[oldPath] ?? (/^\/redesign(\/|$)/.test(oldPath) ? "/" : null);
+  const target = oldPath === "/redesign/subject" ? movedSubject(url.searchParams.get("slug") || "") : MOVED[oldPath] ?? (/^\/redesign(\/|$)/.test(oldPath) ? "/" : null);
   if (target) return new Response(null, { status: 301, headers: { location: target } });
   return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
 }

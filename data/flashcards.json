@@ -43,40 +43,1653 @@
         "explanation": "The exact definition depends on whether the design is based on stress, load, resistance or another limit state."
       }
     ],
-    "grade-11-engineering-surveying": [],
-    "grade-11-applied-mechanics": [],
-    "grade-11-geo-technical-engineering": [],
-    "grade-11-estimating-costing-supervision": [],
-    "grade-12-mechanics-of-structure": [],
-    "grade-12-fluid-mechanics": [],
-    "grade-12-rcc-structure": [],
-    "grade-12-construction-management": [],
-    "grade-11-civil-engineering-curriculum-grade-9-12-": [],
-    "federal-general-awareness-general-ability": [],
-    "federal-general-technical-subject": [],
-    "loksewa-resource-general-awareness-current-affairs": [],
-    "loksewa-resource-public-management-governance": [],
-    "loksewa-resource-engineering-mechanics": [],
-    "loksewa-resource-strength-of-materials": [],
-    "loksewa-resource-engineering-drawing": [],
-    "loksewa-resource-surveying": [],
-    "loksewa-resource-building-materials": [],
-    "loksewa-resource-construction-technology": [],
-    "loksewa-resource-structural-analysis": [],
-    "loksewa-resource-reinforced-concrete-design": [],
-    "loksewa-resource-steel-structure-design": [],
-    "loksewa-resource-soil-mechanics": [],
-    "loksewa-resource-foundation-engineering": [],
-    "loksewa-resource-fluid-mechanics-hydraulics": [],
-    "loksewa-resource-engineering-hydrology": [],
-    "loksewa-resource-irrigation-engineering": [],
-    "loksewa-resource-water-supply-engineering": [],
-    "loksewa-resource-wastewater-sanitation": [],
-    "loksewa-resource-environmental-engineering": [],
-    "loksewa-resource-highway-engineering": [],
-    "loksewa-resource-transportation-engineering": [],
-    "loksewa-resource-estimating-costing": [],
-    "loksewa-resource-contracts-procurement": [],
-    "loksewa-resource-construction-project-management": []
+    "grade-11-engineering-surveying": [
+      {
+        "id": "g11-es-1",
+        "question": "What is the principle of plane table surveying?",
+        "answer": "Plotting and field observation are performed simultaneously on a drawing board mounted on a tripod.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "This eliminates the need for separate booking in a field book for simple maps."
+      },
+      {
+        "id": "g11-es-2",
+        "question": "What is Bowditch's rule used for?",
+        "answer": "Adjusting closing error in a closed traverse when angular and linear measurements are of equal precision.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Correction is proportional to the length of each traverse line."
+      },
+      {
+        "id": "g11-es-3",
+        "question": "Give the formula for horizontal distance in inclined stadia tacheometry.",
+        "answer": "D = K·s·cos²(θ) + C·cos(θ), where K is multiplying constant, s is staff intercept, θ is vertical angle, and C is additive constant.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For anallactic telescopes, K = 100 and C = 0."
+      },
+      {
+        "id": "g11-es-4",
+        "question": "What is the combined curvature and refraction correction in trigonometric levelling?",
+        "answer": "C_cr ≈ 0.06735 × D² metres (negative for staff reading, D in km).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Curvature bends the horizontal line up (+0.0785 D²) and refraction bends the line of sight down (−0.0112 D²)."
+      }
+    ],
+    "grade-11-applied-mechanics": [
+      {
+        "id": "g11-am-1",
+        "question": "State Lami's theorem.",
+        "answer": "If three coplanar concurrent forces are in equilibrium, each force is proportional to the sine of the angle between the other two forces.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "F₁/sin(α) = F₂/sin(β) = F₃/sin(γ)."
+      },
+      {
+        "id": "g11-am-2",
+        "question": "What is the relationship between coefficient of friction (μ) and angle of friction (φ)?",
+        "answer": "μ = tan(φ), where φ is the angle between the resultant reaction and the normal reaction at limiting equilibrium.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Angle of repose equals the angle of friction for a body sliding down a plane."
+      },
+      {
+        "id": "g11-am-3",
+        "question": "State the Parallel-Axis Theorem.",
+        "answer": "I = I_g + A·d², where I_g is moment of inertia about the centroidal axis, A is area, and d is perpendicular distance between axes.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Essential for finding I of T-, I-, and L-sections."
+      },
+      {
+        "id": "g11-am-4",
+        "question": "What condition identifies a statically determinate plane pin-jointed truss?",
+        "answer": "m = 2j − 3, where m is the number of members and j is the number of joints.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "If m < 2j − 3 it is deficient; if m > 2j − 3 it is redundant."
+      }
+    ],
+    "grade-11-geo-technical-engineering": [
+      {
+        "id": "g11-gt-1",
+        "question": "Write the fundamental soil phase relationship connecting S, e, w, and G.",
+        "answer": "S · e = w · G (degree of saturation × void ratio = water content × specific gravity).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For fully saturated soil, S = 1, so e = w·G."
+      },
+      {
+        "id": "g11-gt-2",
+        "question": "What is the Plasticity Index (PI)?",
+        "answer": "PI = LL − PL (Liquid Limit minus Plastic Limit).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Indicates the range of water content over which a soil behaves plastically."
+      },
+      {
+        "id": "g11-gt-3",
+        "question": "State Darcy's law for flow through soil.",
+        "answer": "q = k · i · A, where k is permeability coefficient, i is hydraulic gradient, and A is cross-sectional area.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Valid for laminar flow conditions in soil pores."
+      },
+      {
+        "id": "g11-gt-4",
+        "question": "Write the Mohr-Coulomb shear strength equation.",
+        "answer": "τ = c + σ' · tan(φ), where c is cohesion, σ' is effective normal stress, and φ is angle of internal friction.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Effective stress controls shear strength in saturated soils."
+      }
+    ],
+    "grade-11-estimating-costing-supervision": [
+      {
+        "id": "g11-ec-1",
+        "question": "Why is a dry volume factor of about 1.54 used in concrete rate analysis?",
+        "answer": "Because dry loose aggregates and cement contain voids that compact when mixed with water; 1 m³ wet concrete needs ≈ 1.54 m³ dry ingredients.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For cement mortar, dry factor is typically 1.25 to 1.33."
+      },
+      {
+        "id": "g11-ec-2",
+        "question": "Write the prismoidal formula for earthwork volume.",
+        "answer": "V = (L/6)(A₁ + 4A_m + A₂), where A_m is the area of the middle section.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "More accurate than the trapezoidal rule for irregular ground profiles."
+      },
+      {
+        "id": "g11-ec-3",
+        "question": "Difference between scrap value and salvage value?",
+        "answer": "Scrap value is the value of dismantled materials after useful life; salvage value is the estimated value of an asset at the end of useful life without dismantling.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Both are deducted when calculating annual depreciation."
+      }
+    ],
+    "grade-12-mechanics-of-structure": [
+      {
+        "id": "g12-ms-1",
+        "question": "What is a point of contraflexure?",
+        "answer": "A point along a beam where the bending moment changes sign (passes through zero).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Occurs in overhanging and continuous beams, never in simply supported beams with gravity loads."
+      },
+      {
+        "id": "g12-ms-2",
+        "question": "State the flexure (bending) equation.",
+        "answer": "M/I = σ/y = E/R, where M is bending moment, I is moment of inertia, σ is bending stress at distance y from neutral axis.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Section modulus Z = I/y_max gives flexural strength capacity."
+      },
+      {
+        "id": "g12-ms-3",
+        "question": "What is the ratio of maximum shear stress to average shear stress in a rectangular beam?",
+        "answer": "1.5 (τ_max = 1.5 · τ_avg), occurring at the neutral axis.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For a circular cross-section, the ratio is 4/3 ≈ 1.33."
+      },
+      {
+        "id": "g12-ms-4",
+        "question": "Give Euler's buckling load formula for a pinned-pinned column.",
+        "answer": "P_cr = π² · E · I / L².",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Replace L by effective length L_e for other end conditions (0.5L fixed-fixed, 2L fixed-free)."
+      }
+    ],
+    "grade-12-fluid-mechanics": [
+      {
+        "id": "g12-fm-1",
+        "question": "State Bernoulli's energy equation for steady incompressible frictionless flow.",
+        "answer": "p/γ + V²/(2g) + z = constant along a streamline.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Sum of pressure head, velocity head, and datum head remains constant."
+      },
+      {
+        "id": "g12-fm-2",
+        "question": "What Reynolds number separates laminar and turbulent flow in a circular pipe?",
+        "answer": "Re < 2000 is laminar; Re > 4000 is turbulent; 2000–4000 is transitional.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Re = ρ·V·D / μ."
+      },
+      {
+        "id": "g12-fm-3",
+        "question": "Write Manning's velocity formula for open channel flow.",
+        "answer": "V = (1/n) · R^(2/3) · S^(1/2), where n is Manning's roughness coefficient, R is hydraulic radius (A/P), and S is bed slope.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Standard design formula for canals, sewers, and stormwater drains."
+      }
+    ],
+    "grade-12-rcc-structure": [
+      {
+        "id": "g12-rcc-1",
+        "question": "What are the partial safety factors for concrete and steel in Limit State Method (IS 456)?",
+        "answer": "γ_c = 1.5 for concrete and γ_s = 1.15 for reinforcing steel.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Reflects higher variability in field-placed concrete compared to factory-rolled steel."
+      },
+      {
+        "id": "g12-rcc-2",
+        "question": "When is a slab classified as one-way vs. two-way?",
+        "answer": "When the ratio of longer span to shorter span (l_y / l_x) > 2, it behaves as a one-way slab; when ≤ 2, it is a two-way slab.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "One-way slabs bend predominantly along the shorter span."
+      },
+      {
+        "id": "g12-rcc-3",
+        "question": "Give the limiting moment of resistance factor for Fe415 steel in rectangular RCC beams.",
+        "answer": "M_u,lim = 0.138 · f_ck · b · d².",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For Fe250 it is 0.148; for Fe500 it is 0.133."
+      }
+    ],
+    "grade-12-construction-management": [
+      {
+        "id": "g12-cm-1",
+        "question": "Write the PERT expected time formula.",
+        "answer": "t_e = (t_o + 4·t_m + t_p) / 6, where t_o is optimistic, t_m most likely, and t_p pessimistic time.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Follows a beta distribution weighted toward the most likely estimate."
+      },
+      {
+        "id": "g12-cm-2",
+        "question": "What is the Critical Path in a project network?",
+        "answer": "The longest sequence of dependent activities from start to finish, having zero total float.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Any delay on a critical activity directly delays the overall project completion."
+      },
+      {
+        "id": "g12-cm-3",
+        "question": "Difference between QA and QC?",
+        "answer": "Quality Assurance (QA) is process-oriented and prevents defects; Quality Control (QC) is product-oriented and detects defects via testing and inspection.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Both are required on civil engineering sites."
+      }
+    ],
+    "grade-11-civil-engineering-curriculum-grade-9-12-": [
+      {
+        "id": "grade-11-civil-engineering-curriculum-grade-9-12--fc-01",
+        "question": "Explain: CDC Secondary Civil Engineering Framework (2078 BS)",
+        "answer": "Curriculum Development Centre (Sanothimi, Bhaktapur) technical and vocational stream framework covering Grades 9–12.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Review all four technical subjects for your current grade and mark completed topics in EducationHub."
+      }
+    ],
+    "federal-general-awareness-general-ability": [
+      {
+        "id": "federal-general-awareness-general-ability-fc-01",
+        "question": "Explain: Physical, socio-cultural and economic geography and demography of Nepal",
+        "answer": "Study Nepal's physiographic belts, river systems, climate, settlement patterns, population distribution and major social indicators. Link geography to infrastructure access, disaster exposure, livelihoods and regional development.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain how Nepal's geography and demographic distribution influence infrastructure planning."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-fc-02",
+        "question": "Explain: Major natural resources of Nepal",
+        "answer": "Organise resources into land, water, forests, biodiversity, minerals and renewable energy. Distinguish resource potential from economically and environmentally feasible development.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify major natural resources and discuss opportunities and constraints for their development."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-fc-03",
+        "question": "Explain: Geographical diversity, climate and livelihoods",
+        "answer": "Connect altitude, aspect, monsoon, rainfall, temperature and terrain to agriculture, housing, transport, water supply and disaster risk.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Show how climatic variation changes the design and maintenance needs of infrastructure."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-fc-04",
+        "question": "Explain: Modern history, notable events and personalities",
+        "answer": "Prepare a chronological timeline of political and social change, major constitutional milestones, economic transitions and influential national figures. Focus on cause, outcome and institutional impact rather than isolated dates.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Summarise a major modern historical transition and its effect on governance."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-fc-05",
+        "question": "Explain: Current periodic plan of Nepal",
+        "answer": "Read the currently operative national periodic plan and its implementation documents. Extract vision, objectives, priority sectors, measurable targets, infrastructure strategy and monitoring indicators.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Name the current plan priorities relevant to civil engineering and explain their significance."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-fc-06",
+        "question": "Explain: Sustainable development, environment, pollution, climate change, biodiversity, science and technology",
+        "answer": "Understand sustainable development as a balance of economic, social and environmental outcomes. Connect environmental safeguards, climate risk, biodiversity and appropriate technology to project preparation and construction.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate mitigation from adaptation and describe environmental risks in a construction project."
+      }
+    ],
+    "federal-general-technical-subject": [
+      {
+        "id": "federal-general-technical-subject-fc-01",
+        "question": "Explain: Centre of gravity, moment of inertia and radius of gyration",
+        "answer": "Locate the centroid of simple and composite areas using first moments. The second moment of area measures resistance to bending about an axis; radius of gyration expresses the same property as an equivalent concentrated area.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "I = I_g + A d^2; k = sqrt(I/A)"
+      },
+      {
+        "id": "federal-general-technical-subject-fc-02",
+        "question": "Explain: Stress, strain, torsion and flexure",
+        "answer": "Stress is internal force per unit area; strain is deformation per unit original dimension. Relate elastic response to material properties, and use torsion and flexure equations within their assumptions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "sigma = P/A; epsilon = delta/L; tau/J = T/R = G theta/L; sigma = My/I"
+      },
+      {
+        "id": "federal-general-technical-subject-fc-03",
+        "question": "Explain: Beams and frames: shear force, bending moment and deflection",
+        "answer": "Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams. Deflection depends on EI and boundary conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "dV/dx = -w; dM/dx = V; EI y'' = M"
+      },
+      {
+        "id": "federal-general-technical-subject-fc-04",
+        "question": "Explain: Determinate structures, energy methods, three-hinged systems and suspension cables",
+        "answer": "Analyse determinate structures using equilibrium, compatibility where needed and strain-energy principles. Three-hinged arches are statically determinate; cables carry tension and take a shape governed by loading.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "U_axial = integral(N^2/2AE) dx; U_bending = integral(M^2/2EI) dx"
+      },
+      {
+        "id": "federal-general-technical-subject-fc-05",
+        "question": "Explain: Indeterminate structures: slope-deflection, moment distribution, influence lines and unit-load method",
+        "answer": "Indeterminate analysis uses compatibility in addition to equilibrium. Slope-deflection and moment distribution solve member end moments; influence lines show response as a load moves.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Member stiffness: 4EI/L (far end fixed); 3EI/L (far end hinged)"
+      },
+      {
+        "id": "federal-general-technical-subject-fc-06",
+        "question": "Explain: Plastic analysis of beams and frames",
+        "answer": "Plastic analysis uses plastic hinge formation and collapse mechanisms. Distinguish first yield from collapse and use kinematic/static methods under idealised ductile behaviour.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Shape factor = plastic section modulus / elastic section modulus"
+      }
+    ],
+    "loksewa-resource-general-awareness-current-affairs": [
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-01",
+        "question": "Explain: Physical, socio-cultural and economic geography and demography of Nepal",
+        "answer": "Study Nepal's physiographic belts, river systems, climate, settlement patterns, population distribution and major social indicators. Link geography to infrastructure access, disaster exposure, livelihoods and regional development.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain how Nepal's geography and demographic distribution influence infrastructure planning."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-02",
+        "question": "Explain: Major natural resources of Nepal",
+        "answer": "Organise resources into land, water, forests, biodiversity, minerals and renewable energy. Distinguish resource potential from economically and environmentally feasible development.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify major natural resources and discuss opportunities and constraints for their development."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-03",
+        "question": "Explain: Geographical diversity, climate and livelihoods",
+        "answer": "Connect altitude, aspect, monsoon, rainfall, temperature and terrain to agriculture, housing, transport, water supply and disaster risk.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Show how climatic variation changes the design and maintenance needs of infrastructure."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-04",
+        "question": "Explain: Modern history, notable events and personalities",
+        "answer": "Prepare a chronological timeline of political and social change, major constitutional milestones, economic transitions and influential national figures. Focus on cause, outcome and institutional impact rather than isolated dates.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Summarise a major modern historical transition and its effect on governance."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-05",
+        "question": "Explain: Current periodic plan of Nepal",
+        "answer": "Read the currently operative national periodic plan and its implementation documents. Extract vision, objectives, priority sectors, measurable targets, infrastructure strategy and monitoring indicators.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Name the current plan priorities relevant to civil engineering and explain their significance."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-fc-06",
+        "question": "Explain: Sustainable development, environment, pollution, climate change, biodiversity, science and technology",
+        "answer": "Understand sustainable development as a balance of economic, social and environmental outcomes. Connect environmental safeguards, climate risk, biodiversity and appropriate technology to project preparation and construction.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate mitigation from adaptation and describe environmental risks in a construction project."
+      }
+    ],
+    "loksewa-resource-public-management-governance": [
+      {
+        "id": "loksewa-resource-public-management-governance-fc-01",
+        "question": "Explain: Modern history, notable events and personalities",
+        "answer": "Prepare a chronological timeline of political and social change, major constitutional milestones, economic transitions and influential national figures. Focus on cause, outcome and institutional impact rather than isolated dates.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Summarise a major modern historical transition and its effect on governance."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-fc-02",
+        "question": "Explain: Constitution of Nepal: Parts 1 to 5 and schedules",
+        "answer": "Read the Constitution itself. Focus on sovereignty, state structure, fundamental rights, directive principles, state policies, duties, federalism and constitutional schedules.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the constitutional basis of federalism and the three levels of government."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-fc-03",
+        "question": "Explain: Federal, provincial and local governance",
+        "answer": "Understand the constitutional distribution of powers, intergovernmental relations, coordination, fiscal federalism and service delivery. Distinguish exclusive and concurrent powers.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain which level of government is responsible for a typical local infrastructure service."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-fc-04",
+        "question": "Explain: Civil service law, organisation, posts, recruitment and conduct",
+        "answer": "Study the relevant civil service laws and regulations in force for the federal service. Understand service structure, appointment, promotion, leave, discipline, conduct, inclusion and vacancy fulfilment.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe the key principles expected of a civil servant in public service."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-fc-05",
+        "question": "Explain: Functional scope of public services",
+        "answer": "Understand public services as citizen-facing administrative and technical functions. Focus on accessibility, timeliness, fairness, transparency, continuity and measurable service standards.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Give examples of public services provided by a civil engineering office."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-fc-06",
+        "question": "Explain: Public Service Charter",
+        "answer": "A service charter communicates what a public office provides, required documents, responsible officials, fees, time limits and complaint channels. It is a practical tool for accountability.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "List the information a useful service charter should display."
+      }
+    ],
+    "loksewa-resource-engineering-mechanics": [
+      {
+        "id": "loksewa-resource-engineering-mechanics-fc-01",
+        "question": "Explain: Centre of gravity, moment of inertia and radius of gyration",
+        "answer": "Locate the centroid of simple and composite areas using first moments. The second moment of area measures resistance to bending about an axis; radius of gyration expresses the same property as an equivalent concentrated area.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "I = I_g + A d^2; k = sqrt(I/A)"
+      },
+      {
+        "id": "loksewa-resource-engineering-mechanics-fc-02",
+        "question": "Explain: Stress, strain, torsion and flexure",
+        "answer": "Stress is internal force per unit area; strain is deformation per unit original dimension. Relate elastic response to material properties, and use torsion and flexure equations within their assumptions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "sigma = P/A; epsilon = delta/L; tau/J = T/R = G theta/L; sigma = My/I"
+      },
+      {
+        "id": "loksewa-resource-engineering-mechanics-fc-03",
+        "question": "Explain: Beams and frames: shear force, bending moment and deflection",
+        "answer": "Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams. Deflection depends on EI and boundary conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "dV/dx = -w; dM/dx = V; EI y'' = M"
+      },
+      {
+        "id": "loksewa-resource-engineering-mechanics-fc-04",
+        "question": "Explain: Determinate structures, energy methods, three-hinged systems and suspension cables",
+        "answer": "Analyse determinate structures using equilibrium, compatibility where needed and strain-energy principles. Three-hinged arches are statically determinate; cables carry tension and take a shape governed by loading.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "U_axial = integral(N^2/2AE) dx; U_bending = integral(M^2/2EI) dx"
+      }
+    ],
+    "loksewa-resource-strength-of-materials": [
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-01",
+        "question": "Explain: Centre of gravity, moment of inertia and radius of gyration",
+        "answer": "Locate the centroid of simple and composite areas using first moments. The second moment of area measures resistance to bending about an axis; radius of gyration expresses the same property as an equivalent concentrated area.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "I = I_g + A d^2; k = sqrt(I/A)"
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-02",
+        "question": "Explain: Stress, strain, torsion and flexure",
+        "answer": "Stress is internal force per unit area; strain is deformation per unit original dimension. Relate elastic response to material properties, and use torsion and flexure equations within their assumptions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "sigma = P/A; epsilon = delta/L; tau/J = T/R = G theta/L; sigma = My/I"
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-03",
+        "question": "Explain: Beams and frames: shear force, bending moment and deflection",
+        "answer": "Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams. Deflection depends on EI and boundary conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "dV/dx = -w; dM/dx = V; EI y'' = M"
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-04",
+        "question": "Explain: Determinate structures, energy methods, three-hinged systems and suspension cables",
+        "answer": "Analyse determinate structures using equilibrium, compatibility where needed and strain-energy principles. Three-hinged arches are statically determinate; cables carry tension and take a shape governed by loading.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "U_axial = integral(N^2/2AE) dx; U_bending = integral(M^2/2EI) dx"
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-05",
+        "question": "Explain: Indeterminate structures: slope-deflection, moment distribution, influence lines and unit-load method",
+        "answer": "Indeterminate analysis uses compatibility in addition to equilibrium. Slope-deflection and moment distribution solve member end moments; influence lines show response as a load moves.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Member stiffness: 4EI/L (far end fixed); 3EI/L (far end hinged)"
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-fc-06",
+        "question": "Explain: Plastic analysis of beams and frames",
+        "answer": "Plastic analysis uses plastic hinge formation and collapse mechanisms. Distinguish first yield from collapse and use kinematic/static methods under idealised ductile behaviour.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Shape factor = plastic section modulus / elastic section modulus"
+      }
+    ],
+    "loksewa-resource-engineering-drawing": [
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-01",
+        "question": "Explain: Drawing sheet composition",
+        "answer": "A technical sheet communicates design intent through a title block, scale, legend, revision data, views, dimensions and notes.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify information required in a construction drawing title block."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-02",
+        "question": "Explain: Scales, site plans and working drawings",
+        "answer": "Use an appropriate scale and distinguish concept, preliminary, site and construction drawings. Dimensions must be legible and internally consistent.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Convert a drawing measurement to an actual dimension."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-03",
+        "question": "Explain: Perspective, orthographic and axonometric projections",
+        "answer": "Projection methods communicate three-dimensional form on two-dimensional sheets. First- and third-angle systems differ in view arrangement.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify the projection method from a drawing layout."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-04",
+        "question": "Explain: Drafting tools and equipment",
+        "answer": "Choose instruments and CAD tools for accurate geometry, annotation and plotting. Maintain control of units, layers, snaps and output scale.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain how layers and lineweights improve drawing clarity."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-05",
+        "question": "Explain: Drafting conventions and symbols",
+        "answer": "Conventions reduce ambiguity in architectural, structural and services drawings. Use standard symbols and annotate materials, levels and details.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Interpret a structural or plumbing symbol legend."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-fc-06",
+        "question": "Explain: Topographic, electrical, plumbing and structural drawings",
+        "answer": "Read coordinated drawings as a set. Check consistency between architectural, structural and services layouts before construction.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify coordination conflicts between two discipline drawings."
+      }
+    ],
+    "loksewa-resource-surveying": [
+      {
+        "id": "loksewa-resource-surveying-fc-01",
+        "question": "Explain: Survey principles and classification",
+        "answer": "Surveying determines relative positions of points for mapping, design, setting out and quantity measurement. Choose plane or geodetic methods according to area, accuracy and purpose.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Scale = drawing distance / ground distance"
+      },
+      {
+        "id": "loksewa-resource-surveying-fc-02",
+        "question": "Explain: Linear measurement, ranging and corrections",
+        "answer": "Chain/tape work requires correct ranging, alignment, tension, temperature and slope treatment. Distinguish random, systematic and gross errors.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Horizontal distance = slope distance x cos(theta)"
+      },
+      {
+        "id": "loksewa-resource-surveying-fc-03",
+        "question": "Explain: Compass surveying",
+        "answer": "Compass traverses use magnetic bearings; local attraction and magnetic declination can distort observed bearings. Check fore and back bearings and included angles.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Diagnose local attraction from fore and back bearings."
+      },
+      {
+        "id": "loksewa-resource-surveying-fc-04",
+        "question": "Explain: Plane-table surveying",
+        "answer": "Plane-table surveying plots field observations directly on the drawing sheet. Orientation and centring control accuracy.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose intersection or radiation for a site detail survey."
+      },
+      {
+        "id": "loksewa-resource-surveying-fc-05",
+        "question": "Explain: Levelling",
+        "answer": "Levelling determines elevation differences relative to a datum. Use backsight, intermediate sight and foresight consistently and check arithmetic with the rise-and-fall or height-of-instrument method.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "RL = HI - staff reading; HI = RL + BS"
+      },
+      {
+        "id": "loksewa-resource-surveying-fc-06",
+        "question": "Explain: Contouring",
+        "answer": "Contours join points of equal elevation. Their spacing and shape convey slope, ridges, valleys and drainage patterns.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Interpret a contour map to identify a feasible road route."
+      }
+    ],
+    "loksewa-resource-building-materials": [
+      {
+        "id": "loksewa-resource-building-materials-fc-01",
+        "question": "Explain: Physical, chemical, constituent and thermal properties",
+        "answer": "Material selection depends on strength, durability, density, porosity, water absorption, thermal behaviour, chemical resistance, workability and life-cycle cost.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select material properties appropriate for an exposed structure."
+      },
+      {
+        "id": "loksewa-resource-building-materials-fc-02",
+        "question": "Explain: Stones and building masonry units",
+        "answer": "Good building stone should be strong, durable, sound, workable and resistant to weathering. Understand quarrying, dressing, defects and use in masonry.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "State the properties and tests required before using stone in masonry."
+      },
+      {
+        "id": "loksewa-resource-building-materials-fc-03",
+        "question": "Explain: Ceramics, tiles and bricks",
+        "answer": "Ceramic products are shaped and fired clay-based materials. Brick quality is judged by dimensions, shape, soundness, absorption, efflorescence and strength.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the tests used to assess brick quality."
+      },
+      {
+        "id": "loksewa-resource-building-materials-fc-04",
+        "question": "Explain: Lime, cement and mortar",
+        "answer": "Cementing materials bind aggregates or masonry units. Compare lime and cement types, composition, setting, hardening and mortar performance.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate setting from hardening of cement."
+      },
+      {
+        "id": "loksewa-resource-building-materials-fc-05",
+        "question": "Explain: Steel and alloys",
+        "answer": "Steel selection depends on strength, ductility, weldability, corrosion resistance and form. Alloys modify properties for specific applications.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why ductility is important in earthquake-resistant structures."
+      },
+      {
+        "id": "loksewa-resource-building-materials-fc-06",
+        "question": "Explain: Timber and wood in Nepal",
+        "answer": "Timber quality depends on species, grain, moisture, seasoning, defects and preservation. Match species and treatment to structural and environmental demands.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify factors controlling timber durability in construction."
+      }
+    ],
+    "loksewa-resource-construction-technology": [
+      {
+        "id": "loksewa-resource-construction-technology-fc-01",
+        "question": "Explain: Physical, chemical, constituent and thermal properties",
+        "answer": "Material selection depends on strength, durability, density, porosity, water absorption, thermal behaviour, chemical resistance, workability and life-cycle cost.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select material properties appropriate for an exposed structure."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-fc-02",
+        "question": "Explain: Stones and building masonry units",
+        "answer": "Good building stone should be strong, durable, sound, workable and resistant to weathering. Understand quarrying, dressing, defects and use in masonry.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "State the properties and tests required before using stone in masonry."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-fc-03",
+        "question": "Explain: Ceramics, tiles and bricks",
+        "answer": "Ceramic products are shaped and fired clay-based materials. Brick quality is judged by dimensions, shape, soundness, absorption, efflorescence and strength.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the tests used to assess brick quality."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-fc-04",
+        "question": "Explain: Lime, cement and mortar",
+        "answer": "Cementing materials bind aggregates or masonry units. Compare lime and cement types, composition, setting, hardening and mortar performance.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate setting from hardening of cement."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-fc-05",
+        "question": "Explain: Steel and alloys",
+        "answer": "Steel selection depends on strength, ductility, weldability, corrosion resistance and form. Alloys modify properties for specific applications.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why ductility is important in earthquake-resistant structures."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-fc-06",
+        "question": "Explain: Timber and wood in Nepal",
+        "answer": "Timber quality depends on species, grain, moisture, seasoning, defects and preservation. Match species and treatment to structural and environmental demands.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify factors controlling timber durability in construction."
+      }
+    ],
+    "loksewa-resource-structural-analysis": [
+      {
+        "id": "loksewa-resource-structural-analysis-fc-01",
+        "question": "Explain: Centre of gravity, moment of inertia and radius of gyration",
+        "answer": "Locate the centroid of simple and composite areas using first moments. The second moment of area measures resistance to bending about an axis; radius of gyration expresses the same property as an equivalent concentrated area.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "I = I_g + A d^2; k = sqrt(I/A)"
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-fc-02",
+        "question": "Explain: Stress, strain, torsion and flexure",
+        "answer": "Stress is internal force per unit area; strain is deformation per unit original dimension. Relate elastic response to material properties, and use torsion and flexure equations within their assumptions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "sigma = P/A; epsilon = delta/L; tau/J = T/R = G theta/L; sigma = My/I"
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-fc-03",
+        "question": "Explain: Beams and frames: shear force, bending moment and deflection",
+        "answer": "Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams. Deflection depends on EI and boundary conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "dV/dx = -w; dM/dx = V; EI y'' = M"
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-fc-04",
+        "question": "Explain: Determinate structures, energy methods, three-hinged systems and suspension cables",
+        "answer": "Analyse determinate structures using equilibrium, compatibility where needed and strain-energy principles. Three-hinged arches are statically determinate; cables carry tension and take a shape governed by loading.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "U_axial = integral(N^2/2AE) dx; U_bending = integral(M^2/2EI) dx"
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-fc-05",
+        "question": "Explain: Indeterminate structures: slope-deflection, moment distribution, influence lines and unit-load method",
+        "answer": "Indeterminate analysis uses compatibility in addition to equilibrium. Slope-deflection and moment distribution solve member end moments; influence lines show response as a load moves.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Member stiffness: 4EI/L (far end fixed); 3EI/L (far end hinged)"
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-fc-06",
+        "question": "Explain: Plastic analysis of beams and frames",
+        "answer": "Plastic analysis uses plastic hinge formation and collapse mechanisms. Distinguish first yield from collapse and use kinematic/static methods under idealised ductile behaviour.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Shape factor = plastic section modulus / elastic section modulus"
+      }
+    ],
+    "loksewa-resource-reinforced-concrete-design": [
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-01",
+        "question": "Explain: Concrete constituents and properties",
+        "answer": "Concrete performance arises from cement, water, fine and coarse aggregates and admixtures. Understand fresh and hardened properties and the effects of constituent quality.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain how aggregate grading affects workability and strength."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-02",
+        "question": "Explain: Concrete grades, mix design and testing",
+        "answer": "Concrete grade specifies characteristic compressive strength. Mix design selects proportions to meet strength, workability, durability and economy, then verifies with trial mixes and tests.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Outline a mix-design workflow from requirements to trial mix."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-03",
+        "question": "Explain: Mixing, transportation, placing and curing",
+        "answer": "Concrete must remain uniform and workable between batching and final placement. Avoid segregation, cold joints, loss of moisture and early loading.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe correct site practice for a slab pour."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-04",
+        "question": "Explain: High-strength concrete",
+        "answer": "High-strength concrete relies on low water-binder ratio, high-quality aggregates, effective compaction and controlled curing. Quality assurance becomes more demanding.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Discuss factors required to produce consistent high-strength concrete."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-05",
+        "question": "Explain: Prestressed concrete",
+        "answer": "Prestressing introduces a planned compressive force to counter tensile stresses. Distinguish pre-tensioning and post-tensioning and identify immediate and time-dependent losses.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "P_e = P_j - total prestress losses"
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-fc-06",
+        "question": "Explain: Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "answer": "RCC design combines concrete compression capacity with reinforcement tension capacity and bond. Compare working-stress service assumptions with limit-state strength and serviceability checks.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Mu = 0.87 fy As (d - 0.42 xu) for a common singly reinforced limit-state form; verify code assumptions."
+      }
+    ],
+    "loksewa-resource-steel-structure-design": [
+      {
+        "id": "loksewa-resource-steel-structure-design-fc-01",
+        "question": "Explain: Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "answer": "RCC design combines concrete compression capacity with reinforcement tension capacity and bond. Compare working-stress service assumptions with limit-state strength and serviceability checks.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Mu = 0.87 fy As (d - 0.42 xu) for a common singly reinforced limit-state form; verify code assumptions."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-fc-02",
+        "question": "Explain: Steel and timber structures: sections, connections, members and column bases",
+        "answer": "Member design checks strength, stability, serviceability and connection behaviour. Distinguish tension, compression, bending and combined actions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select a connection type and describe its design checks."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-fc-03",
+        "question": "Explain: Earthquake-resistant building requirements",
+        "answer": "Seismic design aims for a predictable ductile response, load-path continuity, regularity, adequate lateral strength/stiffness and non-structural safety.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why ductile detailing and regular configuration reduce collapse risk."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-fc-04",
+        "question": "Explain: Mandatory rules of thumb in building design",
+        "answer": "Rules of thumb are preliminary checks, not substitutes for analysis or code design. Apply them only within the stated code/context and confirm all critical elements by calculation.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "State the limitations of rule-of-thumb sizing."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-fc-05",
+        "question": "Explain: Structural design of bridges and box culverts",
+        "answer": "Bridge selection balances span, site hydraulics, geology, access, maintenance, construction method and whole-life cost. Design actions include dead, live, impact, wind and longitudinal/lateral effects.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose a bridge type for a river crossing and justify span, foundation and load considerations."
+      }
+    ],
+    "loksewa-resource-soil-mechanics": [
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-01",
+        "question": "Explain: Soil formation and transport/deposit classification",
+        "answer": "Soils form by weathering and are transported or deposited by water, wind, ice, gravity or in place. Depositional history influences grading, fabric and engineering behaviour.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Relate a soil deposit type to likely engineering characteristics."
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-02",
+        "question": "Explain: Three-phase relationships and density",
+        "answer": "Represent soil as solids, water and air. Master mass-volume relationships and field/laboratory density measurement.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "n = e/(1+e); S e = w Gs; gamma_d = gamma/(1+w)"
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-03",
+        "question": "Explain: Soil water, moisture and organic content",
+        "answer": "Water may be adsorbed, capillary or free. Moisture changes strength, compressibility and volume; organic matter can make soil highly compressible.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why moisture control matters in earthwork."
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-04",
+        "question": "Explain: Index properties and soil classification",
+        "answer": "Particle-size distribution and Atterberg limits classify soils and provide clues to permeability, plasticity, compressibility and strength.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "PI = LL - PL"
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-05",
+        "question": "Explain: Rocks, geological structures and earthquakes in Nepal",
+        "answer": "Understand rock types and structural features such as dip, strike, folds and faults. Earthquake engineering requires awareness of seismic sources, wave types, site effects and hazard in Nepal.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate magnitude and intensity and identify implications for site investigation."
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-fc-06",
+        "question": "Explain: Tunnelling",
+        "answer": "Tunnel design integrates alignment, geology, cross-section, support, drainage, ventilation, lighting and construction method. Choose excavation/support based on ground conditions and project constraints.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "List the essential surveys and services required before opening a tunnel."
+      }
+    ],
+    "loksewa-resource-foundation-engineering": [
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-01",
+        "question": "Explain: Slope stability and bioengineering",
+        "answer": "Slope failure occurs when driving shear stress exceeds available strength. Assess geometry, groundwater, loading and geology; bioengineering can control erosion and improve shallow stability.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "FOS = resisting shear / driving shear"
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-02",
+        "question": "Explain: Foundation types, selection and depth",
+        "answer": "A foundation transfers structural actions to soil/rock within acceptable bearing pressure and settlement. Select depth and type using loads, stratigraphy, groundwater, adjacent structures and constructability.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose a foundation type for weak surface soil over dense strata."
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-03",
+        "question": "Explain: Earth pressure and retaining structures",
+        "answer": "Lateral earth pressure depends on wall movement, soil strength, surcharge, groundwater and backfill geometry. Design retaining structures for sliding, overturning, bearing and structural strength.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "For level cohesionless active backfill: Ka = tan^2(45 - phi/2); Pa = 0.5 Ka gamma H^2"
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-04",
+        "question": "Explain: Bearing capacity and settlements",
+        "answer": "Bearing capacity is controlled by soil shear strength, footing geometry, embedment, groundwater and load eccentricity. Settlement may govern even when shear capacity is adequate.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the difference between ultimate and allowable bearing capacity."
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-05",
+        "question": "Explain: Foundation suitability in Nepal: spread, strap, combined, mat, pile, pier and caisson",
+        "answer": "Foundation choice must reflect variable alluvium, river deposits, hill-slope geology, seismicity, scour and access. Deep foundations are considered where shallow soils cannot safely carry loads.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Recommend a foundation system for a bridge pier in an erodible river bed."
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-fc-06",
+        "question": "Explain: Design of spread, combined, strap, mat, pile and well foundations",
+        "answer": "Foundation design is an iterative process: establish actions and soil parameters, size the base, verify bearing and settlement, then design structural elements and detailing.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Outline design checks for an isolated footing supporting a column."
+      }
+    ],
+    "loksewa-resource-fluid-mechanics-hydraulics": [
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-01",
+        "question": "Explain: Flow measurement, rating curves and flow data",
+        "answer": "Streamflow is measured by velocity-area, current meter, ADCP, weirs/flumes or stage-discharge relations. A rating curve converts observed stage to discharge.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why a rating curve must be updated after channel change."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-02",
+        "question": "Explain: Long-term daily/monthly flow and low flows",
+        "answer": "Flow-duration curves summarise the percentage of time a discharge is equalled or exceeded. Low-flow statistics support water supply, irrigation, hydropower and environmental flows.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Interpret Q90 or Q95 from a flow-duration curve."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-03",
+        "question": "Explain: Hydrograph analysis and synthetic unit hydrographs",
+        "answer": "A hydrograph represents discharge over time. Separate baseflow, derive direct runoff and use unit hydrographs to transform effective rainfall to runoff response.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe how a unit hydrograph is used to estimate design runoff."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-04",
+        "question": "Explain: Groundwater hydrology",
+        "answer": "Groundwater occurs in aquifers and moves according to hydraulic gradient and permeability. Understand recharge, wells, drawdown and aquifer boundaries.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate confined and unconfined aquifers."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-05",
+        "question": "Explain: Fluid pressure, kinematics and flow dynamics",
+        "answer": "Fluid statics covers pressure distribution and resultant force; kinematics describes motion; dynamics relates forces to motion and energy.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "p = rho g h"
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-fc-06",
+        "question": "Explain: Boundary layers and uniform, steady, laminar and turbulent flow",
+        "answer": "Classify flow by variation with time, space and Reynolds number. Boundary layers explain velocity gradients and skin friction near solid surfaces.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Re = rho V D / mu"
+      }
+    ],
+    "loksewa-resource-engineering-hydrology": [
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-01",
+        "question": "Explain: Rainfall measurement and analysis",
+        "answer": "Rainfall data are obtained from recording/non-recording gauges and checked for consistency, missing values and spatial variability. Analyse intensity, duration, frequency and areal rainfall.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose an areal rainfall method for a watershed."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-02",
+        "question": "Explain: Hydrograph analysis and synthetic unit hydrographs",
+        "answer": "A hydrograph represents discharge over time. Separate baseflow, derive direct runoff and use unit hydrographs to transform effective rainfall to runoff response.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe how a unit hydrograph is used to estimate design runoff."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-03",
+        "question": "Explain: Flood frequency and design flood",
+        "answer": "Flood design combines observed records, probability distributions, regional data and risk class. Select a design return period according to consequence and applicable standards.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Annual exceedance probability p = 1/T"
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-04",
+        "question": "Explain: Sediment data, rating curves, yield and reservoir sedimentation",
+        "answer": "Sediment transport includes suspended and bed load. Sediment rating curves and reservoir surveys support estimation of yield, trapping and useful storage loss.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Discuss how sediment affects a hydropower reservoir."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-05",
+        "question": "Explain: Groundwater hydrology",
+        "answer": "Groundwater occurs in aquifers and moves according to hydraulic gradient and permeability. Understand recharge, wells, drawdown and aquifer boundaries.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate confined and unconfined aquifers."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-fc-06",
+        "question": "Explain: Irrigation: function, benefits, status and need in Nepal",
+        "answer": "Irrigation supplements rainfall and improves crop reliability, intensity and productivity. Evaluate command area, water availability, topography and scheme management.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Discuss why irrigation planning differs between Terai and hill areas."
+      }
+    ],
+    "loksewa-resource-irrigation-engineering": [
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-01",
+        "question": "Explain: Long-term daily/monthly flow and low flows",
+        "answer": "Flow-duration curves summarise the percentage of time a discharge is equalled or exceeded. Low-flow statistics support water supply, irrigation, hydropower and environmental flows.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Interpret Q90 or Q95 from a flow-duration curve."
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-02",
+        "question": "Explain: Irrigation: function, benefits, status and need in Nepal",
+        "answer": "Irrigation supplements rainfall and improves crop reliability, intensity and productivity. Evaluate command area, water availability, topography and scheme management.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Discuss why irrigation planning differs between Terai and hill areas."
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-03",
+        "question": "Explain: Crops, soils and crop-water requirements",
+        "answer": "Crop water requirement depends on climate, crop stage, soil and effective rainfall. Distinguish crop evapotranspiration from field and conveyance water demand.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "ETc = Kc x ETo"
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-04",
+        "question": "Explain: Surface, subsurface, sprinkler and drip irrigation",
+        "answer": "Choose an irrigation method by soil, slope, crop, water quality, energy, capital and labour. Compare application efficiency and distribution uniformity.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Recommend an irrigation method for a sloping orchard."
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-05",
+        "question": "Explain: Canal types, alignment, losses, command area, duty and delta",
+        "answer": "Canal networks convey water from source to farm outlet. Alignment and section design must balance command, topography, seepage, stability and cost.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Delta = 8.64 B / D (metres, with B days and D duty in ha/cumec)"
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-fc-06",
+        "question": "Explain: Silt theories and design of earthen/lined canals",
+        "answer": "Canal design aims to carry design discharge without silting or scouring. Apply permissible velocity and the appropriate regime/channel design method.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Compare the design logic of Kennedy and Lacey approaches."
+      }
+    ],
+    "loksewa-resource-water-supply-engineering": [
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-01",
+        "question": "Explain: Potable, contaminated and wholesome water; water-supply schemes",
+        "answer": "A water-supply scheme protects a source, treats water as required, stores and conveys it, and delivers safe water at adequate quantity and pressure.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Draw a conventional water-supply scheme from source to consumer."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-02",
+        "question": "Explain: Surface/groundwater sources, recharge, wells and source selection",
+        "answer": "Compare sources by yield, quality, seasonal reliability, protection, energy, cost and environmental effect. Well design depends on aquifer and pumping conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select a suitable source for a rural water-supply scheme."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-03",
+        "question": "Explain: Water quality, pollution, hardness, organisms and standards",
+        "answer": "Water quality is assessed through physical, chemical and microbiological parameters. Apply current Nepal drinking-water standards and WHO guidance.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate physical, chemical and biological water-quality tests."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-04",
+        "question": "Explain: Water quantity, design period and population forecasting",
+        "answer": "Demand includes domestic, institutional, commercial, industrial, public-use and loss components. Forecast population and design demand over the scheme life.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Q = population x per-capita demand; include losses and peak factors."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-05",
+        "question": "Explain: Intake works and hand pumps",
+        "answer": "Intakes must provide dependable withdrawal while resisting flood, sediment, debris and bank instability. Select structure and pump based on source and groundwater depth.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify intake siting criteria for a monsoon river."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-fc-06",
+        "question": "Explain: Water treatment processes",
+        "answer": "Treatment barriers remove physical, chemical and biological contaminants. Select process train to match raw-water quality and required standard.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Arrange a treatment train for turbid surface water."
+      }
+    ],
+    "loksewa-resource-wastewater-sanitation": [
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-01",
+        "question": "Explain: Potable, contaminated and wholesome water; water-supply schemes",
+        "answer": "A water-supply scheme protects a source, treats water as required, stores and conveys it, and delivers safe water at adequate quantity and pressure.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Draw a conventional water-supply scheme from source to consumer."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-02",
+        "question": "Explain: Water treatment processes",
+        "answer": "Treatment barriers remove physical, chemical and biological contaminants. Select process train to match raw-water quality and required standard.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Arrange a treatment train for turbid surface water."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-03",
+        "question": "Explain: Wastewater and solid-waste management; sanitation systems",
+        "answer": "Sanitation protects public health by safely containing, conveying, treating and disposing of excreta and wastewater.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Compare on-site sanitation with a central sewerage system."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-04",
+        "question": "Explain: Wastewater and stormwater quantities",
+        "answer": "Estimate sanitary wastewater from water use and population; estimate storm runoff from catchment, rainfall and runoff coefficient. Keep sanitary and storm systems distinct unless a combined system is justified.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Q = P x q x return factor; rational method Q = C i A (with consistent units)"
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-05",
+        "question": "Explain: Characteristics and examination of sewage",
+        "answer": "Sewage characteristics determine treatment process and design loading. Sampling must represent the flow and preserve sample integrity.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why representative sampling matters."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-fc-06",
+        "question": "Explain: Sewage sampling, BOD, COD, DO, pH and solids",
+        "answer": "BOD estimates biodegradable oxygen demand; COD measures chemically oxidisable matter. DO and pH indicate receiving-water and process conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate BOD and COD and explain their use in treatment design."
+      }
+    ],
+    "loksewa-resource-environmental-engineering": [
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-01",
+        "question": "Explain: Surface/groundwater sources, recharge, wells and source selection",
+        "answer": "Compare sources by yield, quality, seasonal reliability, protection, energy, cost and environmental effect. Well design depends on aquifer and pumping conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select a suitable source for a rural water-supply scheme."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-02",
+        "question": "Explain: Water quality, pollution, hardness, organisms and standards",
+        "answer": "Water quality is assessed through physical, chemical and microbiological parameters. Apply current Nepal drinking-water standards and WHO guidance.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Differentiate physical, chemical and biological water-quality tests."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-03",
+        "question": "Explain: Operation and maintenance of water systems",
+        "answer": "Sustainable service requires routine inspection, leakage control, disinfection, repair, water-quality monitoring, financial planning and trained operators.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Prepare a short O&M checklist for a rural water system."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-04",
+        "question": "Explain: Gravity-flow rural water supply in Nepal",
+        "answer": "Gravity schemes use elevation head to convey spring or surface water to communities, often with break-pressure tanks and protected intakes.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Outline the design considerations for a gravity rural water scheme."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-05",
+        "question": "Explain: Wastewater and solid-waste management; sanitation systems",
+        "answer": "Sanitation protects public health by safely containing, conveying, treating and disposing of excreta and wastewater.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Compare on-site sanitation with a central sewerage system."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-fc-06",
+        "question": "Explain: Sewer design and construction",
+        "answer": "Sewers are designed for self-cleansing flow without excessive velocity or surcharge. Design includes gradient, diameter, material, alignment, manholes and watertight joints.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Manning: V = (1/n) R^(2/3) S^(1/2)"
+      }
+    ],
+    "loksewa-resource-highway-engineering": [
+      {
+        "id": "loksewa-resource-highway-engineering-fc-01",
+        "question": "Explain: Highway planning and survey",
+        "answer": "Road planning evaluates economic, social and environmental viability, alternative corridors and connectivity. Alignment selection progresses through maps, reconnaissance, preliminary and detailed survey.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe the stages used to select and fix a road alignment."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-fc-02",
+        "question": "Explain: Geometric design of highways",
+        "answer": "Geometric design provides safe and comfortable movement consistent with design speed, traffic, terrain and vehicle characteristics.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "SSD = reaction distance + braking distance; level road: Vt + V^2/(2gf)"
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-fc-03",
+        "question": "Explain: Subgrade evaluation",
+        "answer": "Subgrade strength and stiffness govern pavement thickness and performance. Laboratory and field tests support classification and design.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain CBR and its use in flexible pavement design."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-fc-04",
+        "question": "Explain: Hill roads",
+        "answer": "Hill-road design must manage steep terrain, unstable geology, hairpin bends, limited width, drainage, retaining needs and bioengineering.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify critical risks in a hill-road alignment through monsoon terrain."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-fc-05",
+        "question": "Explain: Highway drainage",
+        "answer": "Drainage prevents saturation, erosion, pavement failure and slope instability. Provide surface and subsurface drainage with safe outlets.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Design considerations for a roadside drain and safe outfall."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-fc-06",
+        "question": "Explain: Highway materials",
+        "answer": "Pavement materials must meet grading, strength, durability, shape, cleanliness and binder requirements. Test aggregate and bitumen before use.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose tests to assess aggregate quality for a bituminous layer."
+      }
+    ],
+    "loksewa-resource-transportation-engineering": [
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-01",
+        "question": "Explain: Highway planning and survey",
+        "answer": "Road planning evaluates economic, social and environmental viability, alternative corridors and connectivity. Alignment selection progresses through maps, reconnaissance, preliminary and detailed survey.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe the stages used to select and fix a road alignment."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-02",
+        "question": "Explain: Geometric design of highways",
+        "answer": "Geometric design provides safe and comfortable movement consistent with design speed, traffic, terrain and vehicle characteristics.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "SSD = reaction distance + braking distance; level road: Vt + V^2/(2gf)"
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-03",
+        "question": "Explain: Subgrade evaluation",
+        "answer": "Subgrade strength and stiffness govern pavement thickness and performance. Laboratory and field tests support classification and design.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain CBR and its use in flexible pavement design."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-04",
+        "question": "Explain: Hill roads",
+        "answer": "Hill-road design must manage steep terrain, unstable geology, hairpin bends, limited width, drainage, retaining needs and bioengineering.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify critical risks in a hill-road alignment through monsoon terrain."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-05",
+        "question": "Explain: Highway drainage",
+        "answer": "Drainage prevents saturation, erosion, pavement failure and slope instability. Provide surface and subsurface drainage with safe outlets.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Design considerations for a roadside drain and safe outfall."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-fc-06",
+        "question": "Explain: Highway materials",
+        "answer": "Pavement materials must meet grading, strength, durability, shape, cleanliness and binder requirements. Test aggregate and bitumen before use.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose tests to assess aggregate quality for a bituminous layer."
+      }
+    ],
+    "loksewa-resource-estimating-costing": [
+      {
+        "id": "loksewa-resource-estimating-costing-fc-01",
+        "question": "Explain: Types of estimates and their uses",
+        "answer": "Select an estimate according to project stage and purpose. Preliminary estimates support decisions; detailed estimates quantify items for approval, procurement and control.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose the right estimate type for feasibility, sanction or a changed scope."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-fc-02",
+        "question": "Explain: Methods of quantity calculation",
+        "answer": "Measure work according to applicable standard measurement rules and drawings. Keep units, deductions and measurement descriptions consistent.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Calculate quantities for a simple building element."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-fc-03",
+        "question": "Explain: Estimating norms and rate analysis",
+        "answer": "A rate is built from material, labour, equipment, transport, overheads and contractor profit. Apply current approved norms and rates, and state assumptions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Prepare a rate-analysis build-up for a standard item."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-fc-04",
+        "question": "Explain: Bill of quantities",
+        "answer": "A BOQ gives item descriptions, units, quantities and pricing fields. It supports tender comparison, payment measurement and variation valuation.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify the essential fields of a BOQ item."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-fc-05",
+        "question": "Explain: Specifications",
+        "answer": "Specifications define material quality, workmanship, tolerances, testing and acceptance requirements. They complement drawings and contract conditions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Write a measurable specification for concrete or masonry work."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-fc-06",
+        "question": "Explain: Valuation: purpose, principles and methods",
+        "answer": "Valuation estimates the monetary value of land, buildings or assets for sale, taxation, insurance, rent or compensation.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Compare market-value and cost-based approaches."
+      }
+    ],
+    "loksewa-resource-contracts-procurement": [
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-01",
+        "question": "Explain: Contractual procedure and management",
+        "answer": "Understand the procurement and contract lifecycle from need identification and bidding documents to evaluation, award, administration, claims and close-out.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain a fair tender evaluation and the main contract administration records."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-02",
+        "question": "Explain: Materials procurement and handling",
+        "answer": "Material management ensures correct quality, quantity and delivery at the right time and cost. Control storage, handling, stock and wastage.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Prepare a basic material procurement and inspection plan."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-03",
+        "question": "Explain: Project management",
+        "answer": "Project management integrates scope, time, cost, quality, resources, communication, risk, procurement and stakeholders.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the project manager's role from initiation to handover."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-04",
+        "question": "Explain: Variations, alterations and omissions",
+        "answer": "Changes must be authorised, valued and recorded under contract provisions. Assess time, cost, scope, design and safety implications before execution.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "State the records needed to justify a variation."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-05",
+        "question": "Explain: Ethics, integrity and professionalism",
+        "answer": "Professional conduct requires competence, honesty, impartiality, public safety, confidentiality and disclosure of conflicts of interest.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain what an engineer should do when asked to certify unsafe work."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-fc-06",
+        "question": "Explain: Nepal Engineering Council Act 2055 and Regulations 2056",
+        "answer": "Study the purpose of professional registration, recognition, conduct and disciplinary provisions using current amended texts. Do not rely on outdated summaries.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why registration and professional accountability matter."
+      }
+    ],
+    "loksewa-resource-construction-project-management": [
+      {
+        "id": "loksewa-resource-construction-project-management-fc-01",
+        "question": "Explain: Scheduling and planning: CPM, PERT and bar charts",
+        "answer": "Break the project into activities, establish dependencies, estimate durations and find the critical path. Use schedules to allocate resources and monitor progress.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "PERT expected duration te = (a + 4m + b)/6"
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-fc-02",
+        "question": "Explain: Contractual procedure and management",
+        "answer": "Understand the procurement and contract lifecycle from need identification and bidding documents to evaluation, award, administration, claims and close-out.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain a fair tender evaluation and the main contract administration records."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-fc-03",
+        "question": "Explain: Materials procurement and handling",
+        "answer": "Material management ensures correct quality, quantity and delivery at the right time and cost. Control storage, handling, stock and wastage.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Prepare a basic material procurement and inspection plan."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-fc-04",
+        "question": "Explain: Cost, quality and time control",
+        "answer": "Project controls compare actual performance with baseline cost, schedule and quality requirements. Early detection supports corrective action.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Describe how a site engineer controls cost, time and quality together."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-fc-05",
+        "question": "Explain: Project management",
+        "answer": "Project management integrates scope, time, cost, quality, resources, communication, risk, procurement and stakeholders.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain the project manager's role from initiation to handover."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-fc-06",
+        "question": "Explain: Occupational health and safety",
+        "answer": "Construction safety uses hazard identification, risk assessment, hierarchy of controls, training and incident learning.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Identify hazards and control measures for a deep excavation."
+      }
+    ],
+    "grade-11-applied-mechanics-exam-paper": [
+      {
+        "id": "grade-11-applied-mechanics-exam-paper-fc-01",
+        "question": "Explain: First Terminal Exam Pattern — Applied Mechanics",
+        "answer": "Structure of the Grade 11 Applied Mechanics First Terminal Examination (50 marks, 2 hours).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Download the PDF question paper from the Grade 11–12 library and attempt it under a 2-hour timer."
+      }
+    ],
+    "federal-paper-two-technical": [
+      {
+        "id": "federal-paper-two-technical-fc-01",
+        "question": "Explain: Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "answer": "RCC design combines concrete compression capacity with reinforcement tension capacity and bond. Compare working-stress service assumptions with limit-state strength and serviceability checks.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Mu = 0.87 fy As (d - 0.42 xu) for a common singly reinforced limit-state form; verify code assumptions."
+      },
+      {
+        "id": "federal-paper-two-technical-fc-02",
+        "question": "Explain: Steel and timber structures: sections, connections, members and column bases",
+        "answer": "Member design checks strength, stability, serviceability and connection behaviour. Distinguish tension, compression, bending and combined actions.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Select a connection type and describe its design checks."
+      },
+      {
+        "id": "federal-paper-two-technical-fc-03",
+        "question": "Explain: Earthquake-resistant building requirements",
+        "answer": "Seismic design aims for a predictable ductile response, load-path continuity, regularity, adequate lateral strength/stiffness and non-structural safety.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Explain why ductile detailing and regular configuration reduce collapse risk."
+      },
+      {
+        "id": "federal-paper-two-technical-fc-04",
+        "question": "Explain: Mandatory rules of thumb in building design",
+        "answer": "Rules of thumb are preliminary checks, not substitutes for analysis or code design. Apply them only within the stated code/context and confirm all critical elements by calculation.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "State the limitations of rule-of-thumb sizing."
+      },
+      {
+        "id": "federal-paper-two-technical-fc-05",
+        "question": "Explain: Structural design of bridges and box culverts",
+        "answer": "Bridge selection balances span, site hydraulics, geology, access, maintenance, construction method and whole-life cost. Design actions include dead, live, impact, wind and longitudinal/lateral effects.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Choose a bridge type for a river crossing and justify span, foundation and load considerations."
+      },
+      {
+        "id": "federal-paper-two-technical-fc-06",
+        "question": "Explain: Soil identification and classification",
+        "answer": "Identify soil in the field by grain size, plasticity, colour, structure and behaviour. Use USCS/other systems for engineering communication and design.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Classify a soil from gradation and Atterberg-limit data."
+      }
+    ],
+    "pradesh-loksewa-overview": [
+      {
+        "id": "pr-1",
+        "question": "Which Article of the Constitution of Nepal provides for Province Public Service Commissions?",
+        "answer": "Article 244 (Part 23) establishes a Province Public Service Commission in each of Nepal's 7 provinces.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Each commission recruits for provincial civil service, provincial police/other services, and local government services."
+      },
+      {
+        "id": "pr-2",
+        "question": "List Nepal's 7 provinces and their capitals / PSC locations.",
+        "answer": "Koshi (Biratnagar), Madhesh (Janakpurdham), Bagmati (Hetauda), Gandaki (Pokhara), Lumbini (Butwal/Deukhuri), Karnali (Birendranagar), Sudurpashchim (Dhangadhi).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Verify exact vacancy notices on each province's official .gov.np portal."
+      }
+    ],
+    "pradesh-sub-engineer-level-5": [
+      {
+        "id": "l5-1",
+        "question": "What is the arithmetic check for the Rise-and-Fall levelling method?",
+        "answer": "ΣBS − ΣFS = ΣRise − ΣFall = Last RL − First RL.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "More thorough than HI method because it checks intermediate sights too."
+      },
+      {
+        "id": "l5-2",
+        "question": "Write the relation between Duty (D), Delta (Δ), and Base Period (B) in irrigation.",
+        "answer": "Δ = 8.64 · B / D (where Δ is in metres, B in days, D in hectares/cumec).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "One of the most frequently asked MCQs in Level 5 and Level 7 Loksewa."
+      },
+      {
+        "id": "l5-3",
+        "question": "Write the equilibrium super-elevation formula for highways.",
+        "answer": "e + f = V² / (127 · R), where V is speed in km/h and R is radius in metres.",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Nepal Road Standards limit maximum super-elevation depending on terrain."
+      }
+    ],
+    "pradesh-engineer-level-7": [
+      {
+        "id": "pl7-1",
+        "question": "What is Nepal's mandatory design rule document for low-rise RCC buildings?",
+        "answer": "NBC 205 (Mandatory Rules of Thumb for Reinforced Concrete Buildings without Masonry Infill).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Works alongside NBC 105 (Seismic Design of Buildings) for safe municipal construction."
+      },
+      {
+        "id": "pl7-2",
+        "question": "Which law governs public works tendering in Nepal?",
+        "answer": "Public Procurement Act 2063 (BS) and its Regulations (plus applicable provincial procurement laws).",
+        "options": [],
+        "correctAnswer": null,
+        "explanation": "Covers direct purchase, sealed quotation, national/international open bidding, and contract management."
+      }
+    ]
   }
 }

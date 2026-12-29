@@ -82,6 +82,9 @@
 .sources { display: grid; gap: 8px; margin-top: 26px; }
 .sources ul { padding-left: 20px; }
 
+.province { color: var(--ink); text-decoration: none; }
+.province h3 { font-size: 1.2rem; }
+
 /* Lessons: the list of subjects, then the reader */
 .lesson-tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
 .lesson-tools .input { flex: 1 1 280px; width: auto; }
@@ -172,6 +175,7 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 @media (max-width: 600px) { .answers { grid-template-columns: 1fr; } }
 
 /* Flashcards and quick quiz */
+.quick-choice { max-width: 460px; margin-bottom: 22px; }
 .flashcard { width: 100%; min-height: 250px; padding: 0; border: 0; background: none; perspective: 1200px; }
 .flashcard-inner { position: relative; display: grid; min-height: 250px; transform-style: preserve-3d; transition: transform .6s var(--ease); }
 .flashcard[aria-pressed="true"] .flashcard-inner { transform: rotateY(180deg); }

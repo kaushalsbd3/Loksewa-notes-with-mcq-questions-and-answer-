@@ -1,5 +1,5 @@
 // Every downloadable subject. To add one, add a line here and upload the PDF.
-// `lessons` lists the Level 7 lesson subjects that relate to it.
+// `lessons` lists the Level 7 lesson subjects that relate to it, and `read` is its online reading page.
 const civil = file => `/pdfs/civil/${file}.pdf`;
 const school = file => `/pdfs/school/${file}.pdf`;
 const notes = file => `/pdfs/notes/${file}.pdf`;
@@ -15,24 +15,40 @@ export const STUDY_NOTES = [
 
 export const SCHOOL_SUBJECTS = {
   "Grade 11": [
-    { title: "Engineering Surveying", text: "Plane table, theodolite, contouring, tacheometry and curves.", lessons: ["I-T2"], files: [{ name: "Trigonometric levelling", pdf: school("trigonometric-levelling") }, { name: "Horizontal curves", pdf: school("horizontal-curves") }] },
-    { title: "Applied Mechanics", text: "Forces, friction, centre of gravity and structural analysis.", lessons: ["I-T1"], files: [{ pdf: school("applied-mechanics") }] },
-    { title: "Geotechnical Engineering", text: "Soil properties, permeability, shear strength and foundations.", lessons: ["I-T5", "II-A2"], files: [{ pdf: school("geo-technical-engineering") }] },
-    { title: "Estimating, Costing & Supervision", text: "Earthwork, valuation, specifications and estimates.", lessons: ["I-T7"], files: [{ pdf: school("estimating-costing-supervision") }] }
+    { title: "Engineering Surveying", text: "Plane table, theodolite, contouring, tacheometry and curves.", lessons: ["I-T2"], read: "/#grade-11-12/grade-11-engineering-surveying", files: [{ name: "Trigonometric levelling", pdf: school("trigonometric-levelling") }, { name: "Horizontal curves", pdf: school("horizontal-curves") }] },
+    { title: "Applied Mechanics", text: "Forces, friction, centre of gravity and structural analysis.", lessons: ["I-T1"], read: "/#grade-11-12/grade-11-applied-mechanics", files: [{ pdf: school("applied-mechanics") }] },
+    { title: "Geotechnical Engineering", text: "Soil properties, permeability, shear strength and foundations.", lessons: ["I-T5", "II-A2"], read: "/#grade-11-12/grade-11-geo-technical-engineering", files: [{ pdf: school("geo-technical-engineering") }] },
+    { title: "Estimating, Costing & Supervision", text: "Earthwork, valuation, specifications and estimates.", lessons: ["I-T7"], read: "/#grade-11-12/grade-11-estimating-costing-supervision", files: [{ pdf: school("estimating-costing-supervision") }] }
   ],
   "Grade 12": [
-    { title: "Mechanics of Structure", text: "Loads, supports, shear force, bending moment and trusses.", lessons: ["I-T1", "II-A1"], files: [{ pdf: school("mechanics-of-structure") }] },
-    { title: "Fluid Mechanics", text: "Hydrostatics, pipe flow and open channel flow.", lessons: ["II-B"], files: [{ pdf: school("fluid-mechanics") }] },
-    { title: "RCC Structure", text: "Design of reinforced concrete, steel and timber elements.", lessons: ["I-T4", "II-A1"], files: [{ pdf: school("rcc-structure") }] },
-    { title: "Construction Management", text: "Planning, CPM and PERT, contracts, quality and safety.", lessons: ["I-T6"], files: [{ pdf: school("construction-management") }] }
+    { title: "Mechanics of Structure", text: "Loads, supports, shear force, bending moment and trusses.", lessons: ["I-T1", "II-A1"], read: "/#grade-11-12/grade-12-mechanics-of-structure", files: [{ pdf: school("mechanics-of-structure") }] },
+    { title: "Fluid Mechanics", text: "Hydrostatics, pipe flow and open channel flow.", lessons: ["II-B"], read: "/#grade-11-12/grade-12-fluid-mechanics", files: [{ pdf: school("fluid-mechanics") }] },
+    { title: "RCC Structure", text: "Design of reinforced concrete, steel and timber elements.", lessons: ["I-T4", "II-A1"], read: "/#grade-11-12/grade-12-rcc-structure", files: [{ pdf: school("rcc-structure") }] },
+    { title: "Construction Management", text: "Planning, CPM and PERT, contracts, quality and safety.", lessons: ["I-T6"], read: "/#grade-11-12/grade-12-construction-management", files: [{ pdf: school("construction-management") }] }
   ]
 };
 
 export const SCHOOL_PAPERS = {
-  "Grade 11": [{ title: "Applied Mechanics", text: "First terminal examination · 50 marks · 2 hours.", files: [{ pdf: school("applied-mechanics-first-terminal") }] }]
+  "Grade 11": [{ title: "Applied Mechanics", text: "First terminal examination · 50 marks · 2 hours.", read: "/#grade-11-12/grade-11-applied-mechanics-exam-paper", files: [{ pdf: school("applied-mechanics-first-terminal") }] }]
 };
 
-export const SCHOOL_CURRICULUM = { title: "Civil Engineering curriculum (Grade 9–12)", text: "Curriculum Development Centre, 2078.", files: [{ pdf: school("curriculum") }] };
+export const SCHOOL_CURRICULUM = { title: "Civil Engineering curriculum (Grade 9–12)", text: "Curriculum Development Centre, 2078.", read: "/#grade-11-12/grade-11-civil-engineering-curriculum-grade-9-12-", files: [{ pdf: school("curriculum") }] };
+
+export const PROVINCIAL_GUIDES = [
+  { title: "Provincial Loksewa guide", text: "How the provincial commissions work, and how their examinations differ from the federal one.", read: "/#loksewa/pradesh-loksewa-overview" },
+  { title: "Sub-Engineer · Level 5", text: "Reading guide for Assistant Level 5 (Sub-Engineer / Overseer) Civil Engineering examinations.", read: "/#loksewa/pradesh-sub-engineer-level-5" },
+  { title: "Civil Engineer · Level 7", text: "Reading guide for Officer Level 7 posts in provincial ministries, directorates and municipalities.", read: "/#loksewa/pradesh-engineer-level-7" }
+];
+
+export const PROVINCES = [
+  { name: "Koshi", seat: "Biratnagar", districts: 14, url: "https://psc.koshi.gov.np/" },
+  { name: "Madhesh", seat: "Janakpurdham", districts: 8, url: "https://ppsc.madhesh.gov.np/" },
+  { name: "Bagmati", seat: "Hetauda", districts: 13, url: "https://spsc.bagamati.gov.np/" },
+  { name: "Gandaki", seat: "Pokhara", districts: 11, url: "https://ppsc.gandaki.gov.np/" },
+  { name: "Lumbini", seat: "Butwal / Deukhuri", districts: 12, url: "https://ppsc.lumbini.gov.np/" },
+  { name: "Karnali", seat: "Birendranagar, Surkhet", districts: 10, url: "https://ppsc.karnali.gov.np/" },
+  { name: "Sudurpashchim", seat: "Dhangadhi, Kailali", districts: 9, url: "https://psc.sudurpashchim.gov.np/" }
+];
 
 export const BOOKS = {
   "Paper I · General and public service": [

@@ -83,7 +83,7 @@ function assignmentCard(assignment, who) {
   return el("article", { class: "task" },
     el("div", { class: "task-head" }, el("div", {}, el("h2", { style: "font-size:1.35rem" }, assignment.title), el("p", { class: "muted" }, (assignment.closed ? "Was due " : "Due ") + formatDate(assignment.dueAt))), statusChip(assignment)),
     assignment.instructions && el("p", { class: "pre" }, assignment.instructions),
-    assignment.questionName && el("div", { class: "actions" }, el("a", { class: "button quiet small", href: "/api/assignments/question?id=" + encodeURIComponent(assignment.id) }, "Download question file")),
+    assignment.questionName && el("div", { class: "actions" }, el("a", { class: "button quiet small", href: "/api/assignments/question?id=" + encodeURIComponent(assignment.id) }, "Download " + assignment.questionName)),
     el("p", { class: "muted" }, submission ? `Submitted: ${submission.fileName} · ${formatDate(submission.submittedAt)}` : "Not submitted yet."),
     (submission?.marks || submission?.feedback) && el("div", { class: "marks" }, el("strong", {}, "Marks: " + (submission.marks || "–")), submission.feedback && el("p", { class: "pre" }, "Feedback: " + submission.feedback)),
     !assignment.closed && uploadForm(assignment, who));
@@ -100,9 +100,17 @@ async function loadAssignments(who) {
 
 classField.addEventListener("change", () => { fillRolls(); forget(); });
 rollField.addEventListener("change", forget);
+$("#pin-toggle").addEventListener("click", event => {
+  const show = pinField.type === "password";
+  pinField.type = show ? "text" : "password";
+  event.currentTarget.textContent = show ? "Hide" : "Show";
+  event.currentTarget.setAttribute("aria-label", show ? "Hide PIN" : "Show PIN");
+  event.currentTarget.setAttribute("aria-pressed", String(show));
+});
 $("#pin-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const button = $("button", event.currentTarget);
+  if (!/^\d{6}$/.test(pinField.value)) { list.replaceChildren(); say("Enter your 6-digit PIN.", "bad"); pinField.focus(); return; }
+  const button = $('[type="submit"]', event.currentTarget);
   button.disabled = true;
   list.replaceChildren(el("div", { class: "skeleton" }));
   say("");

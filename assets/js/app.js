@@ -14,7 +14,7 @@ const PAGES = {
 };
 
 // Addresses from earlier versions of the site, so saved links keep working.
-const MOVED = { articles: "loksewa", "civil-library": "loksewa/books", "school-library": "grade-11-12", curriculum: "grade-11-12/curriculum", solutions: "practice/solutions" };
+const MOVED = { articles: "loksewa", "civil-library": "loksewa/books", "school-library": "grade-11-12", curriculum: "grade-11-12/curriculum", solutions: "practice/solutions", "pradesh-loksewa": "loksewa/provincial" };
 
 const views = new Map($$("[data-view]").map(node => [node.dataset.view, node]));
 const loaded = new Map();

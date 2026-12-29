@@ -1,5 +1,5 @@
 // Serves the HTML pages and the Level 7 lesson data from the deployed static assets.
-const PAGE_STYLES = '<link rel="stylesheet" href="/assets/css/ribbons.css?v=1">\n  <link rel="stylesheet" href="/assets/css/micro-perf.css?v=1">';
+const PAGE_STYLES = '<link rel="stylesheet" href="/assets/css/micro-perf.css?v=1">\n  <link rel="stylesheet" href="/assets/css/ribbons.css?v=1">';
 const PAGE_RESUME_SCRIPT = '<script defer src="/assets/js/micro-resume.js?v=1"></script>';
 
 const PAGES = {

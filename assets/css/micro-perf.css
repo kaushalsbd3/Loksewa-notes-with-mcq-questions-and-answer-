@@ -1,20 +1,9 @@
-/* micro-perf.css
-   PURPOSE: tiny rendering speed file, cached separately by browser/CDN.
-   DO NOT add layout/color changes here. */
-
+/* Tiny rendering perf only. No layout/color changes. */
 html { scroll-behavior: smooth; }
-
-/* Skip rendering work for off-screen heavy containers until user scrolls near them.
-   Only use on list/grid containers, NOT on sticky headers/dropdowns/modals. */
-.card-grid,
-.mcq-list,
-.lesson-list,
-.subject-grid {
+.card-grid, .mcq-list, .lesson-list, .subject-grid {
   content-visibility: auto;
   contain-intrinsic-size: 1px 400px;
 }
-
-/* Faster taps on mobile, remove gray tap flash */
 button, a, .card, .path, .row-card, .set-choice, .result-link {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

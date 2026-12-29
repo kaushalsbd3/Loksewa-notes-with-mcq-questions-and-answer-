@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" role="img" aria-label="Student reading with books">
+<defs>
+ <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#fff2dc"/><stop offset="1" stop-color="#d9a98a"/></linearGradient>
+ <linearGradient id="book" x2="1" y2="1"><stop stop-color="#e67a55"/><stop offset="1" stop-color="#a93f32"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffd0a2"/><stop offset="1" stop-color="#d77d55"/></linearGradient>
+ <linearGradient id="pants" x2="1" y2="1"><stop stop-color="#51413e"/><stop offset="1" stop-color="#211e24"/></linearGradient>
+</defs>
+<ellipse cx="250" cy="665" rx="220" ry="22" fill="#c98e70" opacity=".22"/>
+<g opacity=".72"><path d="M52 460Q8 395 48 330q12 52 52 80-33-76 10-130 6 75 39 112 15-84 58-105-15 76-43 132 40 12 62 62z" fill="#e7a16d"/><path d="M420 475q45-65 15-130-14 52-52 80 27-72-9-121-9 72-40 105-16-74-54-94 13 68 39 117-36 20-48 63z" fill="#d78c83"/></g>
+<g transform="translate(55 540)"><rect x="0" y="62" width="132" height="27" rx="7" fill="#a85c4b"/><rect x="8" y="32" width="124" height="28" rx="7" fill="#d98b57"/><rect x="16" y="2" width="116" height="28" rx="7" fill="#526b82"/><path d="M16 12h110" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></g>
+<g transform="translate(310 540)"><rect x="0" y="62" width="132" height="27" rx="7" fill="#9c4a42"/><rect x="8" y="32" width="124" height="28" rx="7" fill="#d9a14e"/><rect x="16" y="2" width="116" height="28" rx="7" fill="#49627c"/></g>
+<!-- legs and shoes -->
+<path d="M126 512q-20 62 48 91 57 25 115-7l76-53-36-53-96 41-65-42z" fill="url(#pants)"/>
+<path d="M175 581q-44 1-51 35-4 24 35 25h94q20-10 2-30l-42-30z" fill="#f7e5d0"/>
+<path d="M284 587q-26 22-11 43 8 12 38 11h100q18-13-1-28l-57-35z" fill="#f5e3cf"/>
+<!-- torso -->
+<path d="M150 250q-55 25-67 104l-26 155q68 50 197 48 117 0 182-48l-35-155q-15-80-73-104z" fill="url(#hood)"/>
+<path d="M150 260q-12 53 18 87l82 72 83-72q28-35 16-87l-37-15q-14 42-62 42-48 0-62-42z" fill="#f4d4b6"/>
+<!-- neck and face -->
+<path d="M209 222h83v76q-40 43-83 0z" fill="url(#skin)"/>
+<path d="M177 118q8-75 75-77 77 1 83 78l-10 87q-20 60-76 60-58 0-75-61z" fill="url(#skin)"/>
+<path d="M171 145q-20-84 40-117 62-35 112 17 34 35 16 111-9-36-31-56-32 29-92 26-18 18-32 46z" fill="#332323"/>
+<path d="M195 162q17-10 34 0M267 162q17-10 34 0" stroke="#392321" stroke-width="7" stroke-linecap="round"/>
+<path d="M223 202q26 18 52 0" fill="none" stroke="#a94e43" stroke-width="5" stroke-linecap="round"/>
+<!-- arms -->
+<path d="M130 300q-38 15-48 75l-19 92q-4 29 23 34 27 5 36-25l34-107z" fill="url(#hood)"/>
+<path d="M369 300q38 15 48 75l19 92q4 29-23 34-27 5-36-25l-34-107z" fill="url(#hood)"/>
+<!-- open book -->
+<path d="M151 365q64-25 99 9 37-34 100-9l-8 135q-58-21-92 12-35-33-91-12z" fill="url(#book)"/>
+<path d="M151 365q62-25 99 9v135q-34-33-91-12z" fill="#d45e45"/>
+<path d="M250 374q37-34 100-9l-8 132q-58-21-92 12z" fill="#b94c3a"/>
+<path d="M250 374v135" stroke="#f7d8b4" stroke-width="4"/>
+<path d="M168 380q42-14 70 0M168 393q42-14 70 0M270 381q40-17 66-9M270 394q40-17 65-9" stroke="#f7d8b4" stroke-width="4" opacity=".85" fill="none"/>
+<path d="M140 448q31-29 63-10l39 18q-31 25-65 21l-30-8zM360 448q-31-29-63-10l-39 18q31 25 65 21l30-8z" fill="url(#skin)"/>
+<path d="M125 286q-13 19-4 37l38 39 24-24-21-43zM375 286q13 19 4 37l-38 39-24-24 21-43z" fill="#f2d1b4"/>
+<g fill="#d18b62" opacity=".7"><circle cx="104" cy="210" r="7"/><circle cx="400" cy="240" r="5"/><path d="M392 170l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/></g>
+</svg>

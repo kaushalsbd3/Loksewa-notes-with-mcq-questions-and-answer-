@@ -8,3 +8,24 @@ button, a, .card, .path, .row-card, .set-choice, .result-link {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+/* Local lesson read markers: deliberately quiet and layout-neutral. */
+.eh-read-toggle {
+  justify-self: start;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.eh-read-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.reader-toc button.is-read:not(.is-done)::after { content: " ✓"; color: var(--muted); }
+.result-link.is-read::after {
+  content: "✓";
+  justify-self: end;
+  color: var(--muted);
+  font-size: .78rem;
+}

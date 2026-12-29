@@ -6,8 +6,8 @@ wrangler.toml
 
 # Source files and answer keys: never publish
 pdfs/notes/*.docx
-data/
-scripts/
+/data/
+/scripts/
 worker.js
 .github/
 .git/

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14264d">
-  <meta name="description" content="EducationHub supports Grade 11 and 12 Civil Engineering learning in Nepal, with CDC-based study resources and supplementary MCQ practice.">
-  <title>EducationHub | Grade 11–12 Civil Engineering</title>
+  <meta name="description" content="EducationHub makes verified Civil Engineering MCQs accessible alongside Federal and Provincial Loksewa (PSC &amp; Pradesh PSC) notes, Grade 11–12 CDC curriculum, and student assignments.">
+  <title>EducationHub | Accessible MCQs, Loksewa &amp; Civil Engineering</title>
   <style>
     :root {
       color-scheme: light;
@@ -189,10 +189,30 @@
     .auth-form h3 { margin: 0 0 2px; font-size: 18px; }
     .auth-form label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
-    .google-signin-wrap { display: grid; justify-items: center; gap: 9px; margin-top: 18px; }
-    .google-signin-divider { display: flex; width: 100%; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+    .google-signin-wrap { display: grid; justify-items: center; text-align: center; gap: 14px; padding: clamp(22px, 4vw, 34px); border: 1px solid #d9e4fa; border-radius: 18px; background: radial-gradient(circle at 50% 0%, #eef3ff 0%, #ffffff 68%); }
+    .google-signin-wrap[hidden] { display: none !important; }
+    .google-auth-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px; background: #e8f0fe; color: #1a56db; font-size: 11px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .google-auth-title { margin: 0; color: #14264d; font-size: clamp(21px, 2.5vw, 26px); letter-spacing: -.03em; }
+    .google-auth-sub { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .google-benefits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 2px 0; }
+    .google-benefits span { padding: 6px 12px; border: 1px solid #dde6f5; border-radius: 999px; background: #fff; color: #33466e; font-size: 12px; font-weight: 700; }
+    .google-button-shell { display: grid; place-items: center; min-height: 56px; padding: 10px 18px; border: 1px solid #d7e2f8; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgb(20 38 77 / 8%); }
+    .google-signin-divider { display: flex; width: min(360px, 100%); align-items: center; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
     .google-signin-divider::before, .google-signin-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
-    #google-signin-button { min-height: 42px; }
+    #google-signin-button { min-height: 44px; display: flex; justify-content: center; align-items: center; }
+    .pradesh-section { margin: 24px 0 30px; padding: clamp(19px,3vw,30px); border: 1px solid #dfe6f2; border-radius: 20px; background: linear-gradient(145deg,#fff 0%,#f5f9ff 100%); box-shadow: 0 10px 30px rgb(20 38 77 / 5%); }
+    .pradesh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; margin-top: 18px; }
+    .pradesh-card { display: grid; gap: 6px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+    .pradesh-card:hover { transform: translateY(-2px); border-color: #b4c8f5; box-shadow: 0 10px 22px rgb(20 38 77 / 7%); }
+    .pradesh-card .province-kicker { color: #3157d5; font-size: 11px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .pradesh-card strong { color: #14264d; font-size: 16px; }
+    .pradesh-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .pradesh-card a { margin-top: 4px; color: #2446b8; font-size: 12px; font-weight: 800; text-decoration: none; }
+    .pradesh-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .inline-study-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: #2446b8; font-size: 12px; font-weight: 800; text-decoration: none; }
+    .inline-study-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .school-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 560px) { .school-actions { justify-content: flex-start; } }
     .auth-form .button { width: 100%; margin-top: 3px; }
     .auth-help, .auth-message { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
     .auth-message.error { color: #a3342b; }
@@ -576,35 +596,36 @@
   <section class="hero curriculum-hero" id="home">
     <div class="wrap hero-inner curriculum-hero-inner">
       <div class="curriculum-hero-copy">
-        <p class="eyebrow">EducationHub · Civil Engineering</p>
-        <h1>Learn Civil Engineering. Build your future.</h1>
-        <p class="hero-copy">A learning platform for Grade 11 and Grade 12 Civil Engineering students in Nepal. Explore the subject through clear, structured learning resources based on the curriculum prescribed by the Curriculum Development Centre (CDC).</p>
+        <p class="eyebrow">EducationHub · Civil Engineering &amp; Loksewa</p>
+        <h1>MCQs made accessible. Knowledge built to last.</h1>
+        <p class="hero-copy">Your reading and MCQ practice platform for <strong>Loksewa (Federal &amp; Provincial / Pradesh PSC)</strong> and <strong>Grade 11–12 CDC Civil Engineering</strong> in Nepal—with verified mock tests, clickable curriculum lessons, flashcards, and student assignment submissions.</p>
         <div class="home-actions">
-          <a class="button" href="#about" data-page-target="about">About EducationHub <span aria-hidden="true">&nbsp;→</span></a>
-          <a class="home-secondary-link" href="#practice" data-page-target="practice">Try supplementary MCQs <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#practice" data-page-target="practice">Practice 400 MCQs <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="home-secondary-link" href="/redesign/">Browse 40 Subjects &amp; Notes <span aria-hidden="true">↗</span></a>
+          <a class="home-secondary-link" href="/assignments">Assignments Portal <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="curriculum-note"><strong>Our foundation:</strong> The CDC-prescribed Grade 11 and Grade 12 Civil Engineering curriculum.</p>
+        <p class="curriculum-note"><strong>One platform:</strong> Verified MCQs · Federal PSC Level 7 · All 7 Provincial PSCs · Grade 11–12 CDC · Student Assignments.</p>
       </div>
       <aside class="curriculum-hero-panel" aria-label="EducationHub learning approach">
         <div class="curriculum-panel-top">
-          <span class="curriculum-panel-label">The learning pathway</span>
+          <span class="curriculum-panel-label">Explore EducationHub</span>
           <span class="curriculum-panel-mark" aria-hidden="true">EH</span>
         </div>
         <div class="curriculum-stage">
           <span class="curriculum-stage-number">01</span>
-          <div><strong>Grade 11</strong><p>Build the fundamentals of Civil Engineering.</p></div>
+          <div><strong>Accessible MCQ Practice</strong><p>400 verified Civil Engineering MCQs in timed mock sets with Google Sign-In result history.</p></div>
         </div>
         <div class="curriculum-stage-divider"></div>
         <div class="curriculum-stage">
           <span class="curriculum-stage-number">02</span>
-          <div><strong>Grade 12</strong><p>Develop knowledge and apply concepts to engineering practice.</p></div>
+          <div><strong>Federal &amp; Provincial Loksewa</strong><p>216 Level 7 lessons plus Pradesh PSC guides for all 7 provinces and Sub-Engineer Level 5.</p></div>
         </div>
         <div class="curriculum-stage-divider"></div>
         <div class="curriculum-stage curriculum-stage-extra">
-          <span class="curriculum-stage-number">+</span>
-          <div><strong>Extra practice</strong><p>Use MCQs to revise concepts and check your understanding.</p></div>
+          <span class="curriculum-stage-number">03</span>
+          <div><strong>Grade 11–12 &amp; Assignments</strong><p>CDC curriculum reading notes, flashcards, quizzes, class notices, and PDF assignment upload.</p></div>
         </div>
-        <p class="curriculum-panel-foot">Understand first. Practise to reinforce.</p>
+        <p class="curriculum-panel-foot">Read clearly. Practise consistently. Submit on time.</p>
       </aside>
     </div>
   </section>
@@ -612,30 +633,30 @@
     <section class="home-intro" aria-labelledby="home-intro-title">
       <div>
         <p class="eyebrow dark">What EducationHub is about</p>
-        <h2 id="home-intro-title">One place for your Civil Engineering learning journey.</h2>
+        <h2 id="home-intro-title">One place for Civil Engineering &amp; Loksewa preparation.</h2>
       </div>
-      <p>EducationHub is designed to support classroom learning, topic-by-topic study and revision. The CDC curriculum guides what matters; learning materials help explain it, and practice questions provide an additional way to review.</p>
+      <p>Study every topic with clean notes, formulas, flashcards, and self-check quizzes—then sharpen exam speed using timed MCQ tests with optional −20% negative marking. Google-only sign-in keeps student records secure without passwords.</p>
     </section>
     <div class="home-pillars">
       <article class="home-pillar">
         <span class="home-pillar-icon" aria-hidden="true">01</span>
-        <h3>Curriculum comes first</h3>
-        <p>Grade 11 and Grade 12 Civil Engineering content is the central focus, with the CDC-prescribed curriculum as the reference point.</p>
+        <h3>MCQs made accessible</h3>
+        <p>Four complete 100-question sets with instant scoring, wrong-question retry, negative marking option, and saved attempt history.</p>
       </article>
       <article class="home-pillar">
         <span class="home-pillar-icon" aria-hidden="true">02</span>
-        <h3>Learn concepts clearly</h3>
-        <p>Study subject topics step by step, strengthen technical understanding and connect classroom theory with engineering applications.</p>
+        <h3>Federal &amp; Provincial Loksewa</h3>
+        <p>Official PSC Level 7 Paper I &amp; II curriculum breakdowns alongside Pradesh PSC Level 5 &amp; Level 7 guides across Nepal's 7 provinces.</p>
       </article>
       <article class="home-pillar">
         <span class="home-pillar-icon" aria-hidden="true">03</span>
-        <h3>Practise as a supplement</h3>
-        <p>MCQ sets are an additional learning tool for revision and self-assessment—not a replacement for the core curriculum.</p>
+        <h3>CDC Study &amp; Assignments</h3>
+        <p>Complete Grade 11–12 subject outlines, interactive flashcards, quick quizzes, class notice board, and online PDF assignment submission.</p>
       </article>
     </div>
     <section class="home-bottom-note" aria-label="EducationHub motto">
       <div><span class="home-bottom-kicker">EducationHub</span><strong>Knowledge Makes the Difference.</strong></div>
-      <span class="home-bottom-caption">Curriculum first · Practice to reinforce</span>
+      <a href="/redesign/">Open full subject library →</a>
     </section>
   </main>
 </div>
@@ -669,24 +690,28 @@
           <h3>Nepal at a glance</h3>
           <p>Revise national symbols, geography, major rivers and mountains, important dates, and current affairs. Verify changing facts against recent official sources.</p>
           <a class="pdf-button note-link" href="pdfs/notes/general-knowledge.pdf" target="_blank" rel="noopener">Open notes</a>
+          <br><a class="inline-study-link" href="/redesign/subject.html?slug=loksewa-resource-general-awareness-current-affairs">Read online lessons &amp; quiz →</a>
         </article>
         <article class="note-card">
           <span class="tag">Constitution</span>
           <h3>Governance &amp; rights</h3>
           <p>Outline the three levels of government, fundamental rights, directive principles, the legislature, executive, judiciary, and constitutional bodies.</p>
           <a class="pdf-button note-link" href="pdfs/notes/constitution.pdf" target="_blank" rel="noopener">Open notes</a>
+          <br><a class="inline-study-link" href="/redesign/subject.html?slug=federal-general-awareness-general-ability">Read online lessons &amp; quiz →</a>
         </article>
         <article class="note-card">
           <span class="tag">Geography</span>
           <h3>Land &amp; resources</h3>
           <p>Review Nepal's physical regions, climate, watersheds, biodiversity, natural resources, and the opportunities and risks of development.</p>
           <a class="pdf-button note-link" href="pdfs/notes/geography.pdf" target="_blank" rel="noopener">Open notes</a>
+          <br><a class="inline-study-link" href="/redesign/subject.html?slug=pradesh-loksewa-overview">Provincial geography &amp; PSC guide →</a>
         </article>
         <article class="note-card">
           <span class="tag">Public administration</span>
           <h3>Public service basics</h3>
           <p>Study good governance, accountability, service delivery, inclusion, transparency, public ethics, and the role of civil servants.</p>
           <a class="pdf-button note-link" href="pdfs/notes/public-administration.pdf" target="_blank" rel="noopener">Open notes</a>
+          <br><a class="inline-study-link" href="/redesign/subject.html?slug=loksewa-resource-public-management-governance">Read online lessons &amp; quiz →</a>
         </article>
         <article class="note-card">
           <span class="tag">Study method</span>
@@ -788,6 +813,32 @@
           </div>
         </div>
         <p class="syllabus-footnote">This is the Federal PSC syllabus, not a Pradesh PSC syllabus and not the Grade 11–12 CDC curriculum. Laws, rules and policies are considered as amended up to three months before the examination date. Always read the vacancy-specific PSC notice for any later change.</p>
+      </section>
+
+      <section class="pradesh-section" id="pradesh-loksewa" aria-labelledby="pradesh-title">
+        <div class="syllabus-heading">
+          <div>
+            <p class="eyebrow dark">Constitution of Nepal · Article 244 · Provincial &amp; Local Services</p>
+            <h3 id="pradesh-title" style="margin:0 0 8px;color:#172b4d;font-size:clamp(22px,3vw,30px);letter-spacing:-.04em">Provincial Loksewa (Pradesh PSC) Hub</h3>
+            <p style="max-width:760px;margin:0;color:#64748b;font-size:14px;line-height:1.7">Official Province Public Service Commission portals for all seven provinces of Nepal, plus Civil Engineering reading guides for Assistant Level 5 (Sub-Engineer / Overseer) and Officer Level 7 posts.</p>
+          </div>
+          <div class="syllabus-stamp">ALL 7<br>PRADESH</div>
+        </div>
+        <div class="syllabus-actions">
+          <a class="pdf-button" href="/redesign/subject.html?slug=pradesh-loksewa-overview">Read Pradesh PSC Guide →</a>
+          <a class="pdf-button syllabus-secondary" href="/redesign/subject.html?slug=pradesh-sub-engineer-level-5">Sub-Engineer Level 5 Notes →</a>
+          <a class="pdf-button syllabus-secondary" href="/redesign/subject.html?slug=pradesh-engineer-level-7">Provincial Engineer Level 7 →</a>
+        </div>
+        <div class="pradesh-grid">
+          <article class="pradesh-card"><span class="province-kicker">14 districts</span><strong>Koshi Province</strong><p>HQ: Biratnagar · Civil Levels 4, 5, 7, 8, 9</p><a href="https://psc.koshi.gov.np/" target="_blank" rel="noopener">psc.koshi.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">8 districts</span><strong>Madhesh Province</strong><p>HQ: Janakpurdham · Civil Levels 4, 5, 7, 8, 9</p><a href="https://ppsc.madhesh.gov.np/" target="_blank" rel="noopener">ppsc.madhesh.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">13 districts</span><strong>Bagmati Province</strong><p>HQ: Hetauda · Civil Levels 4, 5, 7, 8, 9</p><a href="https://spsc.bagamati.gov.np/" target="_blank" rel="noopener">spsc.bagamati.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">11 districts</span><strong>Gandaki Province</strong><p>HQ: Pokhara · Civil Levels 4, 5, 7, 8, 9</p><a href="https://ppsc.gandaki.gov.np/" target="_blank" rel="noopener">ppsc.gandaki.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">12 districts</span><strong>Lumbini Province</strong><p>HQ: Butwal / Deukhuri · Civil Levels 4, 5, 7, 8, 9</p><a href="https://ppsc.lumbini.gov.np/" target="_blank" rel="noopener">ppsc.lumbini.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">10 districts</span><strong>Karnali Province</strong><p>HQ: Birendranagar, Surkhet · Civil Levels 4, 5, 7, 8, 9</p><a href="https://ppsc.karnali.gov.np/" target="_blank" rel="noopener">ppsc.karnali.gov.np ↗</a></article>
+          <article class="pradesh-card"><span class="province-kicker">9 districts</span><strong>Sudurpashchim Province</strong><p>HQ: Dhangadhi, Kailali · Civil Levels 4, 5, 7, 8, 9</p><a href="https://psc.sudurpashchim.gov.np/" target="_blank" rel="noopener">psc.sudurpashchim.gov.np ↗</a></article>
+          <article class="pradesh-card" style="background:#edf2ff;border-color:#c8d8fa"><span class="province-kicker">Interactive Reading</span><strong>40 Complete Subjects</strong><p>610+ structured topics, flashcards &amp; quizzes ready online.</p><a href="/redesign/">Open Subject Library →</a></article>
+        </div>
       </section>
 
       <div class="library-tabs" role="tablist" aria-label="Civil Engineering book subjects">
@@ -1000,38 +1051,38 @@
         <h3>Grade 11</h3>
         <div class="book-list school-group">
           <article class="book-card">
-            <div><h4>Engineering Surveying</h4><p>Plane table, theodolite, contouring, tacheometry and curves.</p></div>
+            <div><h4>Engineering Surveying</h4><p>Plane table, theodolite, contouring, tacheometry and curves.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-engineering-surveying">Read notes, flashcards &amp; quiz →</a></div>
             <div class="school-links"><span>Trigonometric levelling <a class="pdf-button" href="pdfs/school/trigonometric-levelling.pdf" target="_blank" rel="noopener">Open PDF</a></span><span>Horizontal curves <a class="pdf-button" href="pdfs/school/horizontal-curves.pdf" target="_blank" rel="noopener">Open PDF</a></span></div>
           </article>
           <article class="book-card">
-            <div><h4>Applied Mechanics</h4><p>Forces, friction, centre of gravity and structural analysis.</p></div>
+            <div><h4>Applied Mechanics</h4><p>Forces, friction, centre of gravity and structural analysis.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-applied-mechanics">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/applied-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Geo-Technical Engineering</h4><p>Soil properties, permeability, shear strength and foundations.</p></div>
+            <div><h4>Geo-Technical Engineering</h4><p>Soil properties, permeability, shear strength and foundations.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-geo-technical-engineering">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/geo-technical-engineering.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Estimating, Costing &amp; Supervision</h4><p>Earthwork, valuation, specifications and estimates.</p></div>
+            <div><h4>Estimating, Costing &amp; Supervision</h4><p>Earthwork, valuation, specifications and estimates.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-estimating-costing-supervision">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/estimating-costing-supervision.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
         <h3>Grade 12</h3>
         <div class="book-list school-group">
           <article class="book-card">
-            <div><h4>Mechanics of Structure</h4><p>Loads, supports, shear force, bending moment and trusses.</p></div>
+            <div><h4>Mechanics of Structure</h4><p>Loads, supports, shear force, bending moment and trusses.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-12-mechanics-of-structure">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/mechanics-of-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Fluid Mechanics</h4><p>Hydrostatics, pipe flow and open channel flow.</p></div>
+            <div><h4>Fluid Mechanics</h4><p>Hydrostatics, pipe flow and open channel flow.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-12-fluid-mechanics">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/fluid-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>RCC Structure</h4><p>Design of reinforced concrete, steel and timber elements.</p></div>
+            <div><h4>RCC Structure</h4><p>Design of reinforced concrete, steel and timber elements.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-12-rcc-structure">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/rcc-structure.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="book-card">
-            <div><h4>Construction Management</h4><p>Planning, CPM and PERT, contracts, quality and safety.</p></div>
+            <div><h4>Construction Management</h4><p>Planning, CPM and PERT, contracts, quality and safety.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-12-construction-management">Read notes, flashcards &amp; quiz →</a></div>
             <a class="pdf-button" href="pdfs/school/construction-management.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -1040,7 +1091,7 @@
         <h3>Grade 11</h3>
         <div class="book-list school-group">
           <article class="book-card">
-            <div><h4>Applied Mechanics</h4><p>First terminal examination · 50 marks · 2 hours.</p></div>
+            <div><h4>Applied Mechanics</h4><p>First terminal examination · 50 marks · 2 hours.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-applied-mechanics-exam-paper">View exam guide →</a></div>
             <a class="pdf-button" href="pdfs/school/applied-mechanics-first-terminal.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
@@ -1049,27 +1100,39 @@
         <h3>Official syllabus</h3>
         <div class="book-list school-group">
           <article class="book-card">
-            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p></div>
+            <div><h4>Civil Engineering curriculum (Grade 9–12)</h4><p>Curriculum Development Centre, 2078.</p><a class="inline-study-link" href="/redesign/subject.html?slug=grade-11-civil-engineering-curriculum-grade-9-12-">View curriculum overview →</a></div>
             <a class="pdf-button" href="pdfs/school/curriculum.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
         </div>
       </div>
     </section></main></div>
 <div class="page-view" id="page-practice" data-page="practice" aria-hidden="true"><main class="wrap"><section class="account-section" id="student-account" aria-labelledby="student-account-title">
-      <div class="section-heading"><div><p class="eyebrow dark">Student portal</p><h2 id="student-account-title">Sign in to save your MCQ results</h2><p>Create an account to attempt tests and view your own result history.</p></div></div>
+      <div class="section-heading"><div><p class="eyebrow dark">Student portal · Google-only sign-in</p><h2 id="student-account-title">Practice 400 Verified MCQs</h2><p>Continue with your Google account in one click—no passwords to remember—to unlock all four 100-question sets and save your scores privately.</p></div></div>
       <div class="account-card">
-        <div class="auth-grid" id="auth-forms" hidden></div>
-        <div class="google-signin-wrap">
-          <div class="google-signin-divider"><span>SECURE GOOGLE SIGN-IN</span></div>
-          <div id="google-signin-button" aria-label="Sign in with Google"></div>
-          <p class="auth-help" id="google-signin-help">Continue securely with your Google account.</p>
+        <div class="google-signin-wrap" id="google-signin-panel">
+          <span class="google-auth-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Google Sign-In Only
+          </span>
+          <h3 class="google-auth-title">Sign in with Google to start your test</h3>
+          <p class="google-auth-sub">One verified Google account gives instant access to all 400 verified Civil Engineering MCQs, full-screen timed mock exams, and your private score history.</p>
+          <div class="google-benefits" aria-label="Included features">
+            <span>400 Verified MCQs</span>
+            <span>Timed Mock Exams</span>
+            <span>−20% Negative Marking</span>
+            <span>Saved Score History</span>
+          </div>
+          <div class="google-button-shell">
+            <div id="google-signin-button" aria-label="Sign in with Google"></div>
+          </div>
+          <p class="auth-help" id="google-signin-help" style="margin:0">Preparing Google Sign-In…</p>
         </div>
         <div id="student-session" hidden>
-          <div class="session-head"><p>Signed in as <strong id="student-name"></strong><span id="student-email"></span></p><button class="text-button" id="logout-button" type="button">Sign out</button></div>
+          <div class="session-head"><p>Signed in via Google as <strong id="student-name"></strong><span id="student-email"></span></p><button class="text-button" id="logout-button" type="button">Sign out</button></div>
           <h3 style="margin:17px 0 0">Your saved test results</h3>
           <div class="my-results" id="my-results"><p class="auth-help">Your submitted tests will appear here.</p></div>
         </div>
-        <p class="auth-message" id="auth-message" role="status" aria-live="polite">Your Google account securely identifies you. Your test results are private to your account.</p>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite">Google-only authentication keeps your account secure with zero passwords stored.</p>
       </div>
     </section>
 <section class="practice" id="practice" aria-labelledby="practice-title">
@@ -1167,7 +1230,6 @@
       });
     });
 
-    const sourceDocx = "pdfs/notes/Civil_Engineering_MCQs_Sets_1_to_4.docx";
     const quizHost = document.getElementById("quiz-questions");
     const quizStatus = document.getElementById("quiz-status");
     const progressDisplay = document.getElementById("progress");
@@ -1196,92 +1258,6 @@
         document.querySelectorAll("[data-quiz-set]").forEach(button => { button.disabled = false; });
         previousTestSettingStates = null;
       }
-    }
-
-    function loadMammoth() {
-      return new Promise((resolve, reject) => {
-        if (window.mammoth) return resolve();
-        const script = document.createElement("script");
-        script.src = "https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js";
-        script.onload = () => window.mammoth ? resolve() : reject(new Error("Document reader did not load."));
-        script.onerror = () => reject(new Error("Could not load the document reader."));
-        document.head.appendChild(script);
-      });
-    }
-
-    function parseQuestionBank(rawText) {
-      // Mammoth preserves Word paragraphs, but tables may be returned as tab-separated
-      // cells. Split those cells as well so questions/options are not swallowed.
-      const lines = rawText
-        .replace(/\u00a0/g, " ")
-        .replace(/\r/g, "")
-        .split("\n")
-        .flatMap(line => line.split("\t"))
-        .map(line => line.trim())
-        .filter(Boolean);
-
-      const parsed = [];
-      let setNo = 1;
-      let current = null;
-
-      const finish = () => {
-        if (current && current.text && current.options.every(Boolean) && current.answer) {
-          parsed.push(current);
-        }
-        current = null;
-      };
-
-      for (const line of lines) {
-        // Accept headings such as "Set 2", "SET-2", "Set No. 2", and "Set: 2".
-        const setMatch = line.match(/^set(?:\s*no\.?)?\s*[-:#]?\s*([1-4])(?:\b|$)/i);
-        if (setMatch) {
-          finish();
-          setNo = Number(setMatch[1]);
-          continue;
-        }
-
-        const answerMatch = line.match(/^(?:ans(?:wer)?)(?:\s*[:.\-])?\s*\(?([a-d])\)?(?:\b|$)/i);
-        if (answerMatch && current) {
-          current.answer = answerMatch[1].toLowerCase();
-          finish();
-          continue;
-        }
-
-        const optionMatch = line.match(/^\(?([a-d])\)?[.)]\s*(.*)$/i);
-        if (optionMatch && current) {
-          const optionIndex = optionMatch[1].toLowerCase().charCodeAt(0) - 97;
-          current.options[optionIndex] = optionMatch[2].trim();
-          current.lastField = optionMatch[1].toLowerCase();
-          continue;
-        }
-
-        // Accept "12. ...", "Q12. ...", "Question 12: ...", and "12) ...".
-        const questionMatch = line.match(/^(?:(?:question|q)\s*\.?)?(\d{1,3})\s*[.):\-]\s*(.+)$/i);
-        if (questionMatch) {
-          finish();
-          current = {
-            set: setNo,
-            number: Number(questionMatch[1]),
-            text: questionMatch[2].trim(),
-            options: ["", "", "", ""],
-            answer: "",
-            lastField: "q"
-          };
-          continue;
-        }
-
-        // Continue wrapped question/option text from the preceding Word paragraph.
-        if (current) {
-          if (current.lastField === "q") current.text += " " + line;
-          else if (current.lastField) {
-            const index = current.lastField.charCodeAt(0) - 97;
-            current.options[index] += " " + line;
-          }
-        }
-      }
-
-      finish();
-      return parsed;
     }
 
     let timerId = 0;
@@ -1508,8 +1484,8 @@
         if (!session.authenticated) {
           setStudentSession(null);
           questionBank = []; activeQuestions = [];
-          quizStatus.textContent = "Sign in above to access the question bank.";
-          quizHost.innerHTML = '<p class="feedback">Create a student account or sign in to load the MCQ sets and save your marks.</p>';
+          quizStatus.textContent = "Sign in with Google above to access the 400-question MCQ bank.";
+          quizHost.innerHTML = '<p class="feedback">Continue with Google above to unlock all four MCQ sets and save your marks.</p>';
           setPicker.disabled = false;
           document.getElementById("load-quiz").disabled = true;
           startTestButton.disabled = false; submitButton.disabled = true;
@@ -1561,17 +1537,18 @@
         headerAuthLink.textContent = studentSession ? "My account" : "Sign in";
         headerAuthLink.setAttribute("aria-label", studentSession ? "Open your student account" : "Sign in to your student account");
       }
-      document.getElementById("auth-forms").hidden = !!studentSession;
+      const googlePanel = document.getElementById("google-signin-panel");
+      if (googlePanel) googlePanel.hidden = !!studentSession;
       document.getElementById("student-session").hidden = !studentSession;
       if (studentSession) {
         document.getElementById("student-name").textContent = studentSession.displayName;
         document.getElementById("student-email").textContent = studentSession.email;
-        showAuthMessage("Signed in. Your submitted test marks are saved privately to your account.", "success");
+        showAuthMessage("Signed in via Google. Your submitted test marks are saved privately to your account.", "success");
         loadStudentResults();
       } else {
         document.getElementById("student-name").textContent = "";
         document.getElementById("student-email").textContent = "";
-        document.getElementById("my-results").textContent = "Sign in to view your saved test results.";
+        document.getElementById("my-results").textContent = "Sign in with Google to view your saved test results.";
       }
     }
     async function loadStudentResults() {
@@ -1597,8 +1574,16 @@
       try {
         const config = await apiRequest("/api/auth/google/config");
         if (!config.clientId) { help.textContent = "Google sign-in is not configured yet. Please contact the EducationHub administrator."; return; }
+        let attempts = 0;
         const loadGoogle = () => {
-          if (!window.google?.accounts?.id) { setTimeout(loadGoogle, 150); return; }
+          if (!window.google?.accounts?.id) {
+            if (++attempts > 40) {
+              help.textContent = "Google Sign-In could not load. Please check your connection or allow accounts.google.com and refresh.";
+              return;
+            }
+            setTimeout(loadGoogle, 150);
+            return;
+          }
           window.google.accounts.id.initialize({
             client_id: config.clientId,
             callback: async response => {
@@ -1614,8 +1599,8 @@
             auto_select: false,
             cancel_on_tap_outside: true
           });
-          window.google.accounts.id.renderButton(host, {theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:280,logo_alignment:"left"});
-          help.textContent = "Your Google email will be used for your student account.";
+          window.google.accounts.id.renderButton(host, {theme:"filled_blue",size:"large",shape:"pill",text:"continue_with",width:280,logo_alignment:"left"});
+          help.textContent = "Use your verified Google account — no password required.";
         };
         loadGoogle();
       } catch (error) { help.textContent = "Google sign-in is temporarily unavailable. Please try again later."; }
@@ -1694,9 +1679,11 @@
       navIndicator.style.transform = "translate3d(" + activeLink.offsetLeft + "px," + activeLink.offsetTop + "px,0)";
       navIndicator.style.opacity = "1";
     }
+    let currentPage = "home";
     function showPage(pageName, updateHistory = true) {
       const target = pageViews.find(view => view.dataset.page === pageName);
       if (!target) return;
+      currentPage = pageName;
       pageViews.forEach(view => {
         const active = view === target;
         view.classList.toggle("is-active", active);
@@ -1721,15 +1708,17 @@
     window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));
     const initialPage = location.hash.slice(1);
     showPage(pageViews.some(view => view.dataset.page === initialPage) ? initialPage : "home", false);
-    window.addEventListener("resize", () => moveNavIndicator(location.hash.slice(1) || "home"));
+    window.addEventListener("resize", () => moveNavIndicator(currentPage));
 
-    // Show "Coming soon" for a missing PDF. Extra parts named name-2.pdf,
+    // Show "Coming soon" for a missing local PDF only. Extra parts named name-2.pdf,
     // name-3.pdf and so on get their own buttons automatically.
     const isMissing = async (url) => !(await fetch(url, { method: "HEAD", cache: "no-store" })).ok;
 
     document.querySelectorAll("a.pdf-button").forEach(async (link) => {
       try {
-        const url = link.getAttribute("href");
+        const url = link.getAttribute("href") || "";
+        // Never probe non-PDF routes (e.g. /level7-civil.html, /redesign/...) or external URLs.
+        if (!url.startsWith("pdfs/") || !url.endsWith(".pdf")) return;
         if (await isMissing(url)) {
           link.removeAttribute("href");
           link.classList.add("unavailable");
@@ -1742,7 +1731,7 @@
         link.before(group);
         group.append(link);
         for (let part = 2; part <= 10; part += 1) {
-          const partUrl = url.replace(".pdf", `-${part}.pdf`);
+          const partUrl = url.replace(/\.pdf$/, `-${part}.pdf`);
           const response = await fetch(partUrl, { method: "HEAD" });
           if (!response.ok) break;
           const extra = link.cloneNode();

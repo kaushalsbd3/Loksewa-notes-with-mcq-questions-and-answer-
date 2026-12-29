@@ -68,40 +68,1474 @@
         "explanation": "Stability is the ability to maintain equilibrium and resist collapse or excessive movement under loading."
       }
     ],
-    "grade-11-engineering-surveying": [],
-    "grade-11-applied-mechanics": [],
-    "grade-11-geo-technical-engineering": [],
-    "grade-11-estimating-costing-supervision": [],
-    "grade-12-mechanics-of-structure": [],
-    "grade-12-fluid-mechanics": [],
-    "grade-12-rcc-structure": [],
-    "grade-12-construction-management": [],
+    "grade-11-engineering-surveying": [
+      {
+        "id": "g11-esq-1",
+        "question": "Which traverse adjustment rule assumes angular and linear measurements have equal precision?",
+        "answer": "Bowditch's rule",
+        "options": [
+          "Transit rule",
+          "Bowditch's rule",
+          "Axis rule",
+          "Graphical rule"
+        ],
+        "correctAnswer": "Bowditch's rule",
+        "explanation": "Bowditch's (compass) rule distributes latitude and departure errors in proportion to line length."
+      },
+      {
+        "id": "g11-esq-2",
+        "question": "For an anallactic tacheometer telescope, the multiplying constant K and additive constant C are:",
+        "answer": "K = 100, C = 0",
+        "options": [
+          "K = 0, C = 100",
+          "K = 100, C = 0",
+          "K = 50, C = 1",
+          "K = 100, C = 0.5"
+        ],
+        "correctAnswer": "K = 100, C = 0",
+        "explanation": "An anallactic lens removes the additive constant C and sets K = 100."
+      },
+      {
+        "id": "g11-esq-3",
+        "question": "The tangent length of a simple circular curve of radius R and deflection angle Δ is:",
+        "answer": "R·tan(Δ/2)",
+        "options": [
+          "R·sin(Δ/2)",
+          "R·tan(Δ/2)",
+          "R·cos(Δ/2)",
+          "2R·tan(Δ/2)"
+        ],
+        "correctAnswer": "R·tan(Δ/2)",
+        "explanation": "From the right triangle formed by the radius, tangent, and intersection line, T = R·tan(Δ/2)."
+      }
+    ],
+    "grade-11-applied-mechanics": [
+      {
+        "id": "g11-amq-1",
+        "question": "For a plane pin-jointed truss to be statically determinate, the relation between members (m) and joints (j) is:",
+        "answer": "m = 2j − 3",
+        "options": [
+          "m = j − 3",
+          "m = 2j − 3",
+          "m = 3j − 2",
+          "m = 2j + 3"
+        ],
+        "correctAnswer": "m = 2j − 3",
+        "explanation": "Each joint gives 2 equilibrium equations, minus 3 external support reactions."
+      },
+      {
+        "id": "g11-amq-2",
+        "question": "The centroidal moment of inertia of a rectangle of width b and depth d is:",
+        "answer": "bd³/12",
+        "options": [
+          "bd³/3",
+          "bd³/12",
+          "bd³/36",
+          "b³d/12"
+        ],
+        "correctAnswer": "bd³/12",
+        "explanation": "About the centroidal axis parallel to b, Ixx = bd³/12; about the base it is bd³/3."
+      },
+      {
+        "id": "g11-amq-3",
+        "question": "At limiting equilibrium, the tangent of the angle of friction equals:",
+        "answer": "Coefficient of friction (μ)",
+        "options": [
+          "Normal reaction",
+          "Coefficient of friction (μ)",
+          "Resultant force",
+          "Mechanical advantage"
+        ],
+        "correctAnswer": "Coefficient of friction (μ)",
+        "explanation": "tan(φ) = F_max / N = μ."
+      }
+    ],
+    "grade-11-geo-technical-engineering": [
+      {
+        "id": "g11-gtq-1",
+        "question": "For a fully saturated soil sample, which identity holds true?",
+        "answer": "e = w·G",
+        "options": [
+          "e = w·G",
+          "n = w·G",
+          "S = 0",
+          "e = G/w"
+        ],
+        "correctAnswer": "e = w·G",
+        "explanation": "From S·e = w·G, substituting S = 1 for saturated soil gives e = w·G."
+      },
+      {
+        "id": "g11-gtq-2",
+        "question": "Plasticity Index (PI) is defined as:",
+        "answer": "LL − PL",
+        "options": [
+          "LL + PL",
+          "LL − PL",
+          "PL − SL",
+          "LL / PL"
+        ],
+        "correctAnswer": "LL − PL",
+        "explanation": "PI measures the moisture range over which soil remains plastic."
+      },
+      {
+        "id": "g11-gtq-3",
+        "question": "According to Darcy's law, seepage velocity is proportional to:",
+        "answer": "Hydraulic gradient (i)",
+        "options": [
+          "Square of gradient",
+          "Hydraulic gradient (i)",
+          "Inverse of area",
+          "Void ratio squared"
+        ],
+        "correctAnswer": "Hydraulic gradient (i)",
+        "explanation": "q = k·i·A, showing linear proportionality to hydraulic gradient for laminar flow."
+      }
+    ],
+    "grade-11-estimating-costing-supervision": [
+      {
+        "id": "g11-ecq-1",
+        "question": "Approximate dry volume of ingredients required for 1 m³ of wet cement concrete is:",
+        "answer": "1.54 m³",
+        "options": [
+          "1.00 m³",
+          "1.25 m³",
+          "1.54 m³",
+          "2.10 m³"
+        ],
+        "correctAnswer": "1.54 m³",
+        "explanation": "Concrete ingredients shrink into voids upon wetting, so ≈ 1.54 m³ dry volume yields 1 m³ wet concrete."
+      },
+      {
+        "id": "g11-ecq-2",
+        "question": "Which method calculates quantities by multiplying mean perimeter along centre lines by thickness and height?",
+        "answer": "Centre-line method",
+        "options": [
+          "Long wall–short wall",
+          "Centre-line method",
+          "Crossing method",
+          "Plinth area method"
+        ],
+        "correctAnswer": "Centre-line method",
+        "explanation": "The centre-line method is fast and accurate for symmetrical buildings after corner junction adjustments."
+      }
+    ],
+    "grade-12-mechanics-of-structure": [
+      {
+        "id": "g12-msq-1",
+        "question": "For a rectangular beam cross-section, the ratio τ_max / τ_avg is:",
+        "answer": "1.50",
+        "options": [
+          "1.25",
+          "1.33",
+          "1.50",
+          "2.00"
+        ],
+        "correctAnswer": "1.50",
+        "explanation": "Parabolic shear stress distribution peaks at 1.5 times average shear stress at the neutral axis."
+      },
+      {
+        "id": "g12-msq-2",
+        "question": "Maximum bending moment for a simply supported beam carrying a uniform load w over span L is:",
+        "answer": "wL²/8",
+        "options": [
+          "wL²/4",
+          "wL²/8",
+          "wL²/12",
+          "wL²/2"
+        ],
+        "correctAnswer": "wL²/8",
+        "explanation": "Occurs at midspan with reactions wL/2 at both supports."
+      },
+      {
+        "id": "g12-msq-3",
+        "question": "For a fixed-fixed column of length L, Euler's effective length is:",
+        "answer": "0.5L",
+        "options": [
+          "0.5L",
+          "0.7L",
+          "L",
+          "2L"
+        ],
+        "correctAnswer": "0.5L",
+        "explanation": "Restraining both ends against rotation halves the buckling effective length."
+      }
+    ],
+    "grade-12-fluid-mechanics": [
+      {
+        "id": "g12-fmq-1",
+        "question": "Laminar flow in a circular pipe generally occurs when Reynolds number is:",
+        "answer": "Less than 2000",
+        "options": [
+          "Less than 2000",
+          "Between 2000 and 4000",
+          "Greater than 4000",
+          "Greater than 10000"
+        ],
+        "correctAnswer": "Less than 2000",
+        "explanation": "Below Re ≈ 2000, viscous forces dominate and flow remains smooth and layered."
+      },
+      {
+        "id": "g12-fmq-2",
+        "question": "In Manning's formula, velocity is proportional to hydraulic radius R raised to the power:",
+        "answer": "2/3",
+        "options": [
+          "1/2",
+          "2/3",
+          "3/2",
+          "2"
+        ],
+        "correctAnswer": "2/3",
+        "explanation": "V = (1/n)·R^(2/3)·S^(1/2)."
+      }
+    ],
+    "grade-12-rcc-structure": [
+      {
+        "id": "g12-rccq-1",
+        "question": "In Limit State Method (IS 456), the partial safety factor for concrete in design strength is:",
+        "answer": "1.50",
+        "options": [
+          "1.15",
+          "1.25",
+          "1.50",
+          "2.00"
+        ],
+        "correctAnswer": "1.50",
+        "explanation": "γ_c = 1.5 for concrete and γ_s = 1.15 for steel reinforcement."
+      },
+      {
+        "id": "g12-rccq-2",
+        "question": "A slab with longer-to-shorter span ratio (l_y / l_x) equal to 2.5 is designed as:",
+        "answer": "One-way slab",
+        "options": [
+          "One-way slab",
+          "Two-way slab",
+          "Flat slab",
+          "Waffle slab"
+        ],
+        "correctAnswer": "One-way slab",
+        "explanation": "Whenever l_y / l_x > 2, bending occurs primarily along the shorter span."
+      }
+    ],
+    "grade-12-construction-management": [
+      {
+        "id": "g12-cmq-1",
+        "question": "In a project network, activities on the critical path have:",
+        "answer": "Zero total float",
+        "options": [
+          "Maximum float",
+          "Zero total float",
+          "Equal duration",
+          "Negative duration"
+        ],
+        "correctAnswer": "Zero total float",
+        "explanation": "Any delay in a critical activity delays project completion."
+      },
+      {
+        "id": "g12-cmq-2",
+        "question": "Which technique uses three time estimates (optimistic, most likely, pessimistic)?",
+        "answer": "PERT",
+        "options": [
+          "CPM",
+          "PERT",
+          "Bar chart",
+          "Line of balance"
+        ],
+        "correctAnswer": "PERT",
+        "explanation": "PERT accounts for uncertainty using t_e = (t_o + 4t_m + t_p)/6."
+      }
+    ],
     "grade-11-civil-engineering-curriculum-grade-9-12-": [],
-    "federal-general-awareness-general-ability": [],
-    "federal-general-technical-subject": [],
-    "loksewa-resource-general-awareness-current-affairs": [],
-    "loksewa-resource-public-management-governance": [],
-    "loksewa-resource-engineering-mechanics": [],
-    "loksewa-resource-strength-of-materials": [],
-    "loksewa-resource-engineering-drawing": [],
-    "loksewa-resource-surveying": [],
-    "loksewa-resource-building-materials": [],
-    "loksewa-resource-construction-technology": [],
-    "loksewa-resource-structural-analysis": [],
-    "loksewa-resource-reinforced-concrete-design": [],
-    "loksewa-resource-steel-structure-design": [],
-    "loksewa-resource-soil-mechanics": [],
-    "loksewa-resource-foundation-engineering": [],
-    "loksewa-resource-fluid-mechanics-hydraulics": [],
-    "loksewa-resource-engineering-hydrology": [],
-    "loksewa-resource-irrigation-engineering": [],
-    "loksewa-resource-water-supply-engineering": [],
-    "loksewa-resource-wastewater-sanitation": [],
-    "loksewa-resource-environmental-engineering": [],
-    "loksewa-resource-highway-engineering": [],
-    "loksewa-resource-transportation-engineering": [],
-    "loksewa-resource-estimating-costing": [],
-    "loksewa-resource-contracts-procurement": [],
-    "loksewa-resource-construction-project-management": []
+    "federal-general-awareness-general-ability": [
+      {
+        "id": "federal-general-awareness-general-ability-q-01",
+        "question": "Which syllabus topic best matches this description: \"Study Nepal's physiographic belts, river systems, climate, settlement patterns, population distribution and major social indicators.\"?",
+        "answer": "Physical, socio-cultural and economic geography and demography of Nepal",
+        "options": [
+          "Physical, socio-cultural and economic geography and demography of Nepal",
+          "Major natural resources of Nepal",
+          "Geographical diversity, climate and livelihoods",
+          "Modern history, notable events and personalities"
+        ],
+        "correctAnswer": "Physical, socio-cultural and economic geography and demography of Nepal",
+        "explanation": "Explain how Nepal's geography and demographic distribution influence infrastructure planning."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-q-02",
+        "question": "Which syllabus topic best matches this description: \"Organise resources into land, water, forests, biodiversity, minerals and renewable energy.\"?",
+        "answer": "Major natural resources of Nepal",
+        "options": [
+          "Physical, socio-cultural and economic geography and demography of Nepal",
+          "Geographical diversity, climate and livelihoods",
+          "Modern history, notable events and personalities",
+          "Major natural resources of Nepal"
+        ],
+        "correctAnswer": "Major natural resources of Nepal",
+        "explanation": "Identify major natural resources and discuss opportunities and constraints for their development."
+      },
+      {
+        "id": "federal-general-awareness-general-ability-q-03",
+        "question": "Which syllabus topic best matches this description: \"Connect altitude, aspect, monsoon, rainfall, temperature and terrain to agriculture, housing, transport, water supply and disaster risk.\"?",
+        "answer": "Geographical diversity, climate and livelihoods",
+        "options": [
+          "Major natural resources of Nepal",
+          "Modern history, notable events and personalities",
+          "Geographical diversity, climate and livelihoods",
+          "Physical, socio-cultural and economic geography and demography of Nepal"
+        ],
+        "correctAnswer": "Geographical diversity, climate and livelihoods",
+        "explanation": "Show how climatic variation changes the design and maintenance needs of infrastructure."
+      }
+    ],
+    "federal-general-technical-subject": [
+      {
+        "id": "federal-general-technical-subject-q-01",
+        "question": "Which syllabus topic best matches this description: \"Locate the centroid of simple and composite areas using first moments.\"?",
+        "answer": "Centre of gravity, moment of inertia and radius of gyration",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Stress, strain, torsion and flexure",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables"
+        ],
+        "correctAnswer": "Centre of gravity, moment of inertia and radius of gyration",
+        "explanation": "Calculate centroid and I for a built-up section."
+      },
+      {
+        "id": "federal-general-technical-subject-q-02",
+        "question": "Which syllabus topic best matches this description: \"Stress is internal force per unit area; strain is deformation per unit original dimension.\"?",
+        "answer": "Stress, strain, torsion and flexure",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Stress, strain, torsion and flexure"
+        ],
+        "correctAnswer": "Stress, strain, torsion and flexure",
+        "explanation": "State the assumptions behind the torsion or flexure formula."
+      },
+      {
+        "id": "federal-general-technical-subject-q-03",
+        "question": "Which syllabus topic best matches this description: \"Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams.\"?",
+        "answer": "Beams and frames: shear force, bending moment and deflection",
+        "options": [
+          "Stress, strain, torsion and flexure",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Centre of gravity, moment of inertia and radius of gyration"
+        ],
+        "correctAnswer": "Beams and frames: shear force, bending moment and deflection",
+        "explanation": "Draw SFD and BMD for a simply supported beam with a point load."
+      }
+    ],
+    "loksewa-resource-general-awareness-current-affairs": [
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-q-01",
+        "question": "Which syllabus topic best matches this description: \"Study Nepal's physiographic belts, river systems, climate, settlement patterns, population distribution and major social indicators.\"?",
+        "answer": "Physical, socio-cultural and economic geography and demography of Nepal",
+        "options": [
+          "Physical, socio-cultural and economic geography and demography of Nepal",
+          "Major natural resources of Nepal",
+          "Geographical diversity, climate and livelihoods",
+          "Modern history, notable events and personalities"
+        ],
+        "correctAnswer": "Physical, socio-cultural and economic geography and demography of Nepal",
+        "explanation": "Explain how Nepal's geography and demographic distribution influence infrastructure planning."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-q-02",
+        "question": "Which syllabus topic best matches this description: \"Organise resources into land, water, forests, biodiversity, minerals and renewable energy.\"?",
+        "answer": "Major natural resources of Nepal",
+        "options": [
+          "Physical, socio-cultural and economic geography and demography of Nepal",
+          "Geographical diversity, climate and livelihoods",
+          "Modern history, notable events and personalities",
+          "Major natural resources of Nepal"
+        ],
+        "correctAnswer": "Major natural resources of Nepal",
+        "explanation": "Identify major natural resources and discuss opportunities and constraints for their development."
+      },
+      {
+        "id": "loksewa-resource-general-awareness-current-affairs-q-03",
+        "question": "Which syllabus topic best matches this description: \"Connect altitude, aspect, monsoon, rainfall, temperature and terrain to agriculture, housing, transport, water supply and disaster risk.\"?",
+        "answer": "Geographical diversity, climate and livelihoods",
+        "options": [
+          "Major natural resources of Nepal",
+          "Modern history, notable events and personalities",
+          "Geographical diversity, climate and livelihoods",
+          "Physical, socio-cultural and economic geography and demography of Nepal"
+        ],
+        "correctAnswer": "Geographical diversity, climate and livelihoods",
+        "explanation": "Show how climatic variation changes the design and maintenance needs of infrastructure."
+      }
+    ],
+    "loksewa-resource-public-management-governance": [
+      {
+        "id": "loksewa-resource-public-management-governance-q-01",
+        "question": "Which syllabus topic best matches this description: \"Prepare a chronological timeline of political and social change, major constitutional milestones, economic transitions and influential national figures.\"?",
+        "answer": "Modern history, notable events and personalities",
+        "options": [
+          "Modern history, notable events and personalities",
+          "Constitution of Nepal: Parts 1 to 5 and schedules",
+          "Federal, provincial and local governance",
+          "Civil service law, organisation, posts, recruitment and conduct"
+        ],
+        "correctAnswer": "Modern history, notable events and personalities",
+        "explanation": "Summarise a major modern historical transition and its effect on governance."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-q-02",
+        "question": "Which syllabus topic best matches this description: \"Read the Constitution itself.\"?",
+        "answer": "Constitution of Nepal: Parts 1 to 5 and schedules",
+        "options": [
+          "Modern history, notable events and personalities",
+          "Federal, provincial and local governance",
+          "Civil service law, organisation, posts, recruitment and conduct",
+          "Constitution of Nepal: Parts 1 to 5 and schedules"
+        ],
+        "correctAnswer": "Constitution of Nepal: Parts 1 to 5 and schedules",
+        "explanation": "Explain the constitutional basis of federalism and the three levels of government."
+      },
+      {
+        "id": "loksewa-resource-public-management-governance-q-03",
+        "question": "Which syllabus topic best matches this description: \"Understand the constitutional distribution of powers, intergovernmental relations, coordination, fiscal federalism and service delivery.\"?",
+        "answer": "Federal, provincial and local governance",
+        "options": [
+          "Constitution of Nepal: Parts 1 to 5 and schedules",
+          "Civil service law, organisation, posts, recruitment and conduct",
+          "Federal, provincial and local governance",
+          "Modern history, notable events and personalities"
+        ],
+        "correctAnswer": "Federal, provincial and local governance",
+        "explanation": "Explain which level of government is responsible for a typical local infrastructure service."
+      }
+    ],
+    "loksewa-resource-engineering-mechanics": [
+      {
+        "id": "loksewa-resource-engineering-mechanics-q-01",
+        "question": "Which syllabus topic best matches this description: \"Locate the centroid of simple and composite areas using first moments.\"?",
+        "answer": "Centre of gravity, moment of inertia and radius of gyration",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Stress, strain, torsion and flexure",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables"
+        ],
+        "correctAnswer": "Centre of gravity, moment of inertia and radius of gyration",
+        "explanation": "Calculate centroid and I for a built-up section."
+      },
+      {
+        "id": "loksewa-resource-engineering-mechanics-q-02",
+        "question": "Which syllabus topic best matches this description: \"Stress is internal force per unit area; strain is deformation per unit original dimension.\"?",
+        "answer": "Stress, strain, torsion and flexure",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Stress, strain, torsion and flexure"
+        ],
+        "correctAnswer": "Stress, strain, torsion and flexure",
+        "explanation": "State the assumptions behind the torsion or flexure formula."
+      },
+      {
+        "id": "loksewa-resource-engineering-mechanics-q-03",
+        "question": "Which syllabus topic best matches this description: \"Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams.\"?",
+        "answer": "Beams and frames: shear force, bending moment and deflection",
+        "options": [
+          "Stress, strain, torsion and flexure",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Centre of gravity, moment of inertia and radius of gyration"
+        ],
+        "correctAnswer": "Beams and frames: shear force, bending moment and deflection",
+        "explanation": "Draw SFD and BMD for a simply supported beam with a point load."
+      }
+    ],
+    "loksewa-resource-strength-of-materials": [
+      {
+        "id": "loksewa-resource-strength-of-materials-q-01",
+        "question": "Which syllabus topic best matches this description: \"Locate the centroid of simple and composite areas using first moments.\"?",
+        "answer": "Centre of gravity, moment of inertia and radius of gyration",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Stress, strain, torsion and flexure",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables"
+        ],
+        "correctAnswer": "Centre of gravity, moment of inertia and radius of gyration",
+        "explanation": "Calculate centroid and I for a built-up section."
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-q-02",
+        "question": "Which syllabus topic best matches this description: \"Stress is internal force per unit area; strain is deformation per unit original dimension.\"?",
+        "answer": "Stress, strain, torsion and flexure",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Stress, strain, torsion and flexure"
+        ],
+        "correctAnswer": "Stress, strain, torsion and flexure",
+        "explanation": "State the assumptions behind the torsion or flexure formula."
+      },
+      {
+        "id": "loksewa-resource-strength-of-materials-q-03",
+        "question": "Which syllabus topic best matches this description: \"Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams.\"?",
+        "answer": "Beams and frames: shear force, bending moment and deflection",
+        "options": [
+          "Stress, strain, torsion and flexure",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Centre of gravity, moment of inertia and radius of gyration"
+        ],
+        "correctAnswer": "Beams and frames: shear force, bending moment and deflection",
+        "explanation": "Draw SFD and BMD for a simply supported beam with a point load."
+      }
+    ],
+    "loksewa-resource-engineering-drawing": [
+      {
+        "id": "loksewa-resource-engineering-drawing-q-01",
+        "question": "Which syllabus topic best matches this description: \"A technical sheet communicates design intent through a title block, scale, legend, revision data, views, dimensions and notes.\"?",
+        "answer": "Drawing sheet composition",
+        "options": [
+          "Drawing sheet composition",
+          "Scales, site plans and working drawings",
+          "Perspective, orthographic and axonometric projections",
+          "Drafting tools and equipment"
+        ],
+        "correctAnswer": "Drawing sheet composition",
+        "explanation": "Identify information required in a construction drawing title block."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-q-02",
+        "question": "Which syllabus topic best matches this description: \"Use an appropriate scale and distinguish concept, preliminary, site and construction drawings.\"?",
+        "answer": "Scales, site plans and working drawings",
+        "options": [
+          "Drawing sheet composition",
+          "Perspective, orthographic and axonometric projections",
+          "Drafting tools and equipment",
+          "Scales, site plans and working drawings"
+        ],
+        "correctAnswer": "Scales, site plans and working drawings",
+        "explanation": "Convert a drawing measurement to an actual dimension."
+      },
+      {
+        "id": "loksewa-resource-engineering-drawing-q-03",
+        "question": "Which syllabus topic best matches this description: \"Projection methods communicate three-dimensional form on two-dimensional sheets.\"?",
+        "answer": "Perspective, orthographic and axonometric projections",
+        "options": [
+          "Scales, site plans and working drawings",
+          "Drafting tools and equipment",
+          "Perspective, orthographic and axonometric projections",
+          "Drawing sheet composition"
+        ],
+        "correctAnswer": "Perspective, orthographic and axonometric projections",
+        "explanation": "Identify the projection method from a drawing layout."
+      }
+    ],
+    "loksewa-resource-surveying": [
+      {
+        "id": "loksewa-resource-surveying-q-01",
+        "question": "Which syllabus topic best matches this description: \"Surveying determines relative positions of points for mapping, design, setting out and quantity measurement.\"?",
+        "answer": "Survey principles and classification",
+        "options": [
+          "Survey principles and classification",
+          "Linear measurement, ranging and corrections",
+          "Compass surveying",
+          "Plane-table surveying"
+        ],
+        "correctAnswer": "Survey principles and classification",
+        "explanation": "Select a suitable survey method for a road alignment."
+      },
+      {
+        "id": "loksewa-resource-surveying-q-02",
+        "question": "Which syllabus topic best matches this description: \"Chain/tape work requires correct ranging, alignment, tension, temperature and slope treatment.\"?",
+        "answer": "Linear measurement, ranging and corrections",
+        "options": [
+          "Survey principles and classification",
+          "Compass surveying",
+          "Plane-table surveying",
+          "Linear measurement, ranging and corrections"
+        ],
+        "correctAnswer": "Linear measurement, ranging and corrections",
+        "explanation": "Calculate corrected horizontal distance from a sloping tape measurement."
+      },
+      {
+        "id": "loksewa-resource-surveying-q-03",
+        "question": "Which syllabus topic best matches this description: \"Compass traverses use magnetic bearings; local attraction and magnetic declination can distort observed bearings.\"?",
+        "answer": "Compass surveying",
+        "options": [
+          "Linear measurement, ranging and corrections",
+          "Plane-table surveying",
+          "Compass surveying",
+          "Survey principles and classification"
+        ],
+        "correctAnswer": "Compass surveying",
+        "explanation": "Diagnose local attraction from fore and back bearings."
+      }
+    ],
+    "loksewa-resource-building-materials": [
+      {
+        "id": "loksewa-resource-building-materials-q-01",
+        "question": "Which syllabus topic best matches this description: \"Material selection depends on strength, durability, density, porosity, water absorption, thermal behaviour, chemical resistance, workability and life-cycle cost.\"?",
+        "answer": "Physical, chemical, constituent and thermal properties",
+        "options": [
+          "Physical, chemical, constituent and thermal properties",
+          "Stones and building masonry units",
+          "Ceramics, tiles and bricks",
+          "Lime, cement and mortar"
+        ],
+        "correctAnswer": "Physical, chemical, constituent and thermal properties",
+        "explanation": "Select material properties appropriate for an exposed structure."
+      },
+      {
+        "id": "loksewa-resource-building-materials-q-02",
+        "question": "Which syllabus topic best matches this description: \"Good building stone should be strong, durable, sound, workable and resistant to weathering.\"?",
+        "answer": "Stones and building masonry units",
+        "options": [
+          "Physical, chemical, constituent and thermal properties",
+          "Ceramics, tiles and bricks",
+          "Lime, cement and mortar",
+          "Stones and building masonry units"
+        ],
+        "correctAnswer": "Stones and building masonry units",
+        "explanation": "State the properties and tests required before using stone in masonry."
+      },
+      {
+        "id": "loksewa-resource-building-materials-q-03",
+        "question": "Which syllabus topic best matches this description: \"Ceramic products are shaped and fired clay-based materials.\"?",
+        "answer": "Ceramics, tiles and bricks",
+        "options": [
+          "Stones and building masonry units",
+          "Lime, cement and mortar",
+          "Ceramics, tiles and bricks",
+          "Physical, chemical, constituent and thermal properties"
+        ],
+        "correctAnswer": "Ceramics, tiles and bricks",
+        "explanation": "Explain the tests used to assess brick quality."
+      }
+    ],
+    "loksewa-resource-construction-technology": [
+      {
+        "id": "loksewa-resource-construction-technology-q-01",
+        "question": "Which syllabus topic best matches this description: \"Material selection depends on strength, durability, density, porosity, water absorption, thermal behaviour, chemical resistance, workability and life-cycle cost.\"?",
+        "answer": "Physical, chemical, constituent and thermal properties",
+        "options": [
+          "Physical, chemical, constituent and thermal properties",
+          "Stones and building masonry units",
+          "Ceramics, tiles and bricks",
+          "Lime, cement and mortar"
+        ],
+        "correctAnswer": "Physical, chemical, constituent and thermal properties",
+        "explanation": "Select material properties appropriate for an exposed structure."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-q-02",
+        "question": "Which syllabus topic best matches this description: \"Good building stone should be strong, durable, sound, workable and resistant to weathering.\"?",
+        "answer": "Stones and building masonry units",
+        "options": [
+          "Physical, chemical, constituent and thermal properties",
+          "Ceramics, tiles and bricks",
+          "Lime, cement and mortar",
+          "Stones and building masonry units"
+        ],
+        "correctAnswer": "Stones and building masonry units",
+        "explanation": "State the properties and tests required before using stone in masonry."
+      },
+      {
+        "id": "loksewa-resource-construction-technology-q-03",
+        "question": "Which syllabus topic best matches this description: \"Ceramic products are shaped and fired clay-based materials.\"?",
+        "answer": "Ceramics, tiles and bricks",
+        "options": [
+          "Stones and building masonry units",
+          "Lime, cement and mortar",
+          "Ceramics, tiles and bricks",
+          "Physical, chemical, constituent and thermal properties"
+        ],
+        "correctAnswer": "Ceramics, tiles and bricks",
+        "explanation": "Explain the tests used to assess brick quality."
+      }
+    ],
+    "loksewa-resource-structural-analysis": [
+      {
+        "id": "loksewa-resource-structural-analysis-q-01",
+        "question": "Which syllabus topic best matches this description: \"Locate the centroid of simple and composite areas using first moments.\"?",
+        "answer": "Centre of gravity, moment of inertia and radius of gyration",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Stress, strain, torsion and flexure",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables"
+        ],
+        "correctAnswer": "Centre of gravity, moment of inertia and radius of gyration",
+        "explanation": "Calculate centroid and I for a built-up section."
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-q-02",
+        "question": "Which syllabus topic best matches this description: \"Stress is internal force per unit area; strain is deformation per unit original dimension.\"?",
+        "answer": "Stress, strain, torsion and flexure",
+        "options": [
+          "Centre of gravity, moment of inertia and radius of gyration",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Stress, strain, torsion and flexure"
+        ],
+        "correctAnswer": "Stress, strain, torsion and flexure",
+        "explanation": "State the assumptions behind the torsion or flexure formula."
+      },
+      {
+        "id": "loksewa-resource-structural-analysis-q-03",
+        "question": "Which syllabus topic best matches this description: \"Draw a consistent free-body diagram, solve support reactions, then construct shear-force and bending-moment diagrams.\"?",
+        "answer": "Beams and frames: shear force, bending moment and deflection",
+        "options": [
+          "Stress, strain, torsion and flexure",
+          "Determinate structures, energy methods, three-hinged systems and suspension cables",
+          "Beams and frames: shear force, bending moment and deflection",
+          "Centre of gravity, moment of inertia and radius of gyration"
+        ],
+        "correctAnswer": "Beams and frames: shear force, bending moment and deflection",
+        "explanation": "Draw SFD and BMD for a simply supported beam with a point load."
+      }
+    ],
+    "loksewa-resource-reinforced-concrete-design": [
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-q-01",
+        "question": "Which syllabus topic best matches this description: \"Concrete performance arises from cement, water, fine and coarse aggregates and admixtures.\"?",
+        "answer": "Concrete constituents and properties",
+        "options": [
+          "Concrete constituents and properties",
+          "Concrete grades, mix design and testing",
+          "Mixing, transportation, placing and curing",
+          "High-strength concrete"
+        ],
+        "correctAnswer": "Concrete constituents and properties",
+        "explanation": "Explain how aggregate grading affects workability and strength."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-q-02",
+        "question": "Which syllabus topic best matches this description: \"Concrete grade specifies characteristic compressive strength.\"?",
+        "answer": "Concrete grades, mix design and testing",
+        "options": [
+          "Concrete constituents and properties",
+          "Mixing, transportation, placing and curing",
+          "High-strength concrete",
+          "Concrete grades, mix design and testing"
+        ],
+        "correctAnswer": "Concrete grades, mix design and testing",
+        "explanation": "Outline a mix-design workflow from requirements to trial mix."
+      },
+      {
+        "id": "loksewa-resource-reinforced-concrete-design-q-03",
+        "question": "Which syllabus topic best matches this description: \"Concrete must remain uniform and workable between batching and final placement.\"?",
+        "answer": "Mixing, transportation, placing and curing",
+        "options": [
+          "Concrete grades, mix design and testing",
+          "High-strength concrete",
+          "Mixing, transportation, placing and curing",
+          "Concrete constituents and properties"
+        ],
+        "correctAnswer": "Mixing, transportation, placing and curing",
+        "explanation": "Describe correct site practice for a slab pour."
+      }
+    ],
+    "loksewa-resource-steel-structure-design": [
+      {
+        "id": "loksewa-resource-steel-structure-design-q-01",
+        "question": "Which syllabus topic best matches this description: \"RCC design combines concrete compression capacity with reinforcement tension capacity and bond.\"?",
+        "answer": "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "options": [
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+          "Steel and timber structures: sections, connections, members and column bases",
+          "Earthquake-resistant building requirements",
+          "Mandatory rules of thumb in building design"
+        ],
+        "correctAnswer": "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "explanation": "Prepare a beam design: actions, flexural steel, shear, serviceability and detailing."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-q-02",
+        "question": "Which syllabus topic best matches this description: \"Member design checks strength, stability, serviceability and connection behaviour.\"?",
+        "answer": "Steel and timber structures: sections, connections, members and column bases",
+        "options": [
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+          "Earthquake-resistant building requirements",
+          "Mandatory rules of thumb in building design",
+          "Steel and timber structures: sections, connections, members and column bases"
+        ],
+        "correctAnswer": "Steel and timber structures: sections, connections, members and column bases",
+        "explanation": "Select a connection type and describe its design checks."
+      },
+      {
+        "id": "loksewa-resource-steel-structure-design-q-03",
+        "question": "Which syllabus topic best matches this description: \"Seismic design aims for a predictable ductile response, load-path continuity, regularity, adequate lateral strength/stiffness and non-structural safety.\"?",
+        "answer": "Earthquake-resistant building requirements",
+        "options": [
+          "Steel and timber structures: sections, connections, members and column bases",
+          "Mandatory rules of thumb in building design",
+          "Earthquake-resistant building requirements",
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings"
+        ],
+        "correctAnswer": "Earthquake-resistant building requirements",
+        "explanation": "Explain why ductile detailing and regular configuration reduce collapse risk."
+      }
+    ],
+    "loksewa-resource-soil-mechanics": [
+      {
+        "id": "loksewa-resource-soil-mechanics-q-01",
+        "question": "Which syllabus topic best matches this description: \"Soils form by weathering and are transported or deposited by water, wind, ice, gravity or in place.\"?",
+        "answer": "Soil formation and transport/deposit classification",
+        "options": [
+          "Soil formation and transport/deposit classification",
+          "Three-phase relationships and density",
+          "Soil water, moisture and organic content",
+          "Index properties and soil classification"
+        ],
+        "correctAnswer": "Soil formation and transport/deposit classification",
+        "explanation": "Relate a soil deposit type to likely engineering characteristics."
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-q-02",
+        "question": "Which syllabus topic best matches this description: \"Represent soil as solids, water and air.\"?",
+        "answer": "Three-phase relationships and density",
+        "options": [
+          "Soil formation and transport/deposit classification",
+          "Soil water, moisture and organic content",
+          "Index properties and soil classification",
+          "Three-phase relationships and density"
+        ],
+        "correctAnswer": "Three-phase relationships and density",
+        "explanation": "Calculate dry unit weight and degree of saturation."
+      },
+      {
+        "id": "loksewa-resource-soil-mechanics-q-03",
+        "question": "Which syllabus topic best matches this description: \"Water may be adsorbed, capillary or free.\"?",
+        "answer": "Soil water, moisture and organic content",
+        "options": [
+          "Three-phase relationships and density",
+          "Index properties and soil classification",
+          "Soil water, moisture and organic content",
+          "Soil formation and transport/deposit classification"
+        ],
+        "correctAnswer": "Soil water, moisture and organic content",
+        "explanation": "Explain why moisture control matters in earthwork."
+      }
+    ],
+    "loksewa-resource-foundation-engineering": [
+      {
+        "id": "loksewa-resource-foundation-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"Slope failure occurs when driving shear stress exceeds available strength.\"?",
+        "answer": "Slope stability and bioengineering",
+        "options": [
+          "Slope stability and bioengineering",
+          "Foundation types, selection and depth",
+          "Earth pressure and retaining structures",
+          "Bearing capacity and settlements"
+        ],
+        "correctAnswer": "Slope stability and bioengineering",
+        "explanation": "List measures for stabilising a rain-affected hill slope."
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"A foundation transfers structural actions to soil/rock within acceptable bearing pressure and settlement.\"?",
+        "answer": "Foundation types, selection and depth",
+        "options": [
+          "Slope stability and bioengineering",
+          "Earth pressure and retaining structures",
+          "Bearing capacity and settlements",
+          "Foundation types, selection and depth"
+        ],
+        "correctAnswer": "Foundation types, selection and depth",
+        "explanation": "Choose a foundation type for weak surface soil over dense strata."
+      },
+      {
+        "id": "loksewa-resource-foundation-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Lateral earth pressure depends on wall movement, soil strength, surcharge, groundwater and backfill geometry.\"?",
+        "answer": "Earth pressure and retaining structures",
+        "options": [
+          "Foundation types, selection and depth",
+          "Bearing capacity and settlements",
+          "Earth pressure and retaining structures",
+          "Slope stability and bioengineering"
+        ],
+        "correctAnswer": "Earth pressure and retaining structures",
+        "explanation": "Draw the pressure diagram and identify retaining-wall stability checks."
+      }
+    ],
+    "loksewa-resource-fluid-mechanics-hydraulics": [
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-q-01",
+        "question": "Which syllabus topic best matches this description: \"Streamflow is measured by velocity-area, current meter, ADCP, weirs/flumes or stage-discharge relations.\"?",
+        "answer": "Flow measurement, rating curves and flow data",
+        "options": [
+          "Flow measurement, rating curves and flow data",
+          "Long-term daily/monthly flow and low flows",
+          "Hydrograph analysis and synthetic unit hydrographs",
+          "Groundwater hydrology"
+        ],
+        "correctAnswer": "Flow measurement, rating curves and flow data",
+        "explanation": "Explain why a rating curve must be updated after channel change."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-q-02",
+        "question": "Which syllabus topic best matches this description: \"Flow-duration curves summarise the percentage of time a discharge is equalled or exceeded.\"?",
+        "answer": "Long-term daily/monthly flow and low flows",
+        "options": [
+          "Flow measurement, rating curves and flow data",
+          "Hydrograph analysis and synthetic unit hydrographs",
+          "Groundwater hydrology",
+          "Long-term daily/monthly flow and low flows"
+        ],
+        "correctAnswer": "Long-term daily/monthly flow and low flows",
+        "explanation": "Interpret Q90 or Q95 from a flow-duration curve."
+      },
+      {
+        "id": "loksewa-resource-fluid-mechanics-hydraulics-q-03",
+        "question": "Which syllabus topic best matches this description: \"A hydrograph represents discharge over time.\"?",
+        "answer": "Hydrograph analysis and synthetic unit hydrographs",
+        "options": [
+          "Long-term daily/monthly flow and low flows",
+          "Groundwater hydrology",
+          "Hydrograph analysis and synthetic unit hydrographs",
+          "Flow measurement, rating curves and flow data"
+        ],
+        "correctAnswer": "Hydrograph analysis and synthetic unit hydrographs",
+        "explanation": "Describe how a unit hydrograph is used to estimate design runoff."
+      }
+    ],
+    "loksewa-resource-engineering-hydrology": [
+      {
+        "id": "loksewa-resource-engineering-hydrology-q-01",
+        "question": "Which syllabus topic best matches this description: \"Rainfall data are obtained from recording/non-recording gauges and checked for consistency, missing values and spatial variability.\"?",
+        "answer": "Rainfall measurement and analysis",
+        "options": [
+          "Rainfall measurement and analysis",
+          "Hydrograph analysis and synthetic unit hydrographs",
+          "Flood frequency and design flood",
+          "Sediment data, rating curves, yield and reservoir sedimentation"
+        ],
+        "correctAnswer": "Rainfall measurement and analysis",
+        "explanation": "Choose an areal rainfall method for a watershed."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-q-02",
+        "question": "Which syllabus topic best matches this description: \"A hydrograph represents discharge over time.\"?",
+        "answer": "Hydrograph analysis and synthetic unit hydrographs",
+        "options": [
+          "Rainfall measurement and analysis",
+          "Flood frequency and design flood",
+          "Sediment data, rating curves, yield and reservoir sedimentation",
+          "Hydrograph analysis and synthetic unit hydrographs"
+        ],
+        "correctAnswer": "Hydrograph analysis and synthetic unit hydrographs",
+        "explanation": "Describe how a unit hydrograph is used to estimate design runoff."
+      },
+      {
+        "id": "loksewa-resource-engineering-hydrology-q-03",
+        "question": "Which syllabus topic best matches this description: \"Flood design combines observed records, probability distributions, regional data and risk class.\"?",
+        "answer": "Flood frequency and design flood",
+        "options": [
+          "Hydrograph analysis and synthetic unit hydrographs",
+          "Sediment data, rating curves, yield and reservoir sedimentation",
+          "Flood frequency and design flood",
+          "Rainfall measurement and analysis"
+        ],
+        "correctAnswer": "Flood frequency and design flood",
+        "explanation": "Explain return period and its relationship to annual exceedance probability."
+      }
+    ],
+    "loksewa-resource-irrigation-engineering": [
+      {
+        "id": "loksewa-resource-irrigation-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"Flow-duration curves summarise the percentage of time a discharge is equalled or exceeded.\"?",
+        "answer": "Long-term daily/monthly flow and low flows",
+        "options": [
+          "Long-term daily/monthly flow and low flows",
+          "Irrigation: function, benefits, status and need in Nepal",
+          "Crops, soils and crop-water requirements",
+          "Surface, subsurface, sprinkler and drip irrigation"
+        ],
+        "correctAnswer": "Long-term daily/monthly flow and low flows",
+        "explanation": "Interpret Q90 or Q95 from a flow-duration curve."
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"Irrigation supplements rainfall and improves crop reliability, intensity and productivity.\"?",
+        "answer": "Irrigation: function, benefits, status and need in Nepal",
+        "options": [
+          "Long-term daily/monthly flow and low flows",
+          "Crops, soils and crop-water requirements",
+          "Surface, subsurface, sprinkler and drip irrigation",
+          "Irrigation: function, benefits, status and need in Nepal"
+        ],
+        "correctAnswer": "Irrigation: function, benefits, status and need in Nepal",
+        "explanation": "Discuss why irrigation planning differs between Terai and hill areas."
+      },
+      {
+        "id": "loksewa-resource-irrigation-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Crop water requirement depends on climate, crop stage, soil and effective rainfall.\"?",
+        "answer": "Crops, soils and crop-water requirements",
+        "options": [
+          "Irrigation: function, benefits, status and need in Nepal",
+          "Surface, subsurface, sprinkler and drip irrigation",
+          "Crops, soils and crop-water requirements",
+          "Long-term daily/monthly flow and low flows"
+        ],
+        "correctAnswer": "Crops, soils and crop-water requirements",
+        "explanation": "Estimate seasonal irrigation requirement from crop demand and effective rainfall."
+      }
+    ],
+    "loksewa-resource-water-supply-engineering": [
+      {
+        "id": "loksewa-resource-water-supply-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"A water-supply scheme protects a source, treats water as required, stores and conveys it, and delivers safe water at adequate quantity and pressure.\"?",
+        "answer": "Potable, contaminated and wholesome water; water-supply schemes",
+        "options": [
+          "Potable, contaminated and wholesome water; water-supply schemes",
+          "Surface/groundwater sources, recharge, wells and source selection",
+          "Water quality, pollution, hardness, organisms and standards",
+          "Water quantity, design period and population forecasting"
+        ],
+        "correctAnswer": "Potable, contaminated and wholesome water; water-supply schemes",
+        "explanation": "Draw a conventional water-supply scheme from source to consumer."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"Compare sources by yield, quality, seasonal reliability, protection, energy, cost and environmental effect.\"?",
+        "answer": "Surface/groundwater sources, recharge, wells and source selection",
+        "options": [
+          "Potable, contaminated and wholesome water; water-supply schemes",
+          "Water quality, pollution, hardness, organisms and standards",
+          "Water quantity, design period and population forecasting",
+          "Surface/groundwater sources, recharge, wells and source selection"
+        ],
+        "correctAnswer": "Surface/groundwater sources, recharge, wells and source selection",
+        "explanation": "Select a suitable source for a rural water-supply scheme."
+      },
+      {
+        "id": "loksewa-resource-water-supply-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Water quality is assessed through physical, chemical and microbiological parameters.\"?",
+        "answer": "Water quality, pollution, hardness, organisms and standards",
+        "options": [
+          "Surface/groundwater sources, recharge, wells and source selection",
+          "Water quantity, design period and population forecasting",
+          "Water quality, pollution, hardness, organisms and standards",
+          "Potable, contaminated and wholesome water; water-supply schemes"
+        ],
+        "correctAnswer": "Water quality, pollution, hardness, organisms and standards",
+        "explanation": "Differentiate physical, chemical and biological water-quality tests."
+      }
+    ],
+    "loksewa-resource-wastewater-sanitation": [
+      {
+        "id": "loksewa-resource-wastewater-sanitation-q-01",
+        "question": "Which syllabus topic best matches this description: \"A water-supply scheme protects a source, treats water as required, stores and conveys it, and delivers safe water at adequate quantity and pressure.\"?",
+        "answer": "Potable, contaminated and wholesome water; water-supply schemes",
+        "options": [
+          "Potable, contaminated and wholesome water; water-supply schemes",
+          "Water treatment processes",
+          "Wastewater and solid-waste management; sanitation systems",
+          "Wastewater and stormwater quantities"
+        ],
+        "correctAnswer": "Potable, contaminated and wholesome water; water-supply schemes",
+        "explanation": "Draw a conventional water-supply scheme from source to consumer."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-q-02",
+        "question": "Which syllabus topic best matches this description: \"Treatment barriers remove physical, chemical and biological contaminants.\"?",
+        "answer": "Water treatment processes",
+        "options": [
+          "Potable, contaminated and wholesome water; water-supply schemes",
+          "Wastewater and solid-waste management; sanitation systems",
+          "Wastewater and stormwater quantities",
+          "Water treatment processes"
+        ],
+        "correctAnswer": "Water treatment processes",
+        "explanation": "Arrange a treatment train for turbid surface water."
+      },
+      {
+        "id": "loksewa-resource-wastewater-sanitation-q-03",
+        "question": "Which syllabus topic best matches this description: \"Sanitation protects public health by safely containing, conveying, treating and disposing of excreta and wastewater.\"?",
+        "answer": "Wastewater and solid-waste management; sanitation systems",
+        "options": [
+          "Water treatment processes",
+          "Wastewater and stormwater quantities",
+          "Wastewater and solid-waste management; sanitation systems",
+          "Potable, contaminated and wholesome water; water-supply schemes"
+        ],
+        "correctAnswer": "Wastewater and solid-waste management; sanitation systems",
+        "explanation": "Compare on-site sanitation with a central sewerage system."
+      }
+    ],
+    "loksewa-resource-environmental-engineering": [
+      {
+        "id": "loksewa-resource-environmental-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"Compare sources by yield, quality, seasonal reliability, protection, energy, cost and environmental effect.\"?",
+        "answer": "Surface/groundwater sources, recharge, wells and source selection",
+        "options": [
+          "Surface/groundwater sources, recharge, wells and source selection",
+          "Water quality, pollution, hardness, organisms and standards",
+          "Operation and maintenance of water systems",
+          "Gravity-flow rural water supply in Nepal"
+        ],
+        "correctAnswer": "Surface/groundwater sources, recharge, wells and source selection",
+        "explanation": "Select a suitable source for a rural water-supply scheme."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"Water quality is assessed through physical, chemical and microbiological parameters.\"?",
+        "answer": "Water quality, pollution, hardness, organisms and standards",
+        "options": [
+          "Surface/groundwater sources, recharge, wells and source selection",
+          "Operation and maintenance of water systems",
+          "Gravity-flow rural water supply in Nepal",
+          "Water quality, pollution, hardness, organisms and standards"
+        ],
+        "correctAnswer": "Water quality, pollution, hardness, organisms and standards",
+        "explanation": "Differentiate physical, chemical and biological water-quality tests."
+      },
+      {
+        "id": "loksewa-resource-environmental-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Sustainable service requires routine inspection, leakage control, disinfection, repair, water-quality monitoring, financial planning and trained operators.\"?",
+        "answer": "Operation and maintenance of water systems",
+        "options": [
+          "Water quality, pollution, hardness, organisms and standards",
+          "Gravity-flow rural water supply in Nepal",
+          "Operation and maintenance of water systems",
+          "Surface/groundwater sources, recharge, wells and source selection"
+        ],
+        "correctAnswer": "Operation and maintenance of water systems",
+        "explanation": "Prepare a short O&M checklist for a rural water system."
+      }
+    ],
+    "loksewa-resource-highway-engineering": [
+      {
+        "id": "loksewa-resource-highway-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"Road planning evaluates economic, social and environmental viability, alternative corridors and connectivity.\"?",
+        "answer": "Highway planning and survey",
+        "options": [
+          "Highway planning and survey",
+          "Geometric design of highways",
+          "Subgrade evaluation",
+          "Hill roads"
+        ],
+        "correctAnswer": "Highway planning and survey",
+        "explanation": "Describe the stages used to select and fix a road alignment."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"Geometric design provides safe and comfortable movement consistent with design speed, traffic, terrain and vehicle characteristics.\"?",
+        "answer": "Geometric design of highways",
+        "options": [
+          "Highway planning and survey",
+          "Subgrade evaluation",
+          "Hill roads",
+          "Geometric design of highways"
+        ],
+        "correctAnswer": "Geometric design of highways",
+        "explanation": "Calculate stopping sight distance and identify governing assumptions."
+      },
+      {
+        "id": "loksewa-resource-highway-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Subgrade strength and stiffness govern pavement thickness and performance.\"?",
+        "answer": "Subgrade evaluation",
+        "options": [
+          "Geometric design of highways",
+          "Hill roads",
+          "Subgrade evaluation",
+          "Highway planning and survey"
+        ],
+        "correctAnswer": "Subgrade evaluation",
+        "explanation": "Explain CBR and its use in flexible pavement design."
+      }
+    ],
+    "loksewa-resource-transportation-engineering": [
+      {
+        "id": "loksewa-resource-transportation-engineering-q-01",
+        "question": "Which syllabus topic best matches this description: \"Road planning evaluates economic, social and environmental viability, alternative corridors and connectivity.\"?",
+        "answer": "Highway planning and survey",
+        "options": [
+          "Highway planning and survey",
+          "Geometric design of highways",
+          "Subgrade evaluation",
+          "Hill roads"
+        ],
+        "correctAnswer": "Highway planning and survey",
+        "explanation": "Describe the stages used to select and fix a road alignment."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-q-02",
+        "question": "Which syllabus topic best matches this description: \"Geometric design provides safe and comfortable movement consistent with design speed, traffic, terrain and vehicle characteristics.\"?",
+        "answer": "Geometric design of highways",
+        "options": [
+          "Highway planning and survey",
+          "Subgrade evaluation",
+          "Hill roads",
+          "Geometric design of highways"
+        ],
+        "correctAnswer": "Geometric design of highways",
+        "explanation": "Calculate stopping sight distance and identify governing assumptions."
+      },
+      {
+        "id": "loksewa-resource-transportation-engineering-q-03",
+        "question": "Which syllabus topic best matches this description: \"Subgrade strength and stiffness govern pavement thickness and performance.\"?",
+        "answer": "Subgrade evaluation",
+        "options": [
+          "Geometric design of highways",
+          "Hill roads",
+          "Subgrade evaluation",
+          "Highway planning and survey"
+        ],
+        "correctAnswer": "Subgrade evaluation",
+        "explanation": "Explain CBR and its use in flexible pavement design."
+      }
+    ],
+    "loksewa-resource-estimating-costing": [
+      {
+        "id": "loksewa-resource-estimating-costing-q-01",
+        "question": "Which syllabus topic best matches this description: \"Select an estimate according to project stage and purpose.\"?",
+        "answer": "Types of estimates and their uses",
+        "options": [
+          "Types of estimates and their uses",
+          "Methods of quantity calculation",
+          "Estimating norms and rate analysis",
+          "Bill of quantities"
+        ],
+        "correctAnswer": "Types of estimates and their uses",
+        "explanation": "Choose the right estimate type for feasibility, sanction or a changed scope."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-q-02",
+        "question": "Which syllabus topic best matches this description: \"Measure work according to applicable standard measurement rules and drawings.\"?",
+        "answer": "Methods of quantity calculation",
+        "options": [
+          "Types of estimates and their uses",
+          "Estimating norms and rate analysis",
+          "Bill of quantities",
+          "Methods of quantity calculation"
+        ],
+        "correctAnswer": "Methods of quantity calculation",
+        "explanation": "Calculate quantities for a simple building element."
+      },
+      {
+        "id": "loksewa-resource-estimating-costing-q-03",
+        "question": "Which syllabus topic best matches this description: \"A rate is built from material, labour, equipment, transport, overheads and contractor profit.\"?",
+        "answer": "Estimating norms and rate analysis",
+        "options": [
+          "Methods of quantity calculation",
+          "Bill of quantities",
+          "Estimating norms and rate analysis",
+          "Types of estimates and their uses"
+        ],
+        "correctAnswer": "Estimating norms and rate analysis",
+        "explanation": "Prepare a rate-analysis build-up for a standard item."
+      }
+    ],
+    "loksewa-resource-contracts-procurement": [
+      {
+        "id": "loksewa-resource-contracts-procurement-q-01",
+        "question": "Which syllabus topic best matches this description: \"Understand the procurement and contract lifecycle from need identification and bidding documents to evaluation, award, administration, claims and close-out.\"?",
+        "answer": "Contractual procedure and management",
+        "options": [
+          "Contractual procedure and management",
+          "Materials procurement and handling",
+          "Project management",
+          "Variations, alterations and omissions"
+        ],
+        "correctAnswer": "Contractual procedure and management",
+        "explanation": "Explain a fair tender evaluation and the main contract administration records."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-q-02",
+        "question": "Which syllabus topic best matches this description: \"Material management ensures correct quality, quantity and delivery at the right time and cost.\"?",
+        "answer": "Materials procurement and handling",
+        "options": [
+          "Contractual procedure and management",
+          "Project management",
+          "Variations, alterations and omissions",
+          "Materials procurement and handling"
+        ],
+        "correctAnswer": "Materials procurement and handling",
+        "explanation": "Prepare a basic material procurement and inspection plan."
+      },
+      {
+        "id": "loksewa-resource-contracts-procurement-q-03",
+        "question": "Which syllabus topic best matches this description: \"Project management integrates scope, time, cost, quality, resources, communication, risk, procurement and stakeholders.\"?",
+        "answer": "Project management",
+        "options": [
+          "Materials procurement and handling",
+          "Variations, alterations and omissions",
+          "Project management",
+          "Contractual procedure and management"
+        ],
+        "correctAnswer": "Project management",
+        "explanation": "Explain the project manager's role from initiation to handover."
+      }
+    ],
+    "loksewa-resource-construction-project-management": [
+      {
+        "id": "loksewa-resource-construction-project-management-q-01",
+        "question": "Which syllabus topic best matches this description: \"Break the project into activities, establish dependencies, estimate durations and find the critical path.\"?",
+        "answer": "Scheduling and planning: CPM, PERT and bar charts",
+        "options": [
+          "Scheduling and planning: CPM, PERT and bar charts",
+          "Contractual procedure and management",
+          "Materials procurement and handling",
+          "Cost, quality and time control"
+        ],
+        "correctAnswer": "Scheduling and planning: CPM, PERT and bar charts",
+        "explanation": "Calculate earliest/latest times and identify critical activities."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-q-02",
+        "question": "Which syllabus topic best matches this description: \"Understand the procurement and contract lifecycle from need identification and bidding documents to evaluation, award, administration, claims and close-out.\"?",
+        "answer": "Contractual procedure and management",
+        "options": [
+          "Scheduling and planning: CPM, PERT and bar charts",
+          "Materials procurement and handling",
+          "Cost, quality and time control",
+          "Contractual procedure and management"
+        ],
+        "correctAnswer": "Contractual procedure and management",
+        "explanation": "Explain a fair tender evaluation and the main contract administration records."
+      },
+      {
+        "id": "loksewa-resource-construction-project-management-q-03",
+        "question": "Which syllabus topic best matches this description: \"Material management ensures correct quality, quantity and delivery at the right time and cost.\"?",
+        "answer": "Materials procurement and handling",
+        "options": [
+          "Contractual procedure and management",
+          "Cost, quality and time control",
+          "Materials procurement and handling",
+          "Scheduling and planning: CPM, PERT and bar charts"
+        ],
+        "correctAnswer": "Materials procurement and handling",
+        "explanation": "Prepare a basic material procurement and inspection plan."
+      }
+    ],
+    "grade-11-applied-mechanics-exam-paper": [],
+    "federal-paper-two-technical": [
+      {
+        "id": "federal-paper-two-technical-q-01",
+        "question": "Which syllabus topic best matches this description: \"RCC design combines concrete compression capacity with reinforcement tension capacity and bond.\"?",
+        "answer": "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "options": [
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+          "Steel and timber structures: sections, connections, members and column bases",
+          "Earthquake-resistant building requirements",
+          "Mandatory rules of thumb in building design"
+        ],
+        "correctAnswer": "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+        "explanation": "Prepare a beam design: actions, flexural steel, shear, serviceability and detailing."
+      },
+      {
+        "id": "federal-paper-two-technical-q-02",
+        "question": "Which syllabus topic best matches this description: \"Member design checks strength, stability, serviceability and connection behaviour.\"?",
+        "answer": "Steel and timber structures: sections, connections, members and column bases",
+        "options": [
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings",
+          "Earthquake-resistant building requirements",
+          "Mandatory rules of thumb in building design",
+          "Steel and timber structures: sections, connections, members and column bases"
+        ],
+        "correctAnswer": "Steel and timber structures: sections, connections, members and column bases",
+        "explanation": "Select a connection type and describe its design checks."
+      },
+      {
+        "id": "federal-paper-two-technical-q-03",
+        "question": "Which syllabus topic best matches this description: \"Seismic design aims for a predictable ductile response, load-path continuity, regularity, adequate lateral strength/stiffness and non-structural safety.\"?",
+        "answer": "Earthquake-resistant building requirements",
+        "options": [
+          "Steel and timber structures: sections, connections, members and column bases",
+          "Mandatory rules of thumb in building design",
+          "Earthquake-resistant building requirements",
+          "Reinforced concrete structures: working stress and limit state; beams, slabs, columns and footings"
+        ],
+        "correctAnswer": "Earthquake-resistant building requirements",
+        "explanation": "Explain why ductile detailing and regular configuration reduce collapse risk."
+      }
+    ],
+    "pradesh-loksewa-overview": [
+      {
+        "id": "prq-1",
+        "question": "Which Article of the Constitution of Nepal 2072 establishes Province Public Service Commissions?",
+        "answer": "Article 244",
+        "options": [
+          "Article 242",
+          "Article 243",
+          "Article 244",
+          "Article 248"
+        ],
+        "correctAnswer": "Article 244",
+        "explanation": "Article 244 in Part 23 provides for a Province Public Service Commission in every province."
+      },
+      {
+        "id": "prq-2",
+        "question": "Where is the Bagmati Province Public Service Commission located?",
+        "answer": "Hetauda",
+        "options": [
+          "Kathmandu",
+          "Hetauda",
+          "Pokhara",
+          "Biratnagar"
+        ],
+        "correctAnswer": "Hetauda",
+        "explanation": "Bagmati Pradesh Loksewa Aayog is headquartered at Hetauda, Makwanpur."
+      }
+    ],
+    "pradesh-sub-engineer-level-5": [
+      {
+        "id": "l5q-1",
+        "question": "The relation between Delta (Δ in m), Duty (D in ha/cumec), and Base Period (B in days) is:",
+        "answer": "Δ = 8.64·B/D",
+        "options": [
+          "Δ = 8.64·B/D",
+          "Δ = 8.64·D/B",
+          "Δ = B·D/8.64",
+          "Δ = 0.864·B/D"
+        ],
+        "correctAnswer": "Δ = 8.64·B/D",
+        "explanation": "1 cumec flowing for 1 day supplies 86,400 m³, which over 1 ha (10,000 m²) equals 8.64 m."
+      },
+      {
+        "id": "l5q-2",
+        "question": "For a level book check in Rise-and-Fall method, ΣBS − ΣFS equals:",
+        "answer": "ΣRise − ΣFall",
+        "options": [
+          "ΣRise + ΣFall",
+          "ΣRise − ΣFall",
+          "First RL − Last RL",
+          "HI − IS"
+        ],
+        "correctAnswer": "ΣRise − ΣFall",
+        "explanation": "All three differences must match: ΣBS − ΣFS = ΣRise − ΣFall = Last RL − First RL."
+      }
+    ],
+    "pradesh-engineer-level-7": [
+      {
+        "id": "pl7q-1",
+        "question": "Which Nepal Building Code provides mandatory rules of thumb for low-rise RCC buildings?",
+        "answer": "NBC 205",
+        "options": [
+          "NBC 105",
+          "NBC 205",
+          "NBC 102",
+          "NBC 107"
+        ],
+        "correctAnswer": "NBC 205",
+        "explanation": "NBC 205 gives ready-to-use rules for standard residential/low-rise RCC buildings."
+      },
+      {
+        "id": "pl7q-2",
+        "question": "Which law is the primary federal statute governing public works bidding in Nepal?",
+        "answer": "Public Procurement Act 2063",
+        "options": [
+          "Public Procurement Act 2063",
+          "NEC Act 2055",
+          "Local Govt Operation Act 2074",
+          "Civil Service Act 2049"
+        ],
+        "correctAnswer": "Public Procurement Act 2063",
+        "explanation": "Public Procurement Act 2063 (BS) sets tendering, bidding, and contract rules."
+      }
+    ]
   }
 }

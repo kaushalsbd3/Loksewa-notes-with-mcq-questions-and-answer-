@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
+  <meta name="description" content="Study Civil Engineering and Loksewa subjects topic by topic with notes, formulas, flashcards, and quick quizzes on EducationHub.">
   <link rel="canonical" href="https://kaushalsubedi.com.np/redesign/subject.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EducationHub">
   <meta property="og:locale" content="en_NP">
   <meta property="og:title" content="Civil Engineering Subject | EducationHub">
-  <meta property="og:description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
+  <meta property="og:description" content="Study Civil Engineering and Loksewa subjects topic by topic with notes, formulas, flashcards, and quick quizzes on EducationHub.">
   <meta property="og:url" content="https://kaushalsubedi.com.np/redesign/subject.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Civil Engineering Subject | EducationHub">
-  <meta name="twitter:description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
-<title>Civil Engineering Subject | EducationHub</title>
-<style id="critical-css">
-:root{--page:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#647089;--line:#e4e8f0;--brand:#2458c6;--font-body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);line-height:1.65}a{color:var(--brand);text-underline-offset:3px}.wrap{width:min(100% - 36px,1080px);margin-inline:auto}h1{font-weight:800} .page-subject .site-header{background:var(--surface);border-bottom:1px solid var(--line)}.page-subject .header-inner{width:min(100% - 36px,920px);min-height:68px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.page-subject .brand{font-size:1.08rem;font-weight:800;color:var(--ink);text-decoration:none}.page-subject .brand span{color:var(--brand)}.page-subject .header-link{font-weight:650;text-decoration:none}.page-subject main{width:min(100% - 36px,920px);margin-inline:auto;padding-block:24px 64px}.page-subject .breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;color:var(--muted);font-size:.9rem}.page-subject .loading{padding:28px 0;color:var(--muted)}
-</style>
+  <meta name="twitter:description" content="Study Civil Engineering and Loksewa subjects topic by topic with notes, formulas, flashcards, and quick quizzes on EducationHub.">
+  <title>Civil Engineering Subject | EducationHub</title>
+  <style id="critical-css">
+  :root{--page:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#647089;--line:#e4e8f0;--brand:#2458c6;--font-body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);line-height:1.65}a{color:var(--brand);text-underline-offset:3px}.wrap{width:min(100% - 36px,1080px);margin-inline:auto}h1{font-weight:800}.page-subject .site-header{background:var(--surface);border-bottom:1px solid var(--line)}.page-subject .header-inner{width:min(100% - 36px,920px);min-height:68px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.page-subject .brand{font-size:1.08rem;font-weight:800;color:var(--ink);text-decoration:none}.page-subject .brand span{color:var(--brand)}.page-subject .header-link{font-weight:650;text-decoration:none}.page-subject main{width:min(100% - 36px,920px);margin-inline:auto;padding-block:24px 64px}.page-subject .breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;color:var(--muted);font-size:.9rem}.page-subject .loading{padding:28px 0;color:var(--muted)}.topic-formula{margin-top:10px;padding:9px 12px;border-radius:9px;background:#edf2ff;color:#1d356e;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.topic-points{margin:10px 0 0;padding-left:18px}.topic-exam{margin-top:10px;padding:9px 12px;border-left:3px solid #18794e;background:#eaf7ef;color:#175237;border-radius:0 8px 8px 0;font-size:.9rem}.topic-code{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:6px;background:#edf3ff;color:#2458c6;font-size:.76rem;font-weight:800}
+  </style>
   <link rel="preload" href="./assets/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/styles.css"></noscript>
 </head>
@@ -26,7 +26,12 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="EducationHub home">Education<span>Hub</span></a>
-      <a class="header-link" href="./index.html">All subjects</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="header-link" href="./index.html">All subjects</a>
+        <a class="header-link" href="../level7-civil.html">Topic Studio</a>
+        <a class="header-link" href="../index.html#practice">MCQs</a>
+        <a class="header-link" href="../assignments">Assignments</a>
+      </div>
     </div>
   </header>
 
@@ -54,19 +59,21 @@
     (() => {
       "use strict";
 
-      const DATA_URL = "../data/content.json";
+      const DATA_URL = "./data/content.json";
       const params = new URLSearchParams(window.location.search);
       const slug = params.get("slug");
       const contentRoot = document.getElementById("subject-content");
       const breadcrumbCurrent = document.getElementById("breadcrumb-current");
+
       const setSeoMeta = (selector, attribute, key, value) => {
         let element = document.head.querySelector(selector);
         if (!element) { element = document.createElement("meta"); element.setAttribute(attribute, key); document.head.appendChild(element); }
         element.setAttribute("content", value);
       };
+
       const updateSubjectSeo = (subject, isCurriculumSubject) => {
         const title = `${subject.name} | EducationHub`;
-        const description = String(subject.description || `Study ${subject.name} as part of the Grade 11 and 12 Civil Engineering learning resources on EducationHub.`).slice(0, 300);
+        const description = String(subject.description || `Study ${subject.name} on EducationHub with notes, flashcards, and quizzes.`).slice(0, 300);
         const canonical = "https://kaushalsubedi.com.np/redesign/subject.html?slug=" + encodeURIComponent(subject.slug);
         document.title = title;
         setSeoMeta('meta[name="description"]', "name", "description", description);
@@ -97,9 +104,20 @@
         return topic.title || topic.name || topic.heading || `Topic ${index + 1}`;
       };
 
-      const topicNotes = (topic) => {
-        if (typeof topic === "string") return "";
-        return topic.notes || topic.description || topic.content || "";
+      const renderTopicBody = (topic) => {
+        if (typeof topic === "string") return escapeHtml(topic);
+        if (topic.summary || (Array.isArray(topic.points) && topic.points.length) || topic.formula || topic.exam) {
+          let html = "";
+          if (topic.summary) html += `<div>${escapeHtml(topic.summary)}</div>`;
+          if (Array.isArray(topic.points) && topic.points.length) {
+            html += `<ul class="topic-points">${topic.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>`;
+          }
+          if (topic.formula) html += `<div class="topic-formula"><strong>Formula:</strong> ${escapeHtml(topic.formula)}</div>`;
+          if (topic.exam) html += `<div class="topic-exam"><strong>Self-check:</strong> ${escapeHtml(topic.exam)}</div>`;
+          return html;
+        }
+        const notes = topic.notes || topic.description || topic.content || "";
+        return notes ? escapeHtml(notes) : "Study notes for this topic are being prepared.";
       };
 
       const storageKey = (subjectSlug) => `ks.progress.${subjectSlug}`;
@@ -133,13 +151,13 @@
 
         const topicMarkup = count ? topics.map((topic, index) => {
           const title = topicTitle(topic, index);
-          const notes = topicNotes(topic);
+          const code = typeof topic === "object" && topic.code ? `<span class="topic-code">${escapeHtml(topic.code)}</span>` : "";
           const isStudied = studied.has(index);
           return `
             <article class="topic-row">
               <details>
-                <summary>${escapeHtml(title)}</summary>
-                <div class="topic-notes">${notes ? escapeHtml(notes) : "No notes have been added for this topic yet."}</div>
+                <summary>${code}<span>${escapeHtml(title)}</span></summary>
+                <div class="topic-notes">${renderTopicBody(topic)}</div>
               </details>
               <label class="study-toggle">
                 <input type="checkbox" data-topic-index="${index}" ${isStudied ? "checked" : ""}>
@@ -149,8 +167,21 @@
         }).join("") : `
           <div class="empty-state">
             <strong>Topic details are not available yet.</strong>
-            This subject is listed in the content library, but no individual topic entries have been added to data/content.json yet.
+            This subject is listed in the content library, and topic entries will appear here soon.
           </div>`;
+
+        const hasCards = practiceData.flashcards.length > 0;
+        const hasQuiz = practiceData.quiz.length > 0;
+        const practiceMarkup = (hasCards || hasQuiz) ? `
+          <section class="eh-practice" aria-labelledby="practice-title">
+            <h2 class="section-heading" id="practice-title">Practice &amp; Recall</h2>
+            <div class="eh-practice-tabs" role="tablist" aria-label="Practice activities">
+              ${hasCards ? `<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-cards" aria-controls="eh-panel-cards" aria-selected="true">Flashcards (${practiceData.flashcards.length})</button>` : ""}
+              ${hasQuiz ? `<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-quiz" aria-controls="eh-panel-quiz" aria-selected="${hasCards ? "false" : "true"}">Quick Quiz (${practiceData.quiz.length})</button>` : ""}
+            </div>
+            ${hasCards ? `<div class="eh-practice-panel" id="eh-panel-cards" role="tabpanel" aria-labelledby="eh-tab-cards"><div id="eh-flashcards"></div></div>` : ""}
+            ${hasQuiz ? `<div class="eh-practice-panel" id="eh-panel-quiz" role="tabpanel" aria-labelledby="eh-tab-quiz" ${hasCards ? "hidden" : ""}><div id="eh-quiz"></div></div>` : ""}
+          </section>` : "";
 
         contentRoot.innerHTML = `
           <section class="hero" aria-labelledby="subject-title">
@@ -176,14 +207,12 @@
             <div class="topic-list" id="topic-list">${topicMarkup}</div>
           </section>
 
-
-          ${practiceData.flashcards.length || practiceData.quiz.length ? `<section class="eh-practice" aria-labelledby="practice-title"><h2 class="section-heading" id="practice-title">Practice</h2><div class="eh-practice-tabs" role="tablist" aria-label="Practice activities">${practiceData.flashcards.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-cards" aria-controls="eh-panel-cards" aria-selected="true">Flashcards</button>' : ''}${practiceData.quiz.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-quiz" aria-controls="eh-panel-quiz" aria-selected="${practiceData.flashcards.length ? "false" : "true"}">Quiz</button>' : ''}</div>${practiceData.flashcards.length ? '<div class="eh-practice-panel" id="eh-panel-cards" role="tabpanel" aria-labelledby="eh-tab-cards"><div id="eh-flashcards"></div></div>' : ''}${practiceData.quiz.length ? '<div class="eh-practice-panel" id="eh-panel-quiz" role="tabpanel" aria-labelledby="eh-tab-quiz" ${practiceData.flashcards.length ? 'hidden' : ''}><div id="eh-quiz"></div></div>' : ''}</section>` : ''}
+          ${practiceMarkup}
 
           <nav class="bottom-actions" aria-label="Subject actions">
-            <a class="button" href="../index.html#page-practice">Practice with quizzes →</a>
+            <a class="button" href="../index.html#practice">Practice 400 MCQs →</a>
             <a class="button secondary" href="./index.html">← Back to all subjects</a>
           </nav>`;
-
 
         const practiceSection = contentRoot.querySelector(".eh-practice");
         if (practiceSection) {
@@ -192,8 +221,8 @@
             tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
             practiceSection.querySelectorAll('[role="tabpanel"]').forEach((panel) => { panel.hidden = panel.id !== tab.getAttribute("aria-controls"); });
           }));
-          if (practiceData.flashcards.length && window.EducationHubFlashcards) window.EducationHubFlashcards.mount(document.getElementById("eh-flashcards"), practiceData.flashcards);
-          if (practiceData.quiz.length && window.EducationHubQuiz) window.EducationHubQuiz.mount(document.getElementById("eh-quiz"), practiceData.quiz);
+          if (hasCards && window.EducationHubFlashcards) window.EducationHubFlashcards.mount(document.getElementById("eh-flashcards"), practiceData.flashcards);
+          if (hasQuiz && window.EducationHubQuiz) window.EducationHubQuiz.mount(document.getElementById("eh-quiz"), practiceData.quiz);
         }
 
         const updateProgress = () => {
@@ -234,8 +263,8 @@
 
       Promise.all([
         fetch(DATA_URL, { headers: { "Accept": "application/json" } }).then((response) => { if (!response.ok) throw new Error(`Content file request failed (${response.status}).`); return response.json(); }),
-        fetch("../data/flashcards.json", { headers: { "Accept": "application/json" } }).then((response) => { if (!response.ok) throw new Error("Flashcards data unavailable."); return response.json(); }),
-        fetch("../data/quizzes.json", { headers: { "Accept": "application/json" } }).then((response) => { if (!response.ok) throw new Error("Quiz data unavailable."); return response.json(); })
+        fetch("./data/flashcards.json", { headers: { "Accept": "application/json" } }).then((response) => { if (!response.ok) throw new Error("Flashcards data unavailable."); return response.json(); }),
+        fetch("./data/quizzes.json", { headers: { "Accept": "application/json" } }).then((response) => { if (!response.ok) throw new Error("Quiz data unavailable."); return response.json(); })
       ]).then(([data, flashcardsData, quizzesData]) => {
         const subjects = Array.isArray(data.subjects) ? data.subjects : [];
         let subject = subjects.find((item) => item.slug === slug);
@@ -243,7 +272,7 @@
         const flashcards = flashcardsData.subjects && Array.isArray(flashcardsData.subjects[slug]) ? flashcardsData.subjects[slug] : [];
         const quiz = quizzesData.subjects && Array.isArray(quizzesData.subjects[slug]) ? quizzesData.subjects[slug] : [];
         if (!subject && (flashcards.length || quiz.length)) subject = { slug: slug, name: "Structural Engineering", description: "Foundational structural engineering flashcards and quiz practice.", level: "Practice library", topics: [] };
-        if (!subject) { showError("Subject not found.", "The requested subject slug does not exist in data/content.json or the practice libraries."); return; }
+        if (!subject) { showError("Subject not found.", "The requested subject slug does not exist in the curriculum library."); return; }
         renderSubject(subject, { flashcards: flashcards, quiz: quiz }, isCurriculumSubject);
       }).catch((error) => {
         showError("Unable to load subject content.", `${error.message} Check that the subject and practice JSON files are available.`);

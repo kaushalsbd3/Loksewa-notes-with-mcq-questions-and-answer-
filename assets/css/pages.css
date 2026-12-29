@@ -1,0 +1,32 @@
+/* Assignments and administration. */
+.pin-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.pin-form .input { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .pin-form { grid-template-columns: 1fr 1fr; } .pin-form > :nth-child(3), .pin-form .button { grid-column: 1 / -1; } }
+.task { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); animation: rise-in .35s var(--ease); }
+.task-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.task-head > div:first-child { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.marks { padding: 16px 18px; border-radius: 12px; background: var(--ok-soft); }
+.marks strong { font-size: 1.2rem; }
+.drop { position: relative; display: grid; justify-items: center; gap: 4px; padding: 26px 18px; border: 2px dashed var(--line); border-radius: 14px; background: var(--sunken); text-align: center; transition: border-color .2s, background .2s; }
+.drop:hover, .drop.is-over, .drop:focus-within { border-color: var(--brand); background: var(--brand-soft); }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.drop .icon { width: 28px; height: 28px; color: var(--brand); }
+.drop strong { overflow-wrap: anywhere; }
+
+.admin-bar { border-bottom: 1px solid var(--line); background: var(--surface); }
+.admin-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 68px; padding-block: 10px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+th, td { padding: 13px 18px; border-bottom: 1px solid var(--line); text-align: left; font-size: .93rem; }
+th { color: var(--muted); font-weight: 650; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--sunken); }
+.fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.fold > summary { padding: 18px 22px; font-weight: 700; cursor: pointer; }
+.fold > .fold-body { display: grid; gap: 16px; padding: 4px 22px 22px; }
+.fold .fold { background: var(--sunken); }
+.line { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
+.line.inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.login-card { width: min(460px, 100% - 32px); margin: clamp(40px, 12vh, 120px) auto; padding: 36px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lift); }
+.login-card { display: grid; gap: 16px; }
+.login-card h1 { font-size: 1.9rem; }

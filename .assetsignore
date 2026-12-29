@@ -1,17 +1,23 @@
+# Only the website itself is published. Everything listed here stays private.
 README.md
-**/README.md
-wrangler.toml
 .assetsignore
 .gitignore
-
-# Source files and answer keys: never publish
-pdfs/notes/*.docx
-data/
-scripts/
-worker.js
 .github/
 .git/
-assignments.js
-assignments.sql
-features.js
-features.sql
+.wrangler/
+.claude/
+node_modules/
+.DS_Store
+/wrangler.toml
+/src/
+/db/
+/scripts/
+# An earlier draft of the site. Its addresses redirect to the current pages.
+/redesign/
+
+# Source documents and answer keys: never publish
+/pdfs/notes/*.docx
+/data/*
+# These two contain open practice cards, not test answer keys.
+!/data/flashcards.json
+!/data/quizzes.json

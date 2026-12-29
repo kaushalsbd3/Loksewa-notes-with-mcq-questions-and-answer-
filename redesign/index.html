@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="EducationHub | Grade 11–12 Civil Engineering">
   <meta name="twitter:description" content="Explore Grade 11 and 12 Civil Engineering subjects on EducationHub, guided by Nepal's CDC curriculum.">
 <title>EducationHub | Grade 11–12 Civil Engineering</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style id="critical-css">
 :root{--page:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#647089;--line:#e4e8f0;--brand:#2458c6;--font-body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);line-height:1.65}a{color:var(--brand);text-underline-offset:3px}.wrap{width:min(100% - 36px,1080px);margin-inline:auto}h1{font-weight:800} .page-home .site-header{background:var(--surface);border-bottom:1px solid var(--line)}.page-home .header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.page-home .brand{font-size:1.15rem;font-weight:850;letter-spacing:-.04em;color:var(--ink);text-decoration:none}.page-home .brand span{color:var(--brand)}.page-home .nav{display:flex;gap:18px}.page-home .nav a{font-weight:650;text-decoration:none}.page-home .hero{padding:clamp(42px,8vw,82px) 0;background:linear-gradient(135deg,#fff 0%,#eef3ff 100%)}.page-home .hero h1{max-width:780px;margin:0;font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.05em}.page-home .eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.page-home .hero-copy{max-width:760px;color:var(--muted)}
 </style>
@@ -49,7 +50,7 @@
     <section id="subjects" aria-labelledby="subjects-title">
       <div class="section-head">
         <div><p class="eyebrow">The learning pathway</p><h2 id="subjects-title">Grade 11–12 subject library</h2></div>
-        <p>Choose a subject to open its study page. The subject list is loaded from the shared curriculum data file.</p>
+        <p>Choose a subject to open its study page.</p>
       </div>
       <div id="subject-groups" aria-live="polite"><p class="loading">Loading subjects…</p></div>
     </section>
@@ -58,13 +59,12 @@
       <h2 id="trust-title">Learning should be accessible.</h2>
       <p class="trust-intro">EducationHub is being built around clear learning resources, curriculum alignment and accessible study support.</p>
       <div class="trust-grid">
-        <div class="trust-stat"><strong>[EDIT THIS]</strong><span>Subjects covered</span></div>
-        <div class="trust-stat"><strong>[EDIT THIS]</strong><span>Topics and learning resources</span></div>
-        <div class="trust-stat"><strong>[EDIT THIS]</strong><span>Access and availability</span></div>
+        <div class="trust-stat"><strong>8 subjects</strong><span>Four in Grade 11 and four in Grade 12</span></div>
+        <div class="trust-stat"><strong>216 lessons</strong><span>In the <a href="/level7-civil">Loksewa Level 7 Topic Studio</a></span></div>
+        <div class="trust-stat"><strong>Open to browse</strong><span>Read subjects and lessons without signing in</span></div>
       </div>
-      <div class="testimonials" aria-label="Student testimonials">
-        <figure class="testimonial"><blockquote>“[EDIT THIS — add a genuine student testimonial here.]”</blockquote><figcaption>[EDIT THIS — student name / class]</figcaption></figure>
-        <figure class="testimonial"><blockquote>“[EDIT THIS — add a second genuine testimonial here.]”</blockquote><figcaption>[EDIT THIS — student name / class]</figcaption></figure>
+      <div class="testimonials" aria-label="Student feedback">
+        <div class="testimonial coming-soon"><strong>Student testimonials</strong><p>Coming soon.</p></div>
       </div>
     </section>
   </main>
@@ -86,7 +86,7 @@
           '<strong>' + escapeHtml(subject.name) + '</strong>' +
           '<p>' + escapeHtml(description) + '</p><span class="open">Open subject →</span></a>';
       };
-      fetch("../data/content.json", { cache: "no-cache" })
+      fetch("../data/subjects.json", { cache: "no-cache" })
         .then((response) => { if (!response.ok) throw new Error("Curriculum data could not be loaded (" + response.status + ")."); return response.json(); })
         .then((data) => {
           const subjects = Array.isArray(data.subjects) ? data.subjects : [];
@@ -99,10 +99,10 @@
             if (!items.length) return "";
             return '<section class="grade-section" aria-label="' + level + ' subjects"><h3 class="grade-label">' + level + '</h3><div class="subject-grid">' + items.map(makeCard).join("") + '</div></section>';
           }).join("");
-          target.innerHTML = groups || '<p class="error"><strong>No subjects found.</strong>Check the subject records in data/content.json.</p>';
+          target.innerHTML = groups || '<p class="error"><strong>No subjects found.</strong>Please check back soon.</p>';
         })
         .catch((error) => {
-          target.innerHTML = '<div class="error"><strong>Unable to load the subject library.</strong>' + escapeHtml(error.message) + ' Check that data/content.json is available one directory above /redesign/.</div>';
+          target.innerHTML = '<div class="error"><strong>Unable to load the subject library.</strong>' + escapeHtml(error.message) + ' Please refresh the page to try again.</div>';
         });
       document.getElementById("year").textContent = new Date().getFullYear();
     })();

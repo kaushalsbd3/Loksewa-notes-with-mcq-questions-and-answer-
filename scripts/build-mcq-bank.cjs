@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const mammoth = require("mammoth");
+const { correctQuestions } = require("./mcq-corrections.cjs");
 
 const source = path.join(__dirname, "..", "pdfs", "notes", "Civil_Engineering_MCQs_Sets_1_to_4.docx");
 const outDir = path.join(__dirname, "..", "data");
@@ -98,7 +99,7 @@ function parseQuestionBank(rawText) {
     bySet[q.set].push(q);
   }
   for (const list of Object.values(bySet)) list.sort((a, b) => a.number - b.number);
-  const publishedQuestions = [...set1Questions, ...set2Questions, ...set3Questions, ...set4Questions];
+  const publishedQuestions = correctQuestions([...set1Questions, ...set2Questions, ...set3Questions, ...set4Questions]);
   const counts = [set1Questions.length, set2Questions.length, set3Questions.length, set4Questions.length];
   const expectedNumbers = Array.from({ length: 100 }, (_, i) => i + 1);
   for (const [setNo, list] of [[1, set1Questions], [2, set2Questions], [3, set3Questions], [4, set4Questions]]) {

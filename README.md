@@ -34,7 +34,57 @@ Number the extra ones, up to 10 in total, without skipping a number:
 
 The website adds a button for each.
 
-## Other files
+## Class work
 
-- `index.html`: the website page, including the MCQs
-- `wrangler.toml`: Cloudflare settings (leave as is)
+Sign in at `/admin`, then open **Manage class work** to publish assignments, homework and notices, and to give students their PINs.
+
+## How the site is organised
+
+| Folder or file | What it holds |
+|---|---|
+| `index.html` | Home, About, Study Notes, 7th Level Loksewa, Grade 11–12, Practice MCQs and the account page |
+| `assignments.html` | Assignments and homework |
+| `admin.html`, `manage-assignments.html` | Teacher pages |
+| `assets/css` | `tokens.css` (colours and fonts), `base.css`, `components.css`, then styles per page |
+| `assets/js` | `views` (home page), `pages` (other pages), `components` and `lib` (shared code) |
+| `assets/js/data/library.js` | The list of subjects and PDF files. Add a subject here |
+| `src` | The Cloudflare Worker: `api` (one file per feature) and `lib` (shared code) |
+| `db` | SQL for the database tables |
+| `data` | Question bank, answer keys and practice cards. Answer keys are never published |
+
+The header and footer are repeated in `index.html` and `assignments.html`. Change both together.
+
+## The seven tabs
+
+| Tab | Address | Inside it |
+|---|---|---|
+| Home | `/` | Where to start, and notices |
+| About | `/#about` | The creator and the approach |
+| Study Notes | `/#notes` | General notes with links to matching lessons |
+| 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Books |
+| Grade 11–12 | `/#grade-11-12` | Subjects, Question papers, Curriculum |
+| Assignments | `/assignments` | My assignments, Homework |
+| Practice MCQs | `/#practice` | Take a test, Solutions, Quick practice |
+
+Older addresses redirect here: see `MOVED` in `assets/js/app.js` and `src/pages.js`. The `redesign` folder is an earlier draft that is kept but not published.
+
+## Setting up the database
+
+Apply each file in `db` once. Every file is safe to run again.
+
+```
+npx wrangler d1 execute DB --remote --file db/homework.sql
+npx wrangler d1 execute DB --remote --file db/mcq-corrections.sql
+```
+
+`homework.sql` is needed before homework can be published. `mcq-corrections.sql` fixes grammar in the live questions without changing any answer.
+
+## Correcting a question
+
+Add the old and new wording to `data/mcq-corrections.json`, run `node scripts/mcq-corrections.cjs`, then apply `db/mcq-corrections.sql` as above.
+
+## Running it on your computer
+
+```
+npx wrangler dev
+```

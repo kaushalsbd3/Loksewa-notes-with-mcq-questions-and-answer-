@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin
+Disallow: /manage-assignments
+Disallow: /api/
+Sitemap: https://kaushalsubedi.com.np/sitemap.xml

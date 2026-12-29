@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Civil Engineering Subject | EducationHub">
   <meta name="twitter:description" content="Study Civil Engineering subjects topic by topic with curriculum-based learning resources on EducationHub.">
 <title>Civil Engineering Subject | EducationHub</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style id="critical-css">
 :root{--page:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#647089;--line:#e4e8f0;--brand:#2458c6;--font-body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);line-height:1.65}a{color:var(--brand);text-underline-offset:3px}.wrap{width:min(100% - 36px,1080px);margin-inline:auto}h1{font-weight:800} .page-subject .site-header{background:var(--surface);border-bottom:1px solid var(--line)}.page-subject .header-inner{width:min(100% - 36px,920px);min-height:68px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.page-subject .brand{font-size:1.08rem;font-weight:800;color:var(--ink);text-decoration:none}.page-subject .brand span{color:var(--brand)}.page-subject .header-link{font-weight:650;text-decoration:none}.page-subject main{width:min(100% - 36px,920px);margin-inline:auto;padding-block:24px 64px}.page-subject .breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;color:var(--muted);font-size:.9rem}.page-subject .loading{padding:28px 0;color:var(--muted)}
 </style>
@@ -54,7 +55,7 @@
     (() => {
       "use strict";
 
-      const DATA_URL = "../data/content.json";
+      const DATA_URL = "../data/subjects.json";
       const params = new URLSearchParams(window.location.search);
       const slug = params.get("slug");
       const contentRoot = document.getElementById("subject-content");
@@ -124,6 +125,7 @@
 
       const renderSubject = (subject, practiceData, isCurriculumSubject) => {
         const topics = Array.isArray(subject.topics) ? subject.topics : [];
+        const guides = Array.isArray(subject.guides) ? subject.guides : [];
         const studied = readProgress(subject.slug);
         const count = topics.length;
         const percent = count ? Math.round((studied.size / count) * 100) : 0;
@@ -148,8 +150,9 @@
             </article>`;
         }).join("") : `
           <div class="empty-state">
-            <strong>Topic details are not available yet.</strong>
-            This subject is listed in the content library, but no individual topic entries have been added to data/content.json yet.
+            <strong>Topic notes are coming soon.</strong>
+            ${guides.length ? "Meanwhile, these reading guides cover related material:" : 'Meanwhile, browse the <a href="/#articles">reading guides</a>.'}
+            ${guides.length ? `<ul>${guides.map((guide) => `<li><a href="${escapeHtml(guide.href)}">${escapeHtml(guide.title)}</a></li>`).join("")}</ul>` : ""}
           </div>`;
 
         contentRoot.innerHTML = `
@@ -157,10 +160,10 @@
             <p class="eyebrow">${escapeHtml(subject.level || "Civil Engineering")}</p>
             <h1 id="subject-title">${escapeHtml(subject.name)}</h1>
             <p class="description">${escapeHtml(subject.description || "Explore the topics and study notes for this subject.")}</p>
-            <span class="topic-count">${count} ${count === 1 ? "topic" : "topics"}</span>
+            ${count ? `<span class="topic-count">${count} ${count === 1 ? "topic" : "topics"}</span>` : ""}
           </section>
 
-          <section class="progress-card" aria-labelledby="progress-title">
+          <section class="progress-card" aria-labelledby="progress-title" ${count ? "" : "hidden"}>
             <div class="progress-heading">
               <strong id="progress-title">Your study progress</strong>
               <span class="progress-value" id="progress-value">${percent}%</span>
@@ -177,10 +180,10 @@
           </section>
 
 
-          ${practiceData.flashcards.length || practiceData.quiz.length ? `<section class="eh-practice" aria-labelledby="practice-title"><h2 class="section-heading" id="practice-title">Practice</h2><div class="eh-practice-tabs" role="tablist" aria-label="Practice activities">${practiceData.flashcards.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-cards" aria-controls="eh-panel-cards" aria-selected="true">Flashcards</button>' : ''}${practiceData.quiz.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-quiz" aria-controls="eh-panel-quiz" aria-selected="${practiceData.flashcards.length ? "false" : "true"}">Quiz</button>' : ''}</div>${practiceData.flashcards.length ? '<div class="eh-practice-panel" id="eh-panel-cards" role="tabpanel" aria-labelledby="eh-tab-cards"><div id="eh-flashcards"></div></div>' : ''}${practiceData.quiz.length ? '<div class="eh-practice-panel" id="eh-panel-quiz" role="tabpanel" aria-labelledby="eh-tab-quiz" ${practiceData.flashcards.length ? 'hidden' : ''}><div id="eh-quiz"></div></div>' : ''}</section>` : ''}
+          ${practiceData.flashcards.length || practiceData.quiz.length ? `<section class="eh-practice" aria-labelledby="practice-title"><h2 class="section-heading" id="practice-title">Practice</h2><div class="eh-practice-tabs" role="tablist" aria-label="Practice activities">${practiceData.flashcards.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-cards" aria-controls="eh-panel-cards" aria-selected="true">Flashcards</button>' : ''}${practiceData.quiz.length ? '<button class="eh-practice-tab" type="button" role="tab" id="eh-tab-quiz" aria-controls="eh-panel-quiz" aria-selected="' + (practiceData.flashcards.length ? "false" : "true") + '">Quiz</button>' : ''}</div>${practiceData.flashcards.length ? '<div class="eh-practice-panel" id="eh-panel-cards" role="tabpanel" aria-labelledby="eh-tab-cards"><div id="eh-flashcards"></div></div>' : ''}${practiceData.quiz.length ? '<div class="eh-practice-panel" id="eh-panel-quiz" role="tabpanel" aria-labelledby="eh-tab-quiz"' + (practiceData.flashcards.length ? " hidden" : "") + '><div id="eh-quiz"></div></div>' : ''}</section>` : ''}
 
           <nav class="bottom-actions" aria-label="Subject actions">
-            <a class="button" href="../index.html#page-practice">Practice with quizzes →</a>
+            <a class="button" href="/#practice">Practice with quizzes →</a>
             <a class="button secondary" href="./index.html">← Back to all subjects</a>
           </nav>`;
 
@@ -228,7 +231,7 @@
       };
 
       if (!slug) {
-        showError("No subject selected.", "Open this page with a subject slug, for example subject.html?slug=grade-11-engineering-surveying.");
+        showError("No subject selected.", "Choose a subject from the subject library to open its study page.");
         return;
       }
 
@@ -243,10 +246,10 @@
         const flashcards = flashcardsData.subjects && Array.isArray(flashcardsData.subjects[slug]) ? flashcardsData.subjects[slug] : [];
         const quiz = quizzesData.subjects && Array.isArray(quizzesData.subjects[slug]) ? quizzesData.subjects[slug] : [];
         if (!subject && (flashcards.length || quiz.length)) subject = { slug: slug, name: "Structural Engineering", description: "Foundational structural engineering flashcards and quiz practice.", level: "Practice library", topics: [] };
-        if (!subject) { showError("Subject not found.", "The requested subject slug does not exist in data/content.json or the practice libraries."); return; }
+        if (!subject) { showError("Subject not found.", "This subject is not in the library. Choose another one from the subject list."); return; }
         renderSubject(subject, { flashcards: flashcards, quiz: quiz }, isCurriculumSubject);
       }).catch((error) => {
-        showError("Unable to load subject content.", `${error.message} Check that the subject and practice JSON files are available.`);
+        showError("Unable to load subject content.", `${error.message} Please refresh the page to try again.`);
       });
     })();
   </script>

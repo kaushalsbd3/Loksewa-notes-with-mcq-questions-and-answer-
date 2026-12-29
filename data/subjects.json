@@ -1,0 +1,478 @@
+{
+ "version": 1,
+ "subjects": [
+  {
+   "slug": "grade-11-engineering-surveying",
+   "name": "Engineering Surveying",
+   "level": "Grade 11",
+   "description": "Plane table, theodolite, contouring, tacheometry and curves.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Engineering Survey",
+     "href": "/#articles/i-t2"
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-applied-mechanics",
+   "name": "Applied Mechanics",
+   "level": "Grade 11",
+   "description": "Forces, friction, centre of gravity and structural analysis.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper I)",
+     "href": "/#articles/i-t1"
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-geo-technical-engineering",
+   "name": "Geo-Technical Engineering",
+   "level": "Grade 11",
+   "description": "Soil properties, permeability, shear strength and foundations.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Geotechnical Engineering (Paper I)",
+     "href": "/#articles/i-t5"
+    },
+    {
+     "title": "Geotechnical Engineering (Paper II)",
+     "href": "/#articles/ii-a2"
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-estimating-costing-supervision",
+   "name": "Estimating, Costing & Supervision",
+   "level": "Grade 11",
+   "description": "Earthwork, valuation, specifications and estimates.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Estimating and Costing",
+     "href": "/#articles/i-t7"
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-mechanics-of-structure",
+   "name": "Mechanics of Structure",
+   "level": "Grade 12",
+   "description": "Loads, supports, shear force, bending moment and trusses.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper I)",
+     "href": "/#articles/i-t1"
+    },
+    {
+     "title": "Structural Engineering (Paper II)",
+     "href": "/#articles/ii-a1"
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-fluid-mechanics",
+   "name": "Fluid Mechanics",
+   "level": "Grade 12",
+   "description": "Hydrostatics, pipe flow and open channel flow.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Water Resource Engineering",
+     "href": "/#articles/ii-b"
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-rcc-structure",
+   "name": "RCC Structure",
+   "level": "Grade 12",
+   "description": "Design of reinforced concrete, steel and timber elements.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Concrete Technology",
+     "href": "/#articles/i-t4"
+    },
+    {
+     "title": "Structural Engineering (Paper II)",
+     "href": "/#articles/ii-a1"
+    }
+   ]
+  },
+  {
+   "slug": "grade-12-construction-management",
+   "name": "Construction Management",
+   "level": "Grade 12",
+   "description": "Planning, CPM and PERT, contracts, quality and safety.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Construction Management",
+     "href": "/#articles/i-t6"
+    }
+   ]
+  },
+  {
+   "slug": "grade-11-civil-engineering-curriculum-grade-9-12-",
+   "name": "Civil Engineering curriculum (Grade 9–12)",
+   "level": "Grade 11",
+   "description": "Curriculum Development Centre, 2078.",
+   "topics": [],
+   "guides": []
+  },
+  {
+   "slug": "federal-general-awareness-general-ability",
+   "name": "General Awareness & General Ability",
+   "level": "Federal Loksewa Level 7",
+   "description": "",
+   "topics": [
+    {
+     "title": "Syllabus outline",
+     "notes": "Nepal's physical, socio-cultural and economic geography and demography; natural resources; geographical and climatic diversity; modern history; current periodic plan; sustainable development, environment, pollution, climate change, biodiversity, science and technology; international affairs, UNO, SAARC and BIMSTEC; Constitution of Nepal (Parts 1–5 and schedules); federal, provincial and local governance; civil service laws, organisation, posts, recruitment and conduct; public services and service charter; public policy; management; government planning, budgeting and accounting; national and international current affairs."
+    },
+    {
+     "title": "Logical reasoning · 9: Verbal ability, alphanumeric series, analogy, classification, coding-decoding, order and ranking, distance and directions, analytical/logical reasoning, assertion and reason, statement and conclusion, input-output, Venn diagrams.",
+     "notes": ""
+    },
+    {
+     "title": "Numerical reasoning · 8: Arithmetic series, analogy, classification, arithmetic reasoning, fractions, percentage, ratio, average, profit and loss, time and work, dates and calendar, data sufficiency, interpretation and verification.",
+     "notes": ""
+    },
+    {
+     "title": "Spatial reasoning · 8: Figure series, analogy, classification, matrix, pattern completion, embedded images, image formation and analysis, mirror and water images, cubes and dice, paper folding and cutting.",
+     "notes": ""
+    }
+   ],
+   "guides": []
+  },
+  {
+   "slug": "federal-general-technical-subject",
+   "name": "General Technical Subject",
+   "level": "Federal Loksewa Level 7",
+   "description": "",
+   "topics": [],
+   "guides": []
+  },
+  {
+   "slug": "loksewa-resource-general-awareness-current-affairs",
+   "name": "General Awareness & Current Affairs",
+   "level": "Federal Loksewa resource library",
+   "description": "General knowledge and current affairs preparation.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "General Awareness",
+     "href": "/#articles/i-a1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-public-management-governance",
+   "name": "Public Management & Governance",
+   "level": "Federal Loksewa resource library",
+   "description": "Public administration, governance, and service delivery.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "General Awareness",
+     "href": "/#articles/i-a1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-engineering-mechanics",
+   "name": "Engineering Mechanics",
+   "level": "Federal Loksewa resource library",
+   "description": "Statics, forces, equilibrium, and basic mechanics.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper I)",
+     "href": "/#articles/i-t1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-strength-of-materials",
+   "name": "Strength of Materials",
+   "level": "Federal Loksewa resource library",
+   "description": "Stress, strain, bending, torsion, and material behaviour.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper I)",
+     "href": "/#articles/i-t1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-engineering-drawing",
+   "name": "Engineering Drawing",
+   "level": "Federal Loksewa resource library",
+   "description": "Technical drawing, plans, sections, and details.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Engineering Drawing",
+     "href": "/#articles/i-t8"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-surveying",
+   "name": "Surveying",
+   "level": "Federal Loksewa resource library",
+   "description": "Levelling, traversing, setting out, and survey methods.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Engineering Survey",
+     "href": "/#articles/i-t2"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-building-materials",
+   "name": "Building Materials",
+   "level": "Federal Loksewa resource library",
+   "description": "Properties, testing, and uses of common construction materials.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Construction Materials",
+     "href": "/#articles/i-t3"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-construction-technology",
+   "name": "Construction Technology",
+   "level": "Federal Loksewa resource library",
+   "description": "Building construction methods, components, and practice.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Concrete Technology",
+     "href": "/#articles/i-t4"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-structural-analysis",
+   "name": "Structural Analysis",
+   "level": "Federal Loksewa resource library",
+   "description": "Analysis of beams, frames, and structural systems.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper I)",
+     "href": "/#articles/i-t1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-reinforced-concrete-design",
+   "name": "Reinforced Concrete Design",
+   "level": "Federal Loksewa resource library",
+   "description": "Design concepts and detailing for reinforced concrete structures.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper II)",
+     "href": "/#articles/ii-a1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-steel-structure-design",
+   "name": "Steel Structure Design",
+   "level": "Federal Loksewa resource library",
+   "description": "Steel members, connections, and structural design basics.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Structural Engineering (Paper II)",
+     "href": "/#articles/ii-a1"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-soil-mechanics",
+   "name": "Soil Mechanics",
+   "level": "Federal Loksewa resource library",
+   "description": "Soil classification, compaction, seepage, and shear strength.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Geotechnical Engineering (Paper I)",
+     "href": "/#articles/i-t5"
+    },
+    {
+     "title": "Geotechnical Engineering (Paper II)",
+     "href": "/#articles/ii-a2"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-foundation-engineering",
+   "name": "Foundation Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Foundation types, bearing capacity, and settlement.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Geotechnical Engineering (Paper II)",
+     "href": "/#articles/ii-a2"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-fluid-mechanics-hydraulics",
+   "name": "Fluid Mechanics & Hydraulics",
+   "level": "Federal Loksewa resource library",
+   "description": "Fluid properties, flow, pipes, and open channels.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Water Resource Engineering",
+     "href": "/#articles/ii-b"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-engineering-hydrology",
+   "name": "Engineering Hydrology",
+   "level": "Federal Loksewa resource library",
+   "description": "Rainfall, runoff, floods, and water-resource estimation.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Water Resource Engineering",
+     "href": "/#articles/ii-b"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-irrigation-engineering",
+   "name": "Irrigation Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Irrigation methods, canals, and water distribution.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Water Resource Engineering",
+     "href": "/#articles/ii-b"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-water-supply-engineering",
+   "name": "Water Supply Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Water sources, treatment, storage, and distribution.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Public Health Engineering",
+     "href": "/#articles/ii-d"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-wastewater-sanitation",
+   "name": "Wastewater & Sanitation",
+   "level": "Federal Loksewa resource library",
+   "description": "Wastewater collection, treatment, and sanitation systems.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Public Health Engineering",
+     "href": "/#articles/ii-d"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-environmental-engineering",
+   "name": "Environmental Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Pollution control, solid waste, and environmental management.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Public Health Engineering",
+     "href": "/#articles/ii-d"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-highway-engineering",
+   "name": "Highway Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Highway alignment, geometric design, and pavement basics.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Transportation Engineering",
+     "href": "/#articles/ii-c"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-transportation-engineering",
+   "name": "Transportation Engineering",
+   "level": "Federal Loksewa resource library",
+   "description": "Transport planning, traffic, and transportation systems.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Transportation Engineering",
+     "href": "/#articles/ii-c"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-estimating-costing",
+   "name": "Estimating & Costing",
+   "level": "Federal Loksewa resource library",
+   "description": "Quantity estimation, rate analysis, and cost planning.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Estimating and Costing",
+     "href": "/#articles/i-t7"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-contracts-procurement",
+   "name": "Contracts & Procurement",
+   "level": "Federal Loksewa resource library",
+   "description": "Construction contracts, procurement, and tendering concepts.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Construction Management",
+     "href": "/#articles/i-t6"
+    }
+   ]
+  },
+  {
+   "slug": "loksewa-resource-construction-project-management",
+   "name": "Construction Project Management",
+   "level": "Federal Loksewa resource library",
+   "description": "Planning, scheduling, monitoring, and site management.",
+   "topics": [],
+   "guides": [
+    {
+     "title": "Construction Management",
+     "href": "/#articles/i-t6"
+    }
+   ]
+  }
+ ]
+}

@@ -253,10 +253,10 @@
       "number": 21,
       "text": "In masonry NO deduction is made for",
       "options": [
-        "Opening each upto 10000 sq. cm",
-        "Opening each upto 1000 sq. cm",
-        "Opening each upto 1500 sq. cm",
-        "Opening each upto 1800 sq. cm"
+        "Opening each up to 10000 sq. cm",
+        "Opening each up to 1000 sq. cm",
+        "Opening each up to 1500 sq. cm",
+        "Opening each up to 1800 sq. cm"
       ],
       "answer": "b"
     },
@@ -299,7 +299,7 @@
     {
       "set": 1,
       "number": 25,
-      "text": "The lacings are subjected to resist a transverse shear of",
+      "text": "Lacings are designed to resist a transverse shear of",
       "options": [
         "2.8% of axial force in the member",
         "2.75% of axial force in the member",
@@ -335,7 +335,7 @@
     {
       "set": 1,
       "number": 28,
-      "text": "A fluid which has shear stress is proportional to the rate of shear strain is called",
+      "text": "A fluid whose shear stress is proportional to the rate of shear strain is called",
       "options": [
         "Real fluid",
         "Ideal plastic fluid",
@@ -1367,7 +1367,7 @@
     {
       "set": 2,
       "number": 14,
-      "text": "The diameter of a domestic sewer pipe laid at gradient 1 in 100 is recommended",
+      "text": "The recommended diameter of a domestic sewer pipe laid at a gradient of 1 in 100 is",
       "options": [
         "100 mm",
         "150 mm",
@@ -1511,7 +1511,7 @@
     {
       "set": 2,
       "number": 26,
-      "text": "If the chain line which runs along N-S direction is horizontal and the ground in E-W direction is slopping",
+      "text": "If the chain line which runs along N-S direction is horizontal and the ground in E-W direction is sloping",
       "options": [
         "It is possible to set offsets correctly on east side",
         "It is possible to set offsets correctly on east side",
@@ -1667,7 +1667,7 @@
     {
       "set": 2,
       "number": 39,
-      "text": "In order to replace a compound pipe by a new pipe, the pipes will be equivalent when following are same for both the pipes",
+      "text": "In order to replace a compound pipe by a new pipe, the pipes will be equivalent when the following are the same for both pipes",
       "options": [
         "Length and flow",
         "Diameter and flow",
@@ -1703,7 +1703,7 @@
     {
       "set": 2,
       "number": 42,
-      "text": "The losses in open channel vary as proportional to",
+      "text": "The losses in an open channel are proportional to",
       "options": [
         "Velocity (V)",
         "V2",
@@ -1715,7 +1715,7 @@
     {
       "set": 2,
       "number": 43,
-      "text": "If ρ is density of fluid, then pressure of fluid due to water hammer is direct proportional to",
+      "text": "If ρ is density of fluid, then pressure of fluid due to water hammer is directly proportional to",
       "options": [
         "ρ",
         "1/√ρ",
@@ -1811,7 +1811,7 @@
     {
       "set": 2,
       "number": 51,
-      "text": "The ratio of lateral strain to axial strain of a homogeneous material is known",
+      "text": "The ratio of lateral strain to axial strain of a homogeneous material is known as",
       "options": [
         "Yield ratio",
         "Hooke's ratio",
@@ -1883,7 +1883,7 @@
     {
       "set": 2,
       "number": 57,
-      "text": "For a strongest rectangular beam cut from a circular log, the ratio of the width and depth is",
+      "text": "For the strongest rectangular beam cut from a circular log, the ratio of the width and depth is",
       "options": [
         "0.303",
         "0.404",
@@ -2339,7 +2339,7 @@
     {
       "set": 2,
       "number": 95,
-      "text": "The permissible stress, to which a structural member can be subjected to, is known as",
+      "text": "The permissible stress, to which a structural member can be subjected, is known as",
       "options": [
         "Bearing stress",
         "Working stress",
@@ -2675,7 +2675,7 @@
     {
       "set": 3,
       "number": 23,
-      "text": "How does the size of the theodolite specified?",
+      "text": "How is the size of a theodolite specified?",
       "options": [
         "By the length of telescope",
         "By the diameter of vertical circle",
@@ -2759,7 +2759,7 @@
     {
       "set": 3,
       "number": 30,
-      "text": "The Horizontal angle which the true meridian makes with magnetic meridian is called",
+      "text": "The horizontal angle which the true meridian makes with the magnetic meridian is called",
       "options": [
         "Magnetic declination",
         "True declination",
@@ -2939,7 +2939,7 @@
     {
       "set": 3,
       "number": 45,
-      "text": "The field irrigation requirements is computed as",
+      "text": "The field irrigation requirement is computed as",
       "options": [
         "Consumptive use + field application losses",
         "Net irrigation requirement + field application losses",
@@ -2999,7 +2999,7 @@
     {
       "set": 3,
       "number": 50,
-      "text": "Pollutant Standards Index (PSI) value in between 101-199 denotes the air quality as",
+      "text": "Pollutant Standards Index (PSI) value between 101 and 199 denotes the air quality as",
       "options": [
         "Good",
         "Moderate",
@@ -3023,7 +3023,7 @@
     {
       "set": 3,
       "number": 52,
-      "text": "The ratio of young's modulus to modulus of rigidity for a material having Poisson's ratio 0.2 is",
+      "text": "The ratio of Young's modulus to modulus of rigidity for a material having Poisson's ratio 0.2 is",
       "options": [
         "2.4",
         "0.416",
@@ -3395,7 +3395,7 @@
     {
       "set": 3,
       "number": 83,
-      "text": "The working stress (in N/mm2) for structural steel in tension is the order of",
+      "text": "The working stress (in N/mm2) for structural steel in tension is of the order of",
       "options": [
         "15",
         "75",
@@ -3443,7 +3443,7 @@
     {
       "set": 3,
       "number": 87,
-      "text": "What does the influence line for Bending Moment indicate?   1. Bending moment at any section on the structure for a given positions of load   2. Bending moment at given section for any positions of a point load",
+      "text": "What does the influence line for Bending Moment indicate?   1. Bending moment at any section on the structure for a given position of load   2. Bending moment at given section for any position of a point load",
       "options": [
         "Only 1",
         "Only 2",
@@ -3611,7 +3611,7 @@
     {
       "set": 4,
       "number": 1,
-      "text": "Rocks formed due to alteration of original structure due to heat and excessive pressure is called",
+      "text": "Rocks formed due to alteration of original structure due to heat and excessive pressure are called",
       "options": [
         "Sedimentary rock",
         "Igneous rocks",
@@ -3719,7 +3719,7 @@
     {
       "set": 4,
       "number": 10,
-      "text": "The minimum width of a septic tank is taken",
+      "text": "The minimum width of a septic tank is taken as",
       "options": [
         "70 cm",
         "75 cm",
@@ -3755,7 +3755,7 @@
     {
       "set": 4,
       "number": 13,
-      "text": "The cross-sections for a highway is taken at",
+      "text": "The cross-sections for a highway are taken at",
       "options": [
         "right angle to the triangle",
         "30 meters apart",
@@ -3791,7 +3791,7 @@
     {
       "set": 4,
       "number": 16,
-      "text": "A portion of an embankment having a uniform up-gradient 1 in 500 is circular with radius 1000 m of the center line. It subtends 180° at the center. If the height of the bank is 1 m at lower end, and side slopes 2:1, the earth work involved",
+      "text": "A portion of an embankment having a uniform up-gradient of 1 in 500 is circular with radius 1000 m of the center line. It subtends 180° at the center. If the height of the bank is 1 m at lower end, and side slopes 2:1, the earth work involved",
       "options": [
         "26,000 m3",
         "26,500 m3",
@@ -3815,7 +3815,7 @@
     {
       "set": 4,
       "number": 18,
-      "text": "The item of steel work is measured sq. m is",
+      "text": "The item of steel work which is measured in sq. m is",
       "options": [
         "Collapsible gates",
         "Rolling shutters",
@@ -3971,7 +3971,7 @@
     {
       "set": 4,
       "number": 31,
-      "text": "The ratio of the difference between the void ratio of the soil in its loosest state and its natural void ratio (e) to the difference the void ratios in the loosest and fully dense state, is generally termed as",
+      "text": "The ratio of the difference between the void ratio of the soil in its loosest state and its natural void ratio (e) to the difference between the void ratios in the loosest and fully dense state, is generally termed as",
       "options": [
         "Degree of density",
         "relativity",
@@ -4055,7 +4055,7 @@
     {
       "set": 4,
       "number": 38,
-      "text": "If mercury in a barometer is replaced by water, the height of 3.75 cm of mercury will be following cm of water",
+      "text": "If mercury in a barometer is replaced by water, the height of 3.75 cm of mercury will be the following in cm of water",
       "options": [
         "51 cm",
         "50 cm",
@@ -4119,7 +4119,7 @@
       "options": [
         "Buoyancy",
         "Equilibrium of a floating body",
-        "Archimedes principle",
+        "Archimedes' principle",
         "Bernoulli's theorem"
       ],
       "answer": "c"
@@ -4211,7 +4211,7 @@
     {
       "set": 4,
       "number": 51,
-      "text": "The force acting normally on the cross section of a bar shown in the figure below introduce\n\n\n\nFig. (PDF p. 36): Vertical bar with axial tensile load P acting outward at both ends",
+      "text": "The force acting normally on the cross section of a bar shown in the figure below introduces\n\n\n\nFig. (PDF p. 36): Vertical bar with axial tensile load P acting outward at both ends",
       "options": [
         "Compressive stress",
         "tensile stress",
@@ -4235,7 +4235,7 @@
     {
       "set": 4,
       "number": 53,
-      "text": "Ab and Ac are the cross section of bronze and copper bars of equal length. σb, σc are their respective stresses due to load P. If Pb and Pc are the loads shared by them",
+      "text": "Ab and Ac are the cross-sections of bronze and copper bars of equal length. σb, σc are their respective stresses due to load P. If Pb and Pc are the loads shared by them",
       "options": [
         "σb/σc = Eb/Ec",
         "P = Pb + Pc",
@@ -4259,7 +4259,7 @@
     {
       "set": 4,
       "number": 55,
-      "text": "A load of 1960 N is raised at the end of a steel wire. The minimum diameter of the wire so the stress in the wire does not exceed 100 N/mm2",
+      "text": "A load of 1960 N is raised at the end of a steel wire. The minimum diameter of the wire so that the stress in the wire does not exceed 100 N/mm2",
       "options": [
         "4.0 mm",
         "4.5 mm",
@@ -4319,7 +4319,7 @@
     {
       "set": 4,
       "number": 60,
-      "text": "The point of a contraflexure is the point where",
+      "text": "The point of contraflexure is the point where",
       "options": [
         "B.M changes sign",
         "B.M is maximum",

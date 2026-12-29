@@ -35,6 +35,8 @@ button, a, .card, .path, .row-card, .set-choice, .result-link {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  --card-illustration-light: url("/assets/reader/v1/reader-light.svg");
+  --card-illustration-dark: url("/assets/reader/v1/reader-dark.svg");
   --card-illustration-light-opacity: .32;
   --card-illustration-dark-opacity: .21;
   --card-illustration-size: 48%;
@@ -58,11 +60,11 @@ button, a, .card, .path, .row-card, .set-choice, .result-link {
   transition: var(--card-illustration-transition);
 }
 .card:not(.plan)::before {
-  background-image: url("/assets/reader/v1/reader-light.svg");
+  background-image: var(--card-illustration-light);
   opacity: var(--card-illustration-light-opacity);
 }
 .card:not(.plan)::after {
-  background-image: url("/assets/reader/v1/reader-dark.svg");
+  background-image: var(--card-illustration-dark);
   opacity: 0;
 }
 .card:not(.plan) > * {

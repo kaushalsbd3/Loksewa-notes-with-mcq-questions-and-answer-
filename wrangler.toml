@@ -23,7 +23,7 @@ id = "52995d49748b4cf392c4c4cf9ee1db9b"
 # Isolated resources for Cloudflare Worker Previews.
 # Never point preview traffic at production student data or uploaded files.
 [previews.vars]
-ADMIN_EMAIL = "preview-admin@example.invalid"
+ADMIN_EMAIL = "Kaushalsbd3@gmail.com"
 GOOGLE_CLIENT_ID = "725314943187-4oilcvcepr3a86932vs423vtjhmdnlu7.apps.googleusercontent.com"
 
 [[previews.d1_databases]]

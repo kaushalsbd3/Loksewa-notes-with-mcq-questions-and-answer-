@@ -20,6 +20,19 @@ async function health(env) {
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   if (path === "/api/health" && request.method === "GET") return health(env);
+  if (path === "/api/old-is-gold.json") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
+    }
+    const assetUrl = new URL("/assets/js/data/old-is-gold.json", url.origin);
+    const asset = await env.ASSETS.fetch(new Request(assetUrl, { method: request.method }));
+    if (!asset.ok) return json({ error: "Old is Gold question data is temporarily unavailable." }, 503);
+    const headers = new Headers(asset.headers);
+    headers.set("content-type", "application/json; charset=utf-8");
+    headers.set("cache-control", "public, max-age=300, stale-while-revalidate=3600");
+    headers.set("x-content-type-options", "nosniff");
+    return new Response(request.method === "HEAD" ? null : asset.body, { status: 200, headers });
+  }
   if (path.startsWith("/api/assignments") || path.startsWith("/api/admin/assignments")) return handleAssignments(request, env, url);
   if (path.startsWith("/api/homework") || path.startsWith("/api/admin/homework")) return handleHomework(request, env, url);
   if (path === "/api/notices" || ADMIN_TOOLS.test(path)) return handleAdminTools(request, env, url);

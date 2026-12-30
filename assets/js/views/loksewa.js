@@ -141,6 +141,8 @@ function topicDocumentCard(resource) {
 
 function fillTopicDocumentLibrary() {
   const section = el("section", { class: "topic-document-library" });
+  const coverage = el("p", { class: "message small" },
+    "Source coverage: the Solutions page lists 27 subjects but currently marks most solutions as coming soon; its three listed solution files include two whose Scribd content needs verification. The Books page lists seven available titles, and the Notes area currently has complete pages for Engineering Drawing and Construction Materials. Subject pages in the Past Questions catalogue are also mostly under construction. EducationHub shows the files that are actually available and does not invent missing documents.");
   const intro = el("p", { class: "message small" },
     "Documents are matched to the Civil Engineering subject names used in the Loksewa study structure. Previews load from their original hosts inside EducationHub when embedding is permitted. Scribd, Google Drive and other providers may require sign-in or block embeds; use the original-source link if a preview is unavailable. Files are not copied to EducationHub servers.");
   const search = el("input", { class: "input", type: "search", placeholder: "Search topic or document…", "aria-label": "Search topic documents" });
@@ -164,6 +166,7 @@ function fillTopicDocumentLibrary() {
   topic.addEventListener("change", render);
   section.append(
     el("h2", { class: "group-title" }, "Topic-matched documents · load inside EducationHub"),
+    coverage,
     intro,
     el("div", { class: "paper-filters", style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0" }, search, topic),
     count,

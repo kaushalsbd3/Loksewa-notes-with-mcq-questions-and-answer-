@@ -6,12 +6,12 @@ const WORDS_PER_MINUTE = 180;
 export const lessonText = topic => [topic.title, topic.summary, ...topic.points, topic.exam, topic.formula].join(" ");
 export const countOf = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
 export const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
-export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\s+/).length / WORDS_PER_MINUTE));
+export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\\s+/).length / WORDS_PER_MINUTE));
 
-const lessonId = topic => "lesson-" + topic.code.replace(/\W/g, "-");
+const lessonId = topic => "lesson-" + topic.code.replace(/\\W/g, "-");
 
 // Turns a web address inside a sentence into a link.
-const withLinks = text => text.split(/(https:\/\/\S+)/).map(part => part.startsWith("https://") ? el("a", { href: part, target: "_blank", rel: "noopener" }, part) : part);
+const withLinks = text => text.split(/(https:\\/\\/\\S+)/).map(part => part.startsWith("https://") ? el("a", { href: part, target: "_blank", rel: "noopener" }, part) : part);
 
 export const lessonBody = topic => [
   el("p", {}, topic.summary), el("ul", {}, topic.points.map(point => el("li", {}, withLinks(point)))),
@@ -24,13 +24,34 @@ export const lessonTitle = topic => el("h2", {}, el("span", { class: "lesson-cod
 // page: { crumb: [title, address], about, previous, next, practice }, where the last three are [title, address].
 export function openReader(host, subject, topicCode, { crumb, about, previous, next, practice }) {
   const total = subject.topics.length;
-  const contents = subject.topics.map(topic => el("button", { type: "button", class: isDone(subject, topic) ? "is-done" : null, onclick: () => document.getElementById(lessonId(topic)).scrollIntoView() }, topic.title));
+  const scrollTo = topic => {
+    document.getElementById(lessonId(topic))?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start"
+    });
+    mobileToc.open = false;
+  };
+  const makeContentsButton = topic => el("button", {
+    type: "button",
+    class: isDone(subject, topic) ? "is-done" : null,
+    onclick: () => scrollTo(topic)
+  }, topic.title);
+  const contents = subject.topics.map(makeContentsButton);
+  const mobileContents = subject.topics.map(makeContentsButton);
+  const mobileToc = el("details", { class: "reader-mobile-toc no-print" },
+    el("summary", {}, `On this page · ${countOf(total, "lesson")}`),
+    el("ol", {}, mobileContents.map(button => el("li", {}, button))));
   const count = el("span"), bar = el("span");
-  const update = () => { const done = doneIn(subject); count.textContent = `${done} of ${countOf(total, "lesson")} completed`; bar.style.width = percent(done, total) + "%"; };
+  const update = () => {
+    const done = doneIn(subject);
+    count.textContent = `${done} of ${countOf(total, "lesson")} completed`;
+    bar.style.width = percent(done, total) + "%";
+  };
   const footLink = (target, label) => target && el("a", { class: "button quiet", href: target[1] }, `${label}: ${target[0]}`);
   update();
   host.replaceChildren(el("div", { class: "wrap reader" },
     el("nav", { class: "reader-toc no-print", "aria-label": "Lessons in this subject" }, el("h2", {}, "In this subject"), el("ol", {}, contents.map(button => el("li", {}, button)))),
+    mobileToc,
     el("article", {},
       el("header", { class: "reader-head" },
         el("nav", { class: "crumbs no-print", "aria-label": "Breadcrumb" }, el("a", { href: crumb[1] }, crumb[0]), el("span", { "aria-hidden": "true" }, "/"), el("span", { "aria-current": "page" }, subject.title)),
@@ -42,6 +63,7 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
         el("label", { class: "check no-print" }, el("input", { type: "checkbox", checked: isDone(subject, topic), onchange: event => {
           setDone(subject, topic, event.target.checked);
           contents[i].classList.toggle("is-done", event.target.checked);
+          mobileContents[i].classList.toggle("is-done", event.target.checked);
           update();
         } }), "I have completed this lesson"))),
       practice && el("p", { class: "message no-print", style: "margin-top:24px" }, "Finished reading? ", el("a", { href: practice[1] }, practice[0])),

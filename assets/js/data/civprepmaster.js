@@ -77,6 +77,15 @@ export const CIVPREP_RESOURCES = [
     action: "Watch paper discussion"
   },
   {
+    title: "Sudurpashchim Pradesh — Civil Engineering 7th Level syllabus (official PDF)",
+    category: "Level 7 syllabus",
+    description: "Official Sudurpashchim PSC Civil Group 7th Level syllabus for General, Highway, Hydropower, Irrigation and Sanitary subgroups. This is a syllabus reference, not a past question paper.",
+    status: "Official syllabus PDF · Sudurpashchim Pradesh",
+    url: "https://psc.sudurpashchim.gov.np/uploads/syllabus_attachment/first_exam/Engineering%20Curriculum%207th%20Level.pdf",
+    previewUrl: "https://psc.sudurpashchim.gov.np/uploads/syllabus_attachment/first_exam/Engineering%20Curriculum%207th%20Level.pdf",
+    action: "Open official syllabus"
+  },
+  {
     title: "Lumbini Civil Sub-Engineer — past MCQ practice (lower level)",
     category: "Supplementary practice · not 7th Level",
     description: "Publicly listed questions from a Lumbini Province Civil Sub-Engineer examination. Useful for fundamentals only; do not classify as a 7th Level Officer paper.",

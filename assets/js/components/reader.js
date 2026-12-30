@@ -6,10 +6,10 @@ const WORDS_PER_MINUTE = 180;
 export const lessonText = topic => [topic.title, topic.summary, ...topic.points, topic.exam, topic.formula].join(" ");
 export const countOf = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
 export const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
-export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\\s+/).length / WORDS_PER_MINUTE));
+export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\s+/).length / WORDS_PER_MINUTE));
 
-const lessonId = topic => "lesson-" + topic.code.replace(/\\W/g, "-");
-const withLinks = text => text.split(/(https:\\/\\/\\S+)/).map(part =>
+const lessonId = topic => "lesson-" + topic.code.replace(/\W/g, "-");
+const withLinks = text => text.split(/(https:\/\/\S+)/).map(part =>
   part.startsWith("https://") ? el("a", { href: part, target: "_blank", rel: "noopener" }, part) : part);
 
 export const lessonBody = topic => [
@@ -36,6 +36,7 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
   };
   const makeContentsButton = topic => el("button", {
     type: "button",
+    "data-topic-code": topic.code,
     class: isDone(subject, topic) ? "is-done" : null,
     "aria-current": topic.code === topicCode ? "location" : null,
     onclick: () => scrollTo(topic)
@@ -46,11 +47,12 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
     el("summary", {}, el("span", {}, "Course contents"), el("span", { class: "reader-mobile-count" }, countOf(total, "lesson"))),
     el("ol", {}, mobileContents.map(button => el("li", {}, button))));
   const count = el("span"), bar = el("span"), percentage = el("strong");
+  const mobileCount = el("span"), mobileBar = el("span"), mobilePercentage = el("strong");
   const update = () => {
     const done = doneIn(subject), value = percent(done, total);
-    count.textContent = `${done} of ${total} lessons completed`;
-    percentage.textContent = value + "%";
-    bar.style.width = value + "%";
+    for (const label of [count, mobileCount]) label.textContent = `${done} of ${total} lessons completed`;
+    for (const label of [percentage, mobilePercentage]) label.textContent = value + "%";
+    for (const meter of [bar, mobileBar]) meter.style.width = value + "%";
   };
   const footLink = (target, label) => target && el("a", { class: "reader-next-link", href: target[1] },
     el("span", {}, label), el("strong", {}, target[0]), el("span", { "aria-hidden": "true" }, "→"));
@@ -96,8 +98,8 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
           el("span", {}, readingMinutes(subject.topics) + " min total reading"),
           el("span", {}, "Self-paced learning")),
         el("div", { class: "reader-mobile-progress no-print" },
-          el("div", { class: "reader-progress-label" }, count, percentage),
-          el("div", { class: "meter" }, bar))),
+          el("div", { class: "reader-progress-label" }, mobileCount, mobilePercentage),
+          el("div", { class: "meter" }, mobileBar))),
       el("div", { class: "reader-lessons" }, sections),
       practice && el("div", { class: "reader-practice-cta no-print" },
         el("div", {}, el("strong", {}, "Ready to check your understanding?"),
@@ -115,7 +117,7 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
       const code = subject.topics.find(topic => lessonId(topic) === visible.target.id)?.code;
       if (!code) return;
       [...contents, ...mobileContents].forEach(button => {
-        const active = button.textContent.includes(code);
+        const active = button.dataset.topicCode === code;
         if (active) button.setAttribute("aria-current", "location");
         else button.removeAttribute("aria-current");
       });

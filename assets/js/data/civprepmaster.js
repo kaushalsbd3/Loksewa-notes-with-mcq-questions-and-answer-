@@ -153,7 +153,7 @@ export const CIVPREP_ARCHIVES = [
     description: "Official-hosted Lumbini Civil Group 7th Level first-paper syllabus PDF. This is a syllabus reference, not a past question paper.",
     status: "Official syllabus PDF · Lumbini Pradesh",
     url: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%A5%8C-%E0%A4%A4%E0%A4%B9-I-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
-    previewUrl: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%Aौ-%E0%A4%A4%E0%A4%B9-I-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
+    previewUrl: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%A5%8C-%E0%A4%A4%E0%A4%B9-I-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
     action: "Open official syllabus"
   },
   {

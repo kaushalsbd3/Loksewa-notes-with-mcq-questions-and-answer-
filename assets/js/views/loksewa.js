@@ -6,7 +6,7 @@ import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
 import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
 import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js";
-import { CIVPREP_SOLUTION_SUBJECTS, CIVPREP_SOLUTION_NAV } from "../data/civprepmaster-solutions.js";
+import { CIVPREP_SOLUTION_SUBJECTS } from "../data/civprepmaster-solutions.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -189,10 +189,8 @@ function fillCivPrepSolutions() {
   const results = el("div", { class: "list civprep-solution-subjects" });
   const linkCount = CIVPREP_SOLUTION_SUBJECTS.reduce((total, subject) => total + subject.resources.length, 0);
   const note = el("p", { class: "message small" },
-    `The source catalogue lists ${CIVPREP_SOLUTION_SUBJECTS.length} subjects. It currently publishes ${linkCount} subject-specific solution links; the other subjects are marked “Solutions coming soon” on the original site. Links open at their original publishers.`);
+    `The source catalogue lists ${CIVPREP_SOLUTION_SUBJECTS.length} subjects and three subject-specific links. ${linkCount} resource link is currently shown here; two source destinations are withheld because their availability or document identity could not be confirmed. The other subjects are marked “Solutions coming soon” on the original site.`);
   const source = el("a", { href: "https://arunpanthi.com.np/Resources/Solutions/", target: "_blank", rel: "noopener noreferrer" }, "Open original CivPrepMaster Solutions catalogue ↗");
-  const related = el("nav", { class: "link-list civprep-related-links", "aria-label": "Related CivPrepMaster resources" },
-    ...CIVPREP_SOLUTION_NAV.map(item => el("a", { href: item.url, target: "_blank", rel: "noopener noreferrer" }, item.title)));
   function render() {
     const query = search.value.trim().toLowerCase();
     const found = CIVPREP_SOLUTION_SUBJECTS.filter(subject =>
@@ -204,13 +202,11 @@ function fillCivPrepSolutions() {
       const published = subject.resources.length > 0;
       const summary = el("summary", {},
         el("span", {}, subject.name),
-        el("span", { class: "small muted" }, published ? `${subject.resources.length} source link` : "Not published yet"));
+        el("span", { class: "small muted" }, published ? `${subject.resources.length} verified link` : subject.note ? "Source link withheld" : "Coming soon"));
       const body = published
-        ? el("div", {}, ...subject.resources.flatMap(resource => [
-            el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)),
-            ...(resource.note ? [el("p", { class: "small muted" }, resource.note)] : [])
-          ]))
-        : el("p", { class: "small muted" }, "CivPrepMaster currently marks this subject’s solutions as coming soon. No document link is listed here.");
+        ? el("div", {}, ...subject.resources.map(resource =>
+            el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)))
+        : el("p", { class: "small muted" }, subject.note || "CivPrepMaster currently marks this subject’s solutions as coming soon. No document link is listed here.");
       details.append(summary, body);
       return details;
     }));
@@ -222,9 +218,7 @@ function fillCivPrepSolutions() {
     el("div", { class: "paper-filters", style: "display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0" }, search),
     count,
     results,
-    el("p", { class: "small" }, source),
-    el("h3", { class: "group-title" }, "Related CivPrepMaster libraries"),
-    related
+    el("p", { class: "small" }, source)
   );
   render();
   return section;

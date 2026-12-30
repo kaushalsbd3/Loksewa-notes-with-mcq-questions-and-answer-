@@ -3,6 +3,7 @@ import { el } from "../lib/dom.js";
 import { doneIn, isDone, setDone } from "../lib/lessons.js";
 
 const WORDS_PER_MINUTE = 180;
+let activeObserver = null;
 export const lessonText = topic => [topic.title, topic.summary, ...topic.points, topic.exam, topic.formula].join(" ");
 export const countOf = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
 export const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
@@ -26,6 +27,8 @@ export const lessonTitle = topic => el("h2", {}, el("span", { class: "lesson-cod
 
 // subject: { code, title, description, topics }. Progress is saved under its code.
 export function openReader(host, subject, topicCode, { crumb, about, previous, next, practice }) {
+  activeObserver?.disconnect();
+  activeObserver = null;
   const total = subject.topics.length;
   const scrollTo = topic => {
     document.getElementById(lessonId(topic))?.scrollIntoView({
@@ -111,7 +114,7 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
         footLink(previous, "Previous subject"), footLink(next, "Next subject")))));
   document.title = subject.title + " | EducationHub";
   if (typeof IntersectionObserver !== "undefined") {
-    const observer = new IntersectionObserver(entries => {
+    activeObserver = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!visible) return;
       const code = subject.topics.find(topic => lessonId(topic) === visible.target.id)?.code;
@@ -122,7 +125,7 @@ export function openReader(host, subject, topicCode, { crumb, about, previous, n
         else button.removeAttribute("aria-current");
       });
     }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, .2, .5, 1] });
-    sections.forEach(section => observer.observe(section));
+    sections.forEach(section => activeObserver.observe(section));
   }
   const topic = subject.topics.find(item => item.code === topicCode);
   if (topic) requestAnimationFrame(() => document.getElementById(lessonId(topic))?.scrollIntoView({ behavior: "auto" }));

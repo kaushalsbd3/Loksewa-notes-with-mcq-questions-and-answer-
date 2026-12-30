@@ -339,5 +339,185 @@ export const CIVIL_SOLUTION_GUIDES = [
     ],
     sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
     sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "koshi-2080-10-27-q1", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Soil Mechanics", question: "A soil sample has initial volume 200 cm³ and void ratio 0.4. After compaction, void ratio becomes 0.2. Find final volume.",
+    status: "Worked numerical", answer: ["For constant mass and unchanged soil solids, V = Vs(1+e). Initially Vs = 200/(1+0.4) = 142.857 cm³. Final volume = 142.857(1+0.2) = 171.43 cm³. Hence volume reduction = 28.57 cm³ (14.29%). The result assumes no loss of solids and no change in particle volume."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q2", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Geotechnical Engineering", question: "Discuss causes of slope failures and bioengineering advantages for slope stabilization in Nepal.",
+    status: "Worked study note", answer: ["Slope failure is triggered by increased pore-water pressure, rainfall infiltration, toe erosion, over-steepening, weak geology, earthquakes, surcharge and poor drainage. Bioengineering combines vegetation with simple civil measures: grasses, shrubs, trees, brush layering, live check dams and jute/coir netting. Roots reinforce soil, reduce surface erosion and improve infiltration control. It is economical, locally maintainable and environmentally compatible, but needs correct species, establishment time and drainage; it cannot replace structural support on every deep-seated failure."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q3", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Earthquake Engineering & Building Services", question: "State earthquake safety measures in building codes and safe wastewater management provisions.",
+    status: "Worked study note", answer: ["Adopt code-based seismic design, regular plan/elevation, ductile detailing, continuous load path, proper confinement and anchorage, adequate separation gaps, sound foundations and quality control. Avoid soft storeys, weak columns, heavy overhangs and irregular mass/stiffness. Wastewater systems should use properly sized and trapped pipes, watertight joints, accessible inspection chambers, safe septic/sewer connections, adequate setbacks from foundations and drinking-water sources, and flexible connections across seismic joints. Ensure lawful treatment and disposal without leakage or contamination."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q4", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Fluid Mechanics", question: "What is water hammer and what is its significance in system design?",
+    status: "Worked study note", answer: ["Water hammer is a transient pressure rise or fall caused by rapid change in flow velocity, commonly due to sudden valve closure, pump trip or turbine/gate operation. Joukowsky relation: ΔP = ρaΔV (or ΔH = aΔV/g), where a is pressure-wave speed. It may cause pipe rupture, vibration, leakage, cavitation or column separation. Control measures include slow-closing valves, surge tanks, air vessels, pressure-relief valves, flywheels and suitable pipe class/supports."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q5", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Hydropower Engineering", question: "Compare run-of-river and peaking run-of-river storage hydropower projects.",
+    status: "Worked study note", answer: ["ROR plants use river flow with little storage; output follows seasonal discharge, construction is comparatively simpler and environmental submergence is limited, but dry-season generation can be low. Peaking ROR uses daily/short-term pondage to store off-peak flow and generate during peak demand, improving power value and dispatch flexibility. It needs a regulating pondage, stronger operational control and may cause flow fluctuation downstream. Suitability depends on hydrology, head, demand profile, geology, sediment and environmental-flow requirements."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q6", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Irrigation Engineering", question: "Explain waterlogging, its causes and precautionary measures.",
+    status: "Worked study note", answer: ["Waterlogging occurs when the water table rises into or near the crop root zone, reducing soil aeration and productivity. Causes include excessive irrigation, seepage from canals/reservoirs, poor natural drainage, flat topography, impermeable subsoil and floods. Prevention: line canals where justified, use controlled irrigation, maintain field channels, provide surface/subsurface drains, improve land levelling and adopt suitable cropping. Reclamation may require pumping, interceptor drains, bio-drainage and salt management."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q7", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "Highway Engineering", question: "List highway requirements and describe detailed engineering survey of highway alignment.",
+    status: "Worked study note", answer: ["A highway should provide safe, efficient, economical, comfortable and reliable movement with adequate capacity, drainage and all-weather access. Detailed survey follows reconnaissance and preliminary survey: establish control and benchmarks; traverse the selected alignment; take longitudinal and cross-sections; survey curves, rivers, crossings, utilities and land use; collect soil, material, hydrology and traffic data; prepare plan, profile, cross-sections, drainage and land-acquisition details; then estimate quantities and cost. Check geometric standards and environmental/social constraints."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q8", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Highway Engineering", question: "For a curve radius 500 m, speed 80 km/h and side friction 0.15, calculate superelevation.",
+    status: "Worked numerical", answer: ["Use e + f = V²/(127R). Thus e + 0.15 = 80²/(127×500) = 0.1008. The calculated lateral-friction demand at zero superelevation is 0.1008, which is less than the assumed available 0.15. Therefore no positive superelevation is mathematically required by this simplified combined relation; in practice, provide the minimum/camber transition and check the applicable Nepal Road Standard and maximum superelevation criteria. Do not report e = 0.1008 while also adding f = 0.15."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q9", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Pavement Engineering", question: "Discuss types of maintenance operations for flexible pavements.",
+    status: "Worked study note", answer: ["Routine maintenance includes pothole patching, crack sealing, shoulder repair, drain cleaning and vegetation control. Preventive maintenance includes fog seals, slurry seals, chip seals and surface dressing before major distress. Periodic maintenance includes resealing and thin overlays. Corrective/rehabilitation works include deep patching, milling and overlay, recycling, strengthening and reconstruction. Select treatment after condition survey, distress diagnosis, traffic assessment, drainage review and structural evaluation; fix the cause before resurfacing."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q10", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Environmental Engineering", question: "Discuss urban solid-waste management problems in Nepal and suggest solutions.",
+    status: "Worked study note", answer: ["Common problems are mixed waste, inadequate source segregation, irregular collection, open dumping/burning, leachate, limited treatment capacity, unsafe worker conditions and weak cost recovery. Apply the waste hierarchy: prevent and reduce, reuse, segregate at source, compost/biogas organic waste, recover recyclables, and dispose only residuals in engineered sanitary landfill. Provide reliable collection, transfer stations, leachate/gas control, monitoring, public participation, inclusion of waste workers and polluter-pays financing."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q11", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Environmental Engineering", question: "Differentiate IEE and EIA and outline the IEE process.",
+    status: "Worked study note", answer: ["IEE is a preliminary assessment for proposals with comparatively limited or manageable impacts; EIA is a more detailed study for proposals with potentially significant impacts, as determined by applicable law and screening. IEE generally includes proposal screening, scoping/terms of reference where required, baseline review, impact identification and prediction, mitigation, alternatives, public consultation, environmental management plan, report submission and approval/monitoring. Follow the current Environment Protection Act/Rules and sectoral standards; thresholds determine the required study."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "koshi-2080-10-27-q12", paperDate: "2080/10/27", authority: "Koshi Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Water Supply Engineering", question: "Describe construction and design considerations of a slow sand filter.",
+    status: "Worked study note", answer: ["A slow sand filter consists of an inlet and supernatant water layer, fine sand bed, graded gravel support, underdrain system, outlet-control arrangement and filter box. Water passes slowly through a biologically active schmutzdecke and sand, removing turbidity and pathogens by straining, adsorption and biological action. Design considers filtration rate, sand effective size/uniformity, bed depth, gravel grading, head loss, number of units, drainage, ripening, cleaning by scraping and safe disposal of washings. Provide pretreatment if raw-water turbidity is high."],
+    sourceUrl: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    sourceLabel: "Original question paper · Koshi 2080/10/27"
+  },
+  {
+    id: "gandaki-2080-10-14-q1", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Geotechnical Engineering", question: "Describe different types of shear tests.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Shear strength is commonly determined by direct shear, triaxial compression and unconfined compression tests. Direct shear: soil is sheared along a predetermined plane under normal load; useful for sands and interface tests but failure plane is forced. Triaxial test: cylindrical specimen is confined and loaded axially; UU, CU and CD tests represent different drainage/consolidation conditions and provide c and φ. Unconfined compression is a special unconsolidated-undrained test for cohesive soil with no lateral pressure; qu = 2cu. Select test to represent field drainage and stress conditions."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q2", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Foundation Engineering", question: "Discuss factors affecting bearing capacity and explain Terzaghi's general bearing-capacity theory.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Bearing capacity depends on soil cohesion c, friction angle φ, unit weight γ, footing width and depth, shape, groundwater, load inclination/eccentricity, base inclination, stratification and ground slope. For a strip footing under general shear, Terzaghi gives qu = cNc + qNq + 0.5γBNγ, where q = γDf and Nc, Nq, Nγ depend on φ. Apply shape/depth corrections for other footing forms and reduce ultimate capacity using a suitable factor of safety to obtain allowable capacity. Check settlement separately."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q3", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Structural Engineering", question: "State limit-state flexural design assumptions for RCC and steps for an axially loaded steel compression member.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["RCC limit-state flexure assumes plane sections remain plane, perfect bond, concrete tensile strength is neglected at ultimate, design stress-strain curves and code strain limits apply, and force equilibrium/compatibility are satisfied. For a steel compression member: determine factored axial load; choose section; calculate effective lengths about both axes from end restraints; determine slenderness ratios; obtain design compressive stress from the applicable code buckling curve; check axial design strength, local slenderness, section classification and connection/base details; revise until adequate."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q4", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Hydrology", question: "Define rainfall and explain types of rainfall occurring in Nepal.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Rainfall is precipitation of liquid water droplets reaching the ground from the atmosphere. Orographic rainfall occurs when moist air rises over Nepal's hills and mountains, cools and condenses; it is prominent on windward slopes during monsoon. Convectional rainfall results from surface heating and unstable rising air, often producing intense local showers. Cyclonic/frontal rainfall is associated with low-pressure systems and monsoon disturbances. Nepal's monsoon rainfall is strongly influenced by orography and seasonal circulation."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q5", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Irrigation Engineering", question: "Explain causes/effects of waterlogging and preventive/curative measures.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Waterlogging is a persistently high water table that saturates the crop root zone. Causes include over-irrigation, canal seepage, inadequate drainage, floodwater, flat terrain and impermeable strata. Effects include poor soil aeration, root damage, reduced yield, salinity/alkalinity and unhealthy conditions. Prevent by irrigation scheduling, canal lining where economical, proper field channels and surface/subsurface drainage. Cure through open/interceptor drains, tile drains, pumping, bio-drainage and salt leaching with safe drainage disposal."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q6", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Hydropower Engineering", question: "Calculate firm capacity for a 15 m³/s ROR plant, head 16 m, efficiency 80%, operating 6 hours/day: without pondage and with pondage allowing 8% losses.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Power P = ρgQHη. Without pondage, Q = 15 m³/s, so P = 1000×9.81×15×16×0.80 = 1.883 MW (idealised gross output at the stated flow/head). With daily pondage, if the full 24-hour inflow is stored and released over 6 hours, usable peak discharge = 15×24/6×0.92 = 55.2 m³/s; P = 6.93 MW. This assumes sufficient pondage and constant head/efficiency; if the question intends only the 18 off-peak hours to be stored, state that alternative assumption and calculate accordingly. Energy and firm capacity are not interchangeable."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q7", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "Highway Engineering", question: "Explain importance of routine/periodic road maintenance and methods of pavement strengthening.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Routine maintenance keeps drains clear, repairs potholes and cracks, maintains shoulders, signs and vegetation to preserve safety and serviceability. Periodic maintenance renews the surface at planned intervals using resealing, surface dressing or overlays. Strengthen existing pavements by condition and structural evaluation, correcting drainage and subgrade failures, patching/milling distressed areas, adding bituminous or concrete overlays, recycling existing layers, stabilising base/subbase or reconstructing failed sections. Choose treatment based on traffic, deflection, distress, materials and life-cycle cost."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q8", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Highway Engineering", question: "Discuss hill-road alignment considerations and tests on bitumen.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Hill-road alignment should minimise steep gradients, sharp curves, excessive cut/fill and landslide exposure; follow stable ridges/contours where suitable, provide adequate sight distance, drainage, cross-drainage, retaining/breast walls and safe hairpins, while avoiding fragile slopes and sensitive sites. Bitumen tests include penetration (hardness), ductility (stretchability), softening point (temperature susceptibility), viscosity (workability), flash/fire point (heating safety), specific gravity, loss on heating and water content. Select binder grade using climate, traffic and specification."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q9", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Highway Engineering", question: "Classify roads under Nepal Road Standard 2070 and calculate SSD at 72 km/h, f=0.37, reaction time 2.5 s for two-lane and single-lane two-way roads.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Nepal Road Standard 2070 classifies roads by function/hierarchy, including National Highways, Feeder Roads, District Roads and Urban Roads (check the exact standard edition and terminology used by the exam). SSD = 0.278Vt + V²/(254f) = 0.278×72×2.5 + 72²/(254×0.37) = 50.04 + 55.16 = 105.2 m. For a two-lane road, provide at least this SSD. For a single-lane two-way road, opposing vehicles require approximately 2×SSD = 210.4 m clear sight distance under the simplified exam convention. Confirm alignment and grade corrections in design."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q10", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Environmental Engineering", question: "Discuss BES, IEE and EIA.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["BES is a brief, preliminary environmental review used where the applicable framework permits a simplified assessment. IEE identifies and evaluates likely impacts for proposals expected to have manageable impacts, with mitigation and monitoring. EIA is a comprehensive assessment for proposals likely to cause significant impacts; it studies baseline conditions, alternatives, cumulative impacts, public concerns and an environmental management plan. The exact category and process are determined by Nepal's current Environment Protection Act/Rules and project schedules, not by labels alone."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q11", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Sanitary Engineering", question: "Describe basic features of an urban wastewater-management system suitable for Pokhara Municipality.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["A city-wide system should include household connections, sewer networks or appropriate decentralised systems, pumping where gravity is not feasible, screening/grit removal, primary and secondary treatment, disinfection where reuse/discharge requires it, sludge thickening/dewatering and safe disposal or reuse. Protect Phewa Lake and receiving waters through catchment-sensitive planning, industrial pretreatment, stormwater-sewer separation, septage management, monitoring and staged expansion. Prioritise high-density and lakeside pollution hotspots and ensure O&M financing."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "gandaki-2080-10-14-q12", paperDate: "2080/10/14", authority: "Gandaki Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Water Supply Engineering", question: "Describe drinking-water sources and identify suitable sources for hilly regions.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Sources include surface water (rivers, streams, lakes/reservoirs), groundwater (springs, dug wells, tube wells) and rainwater harvesting. In hilly Nepal, protected springs and gravity-fed stream intakes are often suitable because elevation permits gravity supply and pumping cost is low. Select only after yield measurement, dry-season reliability, catchment protection, water-quality testing, landslide/flood risk assessment and treatment needs. Use intake protection, sedimentation/filtration and disinfection as required; provide storage and safe distribution."],
+    sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
+    sourceLabel: "Original question paper · Gandaki 2080/10/14"
   }
 ];

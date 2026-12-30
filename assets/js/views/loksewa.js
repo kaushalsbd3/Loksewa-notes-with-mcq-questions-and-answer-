@@ -58,7 +58,7 @@ function fillPastPaperBank() {
   const count = el("p", { class: "small muted", role: "status", "aria-live": "polite" });
   const results = el("div", { class: "list" });
   const note = el("p", { class: "message small" },
-    "Coverage note: indexed Level 7 papers are available for Federal, Koshi, Madhesh, Bagmati, Gandaki and Karnali. For Lumbini, the official 7th Level syllabus is linked, but no verified Civil 7th Level past paper was located in the sources checked. For Sudurpashchim, a 2082/07/26 video discussion is listed as an unverified lead, not as a verified paper copy. Mapped worked solutions are currently available for Federal 2079/10/19, Madhesh 2081/12/24, Bagmati 2079/10/04, Koshi 2080/10/27, Gandaki 2080/10/14 and Karnali 2079/12/13. These are EducationHub study explanations, not official PSC answer keys. Older or mixed-subgroup entries are labelled; confirm the original notice before relying on them.");
+    "Coverage note: indexed Level 7 papers are available for Federal, Koshi, Madhesh, Bagmati, Gandaki and Karnali. For Lumbini, the official 7th Level syllabus is linked, but no verified Civil 7th Level past paper was located in the sources checked. For Sudurpashchim, a 2082/07/26 video discussion is listed as an unverified lead, not as a verified paper copy. Mapped worked solutions are currently available for Federal 2079/10/19, Madhesh 2081/12/24, Bagmati 2079/10/04 and 2079/10/29, Koshi 2080/10/27, Gandaki 2080/10/14 and Karnali 2079/12/13. These are EducationHub study explanations, not official PSC answer keys. Older or mixed-subgroup entries are labelled; confirm the original notice before relying on them.");
   function render() {
     const q = search.value.trim().toLowerCase();
     const r = region.value;

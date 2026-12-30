@@ -4,7 +4,7 @@ import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
-import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS } from "../data/civprepmaster.js";
+import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -58,7 +58,7 @@ function fillPastPaperBank() {
   const count = el("p", { class: "small muted", role: "status", "aria-live": "polite" });
   const results = el("div", { class: "list" });
   const note = el("p", { class: "message small" },
-    "Coverage note: the source archive currently identifies Federal, Madhesh, Bagmati, Gandaki and Karnali papers. Separate Level 7 papers were found for Koshi and Gandaki. Lumbini and Sudurpashchim are shown as filters but no verified Level 7 paper was found in the sources checked yet. Older or mixed-subgroup papers are labelled by their listed authority/date; confirm the original notice before relying on them.");
+    "Coverage note: indexed Level 7 papers are available for Federal, Koshi, Madhesh, Bagmati, Gandaki and Karnali. For Lumbini, the official 7th Level syllabus is linked, but no verified Civil 7th Level past paper was located in the sources checked. For Sudurpashchim, a 2082/07/26 video discussion is listed as an unverified lead, not as a verified paper copy. Older or mixed-subgroup entries are labelled; confirm the original notice before relying on them.");
   function render() {
     const q = search.value.trim().toLowerCase();
     const r = region.value;
@@ -70,14 +70,27 @@ function fillPastPaperBank() {
         (!q || text.includes(q));
     });
     count.textContent = found.length + " paper" + (found.length === 1 ? "" : "s") + " found";
-    results.replaceChildren(...found.map(p => el("article", { class: "row-card" },
-      el("div", {},
-        el("h3", {}, p.title),
-        el("p", { class: "small muted" }, p.authority + " · " + p.region + " · " + p.level),
-        el("p", {}, p.date + " · " + p.paper),
-        el("p", { class: "small muted" }, "Source: " + p.source)),
-      el("div", { class: "files" },
-        el("a", { class: "button small", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Open original paper")))));
+    results.replaceChildren(...found.map(p => {
+      const guides = CIVIL_SOLUTION_GUIDES.filter(g => g.paperDate === p.date && g.authority === p.authority);
+      const solutionPanel = guides.length ? el("details", { class: "solution-details", style: "margin-top:12px;padding:12px;border:1px solid var(--border, #8884);border-radius:10px" },
+        el("summary", { style: "cursor:pointer;font-weight:600" }, guides.length + " mapped worked solution" + (guides.length === 1 ? "" : "s")),
+        ...guides.map(g => el("section", { style: "padding-top:12px" },
+          el("h4", {}, g.questionNo + " · " + g.subject),
+          el("p", {}, g.question),
+          el("p", { class: "small muted" }, g.status),
+          el("ol", {}, ...g.answer.map(point => el("li", { style: "margin:6px 0" }, point))),
+          el("a", { href: g.sourceUrl, target: "_blank", rel: "noopener noreferrer", class: "text-link" }, g.sourceLabel))))
+        : null;
+      return el("article", { class: "row-card" },
+        el("div", {},
+          el("h3", {}, p.title),
+          el("p", { class: "small muted" }, p.authority + " · " + p.region + " · " + p.level),
+          el("p", {}, p.date + " · " + p.paper),
+          el("p", { class: "small muted" }, "Source: " + p.source)),
+        el("div", { class: "files" },
+          el("a", { class: "button small", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Open original paper")),
+        solutionPanel);
+    }));
     if (!found.length) {
       const empty = el("p", { class: "message" }, "No matching papers are indexed yet. Try another province or search term.");
       const selectedProvince = PROVINCES.find(p => p.name === r);

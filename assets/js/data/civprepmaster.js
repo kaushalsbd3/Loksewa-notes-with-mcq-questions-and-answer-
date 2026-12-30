@@ -103,6 +103,82 @@ export const CIVPREP_RESOURCES = [
   },
 ];
 
+
+// Topic-matched materials verified from CivPrepMaster's public Solutions, Books and Notes pages.
+// Preview URLs point to the original host; EducationHub does not download or rehost third-party files.
+export const CIVPREP_TOPIC_RESOURCES = [
+  {
+    title: "Engineering Drawing — complete study notes",
+    topic: "Engineering Drawing",
+    type: "Online notes",
+    description: "Full subject notes covering drawing instruments, standards, projections, dimensioning, working drawings and building drawings.",
+    status: "Notes page available · original CivPrepMaster content",
+    url: "https://arunpanthi.com.np/NEC-license-preparation/Notes/Engineering-Drawing",
+    previewUrl: "https://arunpanthi.com.np/NEC-license-preparation/Notes/Engineering-Drawing",
+    provider: "CivPrepMaster"
+  },
+  {
+    title: "Construction Materials — complete study notes",
+    topic: "Construction Materials",
+    type: "Online notes",
+    description: "Full subject notes covering stones, lime, cement, timber, bricks, metals, paints, polymers and construction materials tests.",
+    status: "Notes page available · original CivPrepMaster content",
+    url: "https://arunpanthi.com.np/NEC-license-preparation/Notes/Construction-Materials.html",
+    previewUrl: "https://arunpanthi.com.np/NEC-license-preparation/Notes/Construction-Materials.html",
+    provider: "CivPrepMaster"
+  },
+  {
+    title: "Soil Mechanics — Ram Krishna Poudel and Ramesh Neupane",
+    topic: "Soil Mechanics",
+    type: "Reference book",
+    description: "168-page Soil Mechanics reference book listed by CivPrepMaster. Scribd may restrict the embedded preview or require sign-in.",
+    status: "Scribd preview · access controlled by Scribd",
+    url: "https://www.scribd.com/document/735366439/Soil-Mechanics-Book-by-Ram-Krishna-Poudel-and-Ramesh-Neupane",
+    previewUrl: "https://www.scribd.com/embeds/735366439/content",
+    provider: "Scribd"
+  },
+  {
+    title: "CEM Manual — Construction Engineering and Management",
+    topic: "Construction Management",
+    type: "PDF manual",
+    description: "Direct PDF manual linked from CivPrepMaster's Solutions catalogue. Opens from the original CaveStudy host.",
+    status: "PDF preview · CaveStudy",
+    url: "https://cavestudy.com/wp-content/uploads/2023/09/CEM-Manual.pdf",
+    previewUrl: "https://cavestudy.com/wp-content/uploads/2023/09/CEM-Manual.pdf",
+    provider: "CaveStudy"
+  },
+  {
+    title: "Applied Dynamics Manual",
+    topic: "Applied Mechanics",
+    type: "Solution manual",
+    description: "CivPrepMaster lists this under Applied Mechanics. The Scribd description is not sufficiently clear to confirm its full contents, so verify the pages before relying on it.",
+    status: "Scribd preview · content needs checking",
+    url: "https://www.scribd.com/document/576368302/Applied-Dynamics-Manual",
+    previewUrl: "https://www.scribd.com/embeds/576368302/content",
+    provider: "Scribd"
+  },
+  {
+    title: "Project Management resource",
+    topic: "Project Management",
+    type: "Solution resource",
+    description: "CivPrepMaster lists this as Project Management, but the linked Scribd page currently identifies itself as a CamScanner document. Kept visible for source checking, not treated as a verified solution manual.",
+    status: "Scribd preview · title/content mismatch",
+    url: "https://www.scribd.com/document/833011830/Project-Engineering-Sks-Book",
+    previewUrl: "https://www.scribd.com/embeds/833011830/content",
+    provider: "Scribd"
+  },
+  {
+    title: "CivPrepMaster — subject-wise book library",
+    topic: "Multi-subject reference library",
+    type: "External book catalogue",
+    description: "The source lists seven available book entries, including Engineering Drawing, Construction Materials, Soil Mechanics, Transportation Engineering I, Sanitary Engineering and Engineering Mathematics II/III. Individual preview URLs are exposed by the source page's interactive viewer.",
+    status: "Source catalogue embed · individual books open at provider",
+    url: "https://arunpanthi.com.np/Resources/Books/",
+    previewUrl: "https://arunpanthi.com.np/Resources/Books/",
+    provider: "CivPrepMaster"
+  }
+];
+
 export const CIVPREP_ARCHIVES = [
   {
     title: "CivPrepMaster — 7th Level PSC past-question archive",

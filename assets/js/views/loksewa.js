@@ -6,6 +6,7 @@ import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
 import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
 import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js";
+import { CIVPREP_SOLUTION_SUBJECTS, CIVPREP_SOLUTION_NAV } from "../data/civprepmaster-solutions.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -147,7 +148,7 @@ function topicDocumentCard(resource) {
 function fillTopicDocumentLibrary() {
   const section = el("section", { class: "topic-document-library" });
   const coverage = el("p", { class: "message small" },
-    "EducationHub now maps all 27 subjects listed in the CivPrepMaster Solutions catalogue to at least one study resource. The collection combines Nepal-focused notes, university lecture PDFs, open textbooks, official professional references and the available CEM manual. Some links open a direct PDF; others open a source page or institutional repository record. A source page is not represented as a downloadable PDF, and repository access or copyright terms remain controlled by the publisher.");
+    "These independently curated supplementary references come from universities, open-textbook publishers and Nepal-focused study sites. They are separate from the resources actually published in the CivPrepMaster Solutions catalogue above.");
   const intro = el("p", { class: "message small" },
     "Documents are matched to the Civil Engineering subject names used in the Loksewa study structure. Previews load from their original hosts inside EducationHub when embedding is permitted. Scribd, Google Drive and other providers may require sign-in or block embeds; use the original-source link if a preview is unavailable. Files are not copied to EducationHub servers.");
   const search = el("input", { class: "input", type: "search", placeholder: "Search topic or document…", "aria-label": "Search topic documents" });
@@ -170,7 +171,7 @@ function fillTopicDocumentLibrary() {
   search.addEventListener("input", render);
   topic.addEventListener("change", render);
   section.append(
-    el("h2", { class: "group-title" }, "Topic-matched documents · load inside EducationHub"),
+    el("h2", { class: "group-title" }, "Additional curated study references"),
     coverage,
     intro,
     el("div", { class: "paper-filters", style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0" }, search, topic),
@@ -181,20 +182,75 @@ function fillTopicDocumentLibrary() {
   return section;
 }
 
+function fillCivPrepSolutions() {
+  const section = el("section", { class: "civprep-solutions" });
+  const search = el("input", { class: "input", type: "search", placeholder: "Find a subject…", "aria-label": "Search CivPrepMaster solution subjects" });
+  const count = el("p", { class: "small muted", role: "status", "aria-live": "polite" });
+  const results = el("div", { class: "list civprep-solution-subjects" });
+  const linkCount = CIVPREP_SOLUTION_SUBJECTS.reduce((total, subject) => total + subject.resources.length, 0);
+  const note = el("p", { class: "message small" },
+    `The source catalogue lists ${CIVPREP_SOLUTION_SUBJECTS.length} subjects. It currently publishes ${linkCount} subject-specific solution links; the other subjects are marked “Solutions coming soon” on the original site. Links open at their original publishers.`);
+  const source = el("a", { href: "https://arunpanthi.com.np/Resources/Solutions/", target: "_blank", rel: "noopener noreferrer" }, "Open original CivPrepMaster Solutions catalogue ↗");
+  const related = el("nav", { class: "link-list civprep-related-links", "aria-label": "Related CivPrepMaster resources" },
+    ...CIVPREP_SOLUTION_NAV.map(item => el("a", { href: item.url, target: "_blank", rel: "noopener noreferrer" }, item.title)));
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const found = CIVPREP_SOLUTION_SUBJECTS.filter(subject =>
+      !query || subject.name.toLowerCase().includes(query) ||
+      subject.resources.some(resource => resource.title.toLowerCase().includes(query)));
+    count.textContent = `${found.length} of ${CIVPREP_SOLUTION_SUBJECTS.length} subjects · ${linkCount} published source links`;
+    results.replaceChildren(...found.map(subject => {
+      const details = el("details", { class: "row-card civprep-solution-subject" });
+      const published = subject.resources.length > 0;
+      const summary = el("summary", {},
+        el("span", {}, subject.name),
+        el("span", { class: "small muted" }, published ? `${subject.resources.length} source link` : "Not published yet"));
+      const body = published
+        ? el("div", { class: "files" }, ...subject.resources.map(resource =>
+            el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)))
+        : el("p", { class: "small muted" }, "CivPrepMaster currently marks this subject’s solutions as coming soon. No document link is listed here.");
+      details.append(summary, body);
+      return details;
+    }));
+  }
+  search.addEventListener("input", render);
+  section.append(
+    el("h2", { class: "group-title" }, "CivPrepMaster Solutions · source catalogue"),
+    note,
+    el("div", { class: "paper-filters", style: "display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0" }, search),
+    count,
+    results,
+    el("p", { class: "small" }, source),
+    el("h3", { class: "group-title" }, "Related CivPrepMaster libraries"),
+    related
+  );
+  render();
+  return section;
+}
+
 function fillBooks() {
   if (booksReady) return;
+  const bookList = $("#book-list");
+  if (!bookList) return;
   booksReady = true;
   const sourceNote = el("p", { class: "message", style: "margin-top:16px" },
-    "These resources stay on their original websites; EducationHub does not download or rehost them. PDF and Scribd previews load from the provider only when opened/visible. External pages open in a new tab. Some providers may require sign-in or a subscription, and some previews may be unavailable. EducationHub does not bypass access controls. Always check the exam authority, level and date before treating a paper as an official Level 7 question.");
-  $("#book-list").replaceChildren(
-    ...groupedRows(BOOKS),
+    "External resources remain on their original websites; EducationHub does not download or rehost them. Some providers may require sign-in or limit previews. Always check the exam authority, level and date before treating a paper as an official Level 7 question.");
+  const supplementary = el("details", { class: "topic-document-library-details" },
+    el("summary", {}, "Additional curated references from independent sources"),
+    el("p", { class: "small muted" }, "This optional collection is separate from the CivPrepMaster Solutions catalogue. Expand it to search supplementary notes, open textbooks, university resources and document libraries."),
     fillTopicDocumentLibrary(),
-    el("h2", { class: "group-title" }, "Other external study resources · past papers & practice"),
+    el("h3", { class: "group-title" }, "Other external study resources · past papers & practice"),
     el("div", { class: "list" }, CIVPREP_RESOURCES.filter(resource => !["CEM Manual", "Applied Dynamics Manual", "Project Management resource (source listing)"].includes(resource.title)).map(externalResourceRow)),
-    el("h2", { class: "group-title" }, "Document libraries & syllabus references"),
-    el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow)),
+    el("h3", { class: "group-title" }, "Document libraries & syllabus references"),
+    el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow))
+  );
+  bookList.replaceChildren(
+    ...groupedRows(BOOKS),
+    fillCivPrepSolutions(),
+    supplementary,
     fillPastPaperBank(),
-    sourceNote);
+    sourceNote
+  );
 }
 
 const provinceCard = ({ name, seat, districts, url }) => el("a", { class: "card province", href: url, target: "_blank", rel: "noopener" },

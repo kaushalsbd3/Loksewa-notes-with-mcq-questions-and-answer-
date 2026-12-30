@@ -17,7 +17,7 @@ export function subjectRow(subject) {
 }
 
 // Card catalogue for Grade 11–12. Existing reading and PDF destinations remain unchanged.
-export function groupedSubjectCards(groups) {
+export function groupedSubjectCards(groups, progressBySlug = {}) {
   return Object.entries(groups).map(([heading, subjects]) =>
     el("section", { class: "grade-subject-group", "aria-label": heading },
       el("div", { class: "grade-group-heading" },
@@ -25,6 +25,8 @@ export function groupedSubjectCards(groups) {
         el("span", { class: "small muted" }, `${subjects.length} subjects`)),
       el("div", { class: "grade-subject-grid" }, subjects.map((subject, index) => {
         const files = subject.files || [];
+        const progress = progressBySlug[subject.read?.split("/").pop()];
+        const progressValue = progress?.total ? Math.round(progress.done / progress.total * 100) : 0;
         return el("article", { class: "card grade-subject-card" },
           el("div", { class: "grade-card-topline" },
             el("span", { class: "chip" }, heading),
@@ -34,6 +36,9 @@ export function groupedSubjectCards(groups) {
           el("div", { class: "grade-resource-meta" },
             el("span", {}, el("span", { class: "grade-meta-dot" }), subject.read ? "Online lessons" : "Study material"),
             files.length ? el("span", {}, el("span", { class: "grade-meta-dot" }), `${files.length} PDF ${files.length === 1 ? "resource" : "resources"}`) : null),
+          progress?.total && el("div", { class: "grade-card-progress" },
+            el("div", {}, el("span", {}, "Your learning progress"), el("strong", {}, `${progress.done}/${progress.total}`)),
+            el("div", { class: "meter", "aria-label": `${progressValue}% of lessons completed` }, el("span", { style: `width:${progressValue}%` }))),
           el("div", { class: "grade-card-actions" },
             subject.read && el("a", { class: "button small", href: subject.read, "aria-label": `Explore ${subject.title} lessons` }, "Start learning"),
             files.map(file => pdfButton(file.pdf, file.name || subject.title))));

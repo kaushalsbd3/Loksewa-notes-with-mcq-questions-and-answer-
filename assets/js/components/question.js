@@ -4,7 +4,14 @@ import { el } from "../lib/dom.js";
 export const LETTERS = ["a", "b", "c", "d"];
 
 export function answerButton(letter, text, onclick) {
-  return el("button", { type: "button", class: "answer", "data-choice": letter, "aria-pressed": "false", onclick }, el("b", {}, letter.toUpperCase()), el("span", {}, text));
+  return el("button", {
+    type: "button",
+    class: "answer",
+    "data-choice": letter,
+    "aria-label": `Answer ${letter.toUpperCase()}: ${text}`,
+    "aria-pressed": "false",
+    onclick
+  }, el("b", {}, letter.toUpperCase()), el("span", {}, text));
 }
 
 export function markAnswers(buttons, correct, selected) {

@@ -145,6 +145,8 @@
 .timer { font: 600 1.05rem var(--mono); }
 .timer.is-low { color: var(--bad); }
 .test-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: start; gap: 34px; padding-top: 26px; }
+.question-nav { position: sticky; z-index: 4; top: 70px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-bottom: 4px; padding: 8px 0; background: var(--bg); }
+.question-nav span { text-align: center; font-variant-numeric: tabular-nums; }
 .question { padding: 24px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }
 .question h3 { margin-bottom: 14px; font-size: 1.12rem; font-weight: 700; line-height: 1.45; letter-spacing: 0; text-wrap: pretty; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -165,6 +167,7 @@
 .palette button.is-answered { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
 .palette button.is-correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
 .palette button.is-wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.palette button[aria-current="true"] { box-shadow: 0 0 0 3px var(--accent); }
 .results { margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); animation: rise-in .4s var(--ease); }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; margin-block: 16px; }
 .stat-grid div { display: grid; }
@@ -193,6 +196,9 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 /* Solutions */
 .solution { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .solution h3 { margin-bottom: 10px; font-size: 1.08rem; line-height: 1.45; letter-spacing: 0; }
+.solution-summary { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 8px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.solution-summary .stat-grid { flex: 1; margin: 0; }
+@media (max-width: 560px) { .solution-summary { align-items: stretch; flex-direction: column; } .solution-summary .button { width: 100%; } }
 
 /* Sign in and account */
 .auth { display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; margin-block: clamp(26px, 5vw, 64px); border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: var(--shadow-lift); }

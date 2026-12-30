@@ -18,7 +18,14 @@ function solution(item) {
 function renderList(host, items) {
   const wrong = items.filter(item => item.selected !== item.answer);
   const shown = onlyWrong ? wrong : items;
+  const correct = items.length - wrong.length;
   host.replaceChildren(
+    el("div", { class: "solution-summary" },
+      el("div", { class: "stat-grid" },
+        el("div", {}, el("strong", {}, String(correct)), el("span", {}, "Correct")),
+        el("div", {}, el("strong", {}, String(wrong.length)), el("span", {}, "Missed")),
+        el("div", {}, el("strong", {}, String(items.length)), el("span", {}, "Reviewed"))),
+      el("button", { type: "button", class: "button quiet small", onclick: () => window.print() }, "Print review")),
     el("label", { class: "check" }, el("input", { type: "checkbox", checked: onlyWrong, onchange: event => { onlyWrong = event.target.checked; renderList(host, items); } }), `Show only the ${wrong.length} I missed in my latest attempt`),
     ...shown.length ? shown.map(solution) : [el("p", { class: "message ok" }, "You answered every question in this set correctly.")]);
 }

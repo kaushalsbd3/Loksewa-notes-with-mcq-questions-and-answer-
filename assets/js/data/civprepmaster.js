@@ -753,5 +753,101 @@ export const CIVIL_SOLUTION_GUIDES = [
     questionNo: "Q15", subject: "Water Supply Engineering", question: "Design considerations for a gravity-flow water supply system.",
     status: "Worked study note · independently authored; verify against the cited paper", answer: ["Assess source yield and quality in dry season; estimate present/future demand and losses; survey elevations and route; set intake, transmission main, break-pressure tanks, reservoirs and distribution zones; size pipes for peak demand and allowable velocity/head loss; check static/surge pressure, air valves, washouts and thrust blocks; protect source/catchment; provide disinfection, storage, metering, access, community management and O&M. Draw source-intake, transmission, treatment, reservoir and distribution components."],
     sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "bagmati-2079-10-29-q1", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Foundation Engineering", question: "Advantages of well foundation over other foundations.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Well foundations provide large lateral and vertical load capacity, good resistance to scour and river currents, and are suitable for deep foundations in alluvial river beds. They can support heavy bridge piers and tolerate large lateral actions. Limitations include difficult sinking through boulders/obstructions, vibration, tilt/shift risk, costly pneumatic work and difficult inspection. Select after geotechnical and hydraulic investigation."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q2", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Geotechnical Engineering", question: "Methods and equipment of soil compaction in civil infrastructure.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Compaction methods: static pressure, kneading, impact and vibration. Smooth-wheel rollers suit granular soils and finishing; sheep-foot/padfoot rollers suit cohesive soils; pneumatic-tyred rollers provide kneading for mixed soils; vibratory rollers suit sands/gravels; rammers/plate compactors suit confined areas and trenches. Select based on soil type, lift thickness, moisture, access and specified dry density; verify by field density tests."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q3", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Earthquake Engineering", question: "Recommendations for earthquake-resistant building design and construction in urban areas.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Use regular, symmetric plans/elevations and continuous load paths; avoid soft storeys, weak columns, short columns and heavy irregular projections. Design for code seismic forces and ductile detailing; provide strong-column/weak-beam behaviour, confinement, anchorage and separation gaps. Ensure competent foundations, quality materials, supervision and workmanship. Secure non-structural components and utilities; retrofit vulnerable existing buildings and enforce building permits/code compliance."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q4", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Bridge Engineering", question: "Structural design of a bridge, components and steps for an 18 m RCC T-beam girder.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Bridge structural design determines safe, serviceable members for dead, live, impact, wind, seismic and other actions. Components include deck slab, longitudinal girders, cross girders/diaphragms, bearings, piers, abutments and foundations. Design sequence: collect site/traffic data and codes; choose span and layout; analyse loads and distribution; design slab and T-girders for flexure/shear; check serviceability, fatigue and durability; design diaphragms, bearings, substructure and foundations; detail reinforcement and prepare drawings. A full numerical design needs width, loading class, material grades and support conditions."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q5", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Hydropower Engineering", question: "Power-demand analysis in hydropower sector and its procedure.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Power-demand analysis estimates present and future electricity demand by sector, location and time. Collect historical consumption, load curves, customer growth, electrification, industrial plans and losses; forecast energy and peak demand under scenarios; assess seasonal/daily variation, firm power and reserve margin; compare with system generation, transmission and imports; use least-cost expansion and sensitivity analysis to size generation and storage."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q6", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Groundwater Engineering", question: "Groundwater recharge, its need and methods.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Groundwater recharge is replenishment of an aquifer by infiltration/percolation. It sustains wells and springs, reduces water scarcity and can limit land subsidence/saline intrusion. Methods include rainwater harvesting, recharge pits/trenches/shafts, percolation ponds, check dams, spreading basins and recharge wells. Assess geology, infiltration, aquifer depth, water quality and contamination risk; pretreat runoff and avoid recharging polluted water."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q7", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "Irrigation Engineering", question: "Engineering measures to improve a farmer-managed irrigation system.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Begin with participatory assessment of water availability, command area, losses and farmer institutions. Improve intake/headworks, sediment control, canal lining only where justified, canal reshaping, control gates, division boxes, measuring structures, field channels, drainage and access. Introduce rotational scheduling, equitable allocation, water measurement, O&M fund, training and transparent water-user governance. Prioritise repairs and efficiency before expensive expansion."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q8", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Road Engineering", question: "Four administrative road classes under Nepal Road Standard 2070.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["The four broad administrative classes are National Highways, Feeder Roads, District Roads and Urban Roads. National Highways form the strategic national network; Feeder Roads connect district centres/important settlements to national highways; District Roads connect district headquarters and local centres; Urban Roads serve movement within municipalities. State the standard edition and distinguish administrative class from technical/geometric class."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q9", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Traffic Engineering", question: "Factors in designing traffic islands and how they control vehicle speed.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Consider traffic volume/turning movements, design vehicle, approach speed, visibility, pedestrian/cyclist paths, lane widths, drainage, signs/markings and available right-of-way. Islands channelise traffic, separate conflicting movements, provide pedestrian refuge and force deflection/reduced turning speed. Use splitter, channelising and central islands with conspicuous kerbs/markings and adequate clearances; avoid creating sight obstructions."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q10", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Highway Engineering", question: "Factors controlling road alignment and criteria for hill-road alignment.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Control points, terrain, geology, hydrology, gradient, curvature, sight distance, traffic, earthwork, structures, land acquisition, environmental/social impacts and cost govern alignment. In hills, follow stable contours/ridges where practical, avoid active landslides and deep unstable cuts, minimise sharp bends and excessive gradients, provide hairpins only where necessary, balance cut/fill and design robust drainage, retaining/breast walls and slope protection."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q11", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Community Development & Water Supply", question: "Community mobilisation in rural water-supply construction, operation and maintenance.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Community mobilisation builds ownership through inclusive stakeholder mapping, water-user committee formation, needs assessment, transparent planning, contribution agreements, training and social audits. During construction involve users in site selection, monitoring and quality checks; during operation train caretakers, establish tariffs/O&M funds, record keeping, water-quality surveillance and grievance mechanisms. Ensure representation of women and disadvantaged groups and clear technical support from local government."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
+  },
+  {
+    id: "bagmati-2079-10-29-q12", paperDate: "2079/10/29", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Environmental Engineering", question: "Explain natural self-purification of the Bagmati River with oxygen sag curve.",
+    status: "Worked study note · independently authored; verify against the cited paper",
+    answer: ["Self-purification is the combined effect of dilution, sedimentation, microbial decomposition, oxidation, reaeration and photosynthesis that reduces pollution downstream. After organic discharge, microbial BOD demand depletes dissolved oxygen; DO falls through degradation, reaches a critical minimum, then recovers as organic load declines and reaeration exceeds deoxygenation. An oxygen-sag diagram plots DO/oxygen deficit against downstream distance or time and marks degradation, active decomposition, recovery and clean-water zones."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Bagmati 2079/10/29"
   }
 ];

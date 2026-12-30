@@ -519,5 +519,239 @@ export const CIVIL_SOLUTION_GUIDES = [
     answer: ["Sources include surface water (rivers, streams, lakes/reservoirs), groundwater (springs, dug wells, tube wells) and rainwater harvesting. In hilly Nepal, protected springs and gravity-fed stream intakes are often suitable because elevation permits gravity supply and pumping cost is low. Select only after yield measurement, dry-season reliability, catchment protection, water-quality testing, landslide/flood risk assessment and treatment needs. Use intake protection, sedimentation/filtration and disinfection as required; provide storage and safe distribution."],
     sourceUrl: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/",
     sourceLabel: "Original question paper · Gandaki 2080/10/14"
+  },
+  {
+    id: "madhesh-2081-12-24-q1", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Soil Mechanics", question: "Explain Darcy's law for flow.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Darcy's law states that, for laminar flow through saturated soil, discharge q = k i A, where k is coefficient of permeability, i is hydraulic gradient and A is cross-sectional area. The discharge velocity is proportional to hydraulic gradient. The law underpins seepage, drainage and permeability testing; it is not valid without qualification for turbulent flow or strongly non-Newtonian conditions."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q2", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Foundation Engineering", question: "Significance of Terzaghi's bearing-capacity theory.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Terzaghi's theory estimates ultimate bearing capacity of shallow foundations from soil shear strength and surcharge. For a strip footing under general shear, qu = cNc + γDfNq + 0.5γBNγ. It helps select footing width/depth and assess shear failure. Apply shape, depth, water-table and load-inclination corrections where required, use a suitable factor of safety for allowable pressure, and check settlement separately."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q3", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Bridge Engineering", question: "Differentiate pile foundation and well foundation for bridges.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Pile foundations transfer loads through slender driven/bored members by end bearing and/or skin friction; they suit deep weak deposits and restricted sites. Well foundations are large hollow caissons sunk by excavation, commonly used for major river bridges; they provide large lateral and scour resistance and support heavy pier loads. Compare construction method, depth, ground conditions, obstruction/scour risk, equipment, cost and inspection; show labelled sections in an exam sketch."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q4", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Bridge Engineering", question: "Functions of bridge girders, piers, abutments and bearings.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Girders carry deck loads and transfer them to supports. Piers support spans between abutments and transmit vertical/lateral loads to foundations. Abutments support end spans, retain approach embankments and transfer loads to foundations. Bearings transfer reactions while permitting designed rotation and movement from temperature, shrinkage and live-load effects; they also control horizontal forces."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q5", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Fluid Mechanics", question: "Define buoyancy and explain equilibrium of floating bodies.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Buoyant force is the upward resultant of hydrostatic pressure, equal to the weight of displaced fluid (Archimedes' principle), acting through the centre of buoyancy. A floating body is in vertical equilibrium when its weight equals buoyancy. Stability depends on metacentre M relative to centre of gravity G: GM positive gives initial stability, GM zero neutral stability, and GM negative instability. For small heel, restoring moment = W·GM·sinθ."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q6", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Fluid Mechanics", question: "Types and characteristics of hydraulic jump.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["A hydraulic jump is an abrupt transition from supercritical to subcritical open-channel flow, with a rapid rise in depth and energy dissipation. Types by upstream Froude number: undular (about 1–1.7), weak (1.7–2.5), oscillating (2.5–4.5), steady (4.5–9) and strong (>9), with approximate ranges depending on convention. It is used for energy dissipation downstream of spillways; conjugate depths follow momentum equation."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q7", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "Irrigation Engineering", question: "Methods of irrigation and suitability for different soils.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Surface irrigation (basin, border, furrow) suits levelled fields and medium/fine soils; furrows suit row crops. Sprinkler irrigation distributes water under pressure and suits undulating land and light soils, but wind and evaporation affect efficiency. Drip irrigation applies water near roots and is efficient for orchards, vegetables and water-scarce areas. Select by soil infiltration, slope, crop, water availability, energy, cost and maintenance."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q8", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Highway Engineering", question: "Feasibility study process for road alignment.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Define objectives and traffic need; review maps, satellite images, geology, hydrology, land use and environmental constraints; conduct reconnaissance of alternative corridors; carry out preliminary surveys and compare gradients, curves, earthwork, structures, hazards, land acquisition and costs; assess economic, social and environmental viability; select preferred alignment; then undertake detailed engineering survey and DPR. Document alternatives and reasons for selection."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q9", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Highway Engineering", question: "Main elements of a highway cross-section and their functions.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Carriageway carries traffic; shoulders provide lateral support and emergency stopping; median separates opposing traffic; camber/crossfall drains surface water; kerbs define edges and guide drainage; footpaths/cycle tracks serve vulnerable users; side drains collect runoff; verges/utility strips accommodate signs and services; embankment/cut slopes and retaining structures provide formation stability. Widths depend on road class and design standard."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q10", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Highway Engineering", question: "Need for roadside drains and requirements of good road drainage.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Drains prevent water infiltration, pavement weakening, erosion and slope failure. A good system intercepts and conveys runoff safely, has adequate hydraulic capacity and longitudinal grade, avoids ponding and excessive velocity, includes lined/unlined side drains, catch-water drains, culverts and safe outfalls, resists sediment blockage, is accessible for maintenance and does not discharge dangerously onto unstable slopes or properties."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q11", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Water Supply Engineering", question: "Explain water treatment and impurity removal sequence.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Water treatment makes raw water safe and aesthetically acceptable. Typical sequence: screening removes debris; aeration oxidises gases/iron; coagulation and flocculation destabilise colloids; sedimentation settles flocs; filtration removes remaining suspended matter and microorganisms; disinfection inactivates pathogens. Adjust pH/alkalinity and use specialised processes for hardness, iron, manganese, arsenic or organics as tests require. Manage sludge and verify treated-water quality."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "madhesh-2081-12-24-q12", paperDate: "2081/12/24", authority: "Madhesh Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Wastewater Engineering", question: "Describe sewage treatment process.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Preliminary treatment uses screens and grit chambers. Primary sedimentation removes settleable solids and scum. Secondary biological treatment (activated sludge, trickling filter or pond) oxidises dissolved/colloidal organics and reduces BOD, followed by secondary clarification. Tertiary treatment may remove nutrients, fine solids or pathogens. Disinfect before reuse/discharge where required. Treat sludge by thickening, digestion, dewatering and safe reuse/disposal; monitor effluent against standards."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Madhesh 2081/12/24"
+  },
+  {
+    id: "bagmati-2079-10-04-q1", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Structural Engineering", question: "Steps for limit-state design of a singly reinforced RCC beam.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Determine effective span and loads; calculate factored bending moment and shear; choose trial section and effective depth; calculate required tensile steel using code stress block and force equilibrium; check limiting moment capacity and minimum/maximum reinforcement; design shear reinforcement; check deflection, crack control, development length, anchorage and detailing; prepare reinforcement drawings. Use the current applicable Nepal/IS design code and load combinations."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q2", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Soil Mechanics", question: "Define compaction, distinguish it from consolidation and list factors affecting compaction.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Compaction is densification by mechanical energy, mainly expelling air; consolidation is time-dependent volume reduction as pore water drains under sustained load. Compaction is rapid and controlled by roller/rammer effort; consolidation depends on permeability, drainage path and compressibility. Factors: water content, soil type/grading/plasticity, compactive effort, method/equipment, lift thickness and number of passes. Optimum moisture gives maximum dry density for a given effort."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q3", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Earthquake Engineering", question: "Structural irregularity and importance of ductile detailing.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Irregularities include plan torsion, re-entrant corners, diaphragm discontinuity and vertical soft/weak storey, setback, mass or stiffness discontinuity. They cause stress concentration and uneven seismic demand. Ductile detailing provides confinement, adequate anchorage, closely spaced transverse reinforcement in critical regions and strong-column/weak-beam hierarchy, allowing stable inelastic deformation and energy dissipation. Follow code limits on irregularity and use analysis/design provisions appropriate to the building."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q4", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Geotechnical Engineering", question: "Purpose of site investigation, in-situ tests and use of SPT N-value.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Site investigation establishes soil/rock profile, groundwater, strength, compressibility and hazards for safe economical foundations. In-situ tests include SPT, CPT, plate-load, pressuremeter, vane shear and geophysical tests. Correct SPT N for energy, overburden and dilatancy as applicable; use correlations cautiously to estimate relative density/consistency and bearing resistance for shallow footings. Pile capacity requires shaft/end-bearing correlations and load testing; mat/well design needs settlement and stratigraphic assessment, not N alone."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q5", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Fluid Mechanics", question: "Bernoulli's equation and applications.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["For steady, incompressible, inviscid flow along a streamline, z + p/γ + V²/(2g) is constant. In real systems, include pump head, turbine head and head losses between sections. Applications include venturimeter, orifice meter, pitot tube, nozzle and pipe-flow analysis. State assumptions and use continuity with Bernoulli; do not apply the ideal form directly across pumps, turbines or significant losses without adding energy terms."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q6", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Irrigation Engineering", question: "Define duty, delta and base period; derive their relation.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Duty D is the area irrigated by a unit discharge flowing throughout the base period. Base period B is the time between first and last watering; delta Δ is total depth of water supplied. For 1 cumec flowing B days, volume = 86400B m³; area = D hectares = 10,000D m². Thus Δ = 86400B/(10,000D) = 8.64B/D metres, with B in days and D in ha/cumec."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q7", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "Hydropower Engineering", question: "Purpose, types and design factors of a desanding basin.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["A desanding basin removes abrasive sediment before water enters turbines and conveyance works. Types include horizontal-flow settling basins, single/multiple chamber arrangements and flushing/continuous-flushing designs. Design depends on target particle size, settling velocity, discharge, allowable flow velocity, basin depth/length/width, turbulence, sediment concentration, flushing water availability and head loss. Provide inlet/outlet transitions, flushing gates, access and reliable sediment disposal."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q8", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Highway Engineering", question: "Illustrate a hairpin bend in hill roads.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["A hairpin bend is a near-180° curve used to gain elevation in steep terrain where a direct alignment would exceed permissible gradient. Design requires adequate radius, transition, widening, superelevation, sight distance, safe approach gradients, retaining/breast walls, drainage and slope protection. Avoid unstable ground and ensure heavy vehicles can negotiate the curve. In a sketch label inner/outer edges, centreline, radius, widening and drainage."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q9", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Highway Engineering", question: "Highway drainage and subsurface drainage methods.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Highway drainage removes surface and subsurface water to protect pavement and slopes. Lower water table using longitudinal edge drains or perforated pipe drains; intercept seepage with interceptor/cut-off drains; control capillary rise using a free-draining granular blanket, capillary cut-off layer or geosynthetic. Provide filter compatibility, proper gradients, outlets and cleanouts to prevent clogging. Separate surface drains and cross-drainage structures safely convey runoff."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q10", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Airport Engineering", question: "Environmental impacts of airports and planning responses.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Aircraft noise affects nearby communities; control through land-use zoning, noise contours, operational restrictions and barriers. Air emissions arise from aircraft, ground vehicles and generators; manage with cleaner operations, access planning and air-quality monitoring. Runoff, fuel spills and de-icing/maintenance wastes can pollute soil and water; provide stormwater treatment, spill containment, safe waste handling and monitoring. Integrate environmental assessment and community consultation into site/layout decisions."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q11", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Wastewater Engineering", question: "Activated sludge process and importance of BOD removal.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["In activated sludge, screened/settled sewage mixes with recycled microbial flocs in an aeration tank; microbes oxidise dissolved organics using oxygen. Mixed liquor enters a secondary clarifier; settled sludge is partly returned and excess sludge wasted. BOD removal prevents oxygen depletion, fish kills, odour and ecological damage in receiving waters. Maintain aeration, sludge age, return-sludge ratio and settleability; disinfect or provide further treatment as required."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "bagmati-2079-10-04-q12", paperDate: "2079/10/04", authority: "Bagmati Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Environmental Engineering", question: "Need for EIA, IEE and BES in road/bridge projects.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Environmental assessment identifies impacts before project approval, compares alternatives, proposes mitigation and monitoring, and informs public participation. BES is a brief study where permitted by the applicable schedule; IEE assesses projects with manageable impacts; EIA is comprehensive for proposals likely to cause significant impacts. Screening thresholds, ToR, public consultation, report review, approval and monitoring must follow Nepal's current Environment Protection Act/Rules and sectoral requirements."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Bagmati 2079/10/04"
+  },
+  {
+    id: "karnali-2079-12-13-q1", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q1", subject: "Structural Engineering", question: "Main drawbacks of working-stress method for RCC design.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["The working-stress method assumes linear-elastic behaviour and limits stresses under service loads. It does not directly assess ultimate strength or ductility, uses a global factor of safety rather than separate load/material factors, and may produce conservative or uneconomical sections. It gives limited insight into redistribution and post-cracking behaviour. Modern limit-state design checks both safety and serviceability using code-based factors and nonlinear material behaviour."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q2", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q2", subject: "Geotechnical Engineering", question: "Principle and procedure of the Standard Penetration Test (SPT).",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["SPT measures resistance to driving a split-spoon sampler into soil at the borehole bottom. After seating drive, record blows for each 150 mm penetration; N is the sum for the final 300 mm. Use a standard hammer/drop and borehole procedure, record groundwater and soil strata, and apply appropriate energy, borehole, rod, sampler, overburden and dilatancy corrections. N provides empirical indications of density/consistency and foundation behaviour, not a direct universal strength value."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q3", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q3", subject: "Structural Engineering", question: "Define bond stress and derive minimum development/bond length.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Bond stress is the average interfacial shear transferring force between reinforcing steel and concrete. Equilibrium of a bar of diameter φ and embedded length L gives steel force = (πφ²/4)σs and bond resistance = πφLτbd. Equating: Ld = φσs/(4τbd). For design, use code-defined design bond stress, bar type, concrete grade, stress level and modification factors; provide anchorage hooks/bends where permitted."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q4", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q4", subject: "Foundation Engineering", question: "Foundation types, design loads and suitability in Nepal.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Foundations are shallow (isolated, strip, combined, raft) or deep (piles, piers, wells/caissons). Consider dead, live, wind, earthquake, earth/water pressure, uplift, impact and construction loads with code combinations. Shallow foundations suit competent near-surface soils; piles suit deep weak deposits, high groundwater and heavy bridge/building loads; wells/caissons suit major river piers and scour/lateral demands. Account for Nepal's seismicity, variable geology, landslides, floods and access."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q5", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q5", subject: "Dam Engineering", question: "Classify dams by function and construction material.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["By function: storage dams store water; diversion dams raise/direct flow; detention/flood-control dams temporarily attenuate floods; debris dams trap sediment; multipurpose dams combine uses. By material/structure: concrete or masonry gravity, arch, buttress, earthfill, rockfill and composite dams. Selection depends on valley geometry, foundation geology, materials, seismicity, hydrology, spillway arrangement, construction access and lifecycle cost."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q6", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q6", subject: "Fluid Mechanics", question: "Explain laminar and turbulent flow in open and closed conduits.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Laminar flow has orderly layers and viscous forces dominate; turbulent flow has fluctuating eddies and strong mixing. In pipes, Reynolds number Re = VD/ν; approximately Re<2000 laminar, 2000–4000 transitional and >4000 turbulent. In open channels use Re = VR/ν with hydraulic radius R, though thresholds depend on geometry. Open-channel flow also uses Froude number to classify subcritical, critical and supercritical states."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q7", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q7", subject: "River Training", question: "Design principles of launching apron in river training.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["A launching apron is a flexible layer of stones/gabions placed at the toe of a revetment or spurs to launch down into a scour hole and protect the bank when the bed degrades. Estimate design scour depth and launch slope; determine apron width and thickness for the expected scour profile; select graded, durable stone/gabion units and filter/geotextile; provide adequate overlap and toe connection. Check flood velocity, turbulence, local scour and maintenance."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q8", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q8", subject: "Hydropower Engineering", question: "Compute exceedance, firm and secondary energy from monthly river flows.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Construct a flow-duration curve by ranking monthly flows in descending order and assigning exceedance using the selected plotting position; equal-month approximation gives 4 of 12 months above 70 m³/s (33.3%) for the supplied series. Net head = (1000−800)(1−0.03)=194 m. Power at Q=70 m³/s is P=ρgQHη ≈119.8 MW. Compute monthly energy from min(Qmonth,70), month hours and this net head; firm energy is based on the dependable flow criterion, secondary energy is total energy above firm energy. State the duration/firm-flow convention explicitly."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q9", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q9", subject: "Transport Planning", question: "Objectives and uses of origin-destination studies.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["An O-D study identifies where trips begin and end, their purpose, mode, time and route. Methods include roadside interviews, household surveys, licence-plate matching, public-transport surveys and GPS/mobile data with privacy safeguards. It supports travel-demand forecasting, road-network planning, bypass and bridge location, public-transport routes, traffic assignment, parking plans and evaluation of transport projects."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q10", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q10", subject: "Highway Engineering", question: "Calculate head-on sight distance for cars at 80 and 50 km/h.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["For each vehicle, stopping distance SSD = 0.278Vt + V²/[254(fη)], where V is km/h, t=2.5 s, f=0.37 and brake efficiency η=0.60. For V=80: SSD≈55.6+112.9=168.5 m. For V=50: SSD≈34.75+44.4=79.2 m. Required opposing sight distance ≈168.5+79.2=247.7 m, assuming level road and the given friction/brake-efficiency convention. Apply grade correction if specified."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q11", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q11", subject: "Highway Engineering", question: "Explain surface, subsurface and cross-drainage in hill roads.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Surface drainage uses camber, side drains, catch-water drains and lined chutes to collect runoff. Subsurface drainage uses filter layers, horizontal drains and perforated pipes to lower groundwater and intercept seepage. Cross-drainage uses culverts, causeways and bridges to pass natural streams beneath/across the road. Design for catchment, peak discharge, debris, erosion protection, safe outfall, slope stability and maintainability."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q12", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q12", subject: "Pavement Engineering", question: "Construction procedure for flexible pavement with DBST wearing course.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Prepare and approve subgrade; compact to specified density and profile; construct granular sub-base and base in controlled layers with moisture and field-density tests; clean and dry the surface; apply prime coat where required; spray specified bitumen binder uniformly; spread first-size aggregate, roll and broom; apply second binder spray and smaller aggregate; roll to embed chips; remove loose chips and allow curing. Check aggregate grading/cleanliness, binder temperature and spray rate, coverage, compaction, thickness and surface regularity."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q13", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q13", subject: "Wastewater Engineering", question: "Methods of sludge disposal and environmental/public-health impacts.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Sludge may be thickened, stabilised by anaerobic/aerobic digestion or composting, dewatered on drying beds/mechanical presses, then beneficially reused if safe or disposed in a controlled landfill. Untreated sludge can carry pathogens, heavy metals and toxic organics, contaminate soil/water, create odour and attract vectors. Test quality, stabilise, protect workers, control leachate and comply with reuse/disposal standards."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q14", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q14", subject: "Environmental Engineering", question: "Rationale for IEE and EIA before development projects.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["IEE/EIA screen and predict physical, biological and social impacts before irreversible decisions. They compare alternatives, identify avoidance/minimisation/compensation measures, prepare environmental management and monitoring plans, enable consultation and improve accountability. The level of assessment depends on project type, scale, location and statutory thresholds; follow Nepal's current Environment Protection Act/Rules and obtain approval before implementation."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
+  },
+  {
+    id: "karnali-2079-12-13-q15", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
+    questionNo: "Q15", subject: "Water Supply Engineering", question: "Design considerations for a gravity-flow water supply system.",
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["Assess source yield and quality in dry season; estimate present/future demand and losses; survey elevations and route; set intake, transmission main, break-pressure tanks, reservoirs and distribution zones; size pipes for peak demand and allowable velocity/head loss; check static/surge pressure, air valves, washouts and thrust blocks; protect source/catchment; provide disinfection, storage, metering, access, community management and O&M. Draw source-intake, transmission, treatment, reservoir and distribution components."],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
   }
 ];

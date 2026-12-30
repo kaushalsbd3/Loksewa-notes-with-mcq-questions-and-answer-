@@ -92,3 +92,14 @@ Add the old and new wording to `data/mcq-corrections.json`, run `node scripts/mc
 ```
 npx wrangler dev
 ```
+
+## External resources and content policy
+
+EducationHub may link to official Nepal government sources and openly licensed learning resources. Before adding material to the website, confirm the:
+
+- current copyright or license status,
+- source and publication date,
+- applicability to the Nepalese curriculum or Loksewa syllabus,
+- permission for public redistribution when the file is hosted in this repository.
+
+Do not upload a copied textbook, question bank or paid PDF unless it is public-domain, explicitly reusable under a compatible license, or permission has been granted. Keep official notices and standards linked to their original source instead of mirroring them when an updated edition may change.

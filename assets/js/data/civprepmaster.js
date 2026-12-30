@@ -108,6 +108,22 @@ export const CIVPREP_ARCHIVES = [
     action: "Open syllabus PDF"
   },
   {
+    title: "Old is Gold for PSC Civil Engineers",
+    description: "Scribd-hosted compilation of technical questions tagged with Federal and Pradesh exam years. Use as supplementary revision; verify each question against the original paper.",
+    status: "Scribd · compiled question collection; may require sign-in",
+    url: "https://www.scribd.com/document/1011362390/Old-is-Gold-for-PSC-Civil-Engineers",
+    previewUrl: "https://www.scribd.com/embeds/1011362390/content",
+    action: "Open on Scribd"
+  },
+  {
+    title: "7th Level Civil Engineering model-test answer key",
+    description: "Scribd-hosted answer key for a Pana Academy objective model test dated 2082/06/04. This is a practice-test key, not an official PSC answer key.",
+    status: "Scribd · model-test answer key",
+    url: "https://www.scribd.com/document/928191239/Final-Answer-Key",
+    previewUrl: "https://www.scribd.com/embeds/928191239/content",
+    action: "Open on Scribd"
+  },
+  {
     title: "Civil Engineering NEC registration syllabus (PDF)",
     description: "Broad civil-engineering syllabus covering irrigation, hydropower, transportation, structures and other technical domains. This is an NEC licensing syllabus, not the Loksewa Level 7 syllabus.",
     status: "PDF · CaveStudy host · supplementary syllabus",
@@ -147,7 +163,7 @@ export const CIVIL_PAST_PAPERS = [
   { title: "Civil · General / Sanitary", authority: "Madhesh Pradesh Lok Sewa Aayog", region: "Madhesh", level: "7th Level", date: "2079/09/04", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Civil · Irrigation / Sanitary", authority: "Madhesh Pradesh Lok Sewa Aayog", region: "Madhesh", level: "7th Level", date: "2076/06/13", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2079/10/04", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
-  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2080/13/16", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "Verify date · catalogue prints 2080/13/16", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2079/10/29", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2078/02/21", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Civil Engineering", authority: "Gandaki Pradesh Lok Sewa Aayog", region: "Gandaki", level: "7th Level", date: "2081/09/10", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },

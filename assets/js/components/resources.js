@@ -23,15 +23,21 @@ export function groupedSubjectCards(groups) {
       el("div", { class: "grade-group-heading" },
         el("h2", {}, heading),
         el("span", { class: "small muted" }, `${subjects.length} subjects`)),
-      el("div", { class: "grade-subject-grid" }, subjects.map(subject =>
-        el("article", { class: "card grade-subject-card" },
-          el("span", { class: "chip" }, heading),
+      el("div", { class: "grade-subject-grid" }, subjects.map((subject, index) => {
+        const files = subject.files || [];
+        return el("article", { class: "card grade-subject-card" },
+          el("div", { class: "grade-card-topline" },
+            el("span", { class: "chip" }, heading),
+            el("span", { class: "grade-card-number", "aria-hidden": "true" }, String(index + 1).padStart(2, "0"))),
           el("h3", {}, subject.title),
-          el("p", {}, subject.text),
-          lessonLinks(subject.lessons),
+          el("p", { class: "grade-subject-description" }, subject.text),
+          el("div", { class: "grade-resource-meta" },
+            el("span", {}, el("span", { class: "grade-meta-dot" }), subject.read ? "Online lessons" : "Study material"),
+            files.length ? el("span", {}, el("span", { class: "grade-meta-dot" }), `${files.length} PDF ${files.length === 1 ? "resource" : "resources"}`) : null),
           el("div", { class: "grade-card-actions" },
-            subject.read && el("a", { class: "button small", href: subject.read, "aria-label": `Open ${subject.title} lessons` }, "Explore subject"),
-            (subject.files || []).map(file => pdfButton(file.pdf, file.name || subject.title))))))));
+            subject.read && el("a", { class: "button small", href: subject.read, "aria-label": `Explore ${subject.title} lessons` }, "Start learning"),
+            files.map(file => pdfButton(file.pdf, file.name || subject.title))));
+      }))));
 }
 
 export const groupedRows = groups => Object.entries(groups).flatMap(([heading, subjects]) => [

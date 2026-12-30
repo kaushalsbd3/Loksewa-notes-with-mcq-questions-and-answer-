@@ -67,7 +67,31 @@ export const CIVPREP_RESOURCES = [
     status: "Blog archive · verify file availability",
     url: "https://civilnotesnp.blogspot.com/",
     action: "Browse notes and papers"
-  }
+  },
+{
+    title: "Sudurpashchim Civil Engineer 7th Level — 2082/07/26 (video lead)",
+    category: "Recent provincial paper lead · not a verified paper copy",
+    description: "A public video discussion claims to cover the Sudurpashchim Civil Engineer 7th Level paper dated 2082/07/26. The complete question paper was not independently verified; use this as a lead only.",
+    status: "YouTube discussion · verify against the official PSC notice",
+    url: "https://www.youtube.com/watch?v=q_NFH_o7vvs",
+    action: "Watch paper discussion"
+  },
+  {
+    title: "Lumbini Civil Sub-Engineer — past MCQ practice (lower level)",
+    category: "Supplementary practice · not 7th Level",
+    description: "Publicly listed questions from a Lumbini Province Civil Sub-Engineer examination. Useful for fundamentals only; do not classify as a 7th Level Officer paper.",
+    status: "Question collection · lower-level exam",
+    url: "https://www.ghoksewa.com.engineeringnepal.org/2024-04-27-16761",
+    action: "Open lower-level practice questions"
+  },
+  {
+    title: "Civil Engineer 7th Level — Irrigation numerical solution (2081/10/19)",
+    category: "Worked solution video · irrigation engineering",
+    description: "A Civil Learn Hub video explains an irrigation numerical from a 7th Level exam dated 2081/10/19. Topic-level reference only; not matched to a paper in the current indexed list.",
+    status: "YouTube · worked numerical",
+    url: "https://www.youtube.com/watch?v=hVL3MhJCCLU",
+    action: "Watch irrigation solution"
+  },
 ];
 
 export const CIVPREP_ARCHIVES = [
@@ -201,33 +225,6 @@ export const CIVIL_PAST_PAPERS = [
   { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2076/09/16", paper: "Paper II", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
   { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2076/07/30", paper: "Paper II", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true }
 ];
-
-
-  {
-    title: "Sudurpashchim Civil Engineer 7th Level — 2082/07/26 (video lead)",
-    category: "Recent provincial paper lead · not a verified paper copy",
-    description: "A public video discussion claims to cover the Sudurpashchim Civil Engineer 7th Level paper dated 2082/07/26. The complete question paper was not independently verified; use this as a lead only.",
-    status: "YouTube discussion · verify against the official PSC notice",
-    url: "https://www.youtube.com/watch?v=q_NFH_o7vvs",
-    action: "Watch paper discussion"
-  },
-  {
-    title: "Lumbini Civil Sub-Engineer — past MCQ practice (lower level)",
-    category: "Supplementary practice · not 7th Level",
-    description: "Publicly listed questions from a Lumbini Province Civil Sub-Engineer examination. Useful for fundamentals only; do not classify as a 7th Level Officer paper.",
-    status: "Question collection · lower-level exam",
-    url: "https://www.ghoksewa.com.engineeringnepal.org/2024-04-27-16761",
-    action: "Open lower-level practice questions"
-  },
-  {
-    title: "Civil Engineer 7th Level — Irrigation numerical solution (2081/10/19)",
-    category: "Worked solution video · irrigation engineering",
-    description: "A Civil Learn Hub video explains an irrigation numerical from a 7th Level exam dated 2081/10/19. Topic-level reference only; not matched to a paper in the current indexed list.",
-    status: "YouTube · worked numerical",
-    url: "https://www.youtube.com/watch?v=hVL3MhJCCLU",
-    action: "Watch irrigation solution"
-  },
-
 export const PAST_PAPER_REGIONS = [
   "Federal", "Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim", "NEA"
 ];

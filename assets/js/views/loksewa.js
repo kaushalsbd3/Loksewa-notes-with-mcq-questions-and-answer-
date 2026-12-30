@@ -78,7 +78,14 @@ function fillPastPaperBank() {
         el("p", { class: "small muted" }, "Source: " + p.source)),
       el("div", { class: "files" },
         el("a", { class: "button small", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Open original paper")))));
-    if (!found.length) results.append(el("p", { class: "message" }, "No matching papers are indexed yet. Try another province or search term."));
+    if (!found.length) {
+      const empty = el("p", { class: "message" }, "No matching papers are indexed yet. Try another province or search term.");
+      const selectedProvince = PROVINCES.find(p => p.name === r);
+      const officialUrl = selectedProvince?.url || (r === "Federal" ? "https://psc.gov.np/" : null);
+      results.append(empty);
+      if (officialUrl) results.append(el("p", { class: "small" },
+        el("a", { href: officialUrl, target: "_blank", rel: "noopener noreferrer" }, "Check the official " + r + " Public Service Commission website for new notices and papers")));
+    }
   }
   search.addEventListener("input", render);
   region.addEventListener("change", render);

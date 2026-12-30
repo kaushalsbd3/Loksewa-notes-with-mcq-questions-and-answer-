@@ -2,7 +2,7 @@
 import { $, el } from "../lib/dom.js";
 import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
-import { groupedRows, subjectRow } from "../components/resources.js";
+import { groupedRows, subjectRow } from "../components/resources.js?v=4";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
 import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js?v=3";
 import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js?v=3";

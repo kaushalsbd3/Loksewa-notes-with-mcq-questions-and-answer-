@@ -33,7 +33,7 @@
   <link rel="modulepreload" href="/assets/js/session.js">
   <link rel="modulepreload" href="/assets/js/lib/dom.js">
   <link rel="modulepreload" href="/assets/js/lib/api.js">
-  <script type="module" src="/assets/js/app.js?v=3"></script>
+  <script type="module" src="/assets/js/app.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -358,9 +358,9 @@
           <div class="auth-form">
             <div><h1>Sign in to save your MCQ results</h1></div>
             <p class="muted">Use your Google account to attempt tests and view your own result history. New here? Your student account is created the first time you sign in.</p>
-            <div class="google-button" id="google-button" aria-label="Sign in with Google"></div>
+            <div class="google-button" id="google-button" role="group" aria-label="Sign in with Google"></div>
             <p class="message" id="auth-message" role="status"></p>
-            <p class="small muted">EducationHub receives your name and email address from Google, never your password. Your test results are private to your account.</p>
+            <p class="small muted">EducationHub receives your name and email address from Google, never your password. Your test results can be seen by you and the EducationHub administrator.</p>
             <div class="auth-divider">Here for class work?</div>
             <a class="button quiet" href="/assignments">Open assignments with your roll number and PIN</a>
           </div>

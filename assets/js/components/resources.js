@@ -12,7 +12,7 @@ export function lessonLinks(codes = []) {
 export function subjectRow(subject) {
   return el("article", { class: "row-card" },
     el("div", {}, el("h3", {}, subject.title), el("p", {}, subject.text), lessonLinks(subject.lessons)),
-    el("div", { class: "files" }, subject.read && el("a", { class: "button small", href: subject.read, "aria-label": `Read ${subject.title} online` }, "Read online"), (subject.files || []).map(file =>
+    el("div", { class: "files" }, subject.read && el("a", { class: "button small", href: subject.read, "aria-label": `Read online: ${subject.title}` }, "Read online"), (subject.files || []).map(file =>
       el("div", { class: "file" }, el("span", { class: file.name ? null : "muted" }, file.name || "PDF"), pdfButton(file.pdf, file.name || subject.title)))));
 }
 

@@ -1,7 +1,7 @@
 // Grade 11–12: subjects, question papers and the CDC curriculum.
 import { $ } from "../lib/dom.js";
 import { setupPageTabs } from "../lib/tabs.js";
-import { groupedRows, subjectRow } from "../components/resources.js";
+import { groupedRows, subjectRow } from "../components/resources.js?v=4";
 import { openTopics } from "./topics.js";
 import { SCHOOL_CURRICULUM, SCHOOL_PAPERS, SCHOOL_SUBJECTS } from "../data/library.js";
 

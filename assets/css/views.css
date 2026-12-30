@@ -226,4 +226,3 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 .civprep-solution-subject .files { display: flex; flex-wrap: wrap; justify-content: flex-start; max-width: none; }
 .topic-document-library-details { margin-block: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .topic-document-library-details > summary { color: var(--brand); font-weight: 750; cursor: pointer; }
-.civprep-related-links { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }

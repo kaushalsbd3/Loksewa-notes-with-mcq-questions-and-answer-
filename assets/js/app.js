@@ -4,7 +4,7 @@ import { $, $$, reveal } from "./lib/dom.js";
 import { markCurrent } from "./site.js";
 
 const PAGES = {
-  home: { title: "EducationHub | Grade 11–12 Civil Engineering", load: () => import("./views/home.js") },
+  home: { title: "EducationHub | Grade 11–12 Civil Engineering", load: () => import("./views/home.js?v=4") },
   about: { title: "About" },
   notes: { title: "Study Notes", load: () => import("./views/notes.js") },
   loksewa: { title: "7th Level Loksewa", load: () => import("./views/loksewa.js?v=4") },

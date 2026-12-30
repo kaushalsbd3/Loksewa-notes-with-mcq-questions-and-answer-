@@ -116,3 +116,58 @@ export const CIVPREP_ARCHIVES = [
     action: "Open NEC syllabus PDF"
   }
 ];
+
+ 
+// Verified question-paper index. Links open the original publisher; no PDFs are copied here.
+// Where several papers share a catalogue page, the record keeps the exact exam/date metadata
+// and points to that catalogue rather than inventing a deep link.
+export const CIVIL_PAST_PAPERS = [
+  // Federal Lok Sewa Aayog — Civil, Gazetted Third Class / Level 7
+  { title: "General / Highway / Sanitary / Irrigation / Hydropower", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2079/10/19", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Highway / Sanitary / Hydropower", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2079/10/12", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General / Highway / Irrigation / Sanitary / Airport", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2076/10/20", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering · Various sub-groups", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2078/10/18", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering · Various sub-groups", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2076/12/19", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering · Various sub-groups", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2066/12/01", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General Engineering", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "Date not stated", paper: "Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General Civil", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2072/11/22", paper: "Paper II · General", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Hydropower", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2072/11/19", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Sanitary", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2072/11/18", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General Civil", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2070/11/09", paper: "Paper II · General", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Highway", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2072/11/05", paper: "Paper II · Highway", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Highway", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2070/11/11", paper: "Paper II · Highway", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General Civil", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2065/10/15", paper: "Paper II · General", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Irrigation", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2068/10/23", paper: "Paper II · Irrigation", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Sanitary", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2068/10/19", paper: "Paper II · Sanitary", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Highway", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2068/11/05", paper: "Paper II · Highway", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "General Civil", authority: "Federal Lok Sewa Aayog", region: "Federal", level: "7th Level", date: "2068/11/04", paper: "Paper II · General", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+
+  // Provincial Level 7 papers indexed in the CivPrepMaster catalogue.
+  { title: "Civil · General / Sanitary", authority: "Madhesh Pradesh Lok Sewa Aayog", region: "Madhesh", level: "7th Level", date: "2081/12/24", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil · General / Sanitary", authority: "Madhesh Pradesh Lok Sewa Aayog", region: "Madhesh", level: "7th Level", date: "2079/09/04", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil · Irrigation / Sanitary", authority: "Madhesh Pradesh Lok Sewa Aayog", region: "Madhesh", level: "7th Level", date: "2076/06/13", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2079/10/04", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2080/13/16", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2079/10/29", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Bagmati Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2078/02/21", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Gandaki Pradesh Lok Sewa Aayog", region: "Gandaki", level: "7th Level", date: "2081/09/10", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Gandaki Pradesh Lok Sewa Aayog", region: "Gandaki", level: "7th Level", date: "2076/04/20", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Gandaki Pradesh Lok Sewa Aayog", region: "Gandaki", level: "7th Level", date: "2076/10/04", paper: "Paper II · Technical", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Karnali Pradesh Lok Sewa Aayog", region: "Karnali", level: "7th Level", date: "2079/12/13", paper: "Phase 1", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Karnali Pradesh Lok Sewa Aayog", region: "Karnali", level: "7th Level", date: "2079/10/19", paper: "Phase 1", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Civil Engineering", authority: "Karnali Pradesh Lok Sewa Aayog", region: "Karnali", level: "7th Level", date: "2079/10/15", paper: "Phase 1", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+
+  // Directly published supplementary Level 7 papers outside the main catalogue.
+  { title: "Civil Engineer · Seventh Level", authority: "Pradesh Lok Sewa Aayog", region: "Bagmati", level: "7th Level", date: "2080/12/17", paper: "Paper II · Technical", url: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question.html", source: "Reinforce Nepal", verified: true },
+  { title: "Civil Engineer · Seventh Level", authority: "Koshi Pradesh Lok Sewa Aayog", region: "Koshi", level: "7th Level", date: "2080/10/27", paper: "Paper II · Technical", url: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html", source: "Reinforce Nepal", verified: true },
+  { title: "Civil Engineer · Seventh Level", authority: "Gandaki Pradesh Lok Sewa Aayog", region: "Gandaki", level: "7th Level", date: "2080/10/14", paper: "Paper II · Technical", url: "https://www.rambabukushwaha.com.np/2024/01/18/gandaki-pradesh-7th-level-civil-engineer-exam-questions-2080-10-14/", source: "Rambabu Kushwaha", verified: true },
+
+  // Other public engineering employers — deliberately separated from PSC papers.
+  { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2082/02/16", paper: "Paper II · Service-related knowledge", url: "https://blog.educatenepal.com/2025/06/nea-exam-question-for-civil-engineer.html", source: "EducateNepal", verified: true },
+  { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2076/09/16", paper: "Paper II", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true },
+  { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2076/07/30", paper: "Paper II", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true }
+];
+
+export const PAST_PAPER_REGIONS = [
+  "Federal", "Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim", "NEA"
+];

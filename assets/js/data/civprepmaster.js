@@ -123,6 +123,24 @@ export const CIVPREP_ARCHIVES = [
     previewUrl: "https://www.scribd.com/embeds/928191239/content",
     action: "Open on Scribd"
   },
+
+  {
+    title: "Lumbini Pradesh — Civil Engineering 7th Level syllabus (Paper I)",
+    description: "Official-hosted Lumbini Civil Group 7th Level first-paper syllabus PDF. This is a syllabus reference, not a past question paper.",
+    status: "Official syllabus PDF · Lumbini Pradesh",
+    url: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%A5%8C-%E0%A4%A4%E0%A4%B9-I-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
+    previewUrl: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%Aौ-%E0%A4%A4%E0%A4%B9-I-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
+    action: "Open official syllabus"
+  },
+  {
+    title: "Lumbini Pradesh — Civil Engineering 7th Level syllabus (Paper II)",
+    description: "Official-hosted Lumbini Civil Group 7th Level technical-paper syllabus PDF. It helps organise revision but is not a past question paper.",
+    status: "Official syllabus PDF · Lumbini Pradesh",
+    url: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%Aौ-%E0%A4%A4%E0%A4%B9-II-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
+    previewUrl: "https://ppsc.p5.gov.np/wp-content/uploads/2020/10/%E0%A4%87%E0%A4%9E%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%99%E0%A5%8D%E0%A4%97-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE-%E0%A4%B8%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%B2-%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9-%E0%A4%B8%E0%A4%BE%E0%A4%A4%E0%Aौ-%E0%A4%A4%E0%A4%B9-II-%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0.pdf",
+    action: "Open official syllabus"
+  },
+
   {
     title: "Civil Engineering NEC registration syllabus (PDF)",
     description: "Broad civil-engineering syllabus covering irrigation, hydropower, transportation, structures and other technical domains. This is an NEC licensing syllabus, not the Loksewa Level 7 syllabus.",
@@ -184,6 +202,145 @@ export const CIVIL_PAST_PAPERS = [
   { title: "Engineer · Civil · Seventh Level", authority: "Nepal Electricity Authority", region: "NEA", level: "7th Level", date: "2076/07/30", paper: "Paper II", url: "https://arunpanthi.com.np/Psc-preparation/Past-question/", source: "CivPrepMaster", verified: true }
 ];
 
+
+  {
+    title: "Sudurpashchim Civil Engineer 7th Level — 2082/07/26 (video lead)",
+    category: "Recent provincial paper lead · not a verified paper copy",
+    description: "A public video discussion claims to cover the Sudurpashchim Civil Engineer 7th Level paper dated 2082/07/26. The complete question paper was not independently verified; use this as a lead only.",
+    status: "YouTube discussion · verify against the official PSC notice",
+    url: "https://www.youtube.com/watch?v=q_NFH_o7vvs",
+    action: "Watch paper discussion"
+  },
+  {
+    title: "Lumbini Civil Sub-Engineer — past MCQ practice (lower level)",
+    category: "Supplementary practice · not 7th Level",
+    description: "Publicly listed questions from a Lumbini Province Civil Sub-Engineer examination. Useful for fundamentals only; do not classify as a 7th Level Officer paper.",
+    status: "Question collection · lower-level exam",
+    url: "https://www.ghoksewa.com.engineeringnepal.org/2024-04-27-16761",
+    action: "Open lower-level practice questions"
+  },
+  {
+    title: "Civil Engineer 7th Level — Irrigation numerical solution (2081/10/19)",
+    category: "Worked solution video · irrigation engineering",
+    description: "A Civil Learn Hub video explains an irrigation numerical from a 7th Level exam dated 2081/10/19. Topic-level reference only; not matched to a paper in the current indexed list.",
+    status: "YouTube · worked numerical",
+    url: "https://www.youtube.com/watch?v=hVL3MhJCCLU",
+    action: "Watch irrigation solution"
+  },
+
 export const PAST_PAPER_REGIONS = [
   "Federal", "Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim", "NEA"
+];
+
+ 
+// Worked answer notes mapped to exact questions in the source archive.
+// These are EducationHub study explanations, not official PSC answer keys.
+export const CIVIL_SOLUTION_GUIDES = [
+  {
+    id: "federal-2079-10-19-q1",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q1",
+    subject: "Soil Mechanics",
+    question: "Define soil permeability and explain methods of determining the coefficient of permeability.",
+    status: "Worked study note",
+    answer: [
+      "Permeability is the property of soil that permits water to flow through interconnected voids under a hydraulic gradient. Darcy's law: q = k i A, where k is coefficient of permeability.",
+      "Constant-head test: suitable for coarse-grained soils. Maintain a constant head difference and measure collected water Q in time t. k = QL/(A h t), where L is specimen length, A is cross-sectional area and h is head loss.",
+      "Falling-head test: suitable for fine-grained soils. Record standpipe head falling from h1 to h2 over time t. k = (aL/At) ln(h1/h2), where a is standpipe area and A is specimen area.",
+      "Field methods include pumping tests and borehole/permeability tests. Results depend on soil fabric, grain size, void ratio, saturation, fluid viscosity and temperature.",
+      "For a 5-mark answer, include Darcy's law, labelled test sketches, suitability and the two laboratory formulas."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "federal-2079-10-19-q5",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q5",
+    subject: "Fluid Mechanics",
+    question: "Explain Bernoulli's equation for uniform-diameter pipe flow and draw HGL and TEL.",
+    status: "Worked study note",
+    answer: [
+      "For steady, incompressible, frictionless flow along a streamline, total head is constant: z + p/γ + v²/(2g) = constant.",
+      "The terms represent elevation head (z), pressure head (p/γ) and velocity head (v²/2g). Between two sections, include pump head, turbine head and losses where applicable.",
+      "Hydraulic Grade Line (HGL) = z + p/γ. Total Energy Line (TEL) = HGL + v²/(2g). Therefore TEL is above HGL by the velocity head.",
+      "In a uniform-diameter pipe, velocity head is constant if discharge and diameter remain constant. In a real pipe, both lines fall in the direction of flow due to friction loss; TEL remains above HGL.",
+      "Draw a pipe profile, datum, piezometric levels, HGL and TEL; label the vertical gap v²/(2g)."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "federal-2079-10-19-q7",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q7",
+    subject: "Irrigation Engineering",
+    question: "Design a concrete-lined irrigation canal for Q = 45 m³/s, bed slope 1:3000, side slope 2:1 and Manning n = 0.015.",
+    status: "Solution method · numerical requires an explicit section assumption",
+    answer: [
+      "Use Manning's equation: Q = (1/n) A R^(2/3) S^(1/2), with S = 1/3000 and n = 0.015.",
+      "For a trapezoidal section with side slope z = 2H:1V and bed width b, flow depth y gives A = y(b + zy), wetted perimeter P = b + 2y√(1+z²), and hydraulic radius R = A/P.",
+      "The question does not specify freeboard, permissible velocity, lining thickness or an economical-section criterion. State a design assumption before selecting y and solving for b; check velocity V = Q/A and freeboard separately.",
+      "A unique numerical section cannot be claimed without the missing design assumption(s). Present the assumed depth/section clearly and verify the resulting Manning discharge."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "federal-2079-10-19-q8",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q8",
+    subject: "Highway Engineering",
+    question: "Explain the California Bearing Ratio (CBR) test and pavement design using CBR.",
+    status: "Worked study note",
+    answer: [
+      "CBR is the ratio of the test load required to cause a specified penetration of a soil specimen to the standard load at the same penetration, expressed as a percentage.",
+      "Prepare and compact the soil at the specified moisture content and density in a CBR mould. Apply surcharge, soak where required, measure swelling, then penetrate with a standard plunger at the prescribed rate while recording load.",
+      "Calculate CBR at 2.5 mm and 5.0 mm penetration. Normally use the 2.5 mm value; if the 5.0 mm value is higher, repeat the test and adopt the specified standard procedure.",
+      "Use the design CBR of the subgrade with design traffic (usually cumulative standard axles) and the applicable pavement design catalogue/chart to select total crust thickness and layer composition.",
+      "Mention that drainage, compaction, subgrade variability and traffic growth influence pavement performance."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "federal-2079-10-19-q11",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q11",
+    subject: "Environmental Engineering",
+    question: "Explain factors affecting natural-stream self-purification and the oxygen sag curve.",
+    status: "Worked study note",
+    answer: [
+      "Self-purification is the natural process by which a receiving water body reduces pollutants through dilution, sedimentation, oxidation, biological decomposition and reaeration.",
+      "Important factors include stream velocity and turbulence, temperature, sunlight, depth, flow, initial dissolved oxygen, organic load/BOD, microbial activity and reaeration rate.",
+      "After wastewater discharge, microorganisms consume dissolved oxygen while decomposing organic matter. DO falls in the degradation zone, reaches a critical minimum, then recovers as BOD decreases and atmospheric reaeration/photosynthesis replenish oxygen.",
+      "The oxygen sag curve plots dissolved oxygen deficit or DO against distance/time downstream. Explain deoxygenation and reaeration rates and identify the critical point.",
+      "A labelled graph should show clean-water zone, degradation, active decomposition, recovery and clear-water zone."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  },
+  {
+    id: "federal-2079-10-19-q12",
+    paperDate: "2079/10/19",
+    authority: "Federal Lok Sewa Aayog",
+    questionNo: "Q12(a,b)",
+    subject: "Hydrology & Environmental Engineering",
+    question: "Estimate stormwater runoff using the Rational Method and compare with sewage generation for population 100,000.",
+    status: "Worked calculation with stated assumptions",
+    answer: [
+      "Rational Method: Q = C I A / 360 when I is in mm/hour and A is in hectares. The catchment area 70 km² = 7,000 ha. If 240 mm is assumed uniformly over 24 hours, average intensity I = 10 mm/hour; therefore Q = C × 10 × 7,000 / 360 = 194.44 C m³/s.",
+      "The runoff coefficient C is not supplied and must be selected/justified from the land-cover proportions. The computed result is a peak runoff-rate estimate under the chosen intensity, not a stormwater volume.",
+      "Daily water demand = 100,000 × 120 L/day = 12,000,000 L/day = 12 MLD.",
+      "With 20% evaporation/loss, estimated sewage = 0.80 × 12 = 9.6 MLD.",
+      "For a fair comparison, convert runoff rate to a volume over a stated duration only after selecting a runoff hydrograph or duration assumption. Do not directly compare m³/s with MLD."
+    ],
+    sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    sourceLabel: "Original question paper · Federal 2079/10/19"
+  }
 ];

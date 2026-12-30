@@ -405,3 +405,8 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .grade-subject-card::after { transition: none; }
 }
+
+.grade-card-progress { display: grid; gap: 6px; margin-top: 2px; }
+.grade-card-progress > div:first-child { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .77rem; }
+.grade-card-progress strong { color: var(--brand-strong); font: 700 .76rem var(--mono); }
+.grade-card-progress .meter { height: 5px; }

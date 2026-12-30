@@ -4,6 +4,7 @@ import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
+import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES } from "../data/civprepmaster.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -16,11 +17,29 @@ async function fillSources() {
   $("#syllabus-sources").replaceChildren(...data.sources.map(source => el("li", {}, el("a", { href: source.url, target: "_blank", rel: "noopener" }, source.title))));
 }
 
-// Looks up the book files the first time the tab is opened.
+// Load local books first, then add verified third-party links from CivPrepMaster.
+function externalResourceRow(resource) {
+  return el("article", { class: "row-card" },
+    el("div", {},
+      el("h3", {}, resource.title),
+      el("p", {}, resource.description),
+      el("p", { class: "small muted" }, resource.status)),
+    el("div", { class: "files" },
+      el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener" }, resource.action)));
+}
+
 function fillBooks() {
   if (booksReady) return;
   booksReady = true;
-  $("#book-list").replaceChildren(...groupedRows(BOOKS));
+  const sourceNote = el("p", { class: "message", style: "margin-top:16px" },
+    "External materials remain hosted by their original providers. Scribd may require sign-in or a subscription. Check the document title and content before relying on it; these links are not EducationHub-authored solutions.");
+  $("#book-list").replaceChildren(
+    ...groupedRows(BOOKS),
+    el("h2", { class: "group-title" }, "CivPrepMaster · external solution materials"),
+    el("div", { class: "list" }, CIVPREP_RESOURCES.map(externalResourceRow)),
+    el("h2", { class: "group-title" }, "CivPrepMaster · past-question archive"),
+    el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow)),
+    sourceNote);
 }
 
 const provinceCard = ({ name, seat, districts, url }) => el("a", { class: "card province", href: url, target: "_blank", rel: "noopener" },

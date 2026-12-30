@@ -25,7 +25,7 @@ export function groupedSubjectCards(groups, progressBySlug = {}) {
         el("span", { class: "small muted" }, `${subjects.length} subjects`)),
       el("div", { class: "grade-subject-grid" }, subjects.map((subject, index) => {
         const files = subject.files || [];
-        const progress = progressBySlug[subject.read?.split("/").pop()];
+        const progress = progressBySlug[subject.read?.split("#").pop()];
         const progressValue = progress?.total ? Math.round(progress.done / progress.total * 100) : 0;
         return el("article", { class: "card grade-subject-card" },
           el("div", { class: "grade-card-topline" },

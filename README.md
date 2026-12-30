@@ -44,6 +44,7 @@ Sign in at `/admin`, then open **Manage class work** to publish assignments, hom
 |---|---|
 | `index.html` | Home, About, Study Notes, 7th Level Loksewa, Grade 11–12, Practice MCQs and the account page |
 | `assignments.html` | Assignments and homework |
+| `contact.html`, `privacy.html`, `terms.html` | Contact form, privacy policy and terms |
 | `admin.html`, `manage-assignments.html` | Teacher pages |
 | `assets/css` | `tokens.css` (colours and fonts), `base.css`, `components.css`, then styles per page |
 | `assets/js` | `views` (home page), `pages` (other pages), `components` and `lib` (shared code) |
@@ -52,7 +53,7 @@ Sign in at `/admin`, then open **Manage class work** to publish assignments, hom
 | `db` | SQL for the database tables |
 | `data` | Question bank, answer keys, lessons and practice cards. Answer keys are never published |
 
-The header and footer are repeated in `index.html` and `assignments.html`. Change both together.
+The header and footer are repeated in `index.html`, `assignments.html`, `contact.html`, `privacy.html` and `terms.html`. Change them together.
 
 ## The seven tabs
 

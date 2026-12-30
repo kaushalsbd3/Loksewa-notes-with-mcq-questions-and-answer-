@@ -14,7 +14,7 @@ GOOGLE_CLIENT_ID = "725314943187-4oilcvcepr3a86932vs423vtjhmdnlu7.apps.googleuse
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/", "/index.html", "/api/*", "/admin", "/admin/*", "/assignments", "/assignments/*", "/manage-assignments", "/manage-assignments/*"]
+run_worker_first = ["/", "/index.html", "/api/*", "/admin", "/admin/*", "/assignments", "/assignments/*", "/manage-assignments", "/manage-assignments/*", "/contact", "/contact/", "/privacy", "/privacy/", "/terms", "/terms/"]
 
 [[kv_namespaces]]
 binding = "FILES"

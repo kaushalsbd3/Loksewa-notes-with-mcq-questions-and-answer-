@@ -6,7 +6,8 @@ const PAGES = {
   "/": "/", "/index.html": "/",
   "/assignments": "/assignments", "/assignments/": "/assignments",
   "/manage-assignments": "/manage-assignments", "/manage-assignments/": "/manage-assignments",
-  "/admin": "/admin", "/admin/": "/admin"
+  "/admin": "/admin", "/admin/": "/admin",
+  "/contact": "/contact", "/contact/": "/contact", "/privacy": "/privacy", "/privacy/": "/privacy", "/terms": "/terms", "/terms/": "/terms"
 };
 // Pages that no longer exist, so old links and search results still lead somewhere useful.
 const MOVED = {

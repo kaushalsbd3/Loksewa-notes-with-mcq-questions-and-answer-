@@ -28,7 +28,7 @@ export const CIVPREP_SOLUTION_SUBJECTS = [
   { name: "Water Supply Engineering", resources: [] },
   { name: "Irrigation Engineering", resources: [] },
   { name: "Project Management", resources: [
-    { title: "Project Management study resource · Scribd", url: solutionLinks.project }
+    { title: "Project Management · Scribd source link", url: solutionLinks.project, note: "The CivPrepMaster page labels this Project Management, but the Scribd destination currently identifies itself as “Document Scanning with CamScanner”. Check the document before relying on it." }
   ] },
   { name: "Engineering Professional Practices", resources: [] },
   { name: "Hydropower Engineering", resources: [] },

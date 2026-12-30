@@ -19,3 +19,18 @@ run_worker_first = ["/", "/index.html", "/api/*", "/admin", "/admin/*", "/assign
 [[kv_namespaces]]
 binding = "FILES"
 id = "52995d49748b4cf392c4c4cf9ee1db9b"
+
+# Isolated resources for Cloudflare Worker Previews.
+# Never point preview traffic at production student data or uploaded files.
+[previews.vars]
+ADMIN_EMAIL = "Kaushalsbd3@gmail.com"
+GOOGLE_CLIENT_ID = "725314943187-4oilcvcepr3a86932vs423vtjhmdnlu7.apps.googleusercontent.com"
+
+[[previews.d1_databases]]
+binding = "DB"
+database_name = "educationhub-preview-isolated"
+database_id = "c77c5fdc-7325-4df9-a47f-392622eef35f"
+
+[[previews.kv_namespaces]]
+binding = "FILES"
+id = "f1d54f79bc5f423abe82f747df802895"

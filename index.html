@@ -87,6 +87,13 @@
           </div>
         </div>
       </section>
+      <section class="wrap home-learning-section" id="home-learning" hidden>
+        <div class="home-learning-heading">
+          <div><span class="grade-toolbar-kicker">YOUR STUDY SPACE</span><h2>Pick up your learning</h2><p>Follow your Grade 11–12 learning path and keep track of the lessons you complete.</p></div>
+          <a class="text-link" href="/#grade-11-12">View all subjects <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="home-learning-grid" id="home-learning-list"></div>
+      </section>
       <section class="wrap section" id="start">
         <div class="section-head reveal"><h2>Where would you like to start?</h2><p><strong>Our foundation:</strong> The CDC-prescribed Grade 11 and Grade 12 Civil Engineering curriculum.</p></div>
         <form class="home-search" id="home-search-form" role="search"><input class="input" id="home-search" type="search" autocomplete="off" placeholder="What do you want to learn today?" aria-label="Search all lessons"><button class="button" type="submit">Search</button></form>
@@ -259,14 +266,45 @@
 
     <div class="view" id="view-grade-11-12" data-view="grade-11-12" hidden>
       <div id="grade-index">
-      <div class="wrap page-head"><div class="section-head"><h1>Grade 11–12</h1><p>Civil Engineering for Grade 11 and Grade 12, based on the CDC curriculum. Read the lessons, download notes, practise with question papers, or check the curriculum.</p></div></div>
+      <section class="grade-hero">
+        <div class="grade-hero-copy">
+          <div class="grade-hero-main">
+            <span class="grade-eyebrow">YOUR CIVIL ENGINEERING CLASSROOM</span>
+            <h1>Learn it. Understand it. Build on it.</h1>
+            <p>Explore the Grade 11 and 12 Civil Engineering curriculum through organised subjects, structured lessons and supporting study resources.</p>
+            <div class="grade-hero-actions">
+              <a class="button accent" href="/#grade-11-12/subjects">Explore subjects <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+              <a class="button quiet" href="/#grade-11-12/curriculum">View CDC curriculum</a>
+            </div>
+          </div>
+          <div class="grade-hero-aside" aria-label="Learning structure">
+            <div class="grade-hero-stat"><strong>11</strong><span>Grade 11</span><small>Build the foundations</small></div>
+            <div class="grade-hero-stat"><strong>12</strong><span>Grade 12</span><small>Apply your knowledge</small></div>
+            <div class="grade-hero-note"><span class="grade-hero-note-mark">CDC</span><p>Curriculum-led learning. Supplementary resources to help you understand each subject.</p></div>
+          </div>
+        </div>
+        <div class="grade-hero-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </section>
       <section class="wrap section" style="padding-top:0">
+        <div class="grade-learning-toolbar">
+          <div><span class="grade-toolbar-kicker">LEARNING LIBRARY</span><h2>Explore your subjects</h2><p>Choose a grade or search for a topic to get started.</p></div>
+          <div class="grade-filter" role="group" aria-label="Filter subjects by grade">
+            <button type="button" class="grade-filter-button is-active" data-grade-filter="all" aria-pressed="true">All subjects</button>
+            <button type="button" class="grade-filter-button" data-grade-filter="Grade 11" aria-pressed="false">Grade 11</button>
+            <button type="button" class="grade-filter-button" data-grade-filter="Grade 12" aria-pressed="false">Grade 12</button>
+          </div>
+        </div>
         <div class="tabs" role="tablist" aria-label="Grade 11–12">
           <button class="tab" type="button" role="tab" id="tab-subjects" data-tab="subjects" aria-controls="panel-subjects" aria-selected="true">Subjects</button>
           <button class="tab" type="button" role="tab" id="tab-papers" data-tab="papers" aria-controls="panel-papers" aria-selected="false" tabindex="-1">Question papers</button>
           <button class="tab" type="button" role="tab" id="tab-curriculum" data-tab="curriculum" aria-controls="panel-curriculum" aria-selected="false" tabindex="-1">Curriculum</button>
         </div>
         <div class="tab-panel" id="panel-subjects" role="tabpanel" aria-labelledby="tab-subjects">
+          <div class="grade-catalogue-tools">
+            <label class="sr-only" for="grade-subject-search">Search Grade 11 and 12 subjects</label>
+            <input class="input" id="grade-subject-search" type="search" placeholder="Search subjects…" autocomplete="off">
+            <p class="small muted" id="grade-subject-status" role="status" aria-live="polite"></p>
+          </div>
           <div id="grade-subjects"></div>
         </div>
         <div class="tab-panel" id="panel-papers" role="tabpanel" aria-labelledby="tab-papers" hidden>

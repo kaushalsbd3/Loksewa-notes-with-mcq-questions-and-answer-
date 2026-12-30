@@ -4,7 +4,8 @@ import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
-import { CIVPREP_RESOURCES, CIVPREP_TOPIC_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
+import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
+import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -120,11 +121,13 @@ function topicDocumentCard(resource) {
       el("p", {}, resource.description),
       el("p", { class: "small muted" }, resource.status)),
     el("span", { class: "text-link" }, "Load document"));
-  const previewHost = el("div", { class: "external-preview", style: "margin-top:12px;aspect-ratio:4/3;min-height:300px;overflow:hidden;border:1px solid var(--border, #8884);border-radius:12px" });
-  const fallback = el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, "Open original source");
+  const previewHost = resource.previewUrl
+    ? el("div", { class: "external-preview", style: "margin-top:12px;aspect-ratio:4/3;min-height:300px;overflow:hidden;border:1px solid var(--border, #8884);border-radius:12px" })
+    : null;
+  const fallback = el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.previewUrl ? "Open original source" : "Open study document");
   let loaded = false;
   card.addEventListener("toggle", () => {
-    if (!card.open || loaded || !resource.previewUrl) return;
+    if (!card.open || loaded || !resource.previewUrl || !previewHost) return;
     loaded = true;
     previewHost.append(el("iframe", {
       src: resource.previewUrl,
@@ -135,7 +138,7 @@ function topicDocumentCard(resource) {
       style: "width:100%;height:100%;min-height:300px;border:0"
     }));
   });
-  card.append(summary, previewHost, el("div", { class: "files" }, fallback));
+  card.append(summary, ...(previewHost ? [previewHost] : []), el("div", { class: "files" }, fallback));
   return card;
 }
 

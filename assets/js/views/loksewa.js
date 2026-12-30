@@ -34,6 +34,7 @@ function externalResourceRow(resource) {
   return el("article", { class: "row-card" },
     el("div", {},
       el("h3", {}, resource.title),
+      resource.category ? el("p", { class: "small muted" }, resource.category) : null,
       el("p", {}, resource.description),
       el("p", { class: "small muted" }, resource.status)),
     preview,
@@ -45,12 +46,12 @@ function fillBooks() {
   if (booksReady) return;
   booksReady = true;
   const sourceNote = el("p", { class: "message", style: "margin-top:16px" },
-    "These are learning links and previews, not files hosted by EducationHub. Scribd or other providers may require sign-in/subscription and may disable embedding or downloads. If an embedded preview is blank, use Open on Scribd / Open original PDF. EducationHub does not bypass provider access controls.");
+    "These resources stay on their original websites; EducationHub does not download or rehost them. PDF and Scribd previews load from the provider only when opened/visible. External pages open in a new tab. Some providers may require sign-in or a subscription, and some previews may be unavailable. EducationHub does not bypass access controls. Always check the exam authority, level and date before treating a paper as an official Level 7 question.");
   $("#book-list").replaceChildren(
     ...groupedRows(BOOKS),
-    el("h2", { class: "group-title" }, "CivPrepMaster · read resources here"),
+    el("h2", { class: "group-title" }, "External study resources · solutions, past papers & practice"),
     el("div", { class: "list" }, CIVPREP_RESOURCES.map(externalResourceRow)),
-    el("h2", { class: "group-title" }, "More CivPrepMaster resources"),
+    el("h2", { class: "group-title" }, "Document libraries & syllabus references"),
     el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow)),
     sourceNote);
 }

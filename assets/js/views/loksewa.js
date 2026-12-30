@@ -192,9 +192,29 @@ async function fillOldIsGold() {
   const host = $("#old-is-gold-bank");
   host.replaceChildren(el("p", { class: "message", role: "status" }, "Loading the Old is Gold question collection…"));
   try {
-    const response = await fetch("/api/old-is-gold.json", { cache: "force-cache" });
-    if (!response.ok) throw new Error("Question data could not be loaded.");
-    const bank = await response.json();
+    // Prefer the published static data file so the collection remains available
+    // even when an older Worker deployment does not yet expose the API alias.
+    const dataUrls = [
+      "/assets/js/data/old-is-gold.json",
+      "/api/old-is-gold.json"
+    ];
+    let bank = null;
+    let lastError = null;
+    for (const dataUrl of dataUrls) {
+      try {
+        const response = await fetch(dataUrl, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status} from ${dataUrl}`);
+        const candidate = await response.json();
+        if (!Array.isArray(candidate.sets) || !candidate.sets.length) {
+          throw new Error("The Old is Gold data file is empty or invalid.");
+        }
+        bank = candidate;
+        break;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (!bank) throw lastError || new Error("Question data could not be loaded.");
     const search = el("input", { class: "input", type: "search", placeholder: "Search questions, topics, authority, year or paper…", "aria-label": "Search Old is Gold questions" });
     const filter = el("select", { class: "input", "aria-label": "Filter Old is Gold paper sets" },
       el("option", { value: "all" }, "All 62 paper sets"),

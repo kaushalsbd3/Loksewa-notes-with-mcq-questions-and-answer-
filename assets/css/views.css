@@ -216,3 +216,13 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 .result-row p { color: var(--muted); font-size: .9rem; }
 .result-row b { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .result-row { grid-template-columns: 1fr auto; } .result-row .meter { grid-column: 1 / -1; grid-row: 2; } }
+
+
+/* Compact, accessible source-catalogue accordions in Loksewa Books */
+.civprep-solution-subject { display: block; padding: 14px 18px; }
+.civprep-solution-subject > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; list-style: none; }
+.civprep-solution-subject > summary::-webkit-details-marker { display: none; }
+.civprep-solution-subject[open] > summary { margin-bottom: 12px; }
+.civprep-solution-subject .files { display: flex; flex-wrap: wrap; justify-content: flex-start; max-width: none; }
+.topic-document-library-details { margin-block: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.topic-document-library-details > summary { color: var(--brand); font-weight: 750; cursor: pointer; }

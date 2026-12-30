@@ -192,7 +192,7 @@ async function fillOldIsGold() {
   const host = $("#old-is-gold-bank");
   host.replaceChildren(el("p", { class: "message", role: "status" }, "Loading the Old is Gold question collection…"));
   try {
-    const response = await fetch("/assets/js/data/old-is-gold.json", { cache: "force-cache" });
+    const response = await fetch("/api/old-is-gold.json", { cache: "force-cache" });
     if (!response.ok) throw new Error("Question data could not be loaded.");
     const bank = await response.json();
     const search = el("input", { class: "input", type: "search", placeholder: "Search questions, topics, authority, year or paper…", "aria-label": "Search Old is Gold questions" });

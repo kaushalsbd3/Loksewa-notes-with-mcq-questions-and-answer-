@@ -61,7 +61,7 @@ The header and footer are repeated in `index.html` and `assignments.html`. Chang
 | Home | `/` | Search across every lesson, where to start, and notices |
 | About | `/#about` | The creator and the approach |
 | Study Notes | `/#notes` | General notes with links to matching lessons |
-| 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Books, Provincial |
+| 7th Level Loksewa | `/#loksewa` | Lessons, Syllabus, Question Papers, Books, Provincial |
 | Grade 11–12 | `/#grade-11-12` | Subjects (with online lessons), Question papers, Curriculum |
 | Assignments | `/assignments` | My assignments, Homework |
 | Practice MCQs | `/#practice` | Take a test, Solutions, Quick practice |

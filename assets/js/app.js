@@ -7,7 +7,7 @@ const PAGES = {
   home: { title: "EducationHub | Grade 11–12 Civil Engineering", load: () => import("./views/home.js") },
   about: { title: "About" },
   notes: { title: "Study Notes", load: () => import("./views/notes.js") },
-  loksewa: { title: "7th Level Loksewa", load: () => import("./views/loksewa.js") },
+  loksewa: { title: "7th Level Loksewa", load: () => import("./views/loksewa.js?v=3") },
   "grade-11-12": { title: "Grade 11–12", load: () => import("./views/grade.js") },
   practice: { title: "Practice MCQs", load: () => import("./views/practice.js") },
   account: { title: "Account", load: () => import("./views/account.js") }

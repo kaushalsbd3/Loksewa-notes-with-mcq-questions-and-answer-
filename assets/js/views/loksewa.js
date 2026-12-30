@@ -4,13 +4,14 @@ import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
-import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js";
-import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js";
+import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS, CIVIL_SOLUTION_GUIDES } from "../data/civprepmaster.js?v=3";
+import { CIVPREP_TOPIC_RESOURCES } from "../data/civprep-topic-library.js?v=3";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
 let openTab;
 let booksReady = false;
+let papersReady = false;
 
 async function fillSources() {
   const data = await loadLessons();
@@ -70,6 +71,8 @@ function fillPastPaperBank() {
         (cat === "All" || (cat === "NEA" ? p.region === "NEA" : p.region !== "NEA")) &&
         (!q || text.includes(q));
     });
+    const solved = p => CIVIL_SOLUTION_GUIDES.some(g => g.paperDate === p.date && g.authority === p.authority);
+    found.sort((a, b) => solved(b) - solved(a));
     count.textContent = found.length + " paper" + (found.length === 1 ? "" : "s") + " found";
     results.replaceChildren(...found.map(p => {
       const guides = CIVIL_SOLUTION_GUIDES.filter(g => g.paperDate === p.date && g.authority === p.authority);
@@ -193,8 +196,13 @@ function fillBooks() {
     el("div", { class: "list" }, CIVPREP_RESOURCES.filter(resource => !["CEM Manual", "Applied Dynamics Manual", "Project Management resource (source listing)"].includes(resource.title)).map(externalResourceRow)),
     el("h2", { class: "group-title" }, "Document libraries & syllabus references"),
     el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow)),
-    fillPastPaperBank(),
     sourceNote);
+}
+
+function fillPapers() {
+  if (papersReady) return;
+  papersReady = true;
+  $("#paper-bank").replaceChildren(fillPastPaperBank());
 }
 
 const provinceCard = ({ name, seat, districts, url }) => el("a", { class: "card province", href: url, target: "_blank", rel: "noopener" },
@@ -206,6 +214,7 @@ export async function init(view) {
   openTab = setupPageTabs("loksewa", $('[role="tablist"]', view), {
     lessons: lessons.showIndex,
     syllabus: () => { fillSources().catch(() => { /* The syllabus itself is part of the page. */ }); },
+    papers: fillPapers,
     books: fillBooks
   });
   await lessons.init();

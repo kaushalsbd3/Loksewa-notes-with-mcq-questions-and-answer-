@@ -206,8 +206,10 @@ function fillCivPrepSolutions() {
         el("span", {}, subject.name),
         el("span", { class: "small muted" }, published ? `${subject.resources.length} source link` : "Not published yet"));
       const body = published
-        ? el("div", { class: "files" }, ...subject.resources.map(resource =>
-            el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)))
+        ? el("div", {}, ...subject.resources.flatMap(resource => [
+            el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)),
+            ...(resource.note ? [el("p", { class: "small muted" }, resource.note)] : [])
+          ]))
         : el("p", { class: "small muted" }, "CivPrepMaster currently marks this subject’s solutions as coming soon. No document link is listed here.");
       details.append(summary, body);
       return details;

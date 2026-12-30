@@ -196,7 +196,7 @@ function fillCivPrepSolutions() {
     const found = CIVPREP_SOLUTION_SUBJECTS.filter(subject =>
       !query || subject.name.toLowerCase().includes(query) ||
       subject.resources.some(resource => resource.title.toLowerCase().includes(query)));
-    count.textContent = `${found.length} of ${CIVPREP_SOLUTION_SUBJECTS.length} subjects · ${linkCount} published source links`;
+    count.textContent = `${found.length} of ${CIVPREP_SOLUTION_SUBJECTS.length} subjects · ${linkCount} published source link${linkCount === 1 ? "" : "s"}`;
     results.replaceChildren(...found.map(subject => {
       const details = el("details", { class: "row-card civprep-solution-subject" });
       const published = subject.resources.length > 0;
@@ -233,13 +233,19 @@ function fillBooks() {
     "External resources remain on their original websites; EducationHub does not download or rehost them. Some providers may require sign-in or limit previews. Always check the exam authority, level and date before treating a paper as an official Level 7 question.");
   const supplementary = el("details", { class: "topic-document-library-details" },
     el("summary", {}, "Additional curated references from independent sources"),
-    el("p", { class: "small muted" }, "This optional collection is separate from the CivPrepMaster Solutions catalogue. Expand it to search supplementary notes, open textbooks, university resources and document libraries."),
-    fillTopicDocumentLibrary(),
-    el("h3", { class: "group-title" }, "Other external study resources · past papers & practice"),
-    el("div", { class: "list" }, CIVPREP_RESOURCES.filter(resource => !["CEM Manual", "Applied Dynamics Manual", "Project Management resource (source listing)"].includes(resource.title)).map(externalResourceRow)),
-    el("h3", { class: "group-title" }, "Document libraries & syllabus references"),
-    el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow))
+    el("p", { class: "small muted" }, "This optional collection is separate from the CivPrepMaster Solutions catalogue. Expand it to load supplementary notes, open textbooks, university resources and document libraries.")
   );
+  supplementary.addEventListener("toggle", () => {
+    if (!supplementary.open || supplementary.dataset.loaded === "true") return;
+    supplementary.dataset.loaded = "true";
+    supplementary.append(
+      fillTopicDocumentLibrary(),
+      el("h3", { class: "group-title" }, "Other external study resources · past papers & practice"),
+      el("div", { class: "list" }, CIVPREP_RESOURCES.filter(resource => !["CEM Manual", "Applied Dynamics Manual", "Project Management resource (source listing)"].includes(resource.title)).map(externalResourceRow)),
+      el("h3", { class: "group-title" }, "Document libraries & syllabus references"),
+      el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow))
+    );
+  });
   bookList.replaceChildren(
     ...groupedRows(BOOKS),
     fillCivPrepSolutions(),

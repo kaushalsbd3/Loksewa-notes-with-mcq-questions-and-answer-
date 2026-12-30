@@ -1,28 +1,39 @@
-/* Ribbon CSS moved out of inline HTML so it is cached separately.
-   Keep exact selector/color behavior already deployed in Worker v214. */
-.card, .path, .row-card, .set-choice, .result-link { position: relative; }
-.card::before, .path::before, .row-card::before,
-.set-choice::before, .result-link::before {
+/* Shared ribbon treatment for cards and interactive tiles. */
+:where(.card, .path, .row-card, .set-choice, .result-link) {
+  position: relative;
+}
+:is(.card, .path, .row-card, .set-choice, .result-link)::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0;
+  inset: 0 0 auto;
   height: 4px;
   background: var(--card-ribbon, #00e5ff);
   box-shadow: 0 0 12px var(--card-ribbon, #00e5ff), 0 0 4px var(--card-ribbon, #00e5ff);
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
   z-index: 1;
   pointer-events: none;
 }
-.card > *, .path > *, .row-card > *,
-.set-choice > *, .result-link > * { position: relative; z-index: 2; }
-/* 6 alternating dark-mode accents */
-.card:nth-child(6n+1)::before, .path:nth-child(6n+1)::before, .row-card:nth-child(6n+1)::before, .set-choice:nth-child(6n+1)::before, .result-link:nth-child(6n+1)::before { --card-ribbon: #00e5ff; }
-.card:nth-child(6n+2)::before, .path:nth-child(6n+2)::before, .row-card:nth-child(6n+2)::before, .set-choice:nth-child(6n+2)::before, .result-link:nth-child(6n+2)::before { --card-ribbon: #ff9100; }
-.card:nth-child(6n+3)::before, .path:nth-child(6n+3)::before, .row-card:nth-child(6n+3)::before, .set-choice:nth-child(6n+3)::before, .result-link:nth-child(6n+3)::before { --card-ribbon: #ffd600; }
-.card:nth-child(6n+4)::before, .path:nth-child(6n+4)::before, .row-card:nth-child(6n+4)::before, .set-choice:nth-child(6n+4)::before, .result-link:nth-child(6n+4)::before { --card-ribbon: #b388ff; }
-.card:nth-child(6n+5)::before, .path:nth-child(6n+5)::before, .row-card:nth-child(6n+5)::before, .set-choice:nth-child(6n+5)::before, .result-link:nth-child(6n+5)::before { --card-ribbon: #00e676; }
-.card:nth-child(6n+6)::before, .path:nth-child(6n+6)::before, .row-card:nth-child(6n+6)::before, .set-choice:nth-child(6n+6)::before, .result-link:nth-child(6n+6)::before { --card-ribbon: #ff4081; }
-/* Deeper accents for light theme if body/html has light class */
-[data-theme="light"] .card::before, [data-theme="light"] .path::before, [data-theme="light"] .row-card::before, [data-theme="light"] .set-choice::before, [data-theme="light"] .result-link::before { filter: saturate(1.2) brightness(0.85); }
-@media (prefers-reduced-motion: reduce) { .card::before, .path::before, .row-card::before, .set-choice::before, .result-link::before { box-shadow: none; } }
+:is(.card, .path, .row-card, .set-choice, .result-link) > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Six-colour cycle shared by every ribbon-bearing item. */
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n + 1) { --card-ribbon: #00e5ff; }
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n + 2) { --card-ribbon: #ff9100; }
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n + 3) { --card-ribbon: #ffd600; }
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n + 4) { --card-ribbon: #b388ff; }
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n + 5) { --card-ribbon: #00e676; }
+:is(.card, .path, .row-card, .set-choice, .result-link):nth-child(6n) { --card-ribbon: #ff4081; }
+
+[data-theme="light"] :is(.card, .path, .row-card, .set-choice, .result-link)::before {
+  filter: saturate(1.2) brightness(.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.card, .path, .row-card, .set-choice, .result-link)::before {
+    box-shadow: none;
+  }
+}

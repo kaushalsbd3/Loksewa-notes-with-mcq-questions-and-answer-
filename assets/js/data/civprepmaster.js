@@ -138,6 +138,26 @@ export const CIVPREP_TOPIC_RESOURCES = [
     provider: "Scribd"
   },
   {
+    title: "Transportation Engineering I — Anil Marasini",
+    topic: "Transportation Engineering",
+    type: "Reference book",
+    description: "Listed as an available Scribd-hosted book in CivPrepMaster's subject-wise Books catalogue. Open the embedded catalogue and choose Transportation Engineering I; the source controls the individual preview.",
+    status: "Available in source book catalogue · Scribd access may be limited",
+    url: "https://arunpanthi.com.np/Resources/Books/",
+    previewUrl: "https://arunpanthi.com.np/Resources/Books/",
+    provider: "CivPrepMaster catalogue"
+  },
+  {
+    title: "Sanitary Engineering — S. K. Neupane",
+    topic: "Water Supply and Sanitation Engineering",
+    type: "Reference book",
+    description: "Listed as an available Scribd-hosted book in CivPrepMaster's subject-wise Books catalogue. Open the embedded catalogue and choose Sanitary Engineering; the source controls the individual preview.",
+    status: "Available in source book catalogue · Scribd access may be limited",
+    url: "https://arunpanthi.com.np/Resources/Books/",
+    previewUrl: "https://arunpanthi.com.np/Resources/Books/",
+    provider: "CivPrepMaster catalogue"
+  },
+  {
     title: "CEM Manual — Construction Engineering and Management",
     topic: "Construction Management",
     type: "PDF manual",

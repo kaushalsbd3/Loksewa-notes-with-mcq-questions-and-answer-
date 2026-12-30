@@ -205,7 +205,7 @@ function fillCivPrepSolutions() {
         el("span", { class: "small muted" }, published ? `${subject.resources.length} verified link` : subject.note ? "Source link withheld" : "Coming soon"));
       const body = published
         ? el("div", {}, ...subject.resources.map(resource =>
-            el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title)))
+            el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.title))))
         : el("p", { class: "small muted" }, subject.note || "CivPrepMaster currently marks this subject’s solutions as coming soon. No document link is listed here.");
       details.append(summary, body);
       return details;

@@ -1,16 +1,18 @@
 /* Ribbon CSS moved out of inline HTML so it is cached separately.
    Keep exact selector/color behavior already deployed in Worker v214. */
 .card, .path, .row-card, .set-choice, .result-link { position: relative; }
-.card::before, .path::before, .row-card::before, .set-choice::before, .result-link::before {
+.card::before, .path::before, .row-card::before,
+.set-choice::before, .result-link::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border-top: 3px solid var(--card-ribbon, #00e5ff);
-  box-shadow: 0 -2px 10px -2px var(--card-ribbon, #00e5ff),
-              inset 0 2px 6px -3px var(--card-ribbon, #00e5ff);
-  pointer-events: none;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--card-ribbon, #00e5ff);
+  box-shadow: 0 0 12px var(--card-ribbon, #00e5ff), 0 0 4px var(--card-ribbon, #00e5ff);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
   z-index: 1;
+  pointer-events: none;
 }
 .card > *, .path > *, .row-card > *,
 .set-choice > *, .result-link > * { position: relative; z-index: 2; }

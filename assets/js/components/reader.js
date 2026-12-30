@@ -6,12 +6,12 @@ const WORDS_PER_MINUTE = 180;
 export const lessonText = topic => [topic.title, topic.summary, ...topic.points, topic.exam, topic.formula].join(" ");
 export const countOf = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
 export const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
-export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\\s+/).length / WORDS_PER_MINUTE));
+export const readingMinutes = topics => Math.max(1, Math.round(topics.map(lessonText).join(" ").split(/\s+/).length / WORDS_PER_MINUTE));
 
-const lessonId = topic => "lesson-" + topic.code.replace(/\\W/g, "-");
+const lessonId = topic => "lesson-" + topic.code.replace(/\W/g, "-");
 
 // Turns a web address inside a sentence into a link.
-const withLinks = text => text.split(/(https:\\/\\/\\S+)/).map(part => part.startsWith("https://") ? el("a", { href: part, target: "_blank", rel: "noopener" }, part) : part);
+const withLinks = text => text.split(/(https:\/\/\S+)/).map(part => part.startsWith("https://") ? el("a", { href: part, target: "_blank", rel: "noopener" }, part) : part);
 
 export const lessonBody = topic => [
   el("p", {}, topic.summary), el("ul", {}, topic.points.map(point => el("li", {}, withLinks(point)))),

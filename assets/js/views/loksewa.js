@@ -4,7 +4,7 @@ import { loadLessons } from "../lib/lessons.js";
 import { setupPageTabs } from "../lib/tabs.js";
 import { groupedRows, subjectRow } from "../components/resources.js";
 import { BOOKS, PROVINCES, PROVINCIAL_GUIDES } from "../data/library.js";
-import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES } from "../data/civprepmaster.js";
+import { CIVPREP_RESOURCES, CIVPREP_ARCHIVES, CIVIL_PAST_PAPERS, PAST_PAPER_REGIONS } from "../data/civprepmaster.js";
 import { openTopics } from "./topics.js";
 import * as lessons from "./lessons.js";
 
@@ -42,6 +42,54 @@ function externalResourceRow(resource) {
       el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener" }, resource.action)));
 }
 
+
+function fillPastPaperBank() {
+  const host = el("section", { class: "past-paper-bank" });
+  const heading = el("h2", { class: "group-title" }, "Past question papers · Federal & Pradesh Level 7");
+  const intro = el("p", { class: "small muted" }, "Browse papers by examining authority and province. The links open the original publisher; EducationHub stores only the index, not the documents.");
+  const search = el("input", { class: "input", type: "search", placeholder: "Search subject, date, authority or source…", "aria-label": "Search past question papers" });
+  const region = el("select", { class: "input", "aria-label": "Filter by province or authority" },
+    el("option", { value: "All" }, "All provinces & authorities"),
+    ...PAST_PAPER_REGIONS.map(name => el("option", { value: name }, name)));
+  const category = el("select", { class: "input", "aria-label": "Filter paper category" },
+    el("option", { value: "All" }, "All paper categories"),
+    el("option", { value: "PSC" }, "Federal & Pradesh PSC"),
+    el("option", { value: "NEA" }, "NEA / other employers"));
+  const count = el("p", { class: "small muted", role: "status", "aria-live": "polite" });
+  const results = el("div", { class: "list" });
+  const note = el("p", { class: "message small" },
+    "Coverage note: the source archive currently identifies Federal, Madhesh, Bagmati, Gandaki and Karnali papers. Separate Level 7 papers were found for Koshi and Gandaki. Lumbini and Sudurpashchim are shown as filters but no verified Level 7 paper was found in the sources checked yet. Older or mixed-subgroup papers are labelled by their listed authority/date; confirm the original notice before relying on them.");
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const r = region.value;
+    const cat = category.value;
+    const found = CIVIL_PAST_PAPERS.filter(p => {
+      const text = [p.title, p.authority, p.region, p.level, p.date, p.paper, p.source].join(" ").toLowerCase();
+      return (r === "All" || p.region === r) &&
+        (cat === "All" || (cat === "NEA" ? p.region === "NEA" : p.region !== "NEA")) &&
+        (!q || text.includes(q));
+    });
+    count.textContent = found.length + " paper" + (found.length === 1 ? "" : "s") + " found";
+    results.replaceChildren(...found.map(p => el("article", { class: "row-card" },
+      el("div", {},
+        el("h3", {}, p.title),
+        el("p", { class: "small muted" }, p.authority + " · " + p.region + " · " + p.level),
+        el("p", {}, p.date + " · " + p.paper),
+        el("p", { class: "small muted" }, "Source: " + p.source)),
+      el("div", { class: "files" },
+        el("a", { class: "button small", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Open original paper")))));
+    if (!found.length) results.append(el("p", { class: "message" }, "No matching papers are indexed yet. Try another province or search term."));
+  }
+  search.addEventListener("input", render);
+  region.addEventListener("change", render);
+  category.addEventListener("change", render);
+  host.append(heading, intro,
+    el("div", { class: "paper-filters", style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0" }, search, region, category),
+    count, results, note);
+  render();
+  return host;
+}
+
 function fillBooks() {
   if (booksReady) return;
   booksReady = true;
@@ -53,6 +101,7 @@ function fillBooks() {
     el("div", { class: "list" }, CIVPREP_RESOURCES.map(externalResourceRow)),
     el("h2", { class: "group-title" }, "Document libraries & syllabus references"),
     el("div", { class: "list" }, CIVPREP_ARCHIVES.map(externalResourceRow)),
+    fillPastPaperBank(),
     sourceNote);
 }
 

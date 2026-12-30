@@ -410,3 +410,29 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 .grade-card-progress > div:first-child { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .77rem; }
 .grade-card-progress strong { color: var(--brand-strong); font: 700 .76rem var(--mono); }
 .grade-card-progress .meter { height: 5px; }
+
+
+/* Homepage learning dashboard: course-level progress and direct lesson entry. */
+.home-learning-section { padding-block: clamp(34px, 5vw, 58px); }
+.home-learning-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.home-learning-heading > div { display: grid; gap: 6px; }
+.home-learning-heading h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.home-learning-heading p { color: var(--muted); }
+.home-learning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.home-course-card { display: grid; gap: 14px; min-width: 0; padding: clamp(18px, 2.6vw, 26px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.home-course-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.home-course-head > div { display: grid; justify-items: start; gap: 9px; }
+.home-course-head h3 { font-size: 1.25rem; }
+.home-course-total { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.home-course-progress { display: grid; gap: 7px; padding: 12px 14px; border-radius: 11px; background: var(--sunken); }
+.home-course-progress > div:first-child { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .8rem; }
+.home-course-progress strong { color: var(--brand-strong); font: 700 .78rem var(--mono); }
+.home-course-progress .meter { height: 5px; }
+.home-course-subjects { display: grid; gap: 3px; }
+.home-course-subjects a { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 10px; min-height: 42px; padding: 8px 10px; border-radius: 8px; color: var(--ink); font-size: .88rem; text-decoration: none; }
+.home-course-subjects a:hover { background: var(--brand-soft); color: var(--brand-strong); }
+.home-course-subject-progress { color: var(--muted); font: 600 .72rem var(--mono); }
+.home-course-arrow { color: var(--brand); text-align: right; }
+.home-course-footer { padding-top: 11px; border-top: 1px solid var(--line); color: var(--brand); font-size: .88rem; font-weight: 750; text-decoration: none; }
+.home-course-footer:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .home-learning-grid { grid-template-columns: minmax(0, 1fr); } }

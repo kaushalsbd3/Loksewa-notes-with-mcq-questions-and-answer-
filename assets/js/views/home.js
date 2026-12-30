@@ -3,6 +3,7 @@ import { $, el, formatDate } from "../lib/dom.js";
 import { api } from "../lib/api.js";
 import { loadLessons } from "../lib/lessons.js";
 import { loadStudyTopics } from "../lib/study-topics.js";
+import { doneIn } from "../lib/lessons.js";
 import { countOf, lessonText } from "../components/reader.js";
 
 const MIN_SEARCH_LENGTH = 2;
@@ -46,6 +47,37 @@ async function search() {
   host.replaceChildren(...content);
 }
 
+async function showLearningPaths() {
+  try {
+    const data = await loadStudyTopics();
+    const grades = ["Grade 11", "Grade 12"];
+    const cards = grades.map(grade => {
+      const subjects = data.subjects.filter(subject => subject.level === grade);
+      const total = subjects.reduce((sum, subject) => sum + subject.topics.length, 0);
+      const done = subjects.reduce((sum, subject) => sum + doneIn(subject), 0);
+      const progress = total ? Math.round(done / total * 100) : 0;
+      return el("article", { class: "home-course-card" },
+        el("div", { class: "home-course-head" },
+          el("div", {}, el("span", { class: "chip" }, grade), el("h3", {}, grade + " Civil Engineering")),
+          el("span", { class: "home-course-total" }, countOf(subjects.length, "subject"))),
+        el("p", { class: "small muted" }, `${subjects.length} subjects · ${countOf(total, "lesson")}`),
+        el("div", { class: "home-course-progress" },
+          el("div", {}, el("span", {}, done ? `${done} of ${total} lessons completed` : "Your progress"), el("strong", {}, progress + "%")),
+          el("div", { class: "meter" }, el("span", { style: `width:${progress}%` }))),
+        el("div", { class: "home-course-subjects" }, subjects.map(subject => {
+          const completed = doneIn(subject);
+          return el("a", { href: `/#grade-11-12/${subject.slug}` },
+            el("span", {}, subject.title),
+            el("span", { class: "home-course-subject-progress" }, `${completed}/${subject.topics.length}`),
+            el("span", { class: "home-course-arrow", "aria-hidden": "true" }, "→"));
+        })),
+        el("a", { class: "home-course-footer", href: "/#grade-11-12" }, "Explore " + grade + " subjects →"));
+    });
+    $("#home-learning-list").replaceChildren(...cards);
+    $("#home-learning").hidden = !cards.length;
+  } catch { /* Keep the homepage usable if the learning catalogue is unavailable. */ }
+}
+
 async function showNotices() {
   const { notices } = await api("/api/notices").catch(() => ({ notices: [] }));
   if (!notices?.length) return;
@@ -58,5 +90,5 @@ export async function init() {
   $("#home-search").addEventListener("input", search);
   $("#home-search-form").addEventListener("submit", event => { event.preventDefault(); search(); });
   search(); // The browser may have filled the box in after going back.
-  await showNotices();
+  await Promise.all([showLearningPaths(), showNotices()]);
 }

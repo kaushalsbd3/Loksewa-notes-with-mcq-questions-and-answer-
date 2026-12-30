@@ -730,7 +730,7 @@ export const CIVIL_SOLUTION_GUIDES = [
   {
     id: "karnali-2079-12-13-q10", paperDate: "2079/12/13", authority: "Karnali Pradesh Lok Sewa Aayog",
     questionNo: "Q10", subject: "Highway Engineering", question: "Calculate head-on sight distance for cars at 80 and 50 km/h.",
-    status: "Worked study note · independently authored; verify against the cited paper", answer: ["For each vehicle, stopping distance SSD = 0.278Vt + V²/[254(fη)], where V is km/h, t=2.5 s, f=0.37 and brake efficiency η=0.60. For V=80: SSD≈55.6+112.9=168.5 m. For V=50: SSD≈34.75+44.4=79.2 m. Required opposing sight distance ≈168.5+79.2=247.7 m, assuming level road and the given friction/brake-efficiency convention. Apply grade correction if specified."],
+    status: "Worked study note · independently authored; verify against the cited paper", answer: ["For each vehicle, stopping distance SSD = 0.278Vt + V²/[254(fη)], where V is km/h, t=2.5 s, f=0.37 and brake efficiency η=0.60. For V=80: SSD≈55.6+113.5=169.1 m. For V=50: SSD≈34.75+44.3=79.1 m. Required opposing sight distance ≈169.1+79.1=248.2 m, assuming level road and the given friction/brake-efficiency convention. Apply grade correction if specified."],
     sourceUrl: "https://arunpanthi.com.np/Psc-preparation/Past-question/", sourceLabel: "Original question paper · Karnali 2079/12/13"
   },
   {

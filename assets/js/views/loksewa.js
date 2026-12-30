@@ -12,6 +12,7 @@ import * as lessons from "./lessons.js";
 let openTab;
 let booksReady = false;
 let papersReady = false;
+let oldIsGoldReady = false;
 
 async function fillSources() {
   const data = await loadLessons();
@@ -184,6 +185,90 @@ function fillTopicDocumentLibrary() {
   return section;
 }
 
+
+async function fillOldIsGold() {
+  if (oldIsGoldReady) return;
+  oldIsGoldReady = true;
+  const host = $("#old-is-gold-bank");
+  host.replaceChildren(el("p", { class: "message", role: "status" }, "Loading the Old is Gold question collection…"));
+  try {
+    const response = await fetch("/assets/js/data/old-is-gold.json", { cache: "force-cache" });
+    if (!response.ok) throw new Error("Question data could not be loaded.");
+    const bank = await response.json();
+    const search = el("input", { class: "input", type: "search", placeholder: "Search questions, topics, authority, year or paper…", "aria-label": "Search Old is Gold questions" });
+    const filter = el("select", { class: "input", "aria-label": "Filter Old is Gold paper sets" },
+      el("option", { value: "all" }, "All 62 paper sets"),
+      el("option", { value: "recent" }, "Recent papers · 2080–2082"),
+      el("option", { value: "older" }, "Older papers · 2060–2079"),
+      el("option", { value: "nea" }, "Nepal Electricity Authority"),
+      el("option", { value: "psc" }, "Public Service Commission"),
+      el("option", { value: "province" }, "Provincial commissions"));
+    const count = el("p", { class: "small muted", role: "status", "aria-live": "polite" });
+    const results = el("div", { class: "list old-gold-results" });
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const mode = filter.value;
+      const found = bank.sets.filter(set => {
+        const haystack = [set.title, set.metadata, set.sourcePages, ...set.sections.flatMap(section => section.questions.flatMap(q => [q.label, q.text, q.marks, q.notes]))].join(" ").toLowerCase();
+        const recent = /208[0-2]/.test(set.metadata);
+        const older = /20[6-7][0-9]/.test(set.metadata);
+        const nea = /nepal electricity authority|\bnea\b/i.test(set.metadata);
+        const psc = /public service commission|lok sewa aayog/i.test(set.metadata);
+        const province = /province|provincial|pradesh/i.test(set.metadata);
+        return (!query || haystack.includes(query)) &&
+          (mode === "all" || (mode === "recent" && recent) || (mode === "older" && older) ||
+           (mode === "nea" && nea) || (mode === "psc" && psc) || (mode === "province" && province));
+      });
+      count.textContent = found.length + " of " + bank.setCount + " paper sets · " +
+        found.reduce((sum, set) => sum + set.questionCount, 0) + " questions";
+      results.replaceChildren(...found.map(set => {
+        const details = el("details", { class: "row-card old-gold-set" });
+        const summary = el("summary", { class: "old-gold-summary" },
+          el("div", {},
+            el("h3", {}, set.title),
+            el("p", { class: "small muted" }, set.metadata),
+            el("p", { class: "small muted" }, "Source PDF page(s): " + (set.sourcePages || "not recorded") + " · " + set.questionCount + " questions")),
+          el("span", { class: "text-link" }, "View questions"));
+        const body = el("div", { class: "old-gold-question-list" });
+        for (const section of set.sections) {
+          const sectionBlock = el("section", { class: "old-gold-section" });
+          sectionBlock.append(el("h4", {}, section.title));
+          for (const question of section.questions) {
+            const item = el("article", { class: "old-gold-question" },
+              el("div", { class: "old-gold-question-head" },
+                el("strong", {}, question.label),
+                question.marks ? el("span", { class: "small muted" }, question.marks) : null,
+                question.sourcePage ? el("span", { class: "small muted" }, "PDF p. " + question.sourcePage) : null),
+              el("p", {}, question.text || "Question text requires source-page review."));
+            if (question.notes) item.append(el("p", { class: "small muted old-gold-note" }, question.notes));
+            sectionBlock.append(item);
+          }
+          body.append(sectionBlock);
+        }
+        details.append(summary, body);
+        return details;
+      }));
+      if (!found.length) results.append(el("p", { class: "message" }, "No matching paper sets. Try a broader search or another filter."));
+    }
+    search.addEventListener("input", render);
+    filter.addEventListener("change", render);
+    host.replaceChildren(
+      el("div", { class: "section-head" },
+        el("h2", { class: "group-title" }, "Old is Gold · Civil Engineering subjective questions"),
+        el("p", {}, "Browse the transcribed collection from the supplied 52-page source. Expand a paper to read its questions, marks and source-page references.")),
+      el("div", { class: "message small old-gold-note" },
+        bank.setCount + " sets · " + bank.questionCount + " question entries. Original wording is retained where possible; unclear scan readings are flagged in notes. This is a question collection, not an official answer key. Check the source scan before relying on ambiguous wording or numerical data."),
+      el("div", { class: "paper-filters old-gold-filters" }, search, filter),
+      count, results
+    );
+    render();
+  } catch (error) {
+    oldIsGoldReady = false;
+    host.replaceChildren(el("p", { class: "message", role: "alert" }, "The Old is Gold collection could not be loaded. Please refresh and try again."));
+    console.error(error);
+  }
+}
+
 function fillBooks() {
   if (booksReady) return;
   booksReady = true;
@@ -215,7 +300,8 @@ export async function init(view) {
     lessons: lessons.showIndex,
     syllabus: () => { fillSources().catch(() => { /* The syllabus itself is part of the page. */ }); },
     papers: fillPapers,
-    books: fillBooks
+    books: fillBooks,
+    "old-is-gold": fillOldIsGold
   });
   await lessons.init();
 }

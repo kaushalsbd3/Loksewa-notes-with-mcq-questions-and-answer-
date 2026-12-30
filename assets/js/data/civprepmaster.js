@@ -1,9 +1,10 @@
-// Third-party civil-engineering resources linked by CivPrepMaster.
-// Keep original provider URLs; previews are embedded only where the provider exposes them.
+// External study resources for Nepal Civil Engineering Loksewa.
+// Files stay on their original hosts. Add previewUrl only for providers that expose embeds.
 export const CIVPREP_RESOURCES = [
   {
     title: "CEM Manual",
-    description: "Direct PDF linked from CivPrepMaster. Read it in EducationHub or open the original file.",
+    category: "Construction and project management",
+    description: "Construction Engineering and Management manual linked by CivPrepMaster. Direct PDF preview; opens from the original CaveStudy host.",
     status: "PDF · CaveStudy hosting",
     url: "https://cavestudy.com/wp-content/uploads/2023/09/CEM-Manual.pdf",
     previewUrl: "https://cavestudy.com/wp-content/uploads/2023/09/CEM-Manual.pdf",
@@ -11,42 +12,107 @@ export const CIVPREP_RESOURCES = [
   },
   {
     title: "Applied Dynamics Manual",
-    description: "Listed under Applied Mechanics by CivPrepMaster. The Scribd page identifies a scanned document; check its pages to confirm relevance before studying.",
-    status: "Scribd · scanned preview; relevance not fully verified",
+    category: "Applied mechanics",
+    description: "Scribd resource linked by CivPrepMaster under Applied Mechanics. Check the preview pages to confirm the relevant chapters.",
+    status: "Scribd · preview may require sign-in",
     url: "https://www.scribd.com/document/576368302/Applied-Dynamics-Manual",
     previewUrl: "https://www.scribd.com/embeds/576368302/content",
     action: "Open on Scribd"
   },
   {
     title: "Project Management resource (source listing)",
-    description: "The source labels this Project Management, but Scribd currently identifies it as a CamScanner document with no discernible text. It is included transparently for inspection, not recommended as a verified solution.",
-    status: "Scribd · source title mismatch; verify before use",
+    category: "Project management",
+    description: "CivPrepMaster labels this Project Management, but the Scribd page currently identifies a CamScanner document. Included for inspection, not treated as a verified solution.",
+    status: "Scribd · title/content mismatch",
     url: "https://www.scribd.com/document/833011830/Project-Engineering-Sks-Book",
     previewUrl: "https://www.scribd.com/embeds/833011830/content",
-    action: "Open on Scribd"
+    action: "Check on Scribd"
+  },
+  {
+    title: "Civil Engineering Loksewa 7th Level — Bagmati / Pradesh paper (2080/12/17)",
+    category: "Level 7 past papers",
+    description: "A published Seventh Level Civil Engineering question paper with soil compaction, effective stress and RCC slab design questions. The page presents the paper as a Pradesh Lok Sewa Aayog examination.",
+    status: "Question paper · web article",
+    url: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question.html",
+    action: "Read question paper"
+  },
+  {
+    title: "Civil Engineering Loksewa 7th Level — Koshi Pradesh paper (2080/10/27)",
+    category: "Level 7 past papers",
+    description: "Koshi Pradesh Seventh Level Civil Engineering paper covering soil mechanics, slope stability, earthquake safety, hydropower, highways and environmental engineering.",
+    status: "Question paper · web article",
+    url: "https://www.reinforcenepal.com/2025/08/civil-engineering-loksewa-exam-question_20.html",
+    action: "Read question paper"
+  },
+  {
+    title: "Civil Engineering Loksewa preparation — subject-wise MCQs",
+    category: "Practice questions",
+    description: "Free online practice topics include Surveying, Construction Materials, Mechanics of Materials, Hydraulics, Soil Mechanics, Structural Design, Building Construction, Water Supply, Irrigation and Highway Engineering. The site advertises additional paid notes separately.",
+    status: "Online practice · Gyanmark",
+    url: "https://gyanmark.com/gyan-topics/civil-engineering-loksewa-preparation-for-all-level",
+    action: "Practise subject MCQs"
+  },
+  {
+    title: "Nepal Engineers Loksewa Solutions — Telegram resource channel",
+    category: "Community and shared resources",
+    description: "Public channel listing PSC question-paper solutions, syllabus, PDF notes, photos, videos and shared files. Individual posts and file access are controlled by Telegram.",
+    status: "Telegram · public channel",
+    url: "https://telegram.me/s/nepalengineers",
+    action: "Browse shared resources"
+  },
+  {
+    title: "Civil Engineering Notes Nepal — IOE question bank",
+    category: "Subject notes and question banks",
+    description: "Older subject-wise IOE question-bank links and study notes, including Estimating and Costing, RCC, Hydropower and Project Engineering. Useful as supplementary practice, not all material is Level 7-specific.",
+    status: "Blog archive · verify file availability",
+    url: "https://civilnotesnp.blogspot.com/",
+    action: "Browse notes and papers"
   }
 ];
 
 export const CIVPREP_ARCHIVES = [
   {
-    title: "All CivPrepMaster solution subjects",
-    description: "The original catalogue lists 27 subjects. Most are currently marked “Solutions coming soon”; available files are shown above.",
-    status: "Original source catalogue",
-    url: "https://arunpanthi.com.np/Resources/Solutions/",
-    action: "Browse source"
+    title: "CivPrepMaster — 7th Level PSC past-question archive",
+    description: "The archive table of contents lists 50+ papers across 58 pages, including Federal Lok Sewa, multiple Pradesh commissions and Nepal Electricity Authority civil-engineering papers. This is the highest-priority question-bank source found.",
+    status: "50+ papers · subject/subgroup and date listings",
+    url: "https://arunpanthi.com.np/Psc-preparation/Past-question/",
+    action: "Browse 7th Level past papers"
   },
   {
-    title: "Civil Engineering past-question archive",
-    description: "Subject-wise NEC, PSC and university past-question collection. Availability varies by subject; this is not a verified complete Level 7 archive.",
-    status: "Original source archive",
+    title: "CivPrepMaster — all subject past questions",
+    description: "Subject-wise BE Civil papers covering NEC, PSC and TU/IOE. Useful for strengthening technical topics; distinguish academic/NEC papers from actual Level 7 PSC papers.",
+    status: "26 subject areas · mixed exam types",
     url: "https://arunpanthi.com.np/Resources/Past-Questions/",
-    action: "Browse past questions"
+    action: "Browse subject question bank"
   },
   {
-    title: "CivPrepMaster books and reference materials",
-    description: "Additional books and reference previews hosted by Google Drive and Scribd, subject to each provider’s access settings.",
-    status: "Additional external learning materials",
+    title: "CivPrepMaster — solution manuals",
+    description: "The catalogue lists 27 civil-engineering subjects. Available items include the CEM Manual and two Scribd-hosted resources; most other subject solutions are marked coming soon.",
+    status: "27 subjects · limited files currently listed",
+    url: "https://arunpanthi.com.np/Resources/Solutions/",
+    action: "Browse solution library"
+  },
+  {
+    title: "CivPrepMaster — civil engineering books",
+    description: "Reference books by subject with Google Drive and Scribd previews, including Engineering Drawing, Construction Materials, Soil Mechanics, Transportation Engineering, Sanitary Engineering and Engineering Mathematics.",
+    status: "Subject-wise books · external previews",
     url: "https://arunpanthi.com.np/Resources/Books/",
-    action: "Browse books"
+    action: "Browse book library"
+  },
+  {
+    title: "PSC Civil Engineer — Third Class syllabus (PDF)",
+    description: "Civil Engineering Third Class syllabus PDF hosted on the Tribhuvan University portal. Use as a syllabus reference and cross-check the current PSC notice before relying on it.",
+    status: "PDF · TU portal host",
+    url: "https://portal.tu.edu.np/downloads/2025_02_24_13_13_05.pdf",
+    previewUrl: "https://portal.tu.edu.np/downloads/2025_02_24_13_13_05.pdf",
+    action: "Open syllabus PDF"
+  },
+  {
+    title: "Civil Engineering NEC registration syllabus (PDF)",
+    description: "Broad civil-engineering syllabus covering irrigation, hydropower, transportation, structures and other technical domains. This is an NEC licensing syllabus, not the Loksewa Level 7 syllabus.",
+    status: "PDF · CaveStudy host · supplementary syllabus",
+    url: "https://cavestudy.com/wp-content/uploads/2024/05/Civil_NEC.pdf",
+    previewUrl: "https://cavestudy.com/wp-content/uploads/2024/05/Civil_NEC.pdf",
+    action: "Open NEC syllabus PDF"
   }
 ];

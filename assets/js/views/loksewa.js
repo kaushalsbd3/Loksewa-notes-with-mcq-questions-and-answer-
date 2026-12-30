@@ -124,7 +124,9 @@ function topicDocumentCard(resource) {
   const previewHost = resource.previewUrl
     ? el("div", { class: "external-preview", style: "margin-top:12px;aspect-ratio:4/3;min-height:300px;overflow:hidden;border:1px solid var(--border, #8884);border-radius:12px" })
     : null;
-  const fallback = el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.previewUrl ? "Open original source" : "Open study document");
+  const documentLinks = Array.isArray(resource.documents) && resource.documents.length
+    ? el("div", { class: "files topic-document-links" }, ...resource.documents.map(document => el("a", { class: "button small", href: document.url, target: "_blank", rel: "noopener noreferrer" }, document.title)))
+    : el("div", { class: "files" }, el("a", { class: "button small", href: resource.url, target: "_blank", rel: "noopener noreferrer" }, resource.previewUrl ? "Open original source" : "Open study document"));
   let loaded = false;
   card.addEventListener("toggle", () => {
     if (!card.open || loaded || !resource.previewUrl || !previewHost) return;
@@ -138,7 +140,7 @@ function topicDocumentCard(resource) {
       style: "width:100%;height:100%;min-height:300px;border:0"
     }));
   });
-  card.append(summary, ...(previewHost ? [previewHost] : []), el("div", { class: "files" }, fallback));
+  card.append(summary, ...(previewHost ? [previewHost] : []), documentLinks);
   return card;
 }
 

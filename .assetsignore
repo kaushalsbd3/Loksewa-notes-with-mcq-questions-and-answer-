@@ -1,19 +1,29 @@
-# Protect repository and backend files from being served as public static assets.
+# Only the website itself is published. Everything listed here stays private.
 .git/
 .github/
-src/
-db/
-wrangler.toml
-wrangler.jsonc
-package.json
-package-lock.json
+.wrangler/
+.claude/
+.assetsignore
+.gitignore
+.DS_Store
 node_modules/
-.redesign/
-redesign/
+/wrangler.toml
+/wrangler.jsonc
+/package.json
+/package-lock.json
+/src/
+/db/
+/scripts/
 *.sql
 *.md
-# Preserve the existing private-data exclusions and explicitly public study data.
+# An earlier draft of the site. Its addresses redirect to the current pages.
+.redesign/
+/redesign/
+
+# Source documents and answer keys: never publish
+/pdfs/notes/*.docx
 /data/*
+# These contain open practice cards and lessons, not test answer keys.
 !/data/flashcards.json
 !/data/quizzes.json
 !/data/study-topics.json

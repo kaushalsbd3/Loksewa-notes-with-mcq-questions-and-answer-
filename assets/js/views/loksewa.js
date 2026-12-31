@@ -243,12 +243,16 @@ async function fillOldIsGold() {
         found.reduce((sum, set) => sum + set.questionCount, 0) + " questions";
       results.replaceChildren(...found.map(set => {
         const details = el("details", { class: "row-card old-gold-set" });
+        const toggleLabel = el("span", { class: "text-link" }, "View questions");
         const summary = el("summary", { class: "old-gold-summary" },
           el("div", {},
             el("h3", {}, set.title),
             el("p", { class: "small muted" }, set.metadata),
             el("p", { class: "small muted" }, "Source PDF page(s): " + (set.sourcePages || "not recorded") + " · " + set.questionCount + " questions")),
-          el("span", { class: "text-link" }, "View questions"));
+          toggleLabel);
+        details.addEventListener("toggle", () => {
+          toggleLabel.textContent = details.open ? "Hide questions" : "View questions";
+        });
         const body = el("div", { class: "old-gold-question-list" });
         for (const section of set.sections) {
           const sectionBlock = el("section", { class: "old-gold-section" });
@@ -265,6 +269,16 @@ async function fillOldIsGold() {
           }
           body.append(sectionBlock);
         }
+        const closeButton = el("button", {
+          type: "button",
+          class: "button small quiet",
+          onclick: () => {
+            details.open = false;
+            summary.focus({ preventScroll: true });
+            summary.scrollIntoView({ block: "start" });
+          }
+        }, "Collapse questions");
+        body.append(el("div", { class: "old-gold-collapse" }, closeButton));
         details.append(summary, body);
         return details;
       }));

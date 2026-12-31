@@ -1,6 +1,6 @@
 {
   "source": "Old is Gold Civil Engineer Loksewa Subjective — 52-page supplied scan",
-  "setCount": 62,
+  "setCount": 57,
   "questionCount": 586,
   "sets": [
     {
@@ -108,7 +108,7 @@
       "id": 2,
       "title": "SET 02",
       "metadata": "Public Service Commission, Nepal Engineering Service — Civil Group, General/Highway/Sanitary/Irrigation/Hydropower subgroups; Officer Level 7; Paper II, Technical Subject; date 2082/10/11",
-      "sourcePages": "2",
+      "sourcePages": "2, 3",
       "sections": [
         {
           "title": "Section A",
@@ -184,16 +184,7 @@
               "text": "Explain the factors that influence the selection of an airport location. How these factors impact the safety management systems and aerodrome certification process? Describe."
             }
           ]
-        }
-      ],
-      "questionCount": 10
-    },
-    {
-      "id": 3,
-      "title": "SET 03",
-      "metadata": "Continuation of Paper II, Technical Subject (same examination as page 2)",
-      "sourcePages": "3",
-      "sections": [
+        },
         {
           "title": "Section D",
           "questions": [
@@ -212,13 +203,13 @@
           ]
         }
       ],
-      "questionCount": 2
+      "questionCount": 12
     },
     {
-      "id": 4,
-      "title": "SET 04",
+      "id": 3,
+      "title": "SET 03",
       "metadata": "Public Service Commission, Nepal Engineering Service — Civil Group, Highway/Sanitary/Hydropower subgroups; Officer Level 7; Paper II, Technical Subject; date 2082/10/12",
-      "sourcePages": "4",
+      "sourcePages": "4, 5",
       "sections": [
         {
           "title": "Section A",
@@ -294,16 +285,7 @@
               "text": "Give an introduction of ‘Flexible’ and ‘Rigid’ pavements with their suitability. How do you calculate different loads on highway pavement? Explain the construction method of concrete pavement."
             }
           ]
-        }
-      ],
-      "questionCount": 10
-    },
-    {
-      "id": 5,
-      "title": "SET 05",
-      "metadata": "Continuation of Paper II, Technical Subject (same examination as page 4)",
-      "sourcePages": "5",
-      "sections": [
+        },
         {
           "title": "Section D",
           "questions": [
@@ -322,11 +304,11 @@
           ]
         }
       ],
-      "questionCount": 2
+      "questionCount": 12
     },
     {
-      "id": 6,
-      "title": "SET 06",
+      "id": 4,
+      "title": "SET 04",
       "metadata": "Public Service Commission, Nepal — Nepal Engineering Service, Civil Group (General, Highway, Hydropower, Irrigation, Sanitary and Airport subgroups), Gazetted Third Class; Paper II, Technical Subject; date 2080/10/20 (read from scan)",
       "sourcePages": "6",
       "sections": [
@@ -426,8 +408,8 @@
       "questionCount": 12
     },
     {
-      "id": 7,
-      "title": "SET 07",
+      "id": 5,
+      "title": "SET 05",
       "metadata": "Bagmati Province Public Service Commission — Engineering Service, Civil Group, General Subgroup; Assistant Seventh Level, Engineer; internal/open competitive examination; Paper II, Service- related; date 2080/12/17 (read from scan)",
       "sourcePages": "7",
       "sections": [
@@ -527,8 +509,8 @@
       "questionCount": 12
     },
     {
-      "id": 8,
-      "title": "SET 08",
+      "id": 6,
+      "title": "SET 06",
       "metadata": "Gandaki Province Public Service Commission — Engineering Service, Civil Group, General, Irrigation and Sanitary subgroups; Officer Seventh Level, Engineer (internal/open/inclusive); Paper II; date 2080/04/20",
       "sourcePages": "8",
       "sections": [
@@ -628,8 +610,8 @@
       "questionCount": 12
     },
     {
-      "id": 9,
-      "title": "SET 09",
+      "id": 7,
+      "title": "SET 07",
       "metadata": "Madhesh Province Public Service Commission, Janakpurdham — Engineering Service, Civil Group, General, Highway, Irrigation and Sanitary subgroups; Officer Seventh Level or equivalent; Paper II, Technical Subject; date 2080/06/23 (read from scan)",
       "sourcePages": "9",
       "sections": [
@@ -729,8 +711,8 @@
       "questionCount": 12
     },
     {
-      "id": 10,
-      "title": "SET 10",
+      "id": 8,
+      "title": "SET 08",
       "metadata": "Koshi Province Public Service Commission, Biratnagar — Provincial Civil Engineering Service, Civil Group (General/Highway/Sanitary/Irrigation subgroups); Officer Seventh Level; Paper II, Service- related; date 2080/10/27 (read from scan)",
       "sourcePages": "10",
       "sections": [
@@ -830,8 +812,8 @@
       "questionCount": 12
     },
     {
-      "id": 11,
-      "title": "SET 11",
+      "id": 9,
+      "title": "SET 09",
       "metadata": "Bagmati Province Public Service Commission — Engineering Service, Civil Group, Engineer, 7th Level; Paper II, Service-related; date 2079/10/21.",
       "sourcePages": "11",
       "sections": [
@@ -931,8 +913,8 @@
       "questionCount": 12
     },
     {
-      "id": 12,
-      "title": "SET 12",
+      "id": 10,
+      "title": "SET 10",
       "metadata": "Local Level — Technical Staff, Engineering Service, Civil Group, Engineer, 6th Level; Paper II, General Engineering (date not legible on scan).",
       "sourcePages": "12",
       "sections": [
@@ -1020,10 +1002,10 @@
       "questionCount": 10
     },
     {
-      "id": 13,
-      "title": "SET 13",
+      "id": 11,
+      "title": "SET 11",
       "metadata": "Public Service Commission — Nepal Engineering Service, Civil Group, General/Highway/Sanitary/Irrigation/Hydropower subgroups, Gazetted Third Class (Technical); Paper II, Technical Subject; date 2079/10/14.",
-      "sourcePages": "13",
+      "sourcePages": "13, 16",
       "sections": [
         {
           "title": "Section A",
@@ -1070,13 +1052,59 @@
               "text": "Answer the following: (a) How do you compare water hammer with tsunami? Provide freehand sketches of different types of surge tanks and label the components. (b) Water stands on the upstream side of the gravity dam of triangular section up to the full height of 35 m. The base width of the dam is 26 m. The uplift pressure intensity K may be assumed to be 0.5. Show that: (i) no tension exists anywhere along the base of the dam; (ii) the dam is safe against sliding; (iii) the maximum compressive stress in the body of the dam is less than the allowable crushing stress of the material, 11 kgf/cm²; (iv) the dam is safe against overturning. Take the coefficient of friction between base and foundation as 0.75 and the unit weight of material of the dam as 2400 kgf/m³."
             }
           ]
+        },
+        {
+          "title": "Section C",
+          "questions": [
+            {
+              "label": "Q. 7",
+              "marks": "5 marks",
+              "sourcePage": "16",
+              "text": "What factors to be considered while selecting a location for airport? List down the factors."
+            },
+            {
+              "label": "Q. 8",
+              "marks": "10 marks",
+              "sourcePage": "16",
+              "text": "Enlist the various types of bitumens and their quality tests. Explain CBR test and its importance in design of flexible pavement."
+            },
+            {
+              "label": "Q. 9",
+              "marks": "4+6=10 marks",
+              "sourcePage": "16",
+              "text": "Briefly discuss the governing factors for calculating sight distance as per the Nepal Road Standard-2070. Calculate the safe stopping sight distance for design speed of 50 kmph for the following: (a) Two way traffic on a two lane road; (b) Two way traffic on a single lane road. (Assume: f = 0.37 and t = 2.5 seconds)."
+            }
+          ]
+        },
+        {
+          "title": "Section D",
+          "questions": [
+            {
+              "label": "Q. 10",
+              "marks": "5 marks",
+              "sourcePage": "16",
+              "text": "You may be aware that the GoN planned to construct two dams near the source of Bagmati River. Dhap dam, the first of the two is already constructed and Nagamati is under preparation. Dhap dam is designed to discharge 40 lps water with BOD5 of 5 mg/L to Bagmati River and Nagamati is designed to discharge 400 lps water to Bagmati River with BOD5 of 8 mg/L. Both dams will be operated during 8 months of the dry period. Both dams will discharge at upstream of the river, which then passes through Gokarna, Guheshwori and Pashupati. Guheshwori has a new waste water treatment plant, which is in operation now. Guheshwori WWTP, which is in operation, discharges 370 lps treated waste water with a BOD5 of 10 mg/L. Now, calculate the BOD5 of Bagmati River at Pashupati assuming Nagamati dam is also operational and there are no other sources that contribute water or waste water in the Bagmati other than these three sources. Your calculation is for the 8 months when dams are releasing water into the Bagmati."
+            },
+            {
+              "label": "Q. 11",
+              "marks": "5 marks",
+              "sourcePage": "16",
+              "text": "Discuss the necessity of filtration in water treatment process. Also, explain the principles of filtration."
+            },
+            {
+              "label": "Q. 12",
+              "marks": "10 marks",
+              "sourcePage": "16",
+              "text": "Defining Biochemical Oxygen Demand of waste water, explain a set of Primary and Secondary Treatment units to remove it."
+            }
+          ]
         }
       ],
-      "questionCount": 6
+      "questionCount": 12
     },
     {
-      "id": 14,
-      "title": "SET 14",
+      "id": 12,
+      "title": "SET 12",
       "metadata": "Province Public Service Commission, Province No. 1, Biratnagar — Local Government Technical Service, Civil Group, Officer Level 6; Paper II, General Civil Engineering-related; date 2079/04/14.",
       "sourcePages": "14",
       "sections": [
@@ -1164,8 +1192,8 @@
       "questionCount": 10
     },
     {
-      "id": 15,
-      "title": "SET 15",
+      "id": 13,
+      "title": "SET 13",
       "metadata": "Public Service Commission — Nepal Engineering Service, Civil Group, General/Highway/Hydropower/Sanitary/Irrigation subgroups, Gazetted Third Class (Technical); Paper II, Technical Subject; handwritten date appears to be 2067/12/?? (day unclear).",
       "sourcePages": "15",
       "sections": [
@@ -1265,63 +1293,8 @@
       "questionCount": 12
     },
     {
-      "id": 16,
-      "title": "SET 16",
-      "metadata": "Nepal Engineering Service, Civil Group, various subgroups, Officer Level III; Paper II (continuation; date/header not repeated on this page)",
-      "sourcePages": "16",
-      "sections": [
-        {
-          "title": "Section C",
-          "questions": [
-            {
-              "label": "Q. 7",
-              "marks": "5 marks",
-              "sourcePage": "16",
-              "text": "What factors to be considered while selecting a location for airport? List down the factors."
-            },
-            {
-              "label": "Q. 8",
-              "marks": "10 marks",
-              "sourcePage": "16",
-              "text": "Enlist the various types of bitumens and their quality tests. Explain CBR test and its importance in design of flexible pavement."
-            },
-            {
-              "label": "Q. 9",
-              "marks": "4+6=10 marks",
-              "sourcePage": "16",
-              "text": "Briefly discuss the governing factors for calculating sight distance as per the Nepal Road Standard-2070. Calculate the safe stopping sight distance for design speed of 50 kmph for the following: (a) Two way traffic on a two lane road; (b) Two way traffic on a single lane road. (Assume: f = 0.37 and t = 2.5 seconds)."
-            }
-          ]
-        },
-        {
-          "title": "Section D",
-          "questions": [
-            {
-              "label": "Q. 10",
-              "marks": "5 marks",
-              "sourcePage": "16",
-              "text": "You may be aware that the GoN planned to construct two dams near the source of Bagmati River. Dhap dam, the first of the two is already constructed and Nagamati is under preparation. Dhap dam is designed to discharge 40 lps water with BOD5 of 5 mg/L to Bagmati River and Nagamati is designed to discharge 400 lps water to Bagmati River with BOD5 of 8 mg/L. Both dams will be operated during 8 months of the dry period. Both dams will discharge at upstream of the river, which then passes through Gokarna, Guheshwori and Pashupati. Guheshwori has a new waste water treatment plant, which is in operation now. Guheshwori WWTP, which is in operation, discharges 370 lps treated waste water with a BOD5 of 10 mg/L. Now, calculate the BOD5 of Bagmati River at Pashupati assuming Nagamati dam is also operational and there are no other sources that contribute water or waste water in the Bagmati other than these three sources. Your calculation is for the 8 months when dams are releasing water into the Bagmati."
-            },
-            {
-              "label": "Q. 11",
-              "marks": "5 marks",
-              "sourcePage": "16",
-              "text": "Discuss the necessity of filtration in water treatment process. Also, explain the principles of filtration."
-            },
-            {
-              "label": "Q. 12",
-              "marks": "10 marks",
-              "sourcePage": "16",
-              "text": "Defining Biochemical Oxygen Demand of waste water, explain a set of Primary and Secondary Treatment units to remove it."
-            }
-          ]
-        }
-      ],
-      "questionCount": 6
-    },
-    {
-      "id": 17,
-      "title": "SET 17",
+      "id": 14,
+      "title": "SET 14",
       "metadata": "Public Service Commission, Nepal Engineering Service, Civil Group, various subgroups; Gazetted Third Class Technical Subject, Paper II; date 2066/12/9 (as read from scan)",
       "sourcePages": "17",
       "sections": [
@@ -1421,8 +1394,8 @@
       "questionCount": 12
     },
     {
-      "id": 18,
-      "title": "SET 18",
+      "id": 15,
+      "title": "SET 15",
       "metadata": "Old Subjective Questions — General, 2062 (no commission/paper metadata printed on this page)",
       "sourcePages": "18",
       "sections": [
@@ -1495,10 +1468,10 @@
       "questionCount": 10
     },
     {
-      "id": 19,
-      "title": "SET 19",
+      "id": 16,
+      "title": "SET 16",
       "metadata": "Old Subjective Questions — Irrigation, 2063 (no commission/paper metadata printed on this page)",
-      "sourcePages": "18",
+      "sourcePages": "18, 19",
       "sections": [
         {
           "title": "Section —",
@@ -1526,21 +1499,7 @@
               "marks": "",
               "sourcePage": "18",
               "text": "Describe the effect of construction of a weir in the river regime. What are the main causes of failure of weir on permeable foundation and their remedies?"
-            }
-          ]
-        }
-      ],
-      "questionCount": 4
-    },
-    {
-      "id": 20,
-      "title": "SET 20",
-      "metadata": "Old Subjective Questions — Irrigation, 2063 (no commission/paper metadata printed on this page) — continuation",
-      "sourcePages": "19",
-      "sections": [
-        {
-          "title": "Section —",
-          "questions": [
+            },
             {
               "label": "Q. 5",
               "marks": "",
@@ -1580,11 +1539,11 @@
           ]
         }
       ],
-      "questionCount": 6
+      "questionCount": 10
     },
     {
-      "id": 21,
-      "title": "SET 21",
+      "id": 17,
+      "title": "SET 17",
       "metadata": "Old Subjective Questions — Sanitary, 2063 (no commission/paper metadata printed on this page)",
       "sourcePages": "19",
       "sections": [
@@ -1657,8 +1616,8 @@
       "questionCount": 10
     },
     {
-      "id": 22,
-      "title": "SET 22",
+      "id": 18,
+      "title": "SET 18",
       "metadata": "Public Service Commission, Gazetted Third Class, Nepal Engineering Service, Civil Group, General Subgroup, open competitive written examination; date 2064/11/5; Paper II, General-related (as read from scan)",
       "sourcePages": "20",
       "sections": [
@@ -1731,8 +1690,8 @@
       "questionCount": 10
     },
     {
-      "id": 23,
-      "title": "SET 23",
+      "id": 19,
+      "title": "SET 19",
       "metadata": "Lok Sewa Aayog — Gazetted Third Class, Nepal Engineering Service, Civil Group, Highway Subgroup; competitive written examination; date 2064/11/6; Paper II; full marks 100 (as read from scan)",
       "sourcePages": "21",
       "sections": [
@@ -1805,8 +1764,8 @@
       "questionCount": 10
     },
     {
-      "id": 24,
-      "title": "SET 24",
+      "id": 20,
+      "title": "SET 20",
       "metadata": "Lok Sewa Aayog — Gazetted Third Class, Nepal Engineering Service, Civil Group, Sanitary Subgroup; inclusive competitive written examination; date 2064/10/19; Paper II; full marks 100 (as read from scan)",
       "sourcePages": "22",
       "sections": [
@@ -1879,8 +1838,8 @@
       "questionCount": 10
     },
     {
-      "id": 25,
-      "title": "SET 25",
+      "id": 21,
+      "title": "SET 21",
       "metadata": "Public Service Commission examination — Civil Engineering, Irrigation Subgroup; date 2064/10/23 (as read from scan); Paper II; full marks 100 (header partially legible)",
       "sourcePages": "23",
       "sections": [
@@ -1947,8 +1906,8 @@
       "questionCount": 9
     },
     {
-      "id": 26,
-      "title": "SET 26",
+      "id": 22,
+      "title": "SET 22",
       "metadata": "Public Service Commission — Civil Engineering, General Civil; Paper II; date 2064/10/24 (header read from scan); full marks 100 (as read from scan)",
       "sourcePages": "24",
       "sections": [
@@ -2021,8 +1980,8 @@
       "questionCount": 10
     },
     {
-      "id": 27,
-      "title": "SET 27",
+      "id": 23,
+      "title": "SET 23",
       "metadata": "Highway 2065 (heading printed on source page; exam authority/date not shown on this page)",
       "sourcePages": "25",
       "sections": [
@@ -2095,10 +2054,10 @@
       "questionCount": 10
     },
     {
-      "id": 28,
-      "title": "SET 28",
+      "id": 24,
+      "title": "SET 24",
       "metadata": "Irrigation 2066 (heading printed on source page; examination metadata not shown)",
-      "sourcePages": "25",
+      "sourcePages": "25, 26",
       "sections": [
         {
           "title": "Section Irrigation",
@@ -2134,16 +2093,7 @@
               "text": "Write short notes on: (i) hydraulic jump; (ii) advantages of canal lining; (iii) exit gradient; (iv) causes of failure of a weir on permeable foundation; (v) water-measuring devices used in water management."
             }
           ]
-        }
-      ],
-      "questionCount": 5
-    },
-    {
-      "id": 29,
-      "title": "SET 29",
-      "metadata": "Irrigation — 2066 (continuation; examination heading on preceding page)",
-      "sourcePages": "26",
-      "sections": [
+        },
         {
           "title": "General",
           "questions": [
@@ -2180,11 +2130,11 @@
           ]
         }
       ],
-      "questionCount": 5
+      "questionCount": 10
     },
     {
-      "id": 30,
-      "title": "SET 30",
+      "id": 25,
+      "title": "SET 25",
       "metadata": "Highway — 2066",
       "sourcePages": "26",
       "sections": [
@@ -2257,8 +2207,8 @@
       "questionCount": 10
     },
     {
-      "id": 31,
-      "title": "SET 31",
+      "id": 26,
+      "title": "SET 26",
       "metadata": "General — 2067, Chaitra",
       "sourcePages": "27",
       "sections": [
@@ -2346,8 +2296,8 @@
       "questionCount": 10
     },
     {
-      "id": 32,
-      "title": "SET 32",
+      "id": 27,
+      "title": "SET 27",
       "metadata": "Highway — 2067, Chaitra",
       "sourcePages": "27, 28",
       "sections": [
@@ -2435,8 +2385,8 @@
       "questionCount": 10
     },
     {
-      "id": 33,
-      "title": "SET 33",
+      "id": 28,
+      "title": "SET 28",
       "metadata": "Sanitary — 2067, Chaitra",
       "sourcePages": "28",
       "sections": [
@@ -2514,8 +2464,8 @@
       "questionCount": 10
     },
     {
-      "id": 34,
-      "title": "SET 34",
+      "id": 29,
+      "title": "SET 29",
       "metadata": "Irrigation — 2067, Chaitra",
       "sourcePages": "29",
       "sections": [
@@ -2588,8 +2538,8 @@
       "questionCount": 10
     },
     {
-      "id": 35,
-      "title": "SET 35",
+      "id": 30,
+      "title": "SET 30",
       "metadata": "Building Technology — 2069, Bhadra",
       "sourcePages": "29",
       "sections": [
@@ -2632,8 +2582,8 @@
       "questionCount": 5
     },
     {
-      "id": 36,
-      "title": "SET 36",
+      "id": 31,
+      "title": "SET 31",
       "metadata": "Public Service Commission, Nepal Engineering Service, Civil Group, General Subgroup — Officer Level 7, Paper II (General); date read as 2070/11/2; 3 hours; full marks 100",
       "sourcePages": "30",
       "sections": [
@@ -2721,8 +2671,8 @@
       "questionCount": 10
     },
     {
-      "id": 37,
-      "title": "SET 37",
+      "id": 32,
+      "title": "SET 32",
       "metadata": "Lok Sewa Aayog — Nepal Engineering Service, Civil Group, Highway Subgroup; Officer Level III; Paper II; date 2070/11/11 (as read from scan)",
       "sourcePages": "31",
       "sections": [
@@ -2793,8 +2743,8 @@
       "questionCount": 8
     },
     {
-      "id": 38,
-      "title": "SET 38",
+      "id": 33,
+      "title": "SET 33",
       "metadata": "Irrigation — paper dated 2070/11/16",
       "sourcePages": "32",
       "sections": [
@@ -2894,8 +2844,8 @@
       "questionCount": 12
     },
     {
-      "id": 39,
-      "title": "SET 39",
+      "id": 34,
+      "title": "SET 34",
       "metadata": "Hydropower — paper dated 2070/12/06",
       "sourcePages": "32, 33",
       "sections": [
@@ -2983,8 +2933,8 @@
       "questionCount": 10
     },
     {
-      "id": 40,
-      "title": "SET 40",
+      "id": 35,
+      "title": "SET 35",
       "metadata": "Hydrology — paper dated 2070/11/20",
       "sourcePages": "33, 34",
       "sections": [
@@ -3072,8 +3022,8 @@
       "questionCount": 10
     },
     {
-      "id": 41,
-      "title": "SET 41",
+      "id": 36,
+      "title": "SET 36",
       "metadata": "Building and Architect — paper identification as printed on page 34; year/date not fully legible",
       "sourcePages": "34",
       "sections": [
@@ -3161,8 +3111,8 @@
       "questionCount": 10
     },
     {
-      "id": 42,
-      "title": "SET 42",
+      "id": 37,
+      "title": "SET 37",
       "metadata": "Civil (General) — paper dated 2070/11/02 (as read from scan)",
       "sourcePages": "34, 35",
       "sections": [
@@ -3250,8 +3200,8 @@
       "questionCount": 10
     },
     {
-      "id": 43,
-      "title": "SET 43",
+      "id": 38,
+      "title": "SET 38",
       "metadata": "Highway — paper dated 2071/11/09",
       "sourcePages": "35",
       "sections": [
@@ -3339,8 +3289,8 @@
       "questionCount": 10
     },
     {
-      "id": 44,
-      "title": "SET 44",
+      "id": 39,
+      "title": "SET 39",
       "metadata": "Sanitary — 2071/11/4",
       "sourcePages": "36",
       "sections": [
@@ -3428,8 +3378,8 @@
       "questionCount": 10
     },
     {
-      "id": 45,
-      "title": "SET 45",
+      "id": 40,
+      "title": "SET 40",
       "metadata": "Irrigation — 2071/11/16",
       "sourcePages": "37",
       "sections": [
@@ -3517,8 +3467,8 @@
       "questionCount": 10
     },
     {
-      "id": 46,
-      "title": "SET 46",
+      "id": 41,
+      "title": "SET 41",
       "metadata": "Hydropower — 2071/11/15",
       "sourcePages": "38",
       "sections": [
@@ -3606,8 +3556,8 @@
       "questionCount": 10
     },
     {
-      "id": 47,
-      "title": "SET 47",
+      "id": 42,
+      "title": "SET 42",
       "metadata": "Lok Sewa Aayog, Nepal Engineering Service, Civil Group, General Subgroup — Officer Level 7 (Third Class, Technical); Paper II, General Subject; date 2071/11/22; full marks 100",
       "sourcePages": "39",
       "sections": [
@@ -3695,8 +3645,8 @@
       "questionCount": 10
     },
     {
-      "id": 48,
-      "title": "SET 48",
+      "id": 43,
+      "title": "SET 43",
       "metadata": "Lok Sewa Aayog, Nepal Engineering Service, Civil Group, Highway Subgroup — Officer Level 7 (Third Class, Technical); Paper II, Highway-related; date 2071/11/8; full marks 100",
       "sourcePages": "40",
       "sections": [
@@ -3784,8 +3734,8 @@
       "questionCount": 10
     },
     {
-      "id": 49,
-      "title": "SET 49",
+      "id": 44,
+      "title": "SET 44",
       "metadata": "Lok Sewa Aayog, Nepal Engineering Service, Civil Group, Sanitary Subgroup — Officer Level III (Third Class, Technical); Paper II; date 2072/11/14; full marks 100",
       "sourcePages": "41",
       "sections": [
@@ -3873,8 +3823,8 @@
       "questionCount": 10
     },
     {
-      "id": 50,
-      "title": "SET 50",
+      "id": 45,
+      "title": "SET 45",
       "metadata": "Lok Sewa Aayog, Nepal Engineering Service, Civil Group, Building and Architect Subgroup — Officer Level III (Third Class, Technical); Paper II; date 2072/11/17; full marks 100",
       "sourcePages": "42",
       "sections": [
@@ -3962,8 +3912,8 @@
       "questionCount": 10
     },
     {
-      "id": 51,
-      "title": "SET 51",
+      "id": 46,
+      "title": "SET 46",
       "metadata": "Lok Sewa Aayog, Nepal Engineering Service, Civil Group, Hydropower Subgroup — Officer Level III (Third Class, Technical); Paper II; date 2072/11/19; full marks 100",
       "sourcePages": "43",
       "sections": [
@@ -4051,8 +4001,8 @@
       "questionCount": 10
     },
     {
-      "id": 52,
-      "title": "SET 52",
+      "id": 47,
+      "title": "SET 47",
       "metadata": "Nepal Food Corporation, Civil — Building and Architect; date 2071/6/28",
       "sourcePages": "44",
       "sections": [
@@ -4131,8 +4081,8 @@
       "questionCount": 11
     },
     {
-      "id": 53,
-      "title": "SET 53",
+      "id": 48,
+      "title": "SET 48",
       "metadata": "Kathmandu Metropolitan City — Civil Engineer; date 2071/11/08; full marks 100 (printed instruction: 10 × 10 = 100)",
       "sourcePages": "45",
       "sections": [
@@ -4220,8 +4170,8 @@
       "questionCount": 10
     },
     {
-      "id": 54,
-      "title": "SET 54",
+      "id": 49,
+      "title": "SET 49",
       "metadata": "Civil Aviation Authority of Nepal — Technical Service, Civil Engineering Group, Senior Officer Level 7; Open Competition Exam 2072; subject: Civil Engineering",
       "sourcePages": "46",
       "sections": [
@@ -4281,8 +4231,8 @@
       "questionCount": 7
     },
     {
-      "id": 55,
-      "title": "SET 55",
+      "id": 50,
+      "title": "SET 50",
       "metadata": "Nepal Civil Aviation Authority — Senior Officer Level 7; Open Competition Exam 2072; Paper II: Administration, Management and Law (Nepali-language questions)",
       "sourcePages": "46",
       "sections": [
@@ -4330,8 +4280,8 @@
       "questionCount": 5
     },
     {
-      "id": 56,
-      "title": "SET 56",
+      "id": 51,
+      "title": "SET 51",
       "metadata": "Lalitpur Sub-Metropolitan City — Structural Engineer, Officer Level 6; Paper II; date 2072/11/28 (date reading to be treated cautiously); full marks 100",
       "sourcePages": "47",
       "sections": [
@@ -4409,8 +4359,8 @@
       "questionCount": 10
     },
     {
-      "id": 57,
-      "title": "SET 57",
+      "id": 52,
+      "title": "SET 52",
       "metadata": "Thaha Municipality Office, Baman, Makwanpur — Engineering/Officer Level 6, Civil Group, General Subgroup; Paper II: General; full marks 100 (date/year not clearly printed)",
       "sourcePages": "48",
       "sections": [
@@ -4483,8 +4433,8 @@
       "questionCount": 10
     },
     {
-      "id": 58,
-      "title": "SET 58",
+      "id": 53,
+      "title": "SET 53",
       "metadata": "Nepal Electricity Authority — 2067; Hydropower / Civil Engineering",
       "sourcePages": "48, 49",
       "sections": [
@@ -4568,8 +4518,8 @@
       "questionCount": 11
     },
     {
-      "id": 59,
-      "title": "SET 59",
+      "id": 54,
+      "title": "SET 54",
       "metadata": "Nepal Electricity Authority — 2068; Hydropower / Civil Engineering",
       "sourcePages": "49",
       "sections": [
@@ -4653,8 +4603,8 @@
       "questionCount": 11
     },
     {
-      "id": 60,
-      "title": "SET 60",
+      "id": 55,
+      "title": "SET 55",
       "metadata": "Nepal Electricity Authority — Technical Service, Civil Group, Civil Subgroup, Level 7; Open Competition Written Exam 2070; Paper II: Hydropower Engineering; full marks 70",
       "sourcePages": "50",
       "sections": [
@@ -4738,8 +4688,8 @@
       "questionCount": 11
     },
     {
-      "id": 61,
-      "title": "SET 61",
+      "id": 56,
+      "title": "SET 56",
       "metadata": "Nepal Electricity Authority — 2071; Hydropower / Civil Engineering",
       "sourcePages": "51",
       "sections": [
@@ -4823,8 +4773,8 @@
       "questionCount": 11
     },
     {
-      "id": 62,
-      "title": "SET 62",
+      "id": 57,
+      "title": "SET 57",
       "metadata": "Nepal Electricity Authority — 2072; Hydropower / Civil Engineering",
       "sourcePages": "52",
       "sections": [

@@ -217,7 +217,7 @@ async function fillOldIsGold() {
     if (!bank) throw lastError || new Error("Question data could not be loaded.");
     const search = el("input", { class: "input", type: "search", placeholder: "Search questions, topics, authority, year or paper…", "aria-label": "Search Old is Gold questions" });
     const filter = el("select", { class: "input", "aria-label": "Filter Old is Gold paper sets" },
-      el("option", { value: "all" }, "All 62 paper sets"),
+      el("option", { value: "all" }, "All " + bank.setCount + " paper sets"),
       el("option", { value: "recent" }, "Recent papers · 2080–2082"),
       el("option", { value: "older" }, "Older papers · 2060–2079"),
       el("option", { value: "nea" }, "Nepal Electricity Authority"),

@@ -220,12 +220,16 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 
 /* Old is Gold paper reader */
 .old-gold-filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(190px,1fr); gap:10px; margin:14px 0; }
-.old-gold-set { padding:16px; }
+.old-gold-set { display:block; padding:16px; }
 .old-gold-summary { cursor:pointer; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; list-style:none; }
+.old-gold-summary { scroll-margin-top:110px; }
+.old-gold-summary .text-link { flex:none; }
 .old-gold-summary::-webkit-details-marker { display:none; }
 .old-gold-summary h3 { margin:0 0 6px; }
 .old-gold-summary p { margin:4px 0; }
 .old-gold-question-list { padding-top:14px; }
+.old-gold-collapse { position:sticky; bottom:12px; display:flex; justify-content:flex-end; padding-top:10px; pointer-events:none; }
+.old-gold-collapse .button { pointer-events:auto; box-shadow:var(--shadow); background:var(--surface); }
 .old-gold-section { border-top:1px solid var(--border, #8884); padding-top:12px; margin-top:12px; }
 .old-gold-section h4 { margin:0 0 10px; color:var(--muted); }
 .old-gold-question { padding:12px 0; border-bottom:1px solid var(--border, #8883); }

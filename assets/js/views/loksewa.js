@@ -269,6 +269,17 @@ async function fillOldIsGold() {
           }
           body.append(sectionBlock);
         }
+        const closeAllButton = el("button", {
+          type: "button",
+          class: "button small quiet",
+          onclick: () => {
+            for (const openSet of results.querySelectorAll("details.old-gold-set[open]")) {
+              openSet.open = false;
+            }
+            summary.focus({ preventScroll: true });
+            summary.scrollIntoView({ block: "start" });
+          }
+        }, "Collapse all questions");
         const closeButton = el("button", {
           type: "button",
           class: "button small quiet",
@@ -278,7 +289,7 @@ async function fillOldIsGold() {
             summary.scrollIntoView({ block: "start" });
           }
         }, "Collapse questions");
-        body.append(el("div", { class: "old-gold-collapse" }, closeButton));
+        body.append(el("div", { class: "old-gold-collapse" }, closeAllButton, closeButton));
         details.append(summary, body);
         return details;
       }));

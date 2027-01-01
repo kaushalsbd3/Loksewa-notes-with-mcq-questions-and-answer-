@@ -228,7 +228,7 @@ body.test-mode .site-header, body.test-mode .site-footer { display: none; }
 .old-gold-summary h3 { margin:0 0 6px; }
 .old-gold-summary p { margin:4px 0; }
 .old-gold-question-list { padding-top:14px; }
-.old-gold-collapse { position:sticky; bottom:12px; display:flex; justify-content:flex-end; padding-top:10px; pointer-events:none; }
+.old-gold-collapse { position:sticky; bottom:12px; display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:10px; pointer-events:none; }
 .old-gold-collapse .button { pointer-events:auto; box-shadow:var(--shadow); background:var(--surface); }
 .old-gold-section { border-top:1px solid var(--border, #8884); padding-top:12px; margin-top:12px; }
 .old-gold-section h4 { margin:0 0 10px; color:var(--muted); }

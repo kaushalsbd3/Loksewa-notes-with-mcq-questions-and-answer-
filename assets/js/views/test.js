@@ -16,6 +16,22 @@ function updateProgress() {
   $("#test-meter").style.width = `${total ? done / total * 100 : 0}%`;
 }
 
+function setCurrentQuestion(index) {
+  if (!test || test.submitted) return;
+  test.currentIndex = Math.max(0, Math.min(test.questions.length - 1, index));
+  $$(".palette ol button").forEach((button, buttonIndex) =>
+    button.toggleAttribute("aria-current", buttonIndex === test.currentIndex));
+  $("#test-question-position").textContent = `Question ${test.currentIndex + 1} of ${test.questions.length}`;
+  $("#test-prev").disabled = test.currentIndex === 0;
+  $("#test-next").disabled = test.currentIndex === test.questions.length - 1;
+}
+
+function jumpToQuestion(index) {
+  if (!test) return;
+  setCurrentQuestion(index);
+  document.getElementById("question-" + test.currentIndex)?.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
 function questionCard(question, index) {
   const answers = el("div", { class: "answers" }, question.options.map((option, i) => answerButton(LETTERS[i], option, event => {
     if (test.submitted) return;
@@ -24,7 +40,7 @@ function questionCard(question, index) {
     $$(".palette ol button")[index].classList.add("is-answered");
     updateProgress();
   })));
-  return el("article", { class: "question", id: "question-" + index },
+  return el("article", { class: "question", id: "question-" + index, onclick: () => setCurrentQuestion(index) },
     el("p", { class: "small muted" }, `Set ${question.set} · Question ${question.number}`), el("h3", {}, `${index + 1}. ${question.text}`), answers);
 }
 
@@ -37,11 +53,17 @@ function render() {
       el("div", { class: "meter" }, el("span", { id: "test-meter" }))),
     el("div", { class: "wrap" }, el("div", { id: "test-results", "aria-live": "polite" })),
     el("div", { class: "wrap test-layout" },
-      el("div", {}, test.questions.map(questionCard),
+      el("div", {},
+        el("div", { class: "question-nav", "aria-label": "Question navigation" },
+          el("button", { type: "button", class: "button quiet small", id: "test-prev", onclick: () => jumpToQuestion(test.currentIndex - 1) }, "Previous"),
+          el("span", { class: "small muted", id: "test-question-position", "aria-live": "polite" }),
+          el("button", { type: "button", class: "button quiet small", id: "test-next", onclick: () => jumpToQuestion(test.currentIndex + 1) }, "Next")),
+        test.questions.map(questionCard),
         el("div", { class: "actions", id: "test-actions", style: "padding-top:24px" }, el("button", { type: "button", class: "button", id: "submit-test", onclick: requestSubmit }, "Submit answers"))),
       el("nav", { class: "palette", "aria-label": "Jump to a question" }, el("strong", {}, "Questions"),
-        el("ol", {}, test.questions.map((question, index) => el("li", {}, el("button", { type: "button", "aria-label": `Question ${index + 1}`, onclick: () => document.getElementById("question-" + index).scrollIntoView() }, index + 1)))))));
+        el("ol", {}, test.questions.map((question, index) => el("li", {}, el("button", { type: "button", "aria-label": `Jump to question ${index + 1}`, onclick: () => jumpToQuestion(index) }, index + 1)))))));
   updateProgress();
+  setCurrentQuestion(0);
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -64,10 +86,28 @@ function startTimer() {
 
 function begin(options) {
   clearInterval(test?.timer);
-  test = { startedAt: Date.now(), submitted: false, practice: false, review: null, ...options };
+  test = { startedAt: Date.now(), submitted: false, practice: false, review: null, currentIndex: 0, ...options };
   test.questions.forEach(question => { delete question.selected; });
   render();
   startTimer();
+}
+
+function handleTestKeys(event) {
+  if (!test || test.submitted || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest("input, textarea, select, dialog")) return;
+  const number = Number(event.key);
+  if (number >= 1 && number <= 4) {
+    event.preventDefault();
+    const index = test.currentIndex;
+    const answer = document.querySelector(`#question-${index} .answer[data-choice="${LETTERS[number - 1]}"]`);
+    answer?.click();
+  } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    event.preventDefault();
+    jumpToQuestion(test.currentIndex + 1);
+  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    event.preventDefault();
+    jumpToQuestion(test.currentIndex - 1);
+  }
 }
 
 export async function startTest(options) {
@@ -76,6 +116,7 @@ export async function startTest(options) {
   document.body.classList.add("test-mode");
   begin(options);
   window.addEventListener("beforeunload", warnBeforeUnload);
+  window.addEventListener("keydown", handleTestKeys);
   // The test works without real full screen, so a refusal is harmless.
   try { await document.documentElement.requestFullscreen?.(); } catch { /* Not allowed in this browser. */ }
 }
@@ -93,6 +134,7 @@ export async function leaveTest() {
   clearInterval(test.timer);
   test = null;
   window.removeEventListener("beforeunload", warnBeforeUnload);
+  window.removeEventListener("keydown", handleTestKeys);
   document.body.classList.remove("test-mode");
   $("#test-screen").hidden = true;
   $("#test-screen").replaceChildren();
